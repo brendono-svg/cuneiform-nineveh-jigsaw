@@ -1,0 +1,1060 @@
+[
+  {
+    "nj_id": "NJ-V7-01",
+    "a": "1882,0323.85",
+    "b": "Rm-II.397",
+    "mode": "V_AB",
+    "ang_b": 4.5,
+    "off_b": [
+      9.65,
+      33.57
+    ],
+    "contig_mm": 18.4,
+    "rms_gap": 0.799,
+    "n_opp": 0.939,
+    "both_broken": false,
+    "row_m": {
+      "pitch_ratio": 1.098,
+      "pitch_a": 4.41,
+      "pitch_b": 4.84,
+      "seam_row_corr": 0.0,
+      "row_mae_mm": 9.9,
+      "best_dy_mm": 0.0,
+      "matched_ys": []
+    },
+    "clay_m": {
+      "ab_d": 10.0,
+      "L_d": 62.0,
+      "dE": 62.8,
+      "ab_raw": 10.0,
+      "L_raw": 68.0,
+      "grain_r": 1.92,
+      "th_d": 0.0
+    },
+    "fails": [
+      "GAP(0.80mm)",
+      "HUE(10.0)",
+      "DARK/LIGHT(dL=62)",
+      "GRAIN(1.92)"
+    ]
+  },
+  {
+    "nj_id": "NJ-V7-02",
+    "a": "K.17588",
+    "b": "K.19651",
+    "mode": "V_BA",
+    "ang_b": 4.0,
+    "off_b": [
+      2.67,
+      -25.86
+    ],
+    "contig_mm": 20.8,
+    "rms_gap": 0.742,
+    "n_opp": 0.966,
+    "both_broken": 0,
+    "row_m": {
+      "pitch_ratio": 1.189,
+      "pitch_a": 3.39,
+      "pitch_b": 4.03,
+      "seam_row_corr": 0.0,
+      "row_mae_mm": 9.9,
+      "best_dy_mm": 0.0,
+      "matched_ys": []
+    },
+    "clay_m": {
+      "ab_d": 4.1,
+      "L_d": 3.0,
+      "dE": 5.1,
+      "ab_raw": 5.4,
+      "L_raw": 11.0,
+      "grain_r": 1.73,
+      "th_d": 0.0
+    },
+    "fails": [
+      "GAP(0.74mm)"
+    ]
+  },
+  {
+    "nj_id": "NJ-V6-01",
+    "a": "K.4497",
+    "b": "K.15968",
+    "mode": "H_BA",
+    "ang_b": -3.5,
+    "off_b": [
+      -32.11,
+      -5.63
+    ],
+    "contig_mm": 19.2,
+    "rms_gap": 0.749,
+    "n_opp": 0.975,
+    "both_broken": false,
+    "row_m": {
+      "pitch_ratio": 1.062,
+      "pitch_a": 3.54,
+      "pitch_b": 3.76,
+      "seam_row_corr": 0.312,
+      "row_mae_mm": 0.43,
+      "best_dy_mm": 0.25,
+      "matched_ys": [
+        -18.42,
+        -13.92,
+        -9.92,
+        -6.17,
+        -2.42,
+        0.33,
+        3.33
+      ]
+    },
+    "clay_m": {
+      "ab_d": 2.0,
+      "L_d": 6.0,
+      "dE": 6.3,
+      "ab_raw": 4.0,
+      "L_raw": 22.0,
+      "grain_r": 1.05,
+      "th_d": 0.0
+    },
+    "fails": [
+      "GAP(0.75mm)"
+    ]
+  },
+  {
+    "nj_id": "NJ-V7-03",
+    "a": "K.5302",
+    "b": "K.7613",
+    "mode": "V_AB",
+    "ang_b": -4.0,
+    "off_b": [
+      -0.5,
+      39.99
+    ],
+    "contig_mm": 20.8,
+    "rms_gap": 0.633,
+    "n_opp": 0.968,
+    "both_broken": false,
+    "row_m": {
+      "pitch_ratio": 1.038,
+      "pitch_a": 4.34,
+      "pitch_b": 4.18,
+      "seam_row_corr": 0.0,
+      "row_mae_mm": 9.9,
+      "best_dy_mm": 0.0,
+      "matched_ys": []
+    },
+    "clay_m": {
+      "ab_d": 2.8,
+      "L_d": 36.0,
+      "dE": 36.1,
+      "ab_raw": 2.8,
+      "L_raw": 36.0,
+      "grain_r": 1.28,
+      "th_d": 0.0
+    },
+    "fails": [
+      "DARK/LIGHT(dL=36)"
+    ]
+  },
+  {
+    "nj_id": "NJ-V7-04",
+    "a": "K.12245",
+    "b": "K.12341",
+    "mode": "V_AB",
+    "ang_b": 3.5,
+    "off_b": [
+      -1.75,
+      27.46
+    ],
+    "contig_mm": 18.3,
+    "rms_gap": 0.695,
+    "n_opp": 0.978,
+    "both_broken": 1,
+    "row_m": {
+      "pitch_ratio": 1.235,
+      "pitch_a": 2.81,
+      "pitch_b": 3.47,
+      "seam_row_corr": 0.0,
+      "row_mae_mm": 9.9,
+      "best_dy_mm": 0.0,
+      "matched_ys": []
+    },
+    "clay_m": {
+      "ab_d": 5.7,
+      "L_d": 27.0,
+      "dE": 27.6,
+      "ab_raw": 5.7,
+      "L_raw": 28.0,
+      "grain_r": 1.02,
+      "th_d": 0.0
+    },
+    "fails": [
+      "GAP(0.69mm)",
+      "DARK/LIGHT(dL=27)"
+    ]
+  },
+  {
+    "nj_id": "NJ-V7-05",
+    "a": "K.18736",
+    "b": "K.18679",
+    "mode": "V_AB",
+    "ang_b": -3.0,
+    "off_b": [
+      -5.76,
+      28.21
+    ],
+    "contig_mm": 12.8,
+    "rms_gap": 0.763,
+    "n_opp": 0.943,
+    "both_broken": false,
+    "row_m": {
+      "pitch_ratio": 1.278,
+      "pitch_a": 3.91,
+      "pitch_b": 3.06,
+      "seam_row_corr": 0.0,
+      "row_mae_mm": 9.9,
+      "best_dy_mm": 0.0,
+      "matched_ys": []
+    },
+    "clay_m": {
+      "ab_d": 3.2,
+      "L_d": 2.0,
+      "dE": 3.7,
+      "ab_raw": 3.6,
+      "L_raw": 4.0,
+      "grain_r": 1.03,
+      "th_d": 0.0
+    },
+    "fails": [
+      "GAP(0.76mm)",
+      "PITCH(1.28x)"
+    ]
+  },
+  {
+    "nj_id": "NJ-V7-06",
+    "a": "K.18197",
+    "b": "K.21508",
+    "mode": "H_AB",
+    "ang_b": -2.0,
+    "off_b": [
+      24.01,
+      -5.4
+    ],
+    "contig_mm": 19.3,
+    "rms_gap": 0.589,
+    "n_opp": 0.959,
+    "both_broken": 1,
+    "row_m": {
+      "pitch_ratio": 1.051,
+      "pitch_a": 6.0,
+      "pitch_b": 5.71,
+      "seam_row_corr": -0.02,
+      "row_mae_mm": 0.79,
+      "best_dy_mm": -0.25,
+      "matched_ys": [
+        -7.5,
+        -3.75,
+        2.0,
+        5.5
+      ]
+    },
+    "clay_m": {
+      "ab_d": 7.3,
+      "L_d": 35.0,
+      "dE": 36.0,
+      "ab_raw": 7.3,
+      "L_raw": 48.0,
+      "grain_r": 1.39,
+      "th_d": 0.0
+    },
+    "fails": [
+      "DARK/LIGHT(dL=35)"
+    ]
+  },
+  {
+    "nj_id": "NJ-V7-07",
+    "a": "K.17127",
+    "b": "K.19427",
+    "mode": "V_BA",
+    "ang_b": 1.0,
+    "off_b": [
+      4.52,
+      -26.68
+    ],
+    "contig_mm": 16.8,
+    "rms_gap": 0.534,
+    "n_opp": 0.977,
+    "both_broken": 0,
+    "row_m": {
+      "pitch_ratio": 1.036,
+      "pitch_a": 3.75,
+      "pitch_b": 3.62,
+      "seam_row_corr": 0.0,
+      "row_mae_mm": 9.9,
+      "best_dy_mm": 0.0,
+      "matched_ys": []
+    },
+    "clay_m": {
+      "ab_d": 1.4,
+      "L_d": 35.0,
+      "dE": 35.0,
+      "ab_raw": 1.4,
+      "L_raw": 37.0,
+      "grain_r": 1.16,
+      "th_d": 0.0
+    },
+    "fails": [
+      "DARK/LIGHT(dL=35)"
+    ]
+  },
+  {
+    "nj_id": "NJ-15K-030",
+    "a": "DT.223",
+    "b": "K.6459",
+    "mode": "H_AB",
+    "ang_b": 0.5,
+    "off_b": [
+      29.35,
+      32.83
+    ],
+    "contig_mm": 22.4,
+    "rms_gap": 0.72,
+    "n_opp": 0.971,
+    "both_broken": 1,
+    "row_m": {
+      "pitch_ratio": 1.489,
+      "pitch_a": 3.23,
+      "pitch_b": 4.81,
+      "seam_row_corr": -0.091,
+      "row_mae_mm": 0.88,
+      "best_dy_mm": -0.75,
+      "matched_ys": [
+        12.83
+      ]
+    },
+    "clay_m": {
+      "ab_d": 3.0,
+      "L_d": 17.0,
+      "dE": 18.1,
+      "ab_raw": 6.1,
+      "L_raw": 17.0,
+      "grain_r": 1.06,
+      "th_d": 0.0
+    },
+    "fails": [
+      "GAP(0.72mm)",
+      "PITCH(1.49x)"
+    ]
+  },
+  {
+    "nj_id": "NJ-15K-008",
+    "a": "K.8737",
+    "b": "Sm.315",
+    "mode": "V_AB",
+    "ang_b": -2.5,
+    "off_b": [
+      -27.12,
+      32.4
+    ],
+    "contig_mm": 36.1,
+    "rms_gap": 0.791,
+    "n_opp": 0.975,
+    "both_broken": false,
+    "row_m": {
+      "pitch_ratio": 1.115,
+      "pitch_a": 2.7,
+      "pitch_b": 3.01,
+      "seam_row_corr": 0.0,
+      "row_mae_mm": 9.9,
+      "best_dy_mm": 0.0,
+      "matched_ys": []
+    },
+    "clay_m": {
+      "ab_d": 12.2,
+      "L_d": 6.0,
+      "dE": 13.6,
+      "ab_raw": 12.2,
+      "L_raw": 6.0,
+      "grain_r": 1.1,
+      "th_d": 0.0
+    },
+    "fails": [
+      "GAP(0.79mm)",
+      "HUE(12.2)"
+    ]
+  },
+  {
+    "nj_id": "NJ-15K-001",
+    "a": "K.7918",
+    "b": "Rm.279",
+    "mode": "H_BA",
+    "ang_b": 4.5,
+    "off_b": [
+      -24.2,
+      -19.32
+    ],
+    "contig_mm": 21.6,
+    "rms_gap": 0.582,
+    "n_opp": 0.973,
+    "both_broken": false,
+    "row_m": {
+      "pitch_ratio": 1.0,
+      "pitch_a": 0.0,
+      "pitch_b": 2.41,
+      "seam_row_corr": -0.411,
+      "row_mae_mm": 9.9,
+      "best_dy_mm": 1.5,
+      "matched_ys": []
+    },
+    "clay_m": {
+      "ab_d": 2.0,
+      "L_d": 50.0,
+      "dE": 50.0,
+      "ab_raw": 2.0,
+      "L_raw": 50.0,
+      "grain_r": 1.13,
+      "th_d": 0.0
+    },
+    "fails": [
+      "ROW(-0.41)",
+      "DARK/LIGHT(dL=50)"
+    ]
+  },
+  {
+    "nj_id": "NJ-15K-003",
+    "a": "K.9205",
+    "b": "K.14201",
+    "mode": "H_BA",
+    "ang_b": 1.0,
+    "off_b": [
+      -35.87,
+      5.16
+    ],
+    "contig_mm": 22.4,
+    "rms_gap": 0.66,
+    "n_opp": 0.978,
+    "both_broken": false,
+    "row_m": {
+      "pitch_ratio": 1.681,
+      "pitch_a": 6.86,
+      "pitch_b": 4.08,
+      "seam_row_corr": -0.296,
+      "row_mae_mm": 0.89,
+      "best_dy_mm": 1.5,
+      "matched_ys": [
+        -6.68,
+        4.82,
+        11.82,
+        19.57
+      ]
+    },
+    "clay_m": {
+      "ab_d": 3.2,
+      "L_d": 11.0,
+      "dE": 11.4,
+      "ab_raw": 4.5,
+      "L_raw": 34.0,
+      "grain_r": 1.07,
+      "th_d": 0.0
+    },
+    "fails": [
+      "GAP(0.66mm)",
+      "PITCH(1.68x)"
+    ]
+  },
+  {
+    "nj_id": "NJ-15K-032",
+    "a": "K.5159",
+    "b": "K.5255",
+    "mode": "V_BA",
+    "ang_b": 3.0,
+    "off_b": [
+      -14.72,
+      -42.94
+    ],
+    "contig_mm": 27.2,
+    "rms_gap": 0.807,
+    "n_opp": 0.973,
+    "both_broken": 0,
+    "row_m": {
+      "pitch_ratio": 1.187,
+      "pitch_a": 2.52,
+      "pitch_b": 2.99,
+      "seam_row_corr": 0.0,
+      "row_mae_mm": 9.9,
+      "best_dy_mm": 0.0,
+      "matched_ys": []
+    },
+    "clay_m": {
+      "ab_d": 11.7,
+      "L_d": 1.0,
+      "dE": 11.7,
+      "ab_raw": 12.0,
+      "L_raw": 16.0,
+      "grain_r": 1.14,
+      "th_d": 15.9
+    },
+    "fails": [
+      "GAP(0.81mm)",
+      "HUE(11.7)",
+      "THICK(15.9)"
+    ]
+  },
+  {
+    "nj_id": "NJ-15K-006",
+    "a": "K.15471",
+    "b": "K.14360",
+    "mode": "V_BA",
+    "ang_b": 4.5,
+    "off_b": [
+      -4.52,
+      -27.68
+    ],
+    "contig_mm": 13.6,
+    "rms_gap": 0.667,
+    "n_opp": 0.947,
+    "both_broken": 0,
+    "row_m": {
+      "pitch_ratio": 1.178,
+      "pitch_a": 3.25,
+      "pitch_b": 3.83,
+      "seam_row_corr": 0.0,
+      "row_mae_mm": 9.9,
+      "best_dy_mm": 0.0,
+      "matched_ys": []
+    },
+    "clay_m": {
+      "ab_d": 4.1,
+      "L_d": 7.0,
+      "dE": 8.1,
+      "ab_raw": 6.1,
+      "L_raw": 14.0,
+      "grain_r": 1.7,
+      "th_d": 0.0
+    },
+    "fails": [
+      "GAP(0.67mm)"
+    ]
+  },
+  {
+    "nj_id": "NJ-V6-02",
+    "a": "K.19347",
+    "b": "K.19319",
+    "mode": "V_BA",
+    "ang_b": -2.5,
+    "off_b": [
+      8.44,
+      -27.04
+    ],
+    "contig_mm": 18.4,
+    "rms_gap": 0.717,
+    "n_opp": 0.929,
+    "both_broken": 0,
+    "row_m": {
+      "pitch_ratio": 1.018,
+      "pitch_a": 4.04,
+      "pitch_b": 3.97,
+      "seam_row_corr": 0.0,
+      "row_mae_mm": 9.9,
+      "best_dy_mm": 0.0,
+      "matched_ys": []
+    },
+    "clay_m": {
+      "ab_d": 6.4,
+      "L_d": 6.0,
+      "dE": 8.8,
+      "ab_raw": 6.4,
+      "L_raw": 6.0,
+      "grain_r": 1.02,
+      "th_d": 0.0
+    },
+    "fails": [
+      "GAP(0.72mm)"
+    ]
+  },
+  {
+    "nj_id": "NJ-NB-0186",
+    "a": "K.18918+",
+    "b": "K.8678+",
+    "mode": "V_AB",
+    "ang_b": 3.0,
+    "off_b": [
+      1.5,
+      69.13
+    ],
+    "contig_mm": 21.6,
+    "rms_gap": 0.691,
+    "n_opp": 0.96,
+    "both_broken": false,
+    "row_m": {
+      "pitch_ratio": 1.073,
+      "pitch_a": 4.09,
+      "pitch_b": 3.81,
+      "seam_row_corr": 0.0,
+      "row_mae_mm": 9.9,
+      "best_dy_mm": 0.0,
+      "matched_ys": []
+    },
+    "clay_m": {
+      "ab_d": 3.0,
+      "L_d": 7.0,
+      "dE": 7.6,
+      "ab_raw": 3.0,
+      "L_raw": 7.0,
+      "grain_r": 1.03,
+      "th_d": 0.0
+    },
+    "fails": [
+      "GAP(0.69mm)"
+    ]
+  },
+  {
+    "nj_id": "NJ-NB-0087",
+    "a": "1883,0118.736",
+    "b": "1883,0118.810",
+    "mode": "H_AB",
+    "ang_b": 0.0,
+    "off_b": [
+      15.8,
+      8.12
+    ],
+    "contig_mm": 24.8,
+    "rms_gap": 0.577,
+    "n_opp": 0.975,
+    "both_broken": 1,
+    "row_m": {
+      "pitch_ratio": 1.203,
+      "pitch_a": 3.74,
+      "pitch_b": 4.5,
+      "seam_row_corr": 0.502,
+      "row_mae_mm": 0.42,
+      "best_dy_mm": -1.0,
+      "matched_ys": [
+        -1.88,
+        2.37,
+        14.37
+      ]
+    },
+    "clay_m": {
+      "ab_d": 8.5,
+      "L_d": 3.0,
+      "dE": 9.1,
+      "ab_raw": 8.5,
+      "L_raw": 3.0,
+      "grain_r": 1.33,
+      "th_d": 0.0
+    },
+    "fails": []
+  },
+  {
+    "nj_id": "NJ-NB-0218",
+    "a": "1882,0323.59",
+    "b": "Rm-II.359",
+    "mode": "H_BA",
+    "ang_b": -3.5,
+    "off_b": [
+      -30.15,
+      14.45
+    ],
+    "contig_mm": 15.2,
+    "rms_gap": 0.733,
+    "n_opp": 0.966,
+    "both_broken": false,
+    "row_m": {
+      "pitch_ratio": 1.061,
+      "pitch_a": 3.1,
+      "pitch_b": 3.29,
+      "seam_row_corr": 0.359,
+      "row_mae_mm": 0.92,
+      "best_dy_mm": 0.75,
+      "matched_ys": [
+        2.37,
+        4.87,
+        14.12,
+        18.62
+      ]
+    },
+    "clay_m": {
+      "ab_d": 13.0,
+      "L_d": 50.0,
+      "dE": 51.7,
+      "ab_raw": 14.3,
+      "L_raw": 53.0,
+      "grain_r": 1.9,
+      "th_d": 0.0
+    },
+    "fails": [
+      "GAP(0.73mm)",
+      "HUE(13.0)",
+      "DARK/LIGHT(dL=50)",
+      "GRAIN(1.90)"
+    ]
+  },
+  {
+    "nj_id": "NJ-NB-0183",
+    "a": "1881,0204.201",
+    "b": "BM.99101",
+    "mode": "V_AB",
+    "ang_b": -4.5,
+    "off_b": [
+      5.72,
+      71.25
+    ],
+    "contig_mm": 29.2,
+    "rms_gap": 0.923,
+    "n_opp": 0.979,
+    "both_broken": false,
+    "row_m": {
+      "pitch_ratio": 1.122,
+      "pitch_a": 4.97,
+      "pitch_b": 4.43,
+      "seam_row_corr": 0.0,
+      "row_mae_mm": 9.9,
+      "best_dy_mm": 0.0,
+      "matched_ys": []
+    },
+    "clay_m": {
+      "ab_d": 3.6,
+      "L_d": 10.0,
+      "dE": 10.6,
+      "ab_raw": 3.6,
+      "L_raw": 10.0,
+      "grain_r": 1.25,
+      "th_d": 0.0
+    },
+    "fails": [
+      "GAP(0.92mm)"
+    ]
+  },
+  {
+    "nj_id": "NJ-NB-0270",
+    "a": "BM.98625",
+    "b": "Rm-II.536",
+    "mode": "H_BA",
+    "ang_b": -3.0,
+    "off_b": [
+      -51.16,
+      3.17
+    ],
+    "contig_mm": 22.4,
+    "rms_gap": 0.685,
+    "n_opp": 0.969,
+    "both_broken": false,
+    "row_m": {
+      "pitch_ratio": 2.381,
+      "pitch_a": 8.19,
+      "pitch_b": 3.44,
+      "seam_row_corr": 0.043,
+      "row_mae_mm": 0.88,
+      "best_dy_mm": 1.5,
+      "matched_ys": [
+        -23.74,
+        -19.74,
+        -16.99,
+        -14.49,
+        -11.24,
+        -7.74,
+        13.51,
+        17.26,
+        20.26,
+        24.76,
+        30.76
+      ]
+    },
+    "clay_m": {
+      "ab_d": 6.3,
+      "L_d": 15.0,
+      "dE": 17.0,
+      "ab_raw": 8.1,
+      "L_raw": 15.0,
+      "grain_r": 1.3,
+      "th_d": 0.0
+    },
+    "fails": [
+      "GAP(0.69mm)",
+      "PITCH(2.38x)"
+    ]
+  },
+  {
+    "nj_id": "BENCH-01",
+    "a": "K.11957",
+    "b": "K.16457",
+    "mode": "V_AB",
+    "ang_b": 4.5,
+    "off_b": [
+      -4.91,
+      25.96
+    ],
+    "contig_mm": 18.4,
+    "rms_gap": 0.793,
+    "n_opp": 0.977,
+    "both_broken": false,
+    "row_m": {
+      "pitch_ratio": 2.256,
+      "pitch_a": 4.06,
+      "pitch_b": 1.8,
+      "seam_row_corr": 0.0,
+      "row_mae_mm": 9.9,
+      "best_dy_mm": 0.0,
+      "matched_ys": []
+    },
+    "clay_m": {
+      "ab_d": 1.0,
+      "L_d": 34.0,
+      "dE": 34.0,
+      "ab_raw": 1.0,
+      "L_raw": 37.0,
+      "grain_r": 1.46,
+      "th_d": 0.0
+    },
+    "fails": [
+      "GAP(0.79mm)",
+      "PITCH(2.26x)",
+      "DARK/LIGHT(dL=34)"
+    ]
+  },
+  {
+    "nj_id": "NJ-NV-0050",
+    "a": "K.4983",
+    "b": "K.8641",
+    "mode": "H_BA",
+    "ang_b": -4.0,
+    "off_b": [
+      -53.02,
+      -6.14
+    ],
+    "contig_mm": 17.5,
+    "rms_gap": 0.633,
+    "n_opp": 0.954,
+    "both_broken": false,
+    "row_m": {
+      "pitch_ratio": 1.026,
+      "pitch_a": 1.91,
+      "pitch_b": 1.96,
+      "seam_row_corr": 0.105,
+      "row_mae_mm": 1.02,
+      "best_dy_mm": -1.25,
+      "matched_ys": [
+        -15.22,
+        -5.72,
+        9.28,
+        15.78,
+        19.78
+      ]
+    },
+    "clay_m": {
+      "ab_d": 2.8,
+      "L_d": 1.0,
+      "dE": 5.1,
+      "ab_raw": 2.8,
+      "L_raw": 13.0,
+      "grain_r": 1.1,
+      "th_d": 0.0
+    },
+    "fails": [
+      "ROW(+0.10)"
+    ]
+  },
+  {
+    "nj_id": "NJ-NV-0136",
+    "a": "K.5150+",
+    "b": "Rm.543",
+    "mode": "V_BA",
+    "ang_b": -1.0,
+    "off_b": [
+      27.68,
+      -52.38
+    ],
+    "contig_mm": 19.9,
+    "rms_gap": 0.75,
+    "n_opp": 0.974,
+    "both_broken": 0,
+    "row_m": {
+      "pitch_ratio": 1.783,
+      "pitch_a": 1.8,
+      "pitch_b": 3.21,
+      "seam_row_corr": 0.0,
+      "row_mae_mm": 9.9,
+      "best_dy_mm": 0.0,
+      "matched_ys": []
+    },
+    "clay_m": {
+      "ab_d": 6.4,
+      "L_d": 27.0,
+      "dE": 27.7,
+      "ab_raw": 6.4,
+      "L_raw": 27.0,
+      "grain_r": 1.24,
+      "th_d": 0.0
+    },
+    "fails": [
+      "GAP(0.75mm)",
+      "PITCH(1.78x)",
+      "DARK/LIGHT(dL=27)"
+    ]
+  },
+  {
+    "nj_id": "NJ-NV-0075",
+    "a": "BM.134502",
+    "b": "K.3446+",
+    "mode": "V_AB",
+    "ang_b": -1.0,
+    "off_b": [
+      -25.22,
+      90.86
+    ],
+    "contig_mm": 21.3,
+    "rms_gap": 0.699,
+    "n_opp": 0.969,
+    "both_broken": false,
+    "row_m": {
+      "pitch_ratio": 1.572,
+      "pitch_a": 2.83,
+      "pitch_b": 1.8,
+      "seam_row_corr": 0.0,
+      "row_mae_mm": 9.9,
+      "best_dy_mm": 0.0,
+      "matched_ys": []
+    },
+    "clay_m": {
+      "ab_d": 21.6,
+      "L_d": 14.0,
+      "dE": 25.8,
+      "ab_raw": 21.6,
+      "L_raw": 14.0,
+      "grain_r": 1.04,
+      "th_d": 0.0
+    },
+    "fails": [
+      "GAP(0.70mm)",
+      "PITCH(1.57x)",
+      "HUE(21.6)"
+    ]
+  },
+  {
+    "nj_id": "NJ-NV-0125",
+    "a": "K.2778",
+    "b": "K.7263",
+    "mode": "V_AB",
+    "ang_b": 4.5,
+    "off_b": [
+      -7.87,
+      63.17
+    ],
+    "contig_mm": 18.4,
+    "rms_gap": 0.804,
+    "n_opp": 0.98,
+    "both_broken": false,
+    "row_m": {
+      "pitch_ratio": 1.118,
+      "pitch_a": 3.91,
+      "pitch_b": 4.37,
+      "seam_row_corr": 0.0,
+      "row_mae_mm": 9.9,
+      "best_dy_mm": 0.0,
+      "matched_ys": []
+    },
+    "clay_m": {
+      "ab_d": 8.9,
+      "L_d": 24.0,
+      "dE": 25.6,
+      "ab_raw": 9.0,
+      "L_raw": 24.0,
+      "grain_r": 1.45,
+      "th_d": 0.0
+    },
+    "fails": [
+      "GAP(0.80mm)"
+    ]
+  },
+  {
+    "nj_id": "NJ-NV-0060",
+    "a": "K.2640+",
+    "b": "Sm.2044",
+    "mode": "H_AB",
+    "ang_b": -3.0,
+    "off_b": [
+      26.47,
+      -20.57
+    ],
+    "contig_mm": 21.6,
+    "rms_gap": 0.681,
+    "n_opp": 0.958,
+    "both_broken": 1,
+    "row_m": {
+      "pitch_ratio": 1.17,
+      "pitch_a": 4.4,
+      "pitch_b": 3.76,
+      "seam_row_corr": 0.283,
+      "row_mae_mm": 0.29,
+      "best_dy_mm": -0.25,
+      "matched_ys": [
+        -20.25,
+        -17.25,
+        -14.0,
+        -10.0,
+        -6.25,
+        -2.25
+      ]
+    },
+    "clay_m": {
+      "ab_d": 2.2,
+      "L_d": 0.0,
+      "dE": 2.2,
+      "ab_raw": 2.2,
+      "L_raw": 0.0,
+      "grain_r": 1.11,
+      "th_d": 0.0
+    },
+    "fails": [
+      "GAP(0.68mm)"
+    ]
+  },
+  {
+    "nj_id": "NJ-NV-0236",
+    "a": "K.4827",
+    "b": "K.5036+",
+    "mode": "H_AB",
+    "ang_b": 2.0,
+    "off_b": [
+      51.36,
+      -24.58
+    ],
+    "contig_mm": 25.6,
+    "rms_gap": 0.746,
+    "n_opp": 0.957,
+    "both_broken": false,
+    "row_m": {
+      "pitch_ratio": 1.682,
+      "pitch_a": 3.7,
+      "pitch_b": 2.2,
+      "seam_row_corr": 0.201,
+      "row_mae_mm": 0.33,
+      "best_dy_mm": 0.5,
+      "matched_ys": [
+        -29.92,
+        -23.42,
+        -19.42,
+        -16.42,
+        -13.17,
+        -10.92,
+        -7.17,
+        -3.67,
+        -0.67,
+        4.33
+      ]
+    },
+    "clay_m": {
+      "ab_d": 1.4,
+      "L_d": 5.0,
+      "dE": 5.4,
+      "ab_raw": 1.4,
+      "L_raw": 7.0,
+      "grain_r": 1.19,
+      "th_d": 9.6
+    },
+    "fails": [
+      "GAP(0.75mm)",
+      "PITCH(1.68x)",
+      "THICK(9.6)"
+    ]
+  }
+]

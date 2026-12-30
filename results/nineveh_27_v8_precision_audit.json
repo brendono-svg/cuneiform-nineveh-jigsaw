@@ -1,0 +1,981 @@
+[
+  {
+    "nj_id": "NJ-V7-01",
+    "a": "1882,0323.85",
+    "b": "Rm-II.397",
+    "mode": "V_AB",
+    "ang_b": 4.0,
+    "off_b": [
+      12.5,
+      33.59
+    ],
+    "contig_mm": 19.2,
+    "rms_gap": 0.904,
+    "n_opp": 0.962,
+    "row_m": {
+      "pitch_ratio": 1.078,
+      "pitch_a": 4.73,
+      "pitch_b": 5.1,
+      "seam_row_corr": 0.0,
+      "row_mae_mm": 9.9,
+      "matched_ys": []
+    },
+    "clay_m": {
+      "ab_d": 10.0,
+      "L_d": 62.0,
+      "dE": 62.8,
+      "grain_r": 1.92,
+      "th_d": 0.0
+    },
+    "fails": [
+      "HUE(10.0)",
+      "DARK/LIGHT(dL=62)",
+      "GRAIN(1.92)"
+    ],
+    "plate": "/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/f422b216-99bb-4a4f-97bc-9a24499922fe/scratch/v8_kuy_audit_NJ-V7-01.jpg"
+  },
+  {
+    "nj_id": "NJ-V7-02",
+    "a": "K.17588",
+    "b": "K.19651",
+    "mode": "H_BA",
+    "ang_b": -4.0,
+    "off_b": [
+      -26.57,
+      0.0
+    ],
+    "contig_mm": 12.8,
+    "rms_gap": 0.896,
+    "n_opp": 0.927,
+    "row_m": {
+      "pitch_ratio": 1.233,
+      "pitch_a": 3.6,
+      "pitch_b": 4.44,
+      "seam_row_corr": -0.257,
+      "row_mae_mm": 1.19,
+      "matched_ys": [
+        -5.3,
+        5.7
+      ]
+    },
+    "clay_m": {
+      "ab_d": 4.0,
+      "L_d": 7.0,
+      "dE": 8.1,
+      "grain_r": 1.73,
+      "th_d": 0.0
+    },
+    "fails": [
+      "ROW(-0.26)"
+    ],
+    "plate": "/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/f422b216-99bb-4a4f-97bc-9a24499922fe/scratch/v8_kuy_audit_NJ-V7-02.jpg"
+  },
+  {
+    "nj_id": "NJ-V6-01",
+    "a": "K.4497",
+    "b": "K.15968",
+    "mode": "V_BA",
+    "ang_b": -4.0,
+    "off_b": [
+      -11.7,
+      -28.52
+    ],
+    "contig_mm": 14.4,
+    "rms_gap": 0.913,
+    "n_opp": 0.977,
+    "row_m": {
+      "pitch_ratio": 1.072,
+      "pitch_a": 3.76,
+      "pitch_b": 4.03,
+      "seam_row_corr": 0.0,
+      "row_mae_mm": 9.9,
+      "matched_ys": []
+    },
+    "clay_m": {
+      "ab_d": 3.2,
+      "L_d": 7.0,
+      "dE": 7.7,
+      "grain_r": 1.05,
+      "th_d": 0.0
+    },
+    "fails": [],
+    "plate": "/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/f422b216-99bb-4a4f-97bc-9a24499922fe/scratch/v8_kuy_audit_NJ-V6-01.jpg"
+  },
+  {
+    "nj_id": "NJ-V7-03",
+    "a": "K.5302",
+    "b": "K.7613",
+    "mode": "V_AB",
+    "ang_b": -4.0,
+    "off_b": [
+      0.0,
+      40.5
+    ],
+    "contig_mm": 19.2,
+    "rms_gap": 1.019,
+    "n_opp": 0.986,
+    "row_m": {
+      "pitch_ratio": 1.041,
+      "pitch_a": 4.62,
+      "pitch_b": 4.44,
+      "seam_row_corr": 0.0,
+      "row_mae_mm": 9.9,
+      "matched_ys": []
+    },
+    "clay_m": {
+      "ab_d": 14.9,
+      "L_d": 59.0,
+      "dE": 60.8,
+      "grain_r": 1.28,
+      "th_d": 0.0
+    },
+    "fails": [
+      "HUE(14.9)",
+      "DARK/LIGHT(dL=59)"
+    ],
+    "plate": "/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/f422b216-99bb-4a4f-97bc-9a24499922fe/scratch/v8_kuy_audit_NJ-V7-03.jpg"
+  },
+  {
+    "nj_id": "NJ-V7-04",
+    "a": "K.12245",
+    "b": "K.12341",
+    "mode": "V_AB",
+    "ang_b": 2.0,
+    "off_b": [
+      0.0,
+      28.01
+    ],
+    "contig_mm": 15.9,
+    "rms_gap": 0.853,
+    "n_opp": 0.985,
+    "row_m": {
+      "pitch_ratio": 1.233,
+      "pitch_a": 3.0,
+      "pitch_b": 3.7,
+      "seam_row_corr": 0.0,
+      "row_mae_mm": 9.9,
+      "matched_ys": []
+    },
+    "clay_m": {
+      "ab_d": 5.8,
+      "L_d": 33.0,
+      "dE": 33.5,
+      "grain_r": 1.02,
+      "th_d": 0.0
+    },
+    "fails": [
+      "DARK/LIGHT(dL=33)"
+    ],
+    "plate": "/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/f422b216-99bb-4a4f-97bc-9a24499922fe/scratch/v8_kuy_audit_NJ-V7-04.jpg"
+  },
+  {
+    "nj_id": "NJ-V7-05",
+    "a": "K.18736",
+    "b": "K.18679",
+    "mode": "V_AB",
+    "ang_b": -2.0,
+    "off_b": [
+      -5.16,
+      28.29
+    ],
+    "contig_mm": 11.2,
+    "rms_gap": 0.849,
+    "n_opp": 0.92,
+    "row_m": {
+      "pitch_ratio": 1.277,
+      "pitch_a": 4.2,
+      "pitch_b": 3.29,
+      "seam_row_corr": 0.0,
+      "row_mae_mm": 9.9,
+      "matched_ys": []
+    },
+    "clay_m": {
+      "ab_d": 2.8,
+      "L_d": 0.0,
+      "dE": 2.8,
+      "grain_r": 1.03,
+      "th_d": 0.0
+    },
+    "fails": [
+      "SHORT(11.2mm)",
+      "PITCH(1.28x)"
+    ],
+    "plate": "/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/f422b216-99bb-4a4f-97bc-9a24499922fe/scratch/v8_kuy_audit_NJ-V7-05.jpg"
+  },
+  {
+    "nj_id": "NJ-V7-06",
+    "a": "K.18197",
+    "b": "K.21508",
+    "mode": "H_AB",
+    "ang_b": -2.0,
+    "off_b": [
+      24.0,
+      -6.09
+    ],
+    "contig_mm": 18.5,
+    "rms_gap": 0.87,
+    "n_opp": 0.975,
+    "row_m": {
+      "pitch_ratio": 1.343,
+      "pitch_a": 4.58,
+      "pitch_b": 6.15,
+      "seam_row_corr": -0.077,
+      "row_mae_mm": 0.19,
+      "matched_ys": [
+        -7.55,
+        -1.8,
+        1.95,
+        5.45
+      ]
+    },
+    "clay_m": {
+      "ab_d": 6.1,
+      "L_d": 45.0,
+      "dE": 45.4,
+      "grain_r": 1.39,
+      "th_d": 0.0
+    },
+    "fails": [
+      "PITCH(1.34x)",
+      "DARK/LIGHT(dL=45)"
+    ],
+    "plate": "/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/f422b216-99bb-4a4f-97bc-9a24499922fe/scratch/v8_kuy_audit_NJ-V7-06.jpg"
+  },
+  {
+    "nj_id": "NJ-V7-07",
+    "a": "K.17127",
+    "b": "K.19427",
+    "mode": "V_BA",
+    "ang_b": 0.0,
+    "off_b": [
+      5.78,
+      -26.86
+    ],
+    "contig_mm": 16.0,
+    "rms_gap": 0.739,
+    "n_opp": 0.969,
+    "row_m": {
+      "pitch_ratio": 1.018,
+      "pitch_a": 3.98,
+      "pitch_b": 3.91,
+      "seam_row_corr": 0.0,
+      "row_mae_mm": 9.9,
+      "matched_ys": []
+    },
+    "clay_m": {
+      "ab_d": 1.4,
+      "L_d": 37.0,
+      "dE": 37.0,
+      "grain_r": 1.16,
+      "th_d": 0.0
+    },
+    "fails": [
+      "DARK/LIGHT(dL=37)"
+    ],
+    "plate": "/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/f422b216-99bb-4a4f-97bc-9a24499922fe/scratch/v8_kuy_audit_NJ-V7-07.jpg"
+  },
+  {
+    "nj_id": "NJ-15K-030",
+    "a": "DT.223",
+    "b": "K.6459",
+    "mode": "H_AB",
+    "ang_b": 0.0,
+    "off_b": [
+      28.62,
+      34.86
+    ],
+    "contig_mm": 20.8,
+    "rms_gap": 1.001,
+    "n_opp": 0.962,
+    "row_m": {
+      "pitch_ratio": 1.585,
+      "pitch_a": 3.49,
+      "pitch_b": 5.53,
+      "seam_row_corr": -0.347,
+      "row_mae_mm": 1.12,
+      "matched_ys": [
+        12.86
+      ]
+    },
+    "clay_m": {
+      "ab_d": 6.4,
+      "L_d": 27.0,
+      "dE": 27.7,
+      "grain_r": 1.06,
+      "th_d": 0.0
+    },
+    "fails": [
+      "PITCH(1.58x)",
+      "ROW(-0.35)",
+      "DARK/LIGHT(dL=27)"
+    ],
+    "plate": "/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/f422b216-99bb-4a4f-97bc-9a24499922fe/scratch/v8_kuy_audit_NJ-15K-030.jpg"
+  },
+  {
+    "nj_id": "NJ-15K-008",
+    "a": "K.8737",
+    "b": "Sm.315",
+    "mode": "V_AB",
+    "ang_b": -2.0,
+    "off_b": [
+      -27.06,
+      32.85
+    ],
+    "contig_mm": 35.3,
+    "rms_gap": 0.955,
+    "n_opp": 0.989,
+    "row_m": {
+      "pitch_ratio": 1.648,
+      "pitch_a": 1.99,
+      "pitch_b": 3.28,
+      "seam_row_corr": 0.0,
+      "row_mae_mm": 9.9,
+      "matched_ys": []
+    },
+    "clay_m": {
+      "ab_d": 17.5,
+      "L_d": 17.0,
+      "dE": 24.4,
+      "grain_r": 1.1,
+      "th_d": 0.0
+    },
+    "fails": [
+      "PITCH(1.65x)",
+      "HUE(17.5)"
+    ],
+    "plate": "/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/f422b216-99bb-4a4f-97bc-9a24499922fe/scratch/v8_kuy_audit_NJ-15K-008.jpg"
+  },
+  {
+    "nj_id": "NJ-15K-001",
+    "a": "K.7918",
+    "b": "Rm.279",
+    "mode": "H_BA",
+    "ang_b": 4.0,
+    "off_b": [
+      -23.7,
+      -22.68
+    ],
+    "contig_mm": 16.8,
+    "rms_gap": 0.869,
+    "n_opp": 0.983,
+    "row_m": {
+      "pitch_ratio": 1.0,
+      "pitch_a": 0.0,
+      "pitch_b": 2.76,
+      "seam_row_corr": 0.0,
+      "row_mae_mm": 9.9,
+      "matched_ys": []
+    },
+    "clay_m": {
+      "ab_d": 22.4,
+      "L_d": 59.0,
+      "dE": 63.1,
+      "grain_r": 1.13,
+      "th_d": 0.0
+    },
+    "fails": [
+      "ROW(+0.00)",
+      "HUE(22.4)",
+      "DARK/LIGHT(dL=59)"
+    ],
+    "plate": "/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/f422b216-99bb-4a4f-97bc-9a24499922fe/scratch/v8_kuy_audit_NJ-15K-001.jpg"
+  },
+  {
+    "nj_id": "NJ-15K-003",
+    "a": "K.9205",
+    "b": "K.14201",
+    "mode": "H_BA",
+    "ang_b": 0.0,
+    "off_b": [
+      -35.98,
+      17.29
+    ],
+    "contig_mm": 21.6,
+    "rms_gap": 0.693,
+    "n_opp": 0.978,
+    "row_m": {
+      "pitch_ratio": 1.78,
+      "pitch_a": 7.76,
+      "pitch_b": 4.36,
+      "seam_row_corr": -0.308,
+      "row_mae_mm": 1.0,
+      "matched_ys": [
+        2.84,
+        11.09,
+        14.59,
+        16.84,
+        21.84
+      ]
+    },
+    "clay_m": {
+      "ab_d": 2.2,
+      "L_d": 13.0,
+      "dE": 13.2,
+      "grain_r": 1.07,
+      "th_d": 0.0
+    },
+    "fails": [
+      "PITCH(1.78x)"
+    ],
+    "plate": "/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/f422b216-99bb-4a4f-97bc-9a24499922fe/scratch/v8_kuy_audit_NJ-15K-003.jpg"
+  },
+  {
+    "nj_id": "NJ-15K-032",
+    "a": "K.5159",
+    "b": "K.5255",
+    "mode": "H_BA",
+    "ang_b": 0.0,
+    "off_b": [
+      -46.82,
+      -11.9
+    ],
+    "contig_mm": 24.0,
+    "rms_gap": 1.031,
+    "n_opp": 0.991,
+    "row_m": {
+      "pitch_ratio": 1.273,
+      "pitch_a": 2.78,
+      "pitch_b": 3.54,
+      "seam_row_corr": -0.263,
+      "row_mae_mm": 0.81,
+      "matched_ys": [
+        -17.25,
+        -10.25,
+        -6.25,
+        -2.5,
+        1.0,
+        4.0,
+        9.0
+      ]
+    },
+    "clay_m": {
+      "ab_d": 4.5,
+      "L_d": 11.0,
+      "dE": 11.9,
+      "grain_r": 1.14,
+      "th_d": 15.9
+    },
+    "fails": [
+      "PITCH(1.27x)",
+      "THICK(15.9)"
+    ],
+    "plate": "/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/f422b216-99bb-4a4f-97bc-9a24499922fe/scratch/v8_kuy_audit_NJ-15K-032.jpg"
+  },
+  {
+    "nj_id": "NJ-15K-006",
+    "a": "K.15471",
+    "b": "K.14360",
+    "mode": "V_AB",
+    "ang_b": 4.0,
+    "off_b": [
+      17.5,
+      25.75
+    ],
+    "contig_mm": 13.6,
+    "rms_gap": 0.913,
+    "n_opp": 0.972,
+    "row_m": {
+      "pitch_ratio": 1.869,
+      "pitch_a": 2.21,
+      "pitch_b": 4.13,
+      "seam_row_corr": 0.0,
+      "row_mae_mm": 9.9,
+      "matched_ys": []
+    },
+    "clay_m": {
+      "ab_d": 5.1,
+      "L_d": 15.0,
+      "dE": 15.8,
+      "grain_r": 1.7,
+      "th_d": 0.0
+    },
+    "fails": [
+      "PITCH(1.87x)"
+    ],
+    "plate": "/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/f422b216-99bb-4a4f-97bc-9a24499922fe/scratch/v8_kuy_audit_NJ-15K-006.jpg"
+  },
+  {
+    "nj_id": "NJ-V6-02",
+    "a": "K.19347",
+    "b": "K.19319",
+    "mode": "V_BA",
+    "ang_b": -2.0,
+    "off_b": [
+      10.29,
+      -27.86
+    ],
+    "contig_mm": 16.0,
+    "rms_gap": 0.696,
+    "n_opp": 0.957,
+    "row_m": {
+      "pitch_ratio": 1.017,
+      "pitch_a": 4.3,
+      "pitch_b": 4.23,
+      "seam_row_corr": 0.0,
+      "row_mae_mm": 9.9,
+      "matched_ys": []
+    },
+    "clay_m": {
+      "ab_d": 5.8,
+      "L_d": 7.0,
+      "dE": 9.1,
+      "grain_r": 1.02,
+      "th_d": 0.0
+    },
+    "fails": [],
+    "plate": "/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/f422b216-99bb-4a4f-97bc-9a24499922fe/scratch/v8_kuy_audit_NJ-V6-02.jpg"
+  },
+  {
+    "nj_id": "NJ-NB-0186",
+    "a": "K.18918+",
+    "b": "K.8678+",
+    "mode": "V_AB",
+    "ang_b": 2.0,
+    "off_b": [
+      3.71,
+      69.46
+    ],
+    "contig_mm": 19.2,
+    "rms_gap": 0.835,
+    "n_opp": 0.982,
+    "row_m": {
+      "pitch_ratio": 1.0,
+      "pitch_a": 0.0,
+      "pitch_b": 0.0,
+      "seam_row_corr": 0.0,
+      "row_mae_mm": 9.9,
+      "matched_ys": []
+    },
+    "clay_m": {
+      "ab_d": 11.7,
+      "L_d": 35.0,
+      "dE": 36.9,
+      "grain_r": 1.03,
+      "th_d": 0.0
+    },
+    "fails": [
+      "HUE(11.7)",
+      "DARK/LIGHT(dL=35)"
+    ],
+    "plate": "/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/f422b216-99bb-4a4f-97bc-9a24499922fe/scratch/v8_kuy_audit_NJ-NB-0186.jpg"
+  },
+  {
+    "nj_id": "NJ-NB-0087",
+    "a": "1883,0118.736",
+    "b": "1883,0118.810",
+    "mode": "H_AB",
+    "ang_b": 0.0,
+    "off_b": [
+      16.53,
+      7.72
+    ],
+    "contig_mm": 20.8,
+    "rms_gap": 0.93,
+    "n_opp": 0.985,
+    "row_m": {
+      "pitch_ratio": 1.215,
+      "pitch_a": 3.96,
+      "pitch_b": 4.81,
+      "seam_row_corr": 0.31,
+      "row_mae_mm": 0.69,
+      "matched_ys": [
+        -1.83,
+        2.42,
+        14.42
+      ]
+    },
+    "clay_m": {
+      "ab_d": 8.5,
+      "L_d": 2.0,
+      "dE": 8.8,
+      "grain_r": 1.33,
+      "th_d": 0.0
+    },
+    "fails": [],
+    "plate": "/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/f422b216-99bb-4a4f-97bc-9a24499922fe/scratch/v8_kuy_audit_NJ-NB-0087.jpg"
+  },
+  {
+    "nj_id": "NJ-NB-0218",
+    "a": "1882,0323.59",
+    "b": "Rm-II.359",
+    "mode": "V_AB",
+    "ang_b": -4.0,
+    "off_b": [
+      13.38,
+      33.37
+    ],
+    "contig_mm": 12.8,
+    "rms_gap": 0.762,
+    "n_opp": 0.942,
+    "row_m": {
+      "pitch_ratio": 1.055,
+      "pitch_a": 3.3,
+      "pitch_b": 3.48,
+      "seam_row_corr": 0.0,
+      "row_mae_mm": 9.9,
+      "matched_ys": []
+    },
+    "clay_m": {
+      "ab_d": 12.1,
+      "L_d": 47.0,
+      "dE": 48.5,
+      "grain_r": 1.9,
+      "th_d": 0.0
+    },
+    "fails": [
+      "HUE(12.1)",
+      "DARK/LIGHT(dL=47)",
+      "GRAIN(1.90)"
+    ],
+    "plate": "/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/f422b216-99bb-4a4f-97bc-9a24499922fe/scratch/v8_kuy_audit_NJ-NB-0218.jpg"
+  },
+  {
+    "nj_id": "NJ-NB-0183",
+    "a": "1881,0204.201",
+    "b": "BM.99101",
+    "mode": "V_AB",
+    "ang_b": -4.0,
+    "off_b": [
+      9.45,
+      70.51
+    ],
+    "contig_mm": 17.5,
+    "rms_gap": 0.877,
+    "n_opp": 0.958,
+    "row_m": {
+      "pitch_ratio": 1.155,
+      "pitch_a": 5.44,
+      "pitch_b": 4.71,
+      "seam_row_corr": 0.0,
+      "row_mae_mm": 9.9,
+      "matched_ys": []
+    },
+    "clay_m": {
+      "ab_d": 3.6,
+      "L_d": 9.0,
+      "dE": 9.7,
+      "grain_r": 1.25,
+      "th_d": 0.0
+    },
+    "fails": [],
+    "plate": "/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/f422b216-99bb-4a4f-97bc-9a24499922fe/scratch/v8_kuy_audit_NJ-NB-0183.jpg"
+  },
+  {
+    "nj_id": "NJ-NB-0270",
+    "a": "BM.98625",
+    "b": "Rm-II.536",
+    "mode": "H_BA",
+    "ang_b": -4.0,
+    "off_b": [
+      -51.46,
+      4.15
+    ],
+    "contig_mm": 17.6,
+    "rms_gap": 0.829,
+    "n_opp": 0.988,
+    "row_m": {
+      "pitch_ratio": 4.023,
+      "pitch_a": 8.73,
+      "pitch_b": 2.17,
+      "seam_row_corr": 0.025,
+      "row_mae_mm": 0.83,
+      "matched_ys": [
+        -22.2,
+        -18.2,
+        -12.95,
+        -9.7,
+        -3.45,
+        0.8,
+        4.3,
+        8.05,
+        15.05,
+        19.05,
+        26.55
+      ]
+    },
+    "clay_m": {
+      "ab_d": 6.3,
+      "L_d": 16.0,
+      "dE": 17.2,
+      "grain_r": 1.3,
+      "th_d": 0.0
+    },
+    "fails": [
+      "PITCH(4.02x)"
+    ],
+    "plate": "/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/f422b216-99bb-4a4f-97bc-9a24499922fe/scratch/v8_kuy_audit_NJ-NB-0270.jpg"
+  },
+  {
+    "nj_id": "BENCH-01",
+    "a": "K.11957",
+    "b": "K.16457",
+    "mode": "V_AB",
+    "ang_b": 4.0,
+    "off_b": [
+      -4.28,
+      26.16
+    ],
+    "contig_mm": 16.0,
+    "rms_gap": 0.864,
+    "n_opp": 0.979,
+    "row_m": {
+      "pitch_ratio": 2.406,
+      "pitch_a": 4.33,
+      "pitch_b": 1.8,
+      "seam_row_corr": 0.0,
+      "row_mae_mm": 9.9,
+      "matched_ys": []
+    },
+    "clay_m": {
+      "ab_d": 5.4,
+      "L_d": 33.0,
+      "dE": 33.4,
+      "grain_r": 1.46,
+      "th_d": 0.0
+    },
+    "fails": [
+      "PITCH(2.41x)",
+      "DARK/LIGHT(dL=33)"
+    ],
+    "plate": "/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/f422b216-99bb-4a4f-97bc-9a24499922fe/scratch/v8_kuy_audit_BENCH-01.jpg"
+  },
+  {
+    "nj_id": "NJ-NV-0050",
+    "a": "K.4983",
+    "b": "K.8641",
+    "mode": "H_AB",
+    "ang_b": -2.0,
+    "off_b": [
+      55.13,
+      26.03
+    ],
+    "contig_mm": 27.6,
+    "rms_gap": 0.864,
+    "n_opp": 0.98,
+    "row_m": {
+      "pitch_ratio": 1.074,
+      "pitch_a": 2.04,
+      "pitch_b": 2.19,
+      "seam_row_corr": 0.015,
+      "row_mae_mm": 0.8,
+      "matched_ys": [
+        -0.72,
+        3.78,
+        12.03,
+        18.03,
+        22.03,
+        26.28,
+        33.03
+      ]
+    },
+    "clay_m": {
+      "ab_d": 5.0,
+      "L_d": 5.0,
+      "dE": 7.1,
+      "grain_r": 1.1,
+      "th_d": 0.0
+    },
+    "fails": [],
+    "plate": "/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/f422b216-99bb-4a4f-97bc-9a24499922fe/scratch/v8_kuy_audit_NJ-NV-0050.jpg"
+  },
+  {
+    "nj_id": "NJ-NV-0136",
+    "a": "K.5150+",
+    "b": "Rm.543",
+    "mode": "H_BA",
+    "ang_b": 4.0,
+    "off_b": [
+      -48.92,
+      -25.28
+    ],
+    "contig_mm": 15.1,
+    "rms_gap": 0.77,
+    "n_opp": 0.985,
+    "row_m": {
+      "pitch_ratio": 1.0,
+      "pitch_a": 0.0,
+      "pitch_b": 3.42,
+      "seam_row_corr": -0.011,
+      "row_mae_mm": 1.31,
+      "matched_ys": [
+        -22.5,
+        -17.5
+      ]
+    },
+    "clay_m": {
+      "ab_d": 5.0,
+      "L_d": 36.0,
+      "dE": 36.3,
+      "grain_r": 1.24,
+      "th_d": 0.0
+    },
+    "fails": [
+      "ROW(-0.01)",
+      "DARK/LIGHT(dL=36)"
+    ],
+    "plate": "/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/f422b216-99bb-4a4f-97bc-9a24499922fe/scratch/v8_kuy_audit_NJ-NV-0136.jpg"
+  },
+  {
+    "nj_id": "NJ-NV-0075",
+    "a": "BM.134502",
+    "b": "K.3446+",
+    "mode": "H_BA",
+    "ang_b": -4.0,
+    "off_b": [
+      -58.61,
+      11.86
+    ],
+    "contig_mm": 21.3,
+    "rms_gap": 0.834,
+    "n_opp": 0.877,
+    "row_m": {
+      "pitch_ratio": 1.0,
+      "pitch_a": 3.06,
+      "pitch_b": 0.0,
+      "seam_row_corr": -0.304,
+      "row_mae_mm": 0.92,
+      "matched_ys": [
+        -14.69,
+        -12.69,
+        -2.69,
+        0.56,
+        5.06,
+        12.06,
+        16.06,
+        23.31,
+        34.31
+      ]
+    },
+    "clay_m": {
+      "ab_d": 25.6,
+      "L_d": 23.0,
+      "dE": 34.4,
+      "grain_r": 1.04,
+      "th_d": 0.0
+    },
+    "fails": [
+      "HUE(25.6)"
+    ],
+    "plate": "/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/f422b216-99bb-4a4f-97bc-9a24499922fe/scratch/v8_kuy_audit_NJ-NV-0075.jpg"
+  },
+  {
+    "nj_id": "NJ-NV-0125",
+    "a": "K.2778",
+    "b": "K.7263",
+    "mode": "H_AB",
+    "ang_b": 0.0,
+    "off_b": [
+      67.1,
+      8.98
+    ],
+    "contig_mm": 36.9,
+    "rms_gap": 0.909,
+    "n_opp": 0.989,
+    "row_m": {
+      "pitch_ratio": 1.106,
+      "pitch_a": 4.25,
+      "pitch_b": 4.7,
+      "seam_row_corr": 0.061,
+      "row_mae_mm": 1.16,
+      "matched_ys": [
+        -1.37,
+        0.63,
+        5.63,
+        10.88,
+        14.88,
+        19.63,
+        23.88,
+        28.38
+      ]
+    },
+    "clay_m": {
+      "ab_d": 13.0,
+      "L_d": 30.0,
+      "dE": 32.7,
+      "grain_r": 1.45,
+      "th_d": 0.0
+    },
+    "fails": [
+      "ROW(+0.06)",
+      "HUE(13.0)",
+      "DARK/LIGHT(dL=30)"
+    ],
+    "plate": "/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/f422b216-99bb-4a4f-97bc-9a24499922fe/scratch/v8_kuy_audit_NJ-NV-0125.jpg"
+  },
+  {
+    "nj_id": "NJ-NV-0060",
+    "a": "K.2640+",
+    "b": "Sm.2044",
+    "mode": "H_AB",
+    "ang_b": 2.0,
+    "off_b": [
+      27.49,
+      29.88
+    ],
+    "contig_mm": 12.8,
+    "rms_gap": 0.847,
+    "n_opp": 0.968,
+    "row_m": {
+      "pitch_ratio": 1.0,
+      "pitch_a": 0.0,
+      "pitch_b": 4.04,
+      "seam_row_corr": -0.279,
+      "row_mae_mm": 1.42,
+      "matched_ys": [
+        13.93
+      ]
+    },
+    "clay_m": {
+      "ab_d": 2.2,
+      "L_d": 5.0,
+      "dE": 5.5,
+      "grain_r": 1.11,
+      "th_d": 0.0
+    },
+    "fails": [
+      "ROW(-0.28)"
+    ],
+    "plate": "/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/f422b216-99bb-4a4f-97bc-9a24499922fe/scratch/v8_kuy_audit_NJ-NV-0060.jpg"
+  },
+  {
+    "nj_id": "NJ-NV-0236",
+    "a": "K.4827",
+    "b": "K.5036+",
+    "mode": "H_AB",
+    "ang_b": 4.0,
+    "off_b": [
+      52.2,
+      -25.34
+    ],
+    "contig_mm": 17.6,
+    "rms_gap": 0.963,
+    "n_opp": 0.981,
+    "row_m": {
+      "pitch_ratio": 1.0,
+      "pitch_a": 3.99,
+      "pitch_b": 0.0,
+      "seam_row_corr": -0.168,
+      "row_mae_mm": 0.83,
+      "matched_ys": [
+        -29.95,
+        -23.45,
+        -16.45,
+        -13.2,
+        -3.7,
+        -0.7,
+        4.3
+      ]
+    },
+    "clay_m": {
+      "ab_d": 1.0,
+      "L_d": 10.0,
+      "dE": 10.0,
+      "grain_r": 1.19,
+      "th_d": 9.6
+    },
+    "fails": [
+      "THICK(9.6)"
+    ],
+    "plate": "/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/f422b216-99bb-4a4f-97bc-9a24499922fe/scratch/v8_kuy_audit_NJ-NV-0236.jpg"
+  }
+]

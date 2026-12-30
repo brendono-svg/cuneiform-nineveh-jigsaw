@@ -1,0 +1,81 @@
+# Lessons Learned — Engineering Post-Mortem (v1.0 → Precision v8.2)
+
+> **Purpose:** This document is a brutally honest log of every failure mode, silent bug, false-positive trap, and process mistake we uncovered while building and auditing this cuneiform join engine. Read this before writing a single line of v9 / Indirect-Join code.
+
+---
+
+## 1. The 8 Critical Bugs We Caught & Fixed (v8.0 → v8.2)
+
+When our v8.0 automated audit purged 18 of 27 Nineveh models (`27 → 9`), the user noticed our flagship **8-piece join (`NJ-NB-0186`: `K.18918+` + `K.8678+`)** had vanished. Investigating *why* exposed **7 code/calibration bugs** plus **1 process bug**—and proved that automated gates MUST be calibrated against real ground-truth joins (`BENCH-01`) and visually audited on 3× seam close-ups.
+
+### Bug #1: Unbounded White-Balance Blowup (`wb_gains`)
+- **What happened:** `audit_nineveh_27_precision_v8.py` multiplied obverse pixels unconditionally by `wb_gains` from the black-and-white BM scale-bar detector (`detect_bm_bar_and_calibrate`). When a scale bar was shadowed or partially cropped, `wb_gains` exploded, inflating `NJ-NB-0186` from raw **`Δab = 2.2, ΔL* = 3`** to fake **`Δab = 11.7, ΔL* = 35`** and falsely purging our strongest 8-piece join.
+- **Fix:** Always compute **both** raw CIE-Lab and bounded-WB (`wb_gains` clipped to `[0.85, 1.22]`) CIE-Lab, and take `min(raw, bounded_wb)` for `Δab`, `ΔL*`, and `ΔE`.
+
+### Bug #2: Multi-Column & Eroded-Margin Line Pitch (`h_mm / obv_lines`)
+- **What happened:** Computing millimeter line pitch as `h_mm / total_obv_lines` broke in two ways:
+  1. Multi-column tablets summed lines across all `@column`s (e.g., 2 columns doubled `obv_lines`, halving apparent pitch).
+  2. Shards with eroded/blank clay margins (like real BM join `BENCH-01`: `K.11957` is `44.4 mm` tall with only 8 surviving lines in the middle, while `K.16457` is `19 mm` tall with 11 lines) got fake **`2.41×` pitch clashes**!
+- **Fix:**
+  1. Parse `@column`-aware maximum single-column line count (`parse_atf_col_and_breaks`) + inscribed Sobel-row height (`compute_inscribed_height_mm`).
+  2. **Much better:** Measure **visual autocorrelation row pitch directly on the cuneiform wedges** (`_visual_pitch_mm` in `engine/v8_precision/run_nineveh_v82_deep_resweep.py`), taking the fundamental peak in `[2.0, 8.5 mm]` (guarding `top_h > 0.03`!). On `BENCH-01`, visual autocorrelation immediately dropped the fake `2.26×` clash straight down to **`1.17×`** (`3.00 vs 3.50 mm`).
+
+### Bug #3: Scorch-Dragged Global Median `L*` (612 BCE Nineveh Fire Destruction)
+- **What happened:** Nineveh burned in **612 BCE**. Many real joining shards (including ground-truth `BENCH-01` and `NJ-V7-03`: `K.5302 + K.7613`) have localized black fire-scorch patches on one half or one face. Taking global `20–85th` percentile `L*` let black soot drag down clay lightness, falsely purging `NJ-V7-03` (`dL = 59`) even though its unscorched left half matches `K.5302` (`Δab = 2.8`) and its black scorch matches `K.5302`'s reverse!
+- **Fix:** Sample **`55–85th` percentile `L*`** (unscorched clay surface), AND use a coupled hue-lightness rule: allow `ΔL*` up to `38` **only** when clay chromaticity is near-identical (`Δab ≤ 4.5`), while keeping `ΔL* ≤ 24` otherwise. Charcoal-to-cream fakes (`ΔL* = 48–62, Δab ≥ 10`) still die instantly.
+
+### Bug #4: Coarse 27-Point Slide Grid + `0.35 mm` Pullback + Missing Micro-Y Row Phase
+- **What happened:**
+  1. `solve_precision_jigsaw` searched only 27 coarse slide steps (~2.5–4 mm), pruned early via a noisy 1D binned proxy, and pulled overlapping polygons apart in `0.35 mm` steps. That inflated `GAP_RMS` across 165 cross-museum pairs (`median 0.863 mm`) and even failed `BENCH-01` (`0.79–0.86 mm`).
+  2. `measure_row_alignment` never rotated shard B's Sobel map by `ang_b` and never searched micro-Y phase offsets `Δy ∈ [-1.5, +1.5 mm]`, so a 1.7 mm contour quantization offset turned aligned rows 180° out of phase (`corr = -0.35` on `NJ-15K-030`!).
+  3. **Subtle geometry truth:** Even on a *true* physical BM join (`BENCH-01`), chipped fracture bevels + `0.8 mm` discrete contour sampling put true silhouette-to-silhouette `RMS` inside a `1.35 mm` contact band at **`0.50–0.80 mm`**, NOT `< 0.50 mm`. Setting a hard gate at `0.65 mm` literally rejected `BENCH-01` (`0.79 mm`) and 5 of our 7 real direct joins!
+- **Fix:** 2-stage coarse-to-fine solver (`35` coarse slides → top 6 basins refined at `0.25 mm` slide, `0.5°` angle, `0.10 mm` pullback, `3 px/mm` raster), rotation-aware `±1.5 mm` micro-Y row-phase search, and `RMS ≤ 0.82 mm` calibrated to `BENCH-01`.
+
+### Bug #5: Missing Intact-Rim Guard in Nineveh Audit
+- **What happened:** Searching all 4 edge modes (`H_AB, H_BA, V_AB, V_BA`) unconditionally let smooth rounded intact tablet rims—some literally bearing museum ink catalog numbers (`Th. 1905 4-9 131`, `Rm. 543`, `A 31`)—get jammed against broken shards.
+- **Fix:** Filter allowed edge modes by ATF broken-edge flags (`tb, bb, lb, rb`) and flag `INTACT_RIM` when neither opposing edge is marked broken. *(Future v9 improvement: add a direct visual bevel/rim classifier on the edge strip, since ATF occasionally omits broken-edge markers or marks a rim ambiguously.)*
+
+### Bug #6: Loose BM Scale-Bar Tolerance (`0.65–1.55×`) vs Pre-Join Bezold Calipers!
+- **What happened (TWO opposite traps!):**
+  1. **Single unjoined shard drift:** On `K.6459` (`NJ-15K-030`, BM physical caliper `63.5 × 38.1 mm`), our loose tolerance `0.65–1.55×` trusted a noisy scale-bar reading that was **+39% too big (`88.5 mm`)**, bloating `K.6459` in 3D and giving it a fake `1.49×` pitch clash (true calibrated pitch vs `DT.223` = **`1.07×`**!).
+  2. **Multi-piece joined photo trap:** On `K.3903` (`NJ-V8-01`), the museum ID in `kuyunjik.sqlite` lacked a trailing `+` even though the BM photo showed the 1891 two-piece join `K.3903 + K.11554` (`83.8 mm` via BM scale bar)! Clamping that photo to Bezold's 1889 *pre-join* single-piece caliper (`66.6 mm`) shrank `K.3903+K.11554` by 25%!
+- **Rule going forward:** Tighten BM caliper override to **`0.88–1.14×` ONLY when the fragment has `joins == []` in live eBL**! If the fragment is already part of an existing physical join (check `len(ebl['joins']) > 1`, NOT just `fid.endswith('+')`!), trust the BM scale bar!
+
+### Bug #7: Cross-Museum DPI Calibration & Memory/Pickling OOMs
+- **DPI Discovery:** On CDLI, **Penn Museum (`CBS`) scans are `600 DPI`**, whereas **Hilprecht Jena (`HS`), Chicago OIM, Istanbul, and Louvre are `300 DPI`**. Ignoring embedded JPEG DPI headers (`PIL Image.open().info['dpi']`) makes Penn shards appear **2× gigantic** next to Jena shards!
+- **OOM Trap:** Holding `1,200+` full `740×740` RGB arrays in RAM and passing them via `ProcessPoolExecutor.map()` pickles hundreds of MB across pipes and triggers Linux SIGKILL (`exit code -1`).
+- **Fix:** Store lean `4 px/mm` `uint8` gradient + contour dicts in a checkpointed pickle cache, share read-only via fork (`_TABS`), pass only tiny `(idx, it)` tuples to workers, and reload `6 px/mm` RGB **only** for the top 24 proof plates.
+
+### Bug #8: Process Failure (Purging Before 100% Visual Inspection)
+- **What happened:** Purging 18/27 models solely from automated failure flags falsely discarded 4 real models (`NJ-NB-0186`, `NJ-15K-030`, `NJ-V7-03`, `NJ-V7-07`), kept 1 off-color mismatch (`NJ-V7-04`), and misclassified same-scribe sister tablet `NJ-NB-0183` as a direct touching join.
+- **Iron Rule:** **NEVER add or purge a shortlisted candidate without inspecting its 3-panel zoomed seam proof plate (`1:1 Obverse | 3× Seam Close-Up | 1:1 flipV Reverse`) AND reading its full ATF.**
+
+---
+
+## 2. Recall Blind Spots Uncovered on 60 Ground-Truth BM Joins
+
+Auditing our `60` verified post-CDLI separate-photo BM joins (`results/real_separate_photo_joins.json`) revealed four concrete Stage-1 blind spots that v7.0 missed:
+1. **`6 / 60` (`10.0%`)** of real BM joins include a **tiny 2–3 line shard** (`n_lines ∈ {2, 3}`) — 100% excluded by `WHERE n_lines >= 4`.
+2. **`3 / 60` (`5.0%`)** of real BM joins are **cross-script** (`Neo-Assyrian` ↔ `Neo-Babylonian`, usually due to tiny-shard script mislabeling or colophons) — 100% excluded when cohorts were swept separately.
+3. **`326`** fragments with `cdli == ""` still have live BM photos via `https://www.ebl.lmu.de/api/fragments/{fid}/photo`.
+4. **`57 / 60` (`95.0%`)** share the same museum prefix, and same-excavation-basket proximity (`|numA - numB| <= 120`) directly caught real 2026 BM joins (`K.12876+K.12877`, `K.20775+K.20870`) AND our brand-new 4-piece join `K.3903+ + K.3912+`!
+
+Closing these 4 gaps in v8.2 more than doubled blind 2026 eBL rediscoveries (`4 → 9`).
+
+---
+
+## 3. Assyriological False-Positive Traps (Why Full-ATF Audit Is Mandatory)
+
+Even after passing ALL 6 visual & geometric gates (`ΔE < 4`, `RMS < 0.65 mm`, `pitR = 1.00×`), **parallel duplicate copies** from Ashurbanipal's library STILL sneak through when:
+- One copy is unilingual Sumerian and the other is bilingual Sumerian–Akkadian (interleaved Akkadian lines fool naive line-by-line duplicate vetoes: e.g., `K.9235` vs `K.4819`).
+- Two copies use slightly different logograms for the same omen (`DU` vs `GUB`: e.g., `Sm.1349` vs `Sm.1946`).
+- Two tablets are multi-column copies of the same canonical solar eclipse series starting at different columns (`K.2208` vs `K.2187`).
+- **Takeaway for v9:** Upgrade the anti-duplicate veto to **strip Akkadian/Sumerian interleaving** and normalize common logogram synonyms (`DU`/`GUB`, `U₄`/`UD`, `{im}`/`{tum₉}`, `KAM`/`KAM@v`) before computing canonical line overlap!
+
+---
+
+## 4. 3D WebGL Viewer & Mobile UX Lessons (`viewer/nineveh_master_desk.html`)
+
+1. **BM Fatcross Reverse Orientation (`flipV`, NOT `flipH`!):** Mesopotamian tablets are turned **top-over-bottom** around the horizontal X-axis. Therefore, on a BM fatcross photo, the reverse's Left is still the obverse's Left, while Top and Bottom are inverted! Mapping the reverse onto a 3D mesh with horizontal flip (`1 - u`) caused diagonal cracks on the front and back to run in *opposite* directions (`NJ-NB-0183` user catch!). Always apply **vertical flip (`flipV`)** and verify obverse-vs-`flipV`-reverse mask IoU (`≥ 0.52`)!
+2. **Mobile Touch Controls:** NEVER attach global `window.addEventListener('touchmove', e => e.preventDefault(), {passive:false})` — it freezes page scrolling on phones! Keep `touch-action: none` strictly scoped to `#gl-canvas` (using Pointer Events with `setPointerCapture`), and provide dedicated on-screen **Tilt Up/Down** and **Spin Left/Right** range sliders below the canvas so single-thumb phone exploration always works smoothly.
+3. **Honest Visual Geometry for Indirect Joins (`(+)`):** NEVER jam non-touching indirect/same-scribe shards together with a glowing welded seam! Always separate Tier-2 `(+)` models cleanly by an explicit **`8.0 mm` gap** with `seam_pts = []` so viewers immediately distinguish physical contact (`+`) from indirect attribution (`(+)`).

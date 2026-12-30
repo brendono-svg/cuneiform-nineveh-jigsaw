@@ -1,0 +1,30 @@
+# Raw datasets, SQLite databases, images, and binary caches (reproducible via scripts)
+*.sqlite
+*.db
+*.pkl
+*.npz
+*.jpg
+*.jpeg
+*.png
+*.webp
+*.csv
+*.atf
+*.tar.gz
+*.zip
+
+# Large raw API dumps
+ebl_fragments.json
+ebl_live_cache.json
+nippur_v8_stage1_pool.json
+full15k_desk_bundle.json
+clean_audited_16_bundle.json
+review_desk_bundle.json
+epic_desk_bundle.json
+
+# Python / OS / IDE
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.DS_Store
+*.log
