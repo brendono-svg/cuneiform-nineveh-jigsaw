@@ -48,3 +48,28 @@ Our unified v8.2 sweep blindly rediscovered **9 real British Museum joins** alre
 7. `K.12876 + K.12877` (`SAME_LOT_BASKET`, `S1=+4.29`)
 8. `BM.128061 + K.22149` (`UNCL_TO_EPIC_HIST`, `S1=+7.17`)
 9. `K.13226 + K.9177` (`UNCL_TO_UNCL`, `S1=+6.14`)
+
+---
+
+## 5. Separate Precision v9.0 / v9.1 Indirect Same-Tablet (`(+)`) & Same-Scribe (`(~)`) Discoveries
+
+Maintained in the completely separate module [`engine/v9_indirect/`](../engine/v9_indirect/) and standalone explorer [`viewer/nineveh_indirect_desk.html`](../viewer/nineveh_indirect_desk.html) (benchmarked at `OOF AUC = 0.7897`, `P@20 = 85.0%` on `155` confirmed eBL indirect joins vs `222` parallel duplicate copies). Every entry below was visually audited on its 3-panel **4× Scribe-Hand & Clay-Temper Loupe + `flipV` Reverse** plate and checked line-by-line in full ATF against the live December 2026 eBL API.
+
+### 5a. Brand-New Candidate Indirect Same-Tablet Joins (`(+)`) [3 Pairs]
+
+| Desk ID | Museum Numbers (CDLI) | `P_v9` | Content & Key Visual/Epigraphic Proof |
+|---|---|---|---|
+| `IND-V9-01` | `1879,0708.301` (P414106) `(+)` `1879,0708.70` (P414122) | `0.879` | ***Balaĝ / Eršema* Liturgical City-Temple Lamentation.** Same 1879 Rassam basket, identical chocolate-terracotta clay (`Δab=2.0`, `revΔab=2.2`), identical rough uninscribed reverse, exact same `kalû` hand (`obvCh=0.992, pitR=1.04×`). Ur `-gu₁₀` litany vs Nippur–Borsippa `-ta & nigin₂` + bilingual Akkadian `ālu ša nakru`. |
+| `IND-V9-02` | `K.17448` (P336731) `(+)` `K.20240` (P418694) | `0.819` | **Neo-Assyrian Royal Decree / Orchard Grant (`{giš}til-lit`, `{giš}SAR / {giš}KIRI₆`).** Identical terracotta clay & chunky archival ductus (`obvCh=0.982, Δab=5.0`). **Blindly corroborates eBL scholar Zsombor Földi's (`[ZsF]`) manual `compare K.20240` / `compare K.17448` notes**; classifies unclassified `K.20240`. |
+| `IND-V9-03` | `K.18245` (P403478) `(+)` `K.18304` (P403531) | `0.918` | **Same-Lot `K.182xx/183xx` *Šumma Ālu* XII Terrestrial Omens.** 59 museum numbers apart, identical cream-slipped terracotta clay, deep rulings & bold Neo-Assyrian ductus (`obvCh=0.975, Δab=5.8`); classifies unclassified `K.18245`. |
+
+### 5b. Brand-New Same-Scribe Library Editions (`(~)`) [5 Pairs]
+
+| Desk ID | Museum Numbers (CDLI) | `P_v9` | Content & Key Visual/Epigraphic Proof |
+|---|---|---|---|
+| `IND-V9-04` | `K.2131+` (P238145) `(~)` `K.2278` (P238155) | `0.878` | **Named Scribe Attribution: *Son of Lūṣa-ina-nūr-marduk*!** Blindly matches unattributed Neo-Babylonian lunar EAE fragment `K.2278` (`joins=[]`, Months I–XIIb, same `K.21xx/22xx` basket) — plus `K.2326` (EAE Adad) — to `K.2131+` (EAE 24/25, `Δab=2.2, ΔL*=2, pitR=1.11×, HOLES=+1`). |
+| `IND-V9-05` | `K.2907` (P238212) `(~)` `K.2920+` (P236954) | `0.821` | **Same-Basket Neo-Babylonian Celestial EAE Edition.** Just 13 museum numbers apart; physical twins (`Δab=1.0, ΔL*=1, revΔab=3.2, obvCh=0.978, HOLES=+1`, 2-column vertical divider). Classifies unclassified heliacal-star tablet `K.2920+` alongside EAE 59–60 commentary `K.2907`. |
+| `IND-V9-06` | `K.2346` (P238168) `(~)` `K.8900` (P238822) | `0.824` | **Neo-Babylonian EAE Ištar Planetary/Fixed-Star Edition.** Exact `1.00×` wedge pitch (`obvCh=0.986, ΔL*=1, Δab=4.2`). Classifies unclassified fixed-star omen tablet `K.8900` (EAE 68?) alongside Venus commentary `K.2346`. |
+| `IND-V9-07` | `K.2236+` (P238153) `(~)` `K.2342+` (P238166) | `0.768` | **Same-Basket Miniature-Script NB EAE Edition.** `K.2236+` (EAE 33/35 Šamaš) and `K.2342+` (EAE 55 Ištar `{mul}ŠUDUN`) match at exact `1.00×` pitch (`obvCh=0.986, Δab=2.2, ΔL*=4`) with identical perforated golden-tan clay. |
+| `IND-V9-08` | `K.24` (P393714) `(~)` `K.58` (P393733) | `0.801` | **Ashurbanipal Royal Palace *Balaĝ* Library Edition** (triad with `K.193`, `Δab=1.0`). 34 numbers apart in Layard's `K.1–100` Royal Library basket (`Δab=3.2, revΔab=3.2, pitR=1.05×, HOLES=+1`). Links `K.58` to `K.24` (*u₄-dam gu₃ de₂-de₂-aš* with intact Palace of Ashurbanipal colophon). |
+

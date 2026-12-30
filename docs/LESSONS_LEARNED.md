@@ -79,3 +79,12 @@ Even after passing ALL 6 visual & geometric gates (`ΔE < 4`, `RMS < 0.65 mm`, `
 1. **BM Fatcross Reverse Orientation (`flipV`, NOT `flipH`!):** Mesopotamian tablets are turned **top-over-bottom** around the horizontal X-axis. Therefore, on a BM fatcross photo, the reverse's Left is still the obverse's Left, while Top and Bottom are inverted! Mapping the reverse onto a 3D mesh with horizontal flip (`1 - u`) caused diagonal cracks on the front and back to run in *opposite* directions (`NJ-NB-0183` user catch!). Always apply **vertical flip (`flipV`)** and verify obverse-vs-`flipV`-reverse mask IoU (`≥ 0.52`)!
 2. **Mobile Touch Controls:** NEVER attach global `window.addEventListener('touchmove', e => e.preventDefault(), {passive:false})` — it freezes page scrolling on phones! Keep `touch-action: none` strictly scoped to `#gl-canvas` (using Pointer Events with `setPointerCapture`), and provide dedicated on-screen **Tilt Up/Down** and **Spin Left/Right** range sliders below the canvas so single-thumb phone exploration always works smoothly.
 3. **Honest Visual Geometry for Indirect Joins (`(+)`):** NEVER jam non-touching indirect/same-scribe shards together with a glowing welded seam! Always separate Tier-2 `(+)` models cleanly by an explicit **`8.0 mm` gap** with `seam_pts = []` so viewers immediately distinguish physical contact (`+`) from indirect attribution (`(+)`).
+
+## v9 Indirect (+) / Same-Scribe (~) Lessons
+
+- **Keep indirect separate from touching joins.** `engine/v9_indirect/` and `viewer/nineveh_indirect_desk.html` never import or modify `v8_precision` or the master desk.
+- **Parallel copies (`//`) are the main source of false positives.** Pieces that share a text are often *different* tablets. Train against confirmed `//` negatives. Treat dot-variant / duplicate-exemplar notes in eBL as disqualifying.
+- **Same tablet is not the same as same scribe.** A matching hand, ruling and clay with *different* text content means `(~)` same scribe, not `(+)`. Only claim `(+)` when the text continuity and physical scale fit as well.
+- **Always check existing eBL joins first.** Several leads were already joined to other pieces (K.12296, K.17183, multi-piece K.15510 / K.2874 assemblies), and the hands differed once the full join was considered.
+- **Scale check is mandatory.** Line height and sign size in mm must match. K.12186 / K.5963 failed on this alone.
+- **Benchmark honestly.** OOF AUC 0.790, P@20 85% (155 `(+)` vs 222 `//`). Of 33 + 15 finalists, only 12 pairs survived visual + ATF audit.

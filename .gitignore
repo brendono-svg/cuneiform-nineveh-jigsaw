@@ -15,6 +15,7 @@
 # Large raw API dumps
 ebl_fragments.json
 ebl_live_cache.json
+ebl_live_cache_v9.json
 nippur_v8_stage1_pool.json
 full15k_desk_bundle.json
 clean_audited_16_bundle.json

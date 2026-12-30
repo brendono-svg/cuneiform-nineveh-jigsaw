@@ -1,20 +1,31 @@
-# Cuneiform Nineveh Jigsaw Engine (v1 → Precision v8.2)
+# Cuneiform Nineveh Jigsaw Engine (v1 → Precision v8.2 Direct `+` & v9.0/v9.1 Indirect `(+)`)
 
-An end-to-end computational Assyriology pipeline for discovering **unjoined cuneiform tablet fragments** across the **Library of Ashurbanipal (Nineveh / Kuyunjik, British Museum)** and **7 dispersed cross-museum CDLI collections** (Nippur, Ur, Nineveh Chicago↔BM, Girsu, Kanesh, Amarna, Adab).
+An end-to-end computational Assyriology codebase for discovering **unjoined cuneiform tablet fragments** across the **Library of Ashurbanipal (Nineveh / Kuyunjik, British Museum)** and **7 dispersed cross-museum CDLI collections**.
 
-Built iteratively from v1.0 through **Precision v8.2** using multi-channel sparse/semantic text retrieval, **Virtual Tablet Fracture Augmentation**, 1:1 caliper/DPI-calibrated broken-edge jigsaw geometry, cross-seam cuneiform row-alignment lasers, CIE-Lab unscorched clay forensics, `flipV` reverse verification, live eBL API checking, and a self-contained mobile-first **WebGL 3D inspection desk**.
+The architecture cleanly separates **two distinct physical-matching engines and viewers**:
+1. **Direct Touching Joins (`+`) — Precision v8.2 (`engine/v8_precision/`, `viewer/nineveh_master_desk.html`):** Multi-channel sparse/semantic text retrieval, Virtual Tablet Fracture Augmentation, 1:1 caliper/DPI-calibrated broken-edge jigsaw geometry, cross-seam cuneiform row-alignment lasers, CIE-Lab unscorched clay forensics, `flipV` reverse verification, and WebGL 3D inspection desk.
+2. **Non-Touching Indirect Same-Tablet (`(+)`) & Same-Scribe (`(~)`) — Precision v9.0 / v9.1 (`engine/v9_indirect/`, `viewer/nineveh_indirect_desk.html`):** Completely separate module built specifically for fragments with **zero shared fracture edge**—combining scale-locked `6.0 px/mm` 24-D Gabor scribe-hand & clay-temper interior patches, within-tablet Fisher/LDA patch whitening, unscorched obverse + `flipV` reverse CIE-Lab cues, firing-hole detection, dot/synonym-normalized anti-duplicate filtering, and disjoint EAE Month/Day span parsing.
 
 ---
 
-## Headline Results (Precision v8.2 — Dec 2026)
+## Headline Results
 
-- **Unified Nineveh Corpus Scanned:** `15,371` inscribed Kuyunjik fragments (`n_lines ≥ 2`, Neo-Assyrian + Neo-Babylonian unified, including `908` tiny 2–3 line shards, cross-script pairs, and `326` `cdli == ""` eBL-photo fragments) = **`118,126,135` pairs**.
-- **Independent Live-2026 Recall Validation:** Blindly rediscovered **9 real British Museum joins** already recorded in the live eBL database (`K.12128+K.12294`, `K.10539+K.11013`, `K.6758+K.9765`, `K.12838+K.3560`, `K.4874+Rm.255`, `K.20775+K.20870`, `K.12876+K.12877`, `BM.128061+K.22149`, `K.13226+K.9177`).
-- **Curated, 100%-Visually-Verified Nineveh Master Desk (`viewer/nineveh_master_desk.html`):**
-  - **9 Proposed Direct Physical Joins (`+`)** — including an **8-piece medical reconstruction** (`K.18918+` + `K.8678+`), a **4-piece *Enūma Anu Enlil* 17/18 lunar eclipse reconstruction** (`K.3903+` + `K.3912+`, exact Month III Day 14 → Day 15 seam!), an unjoined **EAE lunar eclipse pair** (`1879,0708.246` + `Rm-II.597`, `ΔE = 1.7`), a **split-couplet Ekur lamentation** (`K.4497` + `K.15968`), and an **EAE 14 water-clock table** (`DT.223` + `K.6459`).
-  - **4 Proposed Honest-Gap Indirect / Same-Scribe Pairs (`(+)`, 8 mm gap)** — including Ashurbanipal's **663 BCE Sack of Thebes** (`K.17588` `(+) ` `K.19651`), **Bēl-aḫu-iddina companion extispicy tablets** (`1881,0204.201` `(+) ` `BM.99101`), ***Lugal-e*** (`K.4827` `(+) ` `K.5036+`), and a rare **`tedišti` temple-renewal ritual** (`K.17127` `(+) ` `K.19427`).
-  - **1 Ground-Truth Physical Control (`BENCH-01`: `K.11957 + K.16457`)**.
-- **Global 7-Site Dispersed Cross-Museum Sweep (`1,680,826` complementary broken-edge pairs):** Re-scored under bug-fixed v8.1 (`165` photo-ready pairs, median seam RMS `0.863 → 0.731 mm`); visually confirmed **0 direct physical cross-museum joins** survive strict 3× zoom + full-ATF audit (surfacing Adab `OIM A00724+` [Chicago] ↔ `BdI 2, 001` [Rome] as a same-archive field/orchard survey pair).
+### A. Direct Touching Joins (`+`) — Precision v8.2 (Dec 2026)
+- **Unified Nineveh Corpus Scanned:** `15,371` inscribed Kuyunjik fragments (`n_lines ≥ 2`, Neo-Assyrian + Neo-Babylonian unified) = **`118,126,135` pairs**.
+- **Independent Live-2026 Recall Validation:** Blindly rediscovered **9 real British Museum joins** already confirmed in the live eBL database (`K.12128+K.12294`, `K.10539+K.11013`, `K.6758+K.9765`, `K.12838+K.3560`, `K.4874+Rm.255`, `K.20775+K.20870`, `K.12876+K.12877`, `BM.128061+K.22149`, `K.13226+K.9177`).
+- **Curated Master Desk (`viewer/nineveh_master_desk.html`, 14 verified models):** **9 Proposed Direct Physical Joins (`+`)** (including 8-piece medical `K.18918+` + `K.8678+`, 4-piece EAE 17/18 `K.3903+` + `K.3912+`, unjoined EAE `1879,0708.246` + `Rm-II.597`, split-couplet Ekur lamentation `K.4497` + `K.15968`, and EAE 14 `DT.223` + `K.6459`), **4 Honest-Gap Tier-2 Indirect Pairs**, and **1 Ground-Truth Physical Control (`K.11957 + K.16457`)**.
+- **Global 7-Site Dispersed Cross-Museum Sweep (`1,680,826` pairs):** Re-scored under bug-fixed v8.1 (`165` photo-ready pairs, median seam RMS `0.863 → 0.731 mm`); visually confirmed **0 direct physical cross-museum joins** survive strict 3× zoom + full-ATF audit.
+
+### B. Non-Touching Indirect (`(+)`) & Same-Scribe (`(~)`) — Precision v9.0 / v9.1 (NEW!)
+- **Leak-Free 5-Fold `GroupKFold` Benchmark** on **`155` confirmed eBL Indirect Joins (`(+)`)** vs **`222` confirmed Parallel Duplicate Copies (`//`)** (the hardest real-world failure mode):
+  - Color only (`Δab + ΔL*`): `OOF AUC = 0.6145`, `P@20 = 50.0%`
+  - Anti-duplicate text only: `OOF AUC = 0.5766`, `P@20 = 50.0%`
+  - Scale-locked `6.0 px/mm` Gabor + clay-temper patches only: `OOF AUC = 0.5786`, `P@20 = 60.0%`
+  - All physical cues combined: `OOF AUC = 0.6596`, `P@20 = 55.0%`
+  - **Full v9.0 Ensemble (L2 LR + Monotone HistGradientBoosting):** **`OOF AUC = 0.7897`**, **`AP = 0.7132`**, **`P@20 = 85.0%`**, **`P@40 = 80.0%`**.
+- **Separate Interactive Indirect Explorer (`viewer/nineveh_indirect_desk.html`, 12 visually & ATF-audited pairs):**
+  - **6 Candidate Indirect Same-Tablet Joins (`(+)`)** — **3 brand-new v9.0 discoveries** (`1879,0708.301 (+) 1879,0708.70` *Balaĝ/Eršema* city-lament `obvCh=0.992, Δab=2.0`; `K.17448 (+) K.20240` royal orchard decree blindly corroborating eBL curator `[ZsF]`; `K.18245 (+) K.18304` same-lot *Šumma Ālu* XII) + **3 verified Tier-2 pairs** (`K.17588 (+) K.19651` 663 BCE Sack of Thebes, `K.4827 (+) K.5036+` *Lugal-e*, `K.17127 (+) K.19427` `tedišti` ritual).
+  - **6 Same-Scribe Library Editions (`(~)`)** — **5 brand-new v9.0/v9.1 discoveries** including blind attribution of unattributed `K.2278` (and `K.2326`) to the famous named Neo-Babylonian scribe **Son of Lūṣa-ina-nūr-marduk** on `K.2131+`, `K.2907 (~) K.2920+` (`Δab=1.0, ΔL*=1`, 13 numbers apart, classifying `K.2920+`), `K.2346 (~) K.8900` (`pitch=1.00×`, classifying `K.8900`), `K.2236+ (~) K.2342+` (`pitch=1.00×`), and **Ashurbanipal Royal Palace *Balaĝ* edition** `K.24 (~) K.58` (with `K.193`) + *Bēl-aḫu-iddina* (`1881,0204.201 (~) BM.99101`).
 
 ---
 
@@ -27,14 +38,16 @@ cuneiform-nineveh-jigsaw/
 ├── docs/
 │   ├── LESSONS_LEARNED.md               # Full v1->v8.2 post-mortem: ALL 8 bugs caught & fixed, 3D/UX & epigraphic traps
 │   ├── METHODOLOGY_AND_ARCHITECTURE.md  # Mathematical spec: CSLS, Virtual Fractures, 6-Gate Jigsaw, visual pitch, flipV
-│   ├── INDIRECT_JOINS_OPUS_HANDOFF.md   # Next-phase engineering blueprint for Claude Opus 5.6: non-touching (+) joins!
-│   ├── DISCOVERIES_CATALOG.md           # Full verified catalog of all 14 desk models, 9 blind rediscoveries & curator email
+│   ├── INDIRECT_JOINS_OPUS_HANDOFF.md   # Architecture & next-frontier roadmap for indirect (+) matching (DINOv2/LoRA/etc.)
+│   ├── DISCOVERIES_CATALOG.md           # Full verified catalog of Direct (+), Indirect (+), Same-Scribe (~), & curator email
 │   └── reports/                         # Historical milestone reports (v4.5, full15k, v7, v8.1/v8.2)
 ├── engine/
-│   ├── v8_precision/                    # Latest bug-fixed Precision v8.0 / v8.1 / v8.2 engine & desk builders
+│   ├── v9_indirect/                     # SEPARATE v9.0/v9.1 non-touching (+) & (~) module (harvest, Gabor FP, GroupKFold, sweeps, desk)
+│   ├── v8_precision/                    # Bug-fixed Precision v8.0 / v8.1 / v8.2 direct touching-join (+) engine & desk builders
 │   ├── v7_nineveh/                      # v5.2, v6.0, v7.0 training (Virtual Fractures, GroupKFold), sweeps & visual forensics
 │   └── early_prototypes/                # Initial geo_matcher.py, text_screen.py, early batch scripts
 ├── results/
+│   ├── v9_indirect/                     # v9.0/v9.1 benchmark metrics, GT manifest, sweep rankings, & 12-pair curated catalog
 │   ├── nineveh_v82_unified_resweep.json # Full v8.2 unified 118.1M-pair Nineveh sweep output
 │   ├── nineveh_27_v81_bugfixed_audit.json
 │   ├── global_v81_cross_museum_rescored.json
@@ -42,23 +55,24 @@ cuneiform-nineveh-jigsaw/
 │   ├── v7_stage1_metrics.json
 │   └── v7_stage2_metrics.json
 └── viewer/
-    └── nineveh_master_desk.html         # Self-contained mobile + desktop WebGL 3D inspection desk (14 verified models)
+    ├── nineveh_master_desk.html         # Direct touching-join (+) 3D WebGL inspection desk (14 verified models)
+    └── nineveh_indirect_desk.html       # SEPARATE non-touching (+) & same-scribe (~) 1:1 + 4x loupe explorer (12 verified pairs)
 ```
 
 ---
 
 ## Key Docs for Handoff (Read in This Order)
 
-1. **[`docs/LESSONS_LEARNED.md`](docs/LESSONS_LEARNED.md)** — **Start here.** Every single bug we hit (white-balance blowup, multi-column pitch, scorch-dragged `L*`, coarse slide grid, loose BM scale-bar drift, `flipV` reverse orientation, mobile touch scrolling, and uninspected automated purges) so you never repeat them.
-2. **[`docs/INDIRECT_JOINS_OPUS_HANDOFF.md`](docs/INDIRECT_JOINS_OPUS_HANDOFF.md)** — **Next-frontier blueprint** for building a high-precision **Indirect Same-Tablet (`(+)`) Join Engine** (canonical disjoint-span anchoring + self-supervised DINOv2/patch-contrastive scribe/clay fingerprinting + physical tablet-manifold consistency).
+1. **[`docs/LESSONS_LEARNED.md`](docs/LESSONS_LEARNED.md)** — **Start here.** Every bug we hit (white-balance blowup, multi-column pitch, scorch-dragged `L*`, coarse slide grid, loose BM scale-bar drift, `flipV` reverse orientation, mobile touch scrolling, dot-variant parallel copies, and uninspected automated purges) so you never repeat them.
+2. **[`docs/INDIRECT_JOINS_OPUS_HANDOFF.md`](docs/INDIRECT_JOINS_OPUS_HANDOFF.md)** — Next-step scaling guide on top of our now-working `engine/v9_indirect/` baseline (`OOF AUC = 0.790 / P@20 = 85.0%`): GPU DINOv2/SigLIP patch embeddings, LoRA fine-tuning on confirmed `(+)`, and full-corpus `15,375`-shard approximate nearest-neighbor patch retrieval.
 3. **[`docs/METHODOLOGY_AND_ARCHITECTURE.md`](docs/METHODOLOGY_AND_ARCHITECTURE.md)** — Exact algorithms, feature definitions, and calibrated thresholds.
-4. **[`docs/DISCOVERIES_CATALOG.md`](docs/DISCOVERIES_CATALOG.md)** — Complete table of all 14 verified models + curator email template.
+4. **[`docs/DISCOVERIES_CATALOG.md`](docs/DISCOVERIES_CATALOG.md)** — Complete catalog of all Direct (`+`), Indirect (`(+)`), and Same-Scribe (`(~)`) discoveries.
 
 ---
 
 ## Data Sources & Quickstart
 
-Raw photos (~4 GB) and SQLite/CDLI dumps (~350 MB) are excluded via `.gitignore`. All data comes from open public Assyriological archives:
+Raw photos (~4 GB), `.pkl` caches, and SQLite/CDLI dumps (~350 MB) are excluded via `.gitignore`. All data comes from open public Assyriological archives:
 - **Electronic Babylonian Library (eBL):** `https://www.ebl.lmu.de/api/fragments/{museum_number}` and `/photo`
 - **Cuneiform Digital Library Initiative (CDLI):** `cdli_cat.csv`, `cdliatf_unblocked.atf`, and `https://cdli.earth/dl/photo/{P-number}.jpg`
 
@@ -66,13 +80,15 @@ Raw photos (~4 GB) and SQLite/CDLI dumps (~350 MB) are excluded via `.gitignore`
 python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 
-# Open the self-contained 14-model 3D WebGL inspection desk locally:
+# Open either standalone viewer locally:
 python3 -m http.server 8000 --directory viewer
-# Then visit http://localhost:8000/nineveh_master_desk.html
+# Direct touching-join (+) 3D desk:       http://localhost:8000/nineveh_master_desk.html
+# Separate indirect (+) & (~) explorer:   http://localhost:8000/nineveh_indirect_desk.html
 ```
 
 ---
 
 ## Scientific Integrity Note
 
-All 13 novel candidates are **virtual photo-and-text proposals** that require hands-on inspection in the British Museum before being considered confirmed physical joins. Every single model in `viewer/nineveh_master_desk.html` was individually verified on its 3-panel zoomed seam proof plate (`1:1 Obverse | 3× Seam Close-Up | 1:1 flipV Reverse`) AND checked line-by-line in full ATF against the live December 2026 eBL API.
+All novel proposals are **virtual photo-and-text candidates** requiring hands-on inspection in the British Museum before being considered confirmed physical joins. Every model in both `viewer/nineveh_master_desk.html` and `viewer/nineveh_indirect_desk.html` was individually verified visually (3× seam close-up or 4× interior scribe-hand & clay-temper loupe + `flipV` reverse) AND checked line-by-line in full Akkadian ATF against the live December 2026 eBL API.
+
