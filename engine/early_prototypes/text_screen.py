@@ -1,8 +1,11 @@
+import os as _os, sys as _sys  # --- jigsaw bootstrap: repo-relative paths ---
+_sys.path.insert(0, _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))
+from jigsaw_paths import *  # noqa: E402,F401,F403
 import sqlite3, re, json, math, os
 from collections import Counter, defaultdict
 
-DB_PATH = '/home/antigravity/nineveh_joins/data/kuyunjik.sqlite'
-OUT_DIR = '/home/antigravity/nineveh_joins/results'
+DB_PATH = f'{DATA_DIR}/kuyunjik.sqlite'
+OUT_DIR = f'{LEGACY_RESULTS}'
 os.makedirs(OUT_DIR, exist_ok=True)
 
 conn = sqlite3.connect(DB_PATH)

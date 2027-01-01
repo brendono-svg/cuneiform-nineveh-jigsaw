@@ -1,6 +1,9 @@
 """
 Step 1 of Precision v8.0 Cross-Museum Jigsaw Engine:
 Build a clean SQLite database of ALL Nippur (mod. Nuffar) cuneiform tablets & fragments
+import os as _os, sys as _sys  # --- jigsaw bootstrap: repo-relative paths ---
+_sys.path.insert(0, _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))
+from jigsaw_paths import *  # noqa: E402,F401,F403
 from the global CDLI catalog (`cdli_cat.csv`) + full ATF dump (`cdliatf_unblocked.atf`),
 normalized by museum/continent, period, genre, physical caliper dimensions (height/width/thickness),
 broken-edge flags, excavation findspot/square, photo availability, and known join groups!
@@ -8,9 +11,9 @@ broken-edge flags, excavation findspot/square, photo availability, and known joi
 import os, csv, re, sqlite3, time
 from collections import Counter, defaultdict
 
-CAT_CSV = '/home/antigravity/cuneiform_v8/data/cdli_cat.csv'
-ATF_TXT = '/home/antigravity/cuneiform_v8/data/cdliatf_unblocked.atf'
-OUT_DB  = '/home/antigravity/cuneiform_v8/data/nippur_cross_museum.sqlite'
+CAT_CSV = f'{DATA_DIR}/cdli_cat.csv'
+ATF_TXT = f'{DATA_DIR}/cdliatf_unblocked.atf'
+OUT_DB  = f'{DATA_DIR}/nippur_cross_museum.sqlite'
 
 
 def norm_museum(coll):

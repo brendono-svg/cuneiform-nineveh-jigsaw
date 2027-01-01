@@ -18,6 +18,9 @@ Evaluated HONESTLY via strict 5-fold GroupKFold CV (grouped by tablet connected 
   - 175 Same-Script Random Decoys
 Compares v6.0 Baseline vs v7.0 Monotone Logistic vs v7.0 Monotone HistGradientBoosting vs v7.0 Ensemble!
 """
+import os as _os, sys as _sys  # --- jigsaw bootstrap: repo-relative paths ---
+_sys.path.insert(0, _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))
+from jigsaw_paths import *  # noqa: E402,F401,F403
 import os, sys, json, math, time, re, sqlite3, pickle
 from concurrent.futures import ProcessPoolExecutor
 import numpy as np
@@ -28,17 +31,15 @@ from sklearn.model_selection import GroupKFold
 from sklearn.ensemble import HistGradientBoostingClassifier
 from sklearn.preprocessing import StandardScaler
 
-sys.path.insert(0, '/home/antigravity/nineveh_joins')
-sys.path.insert(0, '/home/antigravity/nineveh_joins/nineveh_engine')
 from v6_visual_forensics import extract_v6_tablet, score_v6_pair, RAW_DIR
 from audit_all_49_true_1to1 import load_bm_dims
 from test_hypotheses_v45 import detect_bm_bar_and_calibrate
 from build_final_joined_master_desk import snap_exact_webgl_contact, _rot_cw_ydown
 from geo_matcher import match_fracture_pair
 
-SRC_DB = '/home/antigravity/nineveh_joins/data/kuyunjik.sqlite'
-V6_CACHE = '/home/antigravity/nineveh_joins/nineveh_engine/v6_model/tablet_cache.pkl'
-OUT_DIR = '/home/antigravity/nineveh_joins/nineveh_engine/v7_model'
+SRC_DB = f'{DATA_DIR}/kuyunjik.sqlite'
+V6_CACHE = f'{LEGACY_STATE}/v6_model/tablet_cache.pkl'
+OUT_DIR = f'{LEGACY_STATE}/v7_model'
 os.makedirs(OUT_DIR, exist_ok=True)
 
 
@@ -299,11 +300,11 @@ def main():
     sconn.close()
 
     # Reconstruct exact same benchmark pairs as v6.0!
-    gt_list = json.load(open('/home/antigravity/nineveh_joins/nineveh_engine/benchmark_v3/real_separate_photo_joins.json'))
-    b_all = json.load(open('/home/antigravity/nineveh_joins/nineveh_engine/full_15202_v52/full15k_desk_bundle.json'))
-    b_nb  = json.load(open('/home/antigravity/nineveh_joins/nineveh_engine/store_nb/review_desk_bundle.json'))
-    b_ep  = json.load(open('/home/antigravity/nineveh_joins/nineveh_engine/store_epic/epic_desk_bundle.json'))
-    html = open('/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/f422b216-99bb-4a4f-97bc-9a24499922fe/nineveh_master_desk.html').read()
+    gt_list = json.load(open(f'{LEGACY_STATE}/benchmark_v3/real_separate_photo_joins.json'))
+    b_all = json.load(open(f'{LEGACY_STATE}/full_15202_v52/full15k_desk_bundle.json'))
+    b_nb  = json.load(open(f'{LEGACY_STATE}/store_nb/review_desk_bundle.json'))
+    b_ep  = json.load(open(f'{LEGACY_STATE}/store_epic/epic_desk_bundle.json'))
+    html = open(f'{ARTIFACT_DIR}/nineveh_master_desk.html').read()
     B_cur = json.loads(re.search(r'const BUNDLE = (\{.*?\});\n', html, re.S).group(1))
     kept_pairs = set(tuple(sorted((v['a'], v['b']))) for v in B_cur['deep_3d'].values())
     gt_pairs = set(tuple(sorted((x['a'], x['b']))) for x in gt_list)

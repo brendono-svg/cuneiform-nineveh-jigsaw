@@ -13,23 +13,24 @@ Fixes ALL 3D geometry bugs:
   3. Mathematically enforces ZERO 3D overlap (0.0 mm^2): touching seams are pushed apart to exact 0.0 mm^2 contact;
      indirect / non-touching / twin pairs are placed cleanly side-by-side at true 1:1 mm scale with a 6 mm gap!
 """
+import os as _os, sys as _sys  # --- jigsaw bootstrap: repo-relative paths ---
+_sys.path.insert(0, _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))
+from jigsaw_paths import *  # noqa: E402,F401,F403
 import os, sys, json, math, re, base64, sqlite3
 import cv2
 import numpy as np
 
-sys.path.insert(0, '/home/antigravity/nineveh_joins')
-sys.path.insert(0, '/home/antigravity/nineveh_joins/nineveh_engine')
 from geo_matcher import build_fracture_fields, match_fracture_pair, PX_PER_MM
 from build_review_desk_data import b64_webp
 from test_hypotheses_v45 import detect_bm_bar_and_calibrate
 from audit_all_49_true_1to1 import load_bm_dims
 from build_unified_master_desk import HTML_TEMPLATE
 
-RAW_DIR = '/home/antigravity/nineveh_joins/images'
-ART_DIR = '/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/f422b216-99bb-4a4f-97bc-9a24499922fe'
+RAW_DIR = f'{IMG_DIR}'
+ART_DIR = f'{ARTIFACT_DIR}'
 OUT_MASTER = os.path.join(ART_DIR, 'nineveh_master_desk.html')
 OUT_15K = os.path.join(ART_DIR, 'nineveh_full15k_v52_desk.html')
-OUT_JSON = '/home/antigravity/nineveh_joins/nineveh_engine/full_15202_v52/clean_audited_16_bundle.json'
+OUT_JSON = f'{LEGACY_STATE}/full_15202_v52/clean_audited_16_bundle.json'
 
 def face_inscribed_energy(bgr, mask):
     gray = cv2.cvtColor(bgr, cv2.COLOR_BGR2GRAY).astype(np.float32)
@@ -250,9 +251,9 @@ def dummy_transects(thA, thB):
 def main():
     bm_dims = load_bm_dims()
     # Load existing translations from epic_desk_bundle & full15k_desk_bundle so zero scholarly work is lost!
-    b15 = json.load(open('/home/antigravity/nineveh_joins/nineveh_engine/full_15202_v52/full15k_desk_bundle.json'))
-    bep = json.load(open('/home/antigravity/nineveh_joins/nineveh_engine/store_epic/epic_desk_bundle.json'))
-    bnb = json.load(open('/home/antigravity/nineveh_joins/nineveh_engine/store_nb/review_desk_bundle.json'))
+    b15 = json.load(open(f'{LEGACY_STATE}/full_15202_v52/full15k_desk_bundle.json'))
+    bep = json.load(open(f'{LEGACY_STATE}/store_epic/epic_desk_bundle.json'))
+    bnb = json.load(open(f'{LEGACY_STATE}/store_nb/review_desk_bundle.json'))
     old_3d = {}
     for b in (bnb, bep, b15):
         old_3d.update(b.get('deep_3d', {}))

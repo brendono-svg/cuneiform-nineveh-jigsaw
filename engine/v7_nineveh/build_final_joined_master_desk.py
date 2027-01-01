@@ -13,12 +13,13 @@ Fixes BOTH mistakes completely:
        - Epics & Annals (5): Rm.543+K.5150+, BM.134502+K.3446+, K.2778+K.7263, K.2640+Sm.2044, K.4827+K.5036+
        - Neo-Babylonian (6): K.18918+K.8678+, 1883,0118.736+810, 1882,0323.59+Rm-II.359, 1881,0204.201+BM.99101, BM.98625+Rm-II.536, BENCH-01
 """
+import os as _os, sys as _sys  # --- jigsaw bootstrap: repo-relative paths ---
+_sys.path.insert(0, _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))
+from jigsaw_paths import *  # noqa: E402,F401,F403
 import os, sys, json, math, re
 import cv2
 import numpy as np
 
-sys.path.insert(0, '/home/antigravity/nineveh_joins')
-sys.path.insert(0, '/home/antigravity/nineveh_joins/nineveh_engine')
 from geo_matcher import build_fracture_fields, match_fracture_pair, PX_PER_MM
 from build_review_desk_data import b64_webp
 from test_hypotheses_v45 import detect_bm_bar_and_calibrate
@@ -26,8 +27,8 @@ from audit_all_49_true_1to1 import load_bm_dims
 from build_clean_master_desk import check_mask_overlap_mm2, dummy_transects
 from build_unified_master_desk import HTML_TEMPLATE
 
-RAW_DIR = '/home/antigravity/nineveh_joins/images'
-ART_DIR = '/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/f422b216-99bb-4a4f-97bc-9a24499922fe'
+RAW_DIR = f'{IMG_DIR}'
+ART_DIR = f'{ARTIFACT_DIR}'
 OUT_MASTER = os.path.join(ART_DIR, 'nineveh_master_desk.html')
 OUT_15K = os.path.join(ART_DIR, 'nineveh_full15k_v52_desk.html')
 
@@ -274,9 +275,9 @@ def build_tight_joined_3d(fa, fb):
 
 def main():
     bm_dims = load_bm_dims()
-    bep = json.load(open('/home/antigravity/nineveh_joins/nineveh_engine/store_epic/epic_desk_bundle.json'))
-    bnb = json.load(open('/home/antigravity/nineveh_joins/nineveh_engine/store_nb/review_desk_bundle.json'))
-    bcl = json.load(open('/home/antigravity/nineveh_joins/nineveh_engine/full_15202_v52/clean_audited_16_bundle.json'))
+    bep = json.load(open(f'{LEGACY_STATE}/store_epic/epic_desk_bundle.json'))
+    bnb = json.load(open(f'{LEGACY_STATE}/store_nb/review_desk_bundle.json'))
+    bcl = json.load(open(f'{LEGACY_STATE}/full_15202_v52/clean_audited_16_bundle.json'))
 
     deep_3d = {}
     wall = []

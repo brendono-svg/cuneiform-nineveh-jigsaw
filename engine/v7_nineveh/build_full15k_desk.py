@@ -6,21 +6,22 @@ Embeds:
   - 24 Stratified Quick-Sort Review Cards across all 9 Nineveh discovery buckets
   - In-browser live regularized logistic re-ranker & British Museum / eBL curator export packet!
 """
+import os as _os, sys as _sys  # --- jigsaw bootstrap: repo-relative paths ---
+_sys.path.insert(0, _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))
+from jigsaw_paths import *  # noqa: E402,F401,F403
 import os, sys, json, math, re, base64, sqlite3
 import cv2
 import numpy as np
 
-sys.path.insert(0, '/home/antigravity/nineveh_joins')
-sys.path.insert(0, '/home/antigravity/nineveh_joins/nineveh_engine')
 from build_review_desk_data import b64_webp, build_3d_pair
 
-RAW_DIR = '/home/antigravity/nineveh_joins/images'
-SRC_DB = '/home/antigravity/nineveh_joins/data/kuyunjik.sqlite'
-VER_JSON = '/home/antigravity/nineveh_joins/nineveh_engine/full_15202_v52/verified_top54_v52.json'
-FULL_JSON = '/home/antigravity/nineveh_joins/nineveh_engine/full_15202_v52/nineveh_full_15202_v52_results.json'
-TEMPLATE_HTML = '/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/f422b216-99bb-4a4f-97bc-9a24499922fe/nineveh_epic_desk.html'
-OUT_DIR = '/home/antigravity/nineveh_joins/nineveh_engine/full_15202_v52'
-OUT_HTML = '/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/f422b216-99bb-4a4f-97bc-9a24499922fe/nineveh_full15k_v52_desk.html'
+RAW_DIR = f'{IMG_DIR}'
+SRC_DB = f'{DATA_DIR}/kuyunjik.sqlite'
+VER_JSON = f'{LEGACY_STATE}/full_15202_v52/verified_top54_v52.json'
+FULL_JSON = f'{LEGACY_STATE}/full_15202_v52/nineveh_full_15202_v52_results.json'
+TEMPLATE_HTML = f'{ARTIFACT_DIR}/nineveh_epic_desk.html'
+OUT_DIR = f'{LEGACY_STATE}/full_15202_v52'
+OUT_HTML = f'{ARTIFACT_DIR}/nineveh_full15k_v52_desk.html'
 
 def thumb_b64(pnum):
     rp = os.path.join(RAW_DIR, f"{pnum}.jpg")

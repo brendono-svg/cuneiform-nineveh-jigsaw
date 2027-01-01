@@ -10,21 +10,23 @@ Re-evaluates every single one of the 167 complementary-broken cross-museum pairs
 
 Renders 3-panel zoomed seam proof plates for ALL 0-fail pairs (and top 8 overall) for mandatory visual audit!
 """
+import os as _os, sys as _sys  # --- jigsaw bootstrap: repo-relative paths ---
+_sys.path.insert(0, _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))
+from jigsaw_paths import *  # noqa: E402,F401,F403
 import os, sys, json, time, sqlite3
 from concurrent.futures import ProcessPoolExecutor
 import numpy as np
 
-sys.path.insert(0, '/home/antigravity/cuneiform_v8/engine')
 from stage2_precision_jigsaw_v8 import (
     segment_cdli_fatcross_1to1, solve_precision_jigsaw, measure_row_alignment,
     render_3panel_proof_plate, parse_atf_col_and_breaks, IMG_DIR
 )
 
-IN_JSON  = '/home/antigravity/cuneiform_v8/results/global_v8_cross_museum_ranked.json'
-OUT_JSON = '/home/antigravity/cuneiform_v8/results/global_v81_cross_museum_rescored.json'
-ATF_TXT  = '/home/antigravity/cuneiform_v8/data/cdliatf_unblocked.atf'
-KUY_DB   = '/home/antigravity/nineveh_joins/data/kuyunjik.sqlite'
-SCRATCH  = '/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/f422b216-99bb-4a4f-97bc-9a24499922fe/scratch'
+IN_JSON  = f'{V8_RESULTS}/global_v8_cross_museum_ranked.json'
+OUT_JSON = f'{V8_RESULTS}/global_v81_cross_museum_rescored.json'
+ATF_TXT  = f'{DATA_DIR}/cdliatf_unblocked.atf'
+KUY_DB   = f'{DATA_DIR}/kuyunjik.sqlite'
+SCRATCH  = f'{SCRATCH_DIR}'
 
 
 def load_atf_col_counts(needed_pids):

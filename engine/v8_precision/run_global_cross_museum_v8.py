@@ -25,6 +25,9 @@ ZERO-COMPROMISE 6-GATE PRECISION ARCHITECTURE:
   - GATE 5 (CALIPER / FATCROSS THICKNESS MATCH <= 3.8 mm)
   - GATE 6 (3-PANEL ZOOMED SEAM FORENSIC PROOF PLATES + LIVE 2026 CDLI/eBL VERIFICATION)
 """
+import os as _os, sys as _sys  # --- jigsaw bootstrap: repo-relative paths ---
+_sys.path.insert(0, _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))
+from jigsaw_paths import *  # noqa: E402,F401,F403
 import os, sys, csv, re, json, math, time, sqlite3, heapq, urllib.request, urllib.parse
 from collections import Counter, defaultdict
 from concurrent.futures import ThreadPoolExecutor, ProcessPoolExecutor
@@ -33,8 +36,6 @@ from scipy.sparse import hstack
 from sklearn.decomposition import TruncatedSVD
 import cv2
 
-sys.path.insert(0, '/home/antigravity/nineveh_joins/nineveh_engine')
-sys.path.insert(0, '/home/antigravity/cuneiform_v8/engine')
 from retune_v52 import build_shrunk_csr_tfidf
 from full_nineveh_v52 import compute_csls_blocked
 from run_v7_deep_nineveh_sweep import compute_csls_dense_blocked
@@ -45,12 +46,12 @@ from stage2_precision_jigsaw_v8 import (
     solve_precision_jigsaw, measure_row_alignment, render_3panel_proof_plate, IMG_DIR
 )
 
-CAT_CSV  = '/home/antigravity/cuneiform_v8/data/cdli_cat.csv'
-ATF_TXT  = '/home/antigravity/cuneiform_v8/data/cdliatf_unblocked.atf'
-KUY_DB   = '/home/antigravity/nineveh_joins/data/kuyunjik.sqlite'
-BM_IMG   = '/home/antigravity/nineveh_joins/images'
-OUT_DIR  = '/home/antigravity/cuneiform_v8/results'
-SCRATCH  = '/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/f422b216-99bb-4a4f-97bc-9a24499922fe/scratch'
+CAT_CSV  = f'{DATA_DIR}/cdli_cat.csv'
+ATF_TXT  = f'{DATA_DIR}/cdliatf_unblocked.atf'
+KUY_DB   = f'{DATA_DIR}/kuyunjik.sqlite'
+BM_IMG   = f'{IMG_DIR}'
+OUT_DIR  = f'{V8_RESULTS}'
+SCRATCH  = f'{SCRATCH_DIR}'
 os.makedirs(OUT_DIR, exist_ok=True)
 os.makedirs(SCRATCH, exist_ok=True)
 

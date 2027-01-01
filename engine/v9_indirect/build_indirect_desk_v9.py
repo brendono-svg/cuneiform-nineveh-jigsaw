@@ -13,12 +13,13 @@ Generates a self-contained, mobile-first HTML application (`nineveh_indirect_des
   - Full forensic metrics (P_v9, obvCh, dAB, dL*, pitR, nDup=0), live Dec 2026 eBL status,
     side-by-side Akkadian ATF & English translations, and the v9.0 GroupKFold Benchmark tab!
 """
+import os as _os, sys as _sys  # --- jigsaw bootstrap: repo-relative paths ---
+_sys.path.insert(0, _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))
+from jigsaw_paths import *  # noqa: E402,F401,F403
 import os, re, sys, json, base64, pickle, sqlite3, html
 import numpy as np
 import cv2
 
-sys.path.insert(0, '/home/antigravity/nineveh_joins/nineveh_engine')
-sys.path.insert(0, '/home/antigravity/cuneiform_v8/engine')
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 from audit_all_49_true_1to1 import load_bm_dims
@@ -30,16 +31,16 @@ from scribe_fingerprint_v9 import (
 )
 from run_indirect_sweep_v9 import parse_lot, project_patches
 
-EBL_JSON   = '/home/antigravity/nineveh_joins/data/ebl_fragments.json'
-DB_PATH    = '/home/antigravity/nineveh_joins/data/kuyunjik.sqlite'
-MODEL_PKL  = '/home/antigravity/cuneiform-nineveh-jigsaw/results/v9_indirect/v9_indirect_model.pkl'
-BENCH_MET  = '/home/antigravity/cuneiform-nineveh-jigsaw/results/v9_indirect/v9_indirect_benchmark_metrics.json'
-V90_JSON   = '/home/antigravity/cuneiform-nineveh-jigsaw/results/v9_indirect/v9_indirect_sweep_ranked.json'
-V91_JSON   = '/home/antigravity/cuneiform-nineveh-jigsaw/results/v9_indirect/v91_expansion_ranked.json'
-CURATED_JS = '/home/antigravity/cuneiform-nineveh-jigsaw/results/v9_indirect/v9_curated_indirect_12.json'
+EBL_JSON   = f'{DATA_DIR}/ebl_fragments.json'
+DB_PATH    = f'{DATA_DIR}/kuyunjik.sqlite'
+MODEL_PKL  = f'{V9_RESULTS}/v9_indirect_model.pkl'
+BENCH_MET  = f'{V9_RESULTS}/v9_indirect_benchmark_metrics.json'
+V90_JSON   = f'{V9_RESULTS}/v9_indirect_sweep_ranked.json'
+V91_JSON   = f'{V9_RESULTS}/v91_expansion_ranked.json'
+CURATED_JS = f'{V9_RESULTS}/v9_curated_indirect_12.json'
 
-ARTIFACT_HTML = '/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/f422b216-99bb-4a4f-97bc-9a24499922fe/nineveh_indirect_desk.html'
-REPO_HTML     = '/home/antigravity/cuneiform-nineveh-jigsaw/viewer/nineveh_indirect_desk.html'
+ARTIFACT_HTML = f'{ARTIFACT_DIR}/nineveh_indirect_desk.html'
+REPO_HTML     = f'{VIEWER_DIR}/nineveh_indirect_desk.html'
 
 # Curated 12 Visually + Epigraphically Audited Non-Touching Pairs (ZERO Touching Joins!)
 CURATED_SPEC = [
@@ -325,7 +326,7 @@ def resolve_photo(fid, cdli):
     if os.path.exists(p) and os.path.getsize(p) > 4000:
         return p
     if cdli:
-        p2 = f'/home/antigravity/nineveh_joins/images/{cdli}.jpg'
+        p2 = f'{IMG_DIR}/{cdli}.jpg'
         if os.path.exists(p2) and os.path.getsize(p2) > 4000:
             return p2
     return None

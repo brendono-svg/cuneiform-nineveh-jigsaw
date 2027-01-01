@@ -13,12 +13,15 @@ Mobile-First UI Engineering:
   - 40–44px tap targets, large touch slider thumbs, Prev/Next pair stepper, wave filter chips, search box
   - Zero horizontal overflow at 375px width; natural scrolling on mobile (no trapped nested scrollboxes)
 """
+import os as _os, sys as _sys  # --- jigsaw bootstrap: repo-relative paths ---
+_sys.path.insert(0, _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))
+from jigsaw_paths import *  # noqa: E402,F401,F403
 import os, json, re
 
-FULL_BUNDLE = '/home/antigravity/nineveh_joins/nineveh_engine/full_15202_v52/full15k_desk_bundle.json'
-EPIC_BUNDLE = '/home/antigravity/nineveh_joins/nineveh_engine/store_epic/epic_desk_bundle.json'
-NB_BUNDLE   = '/home/antigravity/nineveh_joins/nineveh_engine/store_nb/review_desk_bundle.json'
-ART_DIR     = '/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/f422b216-99bb-4a4f-97bc-9a24499922fe'
+FULL_BUNDLE = f'{LEGACY_STATE}/full_15202_v52/full15k_desk_bundle.json'
+EPIC_BUNDLE = f'{LEGACY_STATE}/store_epic/epic_desk_bundle.json'
+NB_BUNDLE   = f'{LEGACY_STATE}/store_nb/review_desk_bundle.json'
+ART_DIR     = f'{ARTIFACT_DIR}'
 OUT_MASTER  = os.path.join(ART_DIR, 'nineveh_master_desk.html')
 OUT_15K     = os.path.join(ART_DIR, 'nineveh_full15k_v52_desk.html')
 

@@ -1,3 +1,6 @@
+import os as _os, sys as _sys  # --- jigsaw bootstrap: repo-relative paths ---
+_sys.path.insert(0, _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))
+from jigsaw_paths import *  # noqa: E402,F401,F403
 import os, json, base64, cv2, numpy as np, urllib.request, urllib.parse
 from geo_matcher import extract_tablet_features, match_fracture_pair, PX_PER_MM
 
@@ -48,7 +51,7 @@ PAIRS = [
     },
 ]
 
-IMG_DIR = '/home/antigravity/nineveh_joins/images'
+IMG_DIR = f'{IMG_DIR}'
 
 def encode_face_tex(bgr, mask, max_dim=360, quality=76):
     """Encode cropped clay face as compact JPEG base64 with black background cleanly masked."""
@@ -177,7 +180,7 @@ for p in PAIRS:
     bundle.append(entry)
     print(f"Packed {p['key']}: A={entry['fragA']['w_mm']}x{entry['fragA']['h_mm']}x{entry['fragA']['th_mm']}mm ({len(entry['fragA']['contour'])} pts) + B={entry['fragB']['w_mm']}x{entry['fragB']['h_mm']}x{entry['fragB']['th_mm']}mm ({len(entry['fragB']['contour'])} pts) | contact={m['contact_mm']}mm | seam_pts={len(entry['match']['seam_pts'])}")
 
-out_path = '/home/antigravity/nineveh_joins/results/viewer_bundle.json'
+out_path = f'{LEGACY_RESULTS}/viewer_bundle.json'
 with open(out_path, 'w') as f:
     json.dump(bundle, f)
 print(f"Saved {out_path} ({os.path.getsize(out_path)/1024:.1f} KB)")

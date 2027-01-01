@@ -1,12 +1,14 @@
+import os as _os, sys as _sys  # --- jigsaw bootstrap: repo-relative paths ---
+_sys.path.insert(0, _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))
+from jigsaw_paths import *  # noqa: E402,F401,F403
 import os, sys, json, math, base64, sqlite3
 import cv2
 import numpy as np
 
-sys.path.insert(0, '/home/antigravity/nineveh_joins')
 from geo_matcher import extract_tablet_features, match_fracture_pair, PX_PER_MM
 
-STORE_DIR = '/home/antigravity/nineveh_joins/nineveh_engine/store_nb'
-RAW_DIR = '/home/antigravity/nineveh_joins/images'
+STORE_DIR = f'{LEGACY_STATE}/store_nb'
+RAW_DIR = f'{IMG_DIR}'
 THUMB_DIR = os.path.join(STORE_DIR, 'thumbs')
 FEAT_DB = os.path.join(STORE_DIR, 'features.sqlite')
 CULLED_JSON = os.path.join(STORE_DIR, 'candidates_culled.json')

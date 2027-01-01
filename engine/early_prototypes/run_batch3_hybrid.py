@@ -1,12 +1,15 @@
+import os as _os, sys as _sys  # --- jigsaw bootstrap: repo-relative paths ---
+_sys.path.insert(0, _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))
+from jigsaw_paths import *  # noqa: E402,F401,F403
 import sqlite3, re, json, math, os, time, urllib.request, urllib.parse
 from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor
 import numpy as np
 from geo_matcher import extract_tablet_features, match_fracture_pair, render_stitched
 
-DB_PATH = '/home/antigravity/nineveh_joins/data/kuyunjik.sqlite'
-IMG_DIR = '/home/antigravity/nineveh_joins/images'
-OUT_DIR = '/home/antigravity/nineveh_joins/results/batch3_hybrid'
+DB_PATH = f'{DATA_DIR}/kuyunjik.sqlite'
+IMG_DIR = f'{IMG_DIR}'
+OUT_DIR = f'{LEGACY_RESULTS}/batch3_hybrid'
 os.makedirs(IMG_DIR, exist_ok=True)
 os.makedirs(OUT_DIR, exist_ok=True)
 

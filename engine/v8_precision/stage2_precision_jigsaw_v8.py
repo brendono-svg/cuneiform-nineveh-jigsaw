@@ -18,6 +18,9 @@ Fixes EVERY precision weakness of v7.0:
   - GATE 5 (Strict Caliper Thickness Match <= 3.5 mm)
   - GATE 6 (3-Panel Forensic Proof Plate: 1:1 Obverse + Row Lasers | 3x Zoomed Seam Close-Up | 1:1 flipV Reverse)
 """
+import os as _os, sys as _sys  # --- jigsaw bootstrap: repo-relative paths ---
+_sys.path.insert(0, _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))
+from jigsaw_paths import *  # noqa: E402,F401,F403
 import os, sys, json, math, time, re, sqlite3, pickle, urllib.request
 from concurrent.futures import ThreadPoolExecutor, ProcessPoolExecutor
 import numpy as np
@@ -26,11 +29,11 @@ from scipy.signal import find_peaks
 from PIL import Image as _PILImage
 _PILImage.MAX_IMAGE_PIXELS = None
 
-DB_PATH  = '/home/antigravity/cuneiform_v8/data/nippur_cross_museum.sqlite'
-POOL_JS  = '/home/antigravity/cuneiform_v8/results/nippur_v8_stage1_pool.json'
-IMG_DIR  = '/home/antigravity/cuneiform_v8/images'
-OUT_DIR  = '/home/antigravity/cuneiform_v8/results'
-SCRATCH  = '/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/f422b216-99bb-4a4f-97bc-9a24499922fe/scratch'
+DB_PATH  = f'{DATA_DIR}/nippur_cross_museum.sqlite'
+POOL_JS  = f'{V8_RESULTS}/nippur_v8_stage1_pool.json'
+IMG_DIR  = f'{IMG_V8_DIR}'
+OUT_DIR  = f'{V8_RESULTS}'
+SCRATCH  = f'{SCRATCH_DIR}'
 os.makedirs(OUT_DIR, exist_ok=True)
 os.makedirs(SCRATCH, exist_ok=True)
 

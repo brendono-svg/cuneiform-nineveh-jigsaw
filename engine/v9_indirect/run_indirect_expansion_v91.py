@@ -11,13 +11,14 @@ Incorporates visual-audit lessons from v9.0:
   - Strict script match (NA<->NA, NB<->NB) + min 5 meaningful ATF lines per shard
   - Strict scribe/clay gates: pitch_r <= 1.16, ab_d <= 5.8, L_d <= 22, obv_p_chamf >= 0.960
 """
+import os as _os, sys as _sys  # --- jigsaw bootstrap: repo-relative paths ---
+_sys.path.insert(0, _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))
+from jigsaw_paths import *  # noqa: E402,F401,F403
 import os, re, sys, json, time, pickle, sqlite3
 from collections import defaultdict, Counter
 from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
 import numpy as np
 
-sys.path.insert(0, '/home/antigravity/nineveh_joins/nineveh_engine')
-sys.path.insert(0, '/home/antigravity/cuneiform_v8/engine')
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 from audit_all_49_true_1to1 import load_bm_dims
@@ -32,14 +33,14 @@ from run_indirect_sweep_v9 import (
     BENCH_FP, FP_CACHE,
 )
 
-DB_PATH    = '/home/antigravity/nineveh_joins/data/kuyunjik.sqlite'
-EBL_JSON   = '/home/antigravity/nineveh_joins/data/ebl_fragments.json'
-BENCH_JSON = '/home/antigravity/cuneiform-nineveh-jigsaw/results/v9_indirect/indirect_gt_benchmark.json'
-MODEL_PKL  = '/home/antigravity/cuneiform-nineveh-jigsaw/results/v9_indirect/v9_indirect_model.pkl'
-V90_JSON   = '/home/antigravity/cuneiform-nineveh-jigsaw/results/v9_indirect/v9_indirect_sweep_ranked.json'
-OUT_JSON   = '/home/antigravity/cuneiform-nineveh-jigsaw/results/v9_indirect/v91_expansion_ranked.json'
-EBL_CACHE  = '/home/antigravity/cuneiform-nineveh-jigsaw/results/v9_indirect/ebl_live_cache_v9.json'
-SCRATCH    = '/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/f422b216-99bb-4a4f-97bc-9a24499922fe/scratch'
+DB_PATH    = f'{DATA_DIR}/kuyunjik.sqlite'
+EBL_JSON   = f'{DATA_DIR}/ebl_fragments.json'
+BENCH_JSON = f'{V9_RESULTS}/indirect_gt_benchmark.json'
+MODEL_PKL  = f'{V9_RESULTS}/v9_indirect_model.pkl'
+V90_JSON   = f'{V9_RESULTS}/v9_indirect_sweep_ranked.json'
+OUT_JSON   = f'{V9_RESULTS}/v91_expansion_ranked.json'
+EBL_CACHE  = f'{V9_RESULTS}/ebl_live_cache_v9.json'
+SCRATCH    = f'{SCRATCH_DIR}'
 
 def dot_norm_lines(atf):
     """Normalize dots, dashes, brackets, damage marks, and spaces so 'TUG₂ BI' == 'TUG₂.BI'."""

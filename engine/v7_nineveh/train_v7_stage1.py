@@ -17,6 +17,9 @@ Upgrades tested rigorously against v5.2:
        - Evaluated 100% on the 53 REAL unseen post-CDLI joins across 104,154 real pairs!
   4. Multi-architecture ensemble: Calibrated L2 LR + Monotone HistGradientBoosting + Neural MLP
 """
+import os as _os, sys as _sys  # --- jigsaw bootstrap: repo-relative paths ---
+_sys.path.insert(0, _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))
+from jigsaw_paths import *  # noqa: E402,F401,F403
 import os, sys, json, math, time, re, sqlite3, pickle
 from collections import Counter, defaultdict
 import numpy as np
@@ -29,15 +32,14 @@ from sklearn.preprocessing import StandardScaler
 from sklearn.model_selection import GroupKFold
 from sklearn.metrics import roc_auc_score, average_precision_score
 
-sys.path.insert(0, '/home/antigravity/nineveh_joins/nineveh_engine')
 from retune_v51 import parse_preserved_atf, compute_csls_hub_means
 from retune_v52 import build_shrunk_csr_tfidf
 from benchmark_v45_honest import parse_abz_signs
 
-SRC_DB = '/home/antigravity/nineveh_joins/data/kuyunjik.sqlite'
-BM_DB  = '/home/antigravity/nineveh_joins/nineveh_engine/benchmark_v3/features_v3.sqlite'
-BM_GT  = '/home/antigravity/nineveh_joins/nineveh_engine/benchmark_v3/real_separate_photo_joins.json'
-OUT_DIR = '/home/antigravity/nineveh_joins/nineveh_engine/v7_model'
+SRC_DB = f'{DATA_DIR}/kuyunjik.sqlite'
+BM_DB  = f'{LEGACY_STATE}/benchmark_v3/features_v3.sqlite'
+BM_GT  = f'{LEGACY_STATE}/benchmark_v3/real_separate_photo_joins.json'
+OUT_DIR = f'{LEGACY_STATE}/v7_model'
 os.makedirs(OUT_DIR, exist_ok=True)
 
 

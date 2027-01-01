@@ -1,5 +1,8 @@
 """
 Fast Tier-2 Visual & Clay Chromaticity Verification of the Top 54 Stratified Novel Leads
+import os as _os, sys as _sys  # --- jigsaw bootstrap: repo-relative paths ---
+_sys.path.insert(0, _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))
+from jigsaw_paths import *  # noqa: E402,F401,F403
 from our Full 15,202-Tablet (77M-pair) Nineveh Sweep using the fast live eBL British Museum Photo API!
 Computes:
   - Exposure-Invariant Clay Chromaticity (chr_raw_d)
@@ -13,16 +16,14 @@ from concurrent.futures import ThreadPoolExecutor, ProcessPoolExecutor
 import numpy as np
 import cv2
 
-sys.path.insert(0, '/home/antigravity/nineveh_joins')
-sys.path.insert(0, '/home/antigravity/nineveh_joins/nineveh_engine')
 from test_hypotheses_v45 import extract_v45_visual
 from benchmark_v45_honest import _eval_s2_deskewed, _init_w
 
-RES_JSON = '/home/antigravity/nineveh_joins/nineveh_engine/full_15202_v52/nineveh_full_15202_v52_results.json'
-EBL_JSON = '/home/antigravity/nineveh_joins/data/ebl_fragments.json'
-RAW_DIR = '/home/antigravity/nineveh_joins/images'
-OUT_DIR = '/home/antigravity/nineveh_joins/nineveh_engine/full_15202_v52'
-SCRATCH = '/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/f422b216-99bb-4a4f-97bc-9a24499922fe/scratch'
+RES_JSON = f'{LEGACY_STATE}/full_15202_v52/nineveh_full_15202_v52_results.json'
+EBL_JSON = f'{DATA_DIR}/ebl_fragments.json'
+RAW_DIR = f'{IMG_DIR}'
+OUT_DIR = f'{LEGACY_STATE}/full_15202_v52'
+SCRATCH = f'{SCRATCH_DIR}'
 os.makedirs(SCRATCH, exist_ok=True)
 
 def fetch_ebl_photo(args):

@@ -11,6 +11,9 @@ Scores ALL ~88 MILLION same-script pairs across the entire Kuyunjik library usin
   - Live 2026 eBL API verification (separates Blind Rediscovered Real Joins vs 100% Novel Unjoined Leads!)
   - Tier-2 H+V Scale-Bar Masking + Exposure-Invariant Clay Chromaticity + BM White-Balance + Auto-Deskewed Seam Fit!
 """
+import os as _os, sys as _sys  # --- jigsaw bootstrap: repo-relative paths ---
+_sys.path.insert(0, _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))
+from jigsaw_paths import *  # noqa: E402,F401,F403
 import os, sys, json, math, time, re, sqlite3, heapq
 from collections import Counter, defaultdict
 from concurrent.futures import ThreadPoolExecutor, ProcessPoolExecutor
@@ -18,19 +21,17 @@ import numpy as np
 from scipy.sparse import csr_matrix
 import cv2
 
-sys.path.insert(0, '/home/antigravity/nineveh_joins')
-sys.path.insert(0, '/home/antigravity/nineveh_joins/nineveh_engine')
 from retune_v51 import parse_preserved_atf
 from retune_v52 import build_shrunk_csr_tfidf, is_physical_dup_or_clash
 from benchmark_v45_honest import parse_abz_signs, _eval_s2_deskewed, _init_w
 from test_hypotheses_v45 import extract_v45_visual
 from pilot_500_v5 import fetch_ebl_live, download_cdli_img
 
-SRC_DB = '/home/antigravity/nineveh_joins/data/kuyunjik.sqlite'
-EBL_JSON = '/home/antigravity/nineveh_joins/data/ebl_fragments.json'
-MODEL_JSON = '/home/antigravity/nineveh_joins/nineveh_engine/pilot_500/v52_model.json'
-RAW_DIR = '/home/antigravity/nineveh_joins/images'
-OUT_DIR = '/home/antigravity/nineveh_joins/nineveh_engine/full_15202_v52'
+SRC_DB = f'{DATA_DIR}/kuyunjik.sqlite'
+EBL_JSON = f'{DATA_DIR}/ebl_fragments.json'
+MODEL_JSON = f'{LEGACY_STATE}/pilot_500/v52_model.json'
+RAW_DIR = f'{IMG_DIR}'
+OUT_DIR = f'{LEGACY_STATE}/full_15202_v52'
 os.makedirs(OUT_DIR, exist_ok=True)
 
 def coarse_genre(g):
@@ -225,8 +226,8 @@ def main():
     # Reuse existing eBL caches first to be super fast & polite to eBL servers!
     ebl_cache = {}
     for cp in (
-        '/home/antigravity/nineveh_joins/nineveh_engine/store_nb/ebl_live_cache.json',
-        '/home/antigravity/nineveh_joins/nineveh_engine/store_epic/ebl_live_cache.json',
+        f'{LEGACY_STATE}/store_nb/ebl_live_cache.json',
+        f'{LEGACY_STATE}/store_epic/ebl_live_cache.json',
     ):
         if os.path.exists(cp):
             raw = json.load(open(cp))

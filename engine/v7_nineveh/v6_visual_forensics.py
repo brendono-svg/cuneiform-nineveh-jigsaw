@@ -18,6 +18,9 @@ Evaluated HONESTLY via strict 5-fold GroupKFold CV (grouped by tablet ID — ZER
   - 57 Real visually-audited high-text-score false positives (Hard Visual Decoys!)
   - 180 Same-script, same-genre random pairs from the 60 GT cohort (General Negatives)
 """
+import os as _os, sys as _sys  # --- jigsaw bootstrap: repo-relative paths ---
+_sys.path.insert(0, _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))
+from jigsaw_paths import *  # noqa: E402,F401,F403
 import os, sys, json, math, time, re
 from collections import defaultdict
 from concurrent.futures import ProcessPoolExecutor
@@ -28,15 +31,13 @@ from sklearn.model_selection import GroupKFold
 from sklearn.linear_model import LogisticRegression
 from sklearn.preprocessing import StandardScaler
 
-sys.path.insert(0, '/home/antigravity/nineveh_joins')
-sys.path.insert(0, '/home/antigravity/nineveh_joins/nineveh_engine')
 from geo_matcher import build_fracture_fields, match_fracture_pair, PX_PER_MM
 from test_hypotheses_v45 import detect_bm_bar_and_calibrate
 from audit_all_49_true_1to1 import load_bm_dims
 from build_final_joined_master_desk import snap_exact_webgl_contact, _rot_cw_ydown
 
-RAW_DIR = '/home/antigravity/nineveh_joins/images'
-OUT_DIR = '/home/antigravity/nineveh_joins/nineveh_engine/v6_model'
+RAW_DIR = f'{IMG_DIR}'
+OUT_DIR = f'{LEGACY_STATE}/v6_model'
 os.makedirs(OUT_DIR, exist_ok=True)
 
 
@@ -393,13 +394,13 @@ def run_ablation_and_train():
     bm_dims = load_bm_dims()
 
     # 1. Load 60 Ground-Truth Real Separate-Photo Direct Joins
-    gt_list = json.load(open('/home/antigravity/nineveh_joins/nineveh_engine/benchmark_v3/real_separate_photo_joins.json'))
+    gt_list = json.load(open(f'{LEGACY_STATE}/benchmark_v3/real_separate_photo_joins.json'))
 
     # 2. Load 57 Visually-Audited Hard Negatives (false positives that fooled v5.2 / Wave 1 / Wave 2!)
-    b_all = json.load(open('/home/antigravity/nineveh_joins/nineveh_engine/full_15202_v52/full15k_desk_bundle.json'))
-    b_nb  = json.load(open('/home/antigravity/nineveh_joins/nineveh_engine/store_nb/review_desk_bundle.json'))
-    b_ep  = json.load(open('/home/antigravity/nineveh_joins/nineveh_engine/store_epic/epic_desk_bundle.json'))
-    html = open('/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/f422b216-99bb-4a4f-97bc-9a24499922fe/nineveh_master_desk.html').read()
+    b_all = json.load(open(f'{LEGACY_STATE}/full_15202_v52/full15k_desk_bundle.json'))
+    b_nb  = json.load(open(f'{LEGACY_STATE}/store_nb/review_desk_bundle.json'))
+    b_ep  = json.load(open(f'{LEGACY_STATE}/store_epic/epic_desk_bundle.json'))
+    html = open(f'{ARTIFACT_DIR}/nineveh_master_desk.html').read()
     B_cur = json.loads(re.search(r'const BUNDLE = (\{.*?\});\n', html, re.S).group(1))
     kept_pairs = set(tuple(sorted((v['a'], v['b']))) for v in B_cur['deep_3d'].values())
     gt_pairs = set(tuple(sorted((x['a'], x['b']))) for x in gt_list)

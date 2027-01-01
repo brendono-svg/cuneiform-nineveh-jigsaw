@@ -6,17 +6,19 @@ All Epic, Narrative, Literary, Historical, Monumental, Chronicle, Wisdom, & Lega
 Uses 24 parallel download/distill workers, Upgrade #6 BM-Catalog Dimension Guard,
 and dual-face (obverse + reverse) 24D broken-only curvature curvelets.
 """
+import os as _os, sys as _sys  # --- jigsaw bootstrap: repo-relative paths ---
+_sys.path.insert(0, _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))
+from jigsaw_paths import *  # noqa: E402,F401,F403
 import os, sys, re, json, time, sqlite3, urllib.request
 from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor, as_completed
 import numpy as np
 
-sys.path.insert(0, '/home/antigravity/nineveh_joins/nineveh_engine')
 from distill_v2 import distill_jpeg_bytes_v2
 
-SRC_DB = '/home/antigravity/nineveh_joins/data/kuyunjik.sqlite'
-EBL_JSON = '/home/antigravity/nineveh_joins/data/ebl_fragments.json'
-STORE_DIR = '/home/antigravity/nineveh_joins/nineveh_engine/store_epic'
+SRC_DB = f'{DATA_DIR}/kuyunjik.sqlite'
+EBL_JSON = f'{DATA_DIR}/ebl_fragments.json'
+STORE_DIR = f'{LEGACY_STATE}/store_epic'
 THUMB_DIR = os.path.join(STORE_DIR, 'thumbs')
 FEAT_DB = os.path.join(STORE_DIR, 'features.sqlite')
 CURV_NPZ = os.path.join(STORE_DIR, 'curvelets.npz')
@@ -141,7 +143,7 @@ def init_db():
 def fetch_and_distill(item, bm_dims):
     fid, cdli, sc, g, nl, etags = item
     # Check local cache first if we already downloaded this photo earlier!
-    local_p = f'/home/antigravity/nineveh_joins/images/{cdli}.jpg'
+    local_p = f'{IMG_DIR}/{cdli}.jpg'
     data = None
     if os.path.exists(local_p) and os.path.getsize(local_p) > 2000:
         with open(local_p, 'rb') as f:

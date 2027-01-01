@@ -1,12 +1,14 @@
+import os as _os, sys as _sys  # --- jigsaw bootstrap: repo-relative paths ---
+_sys.path.insert(0, _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))
+from jigsaw_paths import *  # noqa: E402,F401,F403
 import os, sys, json, time, sqlite3, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 import numpy as np
 
-sys.path.insert(0, '/home/antigravity/nineveh_joins')
 from geo_matcher import extract_tablet_features, match_fracture_pair, render_stitched, PX_PER_MM
 
-STORE_DIR = '/home/antigravity/nineveh_joins/nineveh_engine/store_nb'
-RAW_CACHE = '/home/antigravity/nineveh_joins/images'
+STORE_DIR = f'{LEGACY_STATE}/store_nb'
+RAW_CACHE = f'{IMG_DIR}'
 FEAT_DB = os.path.join(STORE_DIR, 'features.sqlite')
 STAGE1_JSON = os.path.join(STORE_DIR, 'stage1_candidates.json')
 STAGE2_JSON = os.path.join(STORE_DIR, 'stage2_judged.json')

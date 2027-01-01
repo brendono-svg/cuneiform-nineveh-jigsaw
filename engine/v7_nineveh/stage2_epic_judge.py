@@ -5,19 +5,20 @@ Nineveh Join Engine v2 — Stage 2 Close-Up Judge (Memory-Safe + 4-Worker Parall
   so memory stays under ~400 MB and never OOMs on giant 4096x4096 FFT buffers.
 - Tests Obv<->Obv, Rev<->Rev, AND Obv<->Rev cross-checks for Epic/Historical candidates!
 """
+import os as _os, sys as _sys  # --- jigsaw bootstrap: repo-relative paths ---
+_sys.path.insert(0, _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))
+from jigsaw_paths import *  # noqa: E402,F401,F403
 import os, sys, json, time, sqlite3, urllib.request
 from collections import OrderedDict
 from concurrent.futures import ThreadPoolExecutor, ProcessPoolExecutor
 import numpy as np
 import cv2
 
-sys.path.insert(0, '/home/antigravity/nineveh_joins')
-sys.path.insert(0, '/home/antigravity/nineveh_joins/nineveh_engine')
 from geo_matcher import extract_tablet_features, match_fracture_pair, PX_PER_MM
 from stage2_judge import compute_line_phase_corr, compute_25d_thickness_mae, check_rim_collision
 
-STORE_DIR = '/home/antigravity/nineveh_joins/nineveh_engine/store_epic'
-RAW_CACHE = '/home/antigravity/nineveh_joins/images'
+STORE_DIR = f'{LEGACY_STATE}/store_epic'
+RAW_CACHE = f'{IMG_DIR}'
 FEAT_DB = os.path.join(STORE_DIR, 'features.sqlite')
 STAGE1_JSON = os.path.join(STORE_DIR, 'stage1_candidates.json')
 STAGE2_JSON = os.path.join(STORE_DIR, 'stage2_judged.json')

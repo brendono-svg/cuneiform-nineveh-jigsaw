@@ -1,11 +1,14 @@
+import os as _os, sys as _sys  # --- jigsaw bootstrap: repo-relative paths ---
+_sys.path.insert(0, _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))
+from jigsaw_paths import *  # noqa: E402,F401,F403
 import os, sys, json, math, time, re, sqlite3
 from collections import defaultdict
 import numpy as np
 from scipy.spatial import cKDTree
 import cv2
 
-STORE_DIR = '/home/antigravity/nineveh_joins/nineveh_engine/store_nb'
-SRC_DB = '/home/antigravity/nineveh_joins/data/kuyunjik.sqlite'
+STORE_DIR = f'{LEGACY_STATE}/store_nb'
+SRC_DB = f'{DATA_DIR}/kuyunjik.sqlite'
 FEAT_DB = os.path.join(STORE_DIR, 'features.sqlite')
 CURV_NPZ = os.path.join(STORE_DIR, 'curvelets.npz')
 

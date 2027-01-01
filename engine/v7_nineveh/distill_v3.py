@@ -18,12 +18,13 @@ New upgrades built specifically to fix 2D contour false positives AND unlock sma
      and checks whether both fragments have blank/flaked vs. inscribed reverses!
 5. Upgrade #6 BM-Catalog Dimension Guard (fixes 600 DPI no-bar & 2cm/5cm scale flips).
 """
+import os as _os, sys as _sys  # --- jigsaw bootstrap: repo-relative paths ---
+_sys.path.insert(0, _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))
+from jigsaw_paths import *  # noqa: E402,F401,F403
 import os, sys, math, json
 import numpy as np
 import cv2
 
-sys.path.insert(0, '/home/antigravity/nineveh_joins')
-sys.path.insert(0, '/home/antigravity/nineveh_joins/nineveh_engine')
 from geo_matcher import detect_scale_bar, measure_clay_lab, PX_PER_MM
 from distill import extract_thickness_profiles, detect_firing_holes, extract_row_phase_profile
 from distill_v2 import apply_bm_scale_guard

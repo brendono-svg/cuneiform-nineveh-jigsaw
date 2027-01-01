@@ -10,14 +10,17 @@ Extracts:
      as Gold-Standard Hard Negatives (different tablets of the EXACT SAME canonical text!).
   3. Complete `known_indirect_pairs` exclusion set so our novel discovery sweep only proposes 100% new leads.
 """
+import os as _os, sys as _sys  # --- jigsaw bootstrap: repo-relative paths ---
+_sys.path.insert(0, _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))
+from jigsaw_paths import *  # noqa: E402,F401,F403
 import os, re, json, sqlite3, urllib.request, urllib.parse
 from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor
 
-EBL_JSON = '/home/antigravity/nineveh_joins/data/ebl_fragments.json'
-KUY_DB   = '/home/antigravity/nineveh_joins/data/kuyunjik.sqlite'
-BM_IMG   = '/home/antigravity/nineveh_joins/images'
-OUT_DIR  = '/home/antigravity/cuneiform-nineveh-jigsaw/results/v9_indirect'
+EBL_JSON = f'{DATA_DIR}/ebl_fragments.json'
+KUY_DB   = f'{DATA_DIR}/kuyunjik.sqlite'
+BM_IMG   = f'{IMG_DIR}'
+OUT_DIR  = f'{V9_RESULTS}'
 os.makedirs(OUT_DIR, exist_ok=True)
 
 FID_PAT = re.compile(r'\b((?:K|Sm|Rm|Rm-II|DT|BM|Th|Bu|Ki|81-2-4|82-5-22|83-1-18|79-7-8|1879,0708|1881,0204|1882,0323|1882,0522|1883,0118)\.\d+[a-zA-Z]?)\b')
@@ -111,8 +114,8 @@ def main():
 
     # 2. Also harvest multi-group indirect joins from live eBL caches!
     for cp in (
-        '/home/antigravity/nineveh_joins/nineveh_engine/store_nb/ebl_live_cache.json',
-        '/home/antigravity/nineveh_joins/nineveh_engine/store_epic/ebl_live_cache.json',
+        f'{LEGACY_STATE}/store_nb/ebl_live_cache.json',
+        f'{LEGACY_STATE}/store_epic/ebl_live_cache.json',
     ):
         if not os.path.exists(cp): continue
         cache = json.load(open(cp))

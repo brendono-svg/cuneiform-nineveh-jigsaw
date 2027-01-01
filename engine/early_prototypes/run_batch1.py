@@ -1,14 +1,17 @@
+import os as _os, sys as _sys  # --- jigsaw bootstrap: repo-relative paths ---
+_sys.path.insert(0, _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))
+from jigsaw_paths import *  # noqa: E402,F401,F403
 import json, os, time, urllib.request, sqlite3
 import numpy as np
 from concurrent.futures import ThreadPoolExecutor
 from geo_matcher import extract_tablet_features, match_fracture_pair, render_stitched
 
-IMG_DIR = '/home/antigravity/nineveh_joins/images'
-OUT_DIR = '/home/antigravity/nineveh_joins/results/batch1_renders'
+IMG_DIR = f'{IMG_DIR}'
+OUT_DIR = f'{LEGACY_RESULTS}/batch1_renders'
 os.makedirs(IMG_DIR, exist_ok=True)
 os.makedirs(OUT_DIR, exist_ok=True)
 
-with open('/home/antigravity/nineveh_joins/results/live_checked_top40.json') as f:
+with open(f'{LEGACY_RESULTS}/live_checked_top40.json') as f:
     checked = json.load(f)
 novel = checked['novel']
 
@@ -51,7 +54,7 @@ for fid, p in paths.items():
         feats[fid] = extract_tablet_features(p)
 
 # Also load signs from SQLite for fuzzy duplicate vs complementary check
-conn = sqlite3.connect('/home/antigravity/nineveh_joins/data/kuyunjik.sqlite')
+conn = sqlite3.connect(f'{DATA_DIR}/kuyunjik.sqlite')
 cur = conn.cursor()
 atf_map = {}
 signs_map = {}
@@ -144,5 +147,5 @@ for idx, r in enumerate(results[:10]):
                         f"dE={r['clay_dE']} pitch={r['pitch_a']}/{r['pitch_b']} th={r['thick_a']}/{r['thick_b']}")
         print(f"  Rendered {out}")
 
-with open('/home/antigravity/nineveh_joins/results/batch1_scored.json', 'w') as f:
+with open(f'{LEGACY_RESULTS}/batch1_scored.json', 'w') as f:
     json.dump(results, f, indent=2)

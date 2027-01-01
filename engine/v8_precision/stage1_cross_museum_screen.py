@@ -20,6 +20,9 @@ Solves v7.0's text-precision weaknesses:
   4. Strict Physical Pre-Filters: same historical period, compatible caliper thickness (<=4.5mm), compatible 1:1 line pitch (<=1.30x)
   5. Live CDLI photo HEAD verification to assemble a photo-ready cross-museum finalist pool for Stage-2 6-Gate Jigsaw Forensics!
 """
+import os as _os, sys as _sys  # --- jigsaw bootstrap: repo-relative paths ---
+_sys.path.insert(0, _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))
+from jigsaw_paths import *  # noqa: E402,F401,F403
 import os, sys, re, json, math, time, sqlite3, heapq, urllib.request
 from collections import Counter, defaultdict
 from concurrent.futures import ThreadPoolExecutor
@@ -27,14 +30,13 @@ import numpy as np
 from scipy.sparse import csr_matrix, hstack
 from sklearn.decomposition import TruncatedSVD
 
-sys.path.insert(0, '/home/antigravity/nineveh_joins/nineveh_engine')
 from retune_v52 import build_shrunk_csr_tfidf
 from full_nineveh_v52 import compute_csls_blocked
 from run_v7_deep_nineveh_sweep import compute_csls_dense_blocked
 
-DB_PATH = '/home/antigravity/cuneiform_v8/data/nippur_cross_museum.sqlite'
-OUT_DIR = '/home/antigravity/cuneiform_v8/results'
-IMG_DIR = '/home/antigravity/cuneiform_v8/images'
+DB_PATH = f'{DATA_DIR}/nippur_cross_museum.sqlite'
+OUT_DIR = f'{V8_RESULTS}'
+IMG_DIR = f'{IMG_V8_DIR}'
 os.makedirs(OUT_DIR, exist_ok=True)
 os.makedirs(IMG_DIR, exist_ok=True)
 

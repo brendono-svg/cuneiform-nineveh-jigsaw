@@ -12,18 +12,19 @@ Every physical lesson from v1->v8.2 is baked in:
   - Firing-hole blob detector (diameter & density per cm^2)
   - Upgraded bilingual-interleaving + synonym-normalized parallel-copy detector + EAE Month/Day span extractor!
 """
+import os as _os, sys as _sys  # --- jigsaw bootstrap: repo-relative paths ---
+_sys.path.insert(0, _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))
+from jigsaw_paths import *  # noqa: E402,F401,F403
 import os, re, math
 import numpy as np
 import cv2
 from scipy.signal import find_peaks
 
 import sys
-sys.path.insert(0, '/home/antigravity/nineveh_joins/nineveh_engine')
-sys.path.insert(0, '/home/antigravity/cuneiform_v8/engine')
 from test_hypotheses_v45 import detect_bm_bar_and_calibrate
 from stage2_precision_jigsaw_v8 import parse_atf_col_and_breaks, compute_inscribed_height_mm
 
-BM_IMG    = '/home/antigravity/nineveh_joins/images'
+BM_IMG    = f'{IMG_DIR}'
 PX_PER_MM = 6.0
 
 # Precompute 8-orientation x 3-wavelength Gabor filter bank at 6.0 px/mm (wavelengths: 1.0, 2.0, 3.5 mm!)

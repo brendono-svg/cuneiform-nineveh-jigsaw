@@ -42,13 +42,23 @@ cuneiform-nineveh-jigsaw/
 │   ├── DISCOVERIES_CATALOG.md           # Full verified catalog of Direct (+), Indirect (+), Same-Scribe (~), & curator email
 │   └── reports/                         # Historical milestone reports (v4.5, full15k, v7, v8.1/v8.2)
 ├── engine/
+│   ├── jigsaw_paths.py                  # Central repo-relative & env-overridable path config for all engines
 │   ├── v9_indirect/                     # SEPARATE v9.0/v9.1 non-touching (+) & (~) module (harvest, Gabor FP, GroupKFold, sweeps, desk)
 │   ├── v8_precision/                    # Bug-fixed Precision v8.0 / v8.1 / v8.2 direct touching-join (+) engine & desk builders
 │   ├── v7_nineveh/                      # v5.2, v6.0, v7.0 training (Virtual Fractures, GroupKFold), sweeps & visual forensics
 │   └── early_prototypes/                # Initial geo_matcher.py, text_screen.py, early batch scripts
+├── scripts/
+│   ├── regenerate_v9.sh                 # One-command resumable v9 rebuild (data -> photos -> GT -> model -> sweeps -> viewer)
+│   ├── fetch_ebl_dump.py                # Downloads MD5-verified eBL Zenodo dump (10.5281/zenodo.10018951)
+│   ├── build_kuyunjik_db.py             # Rebuilds data/kuyunjik.sqlite (15,537 Kuyunjik fragments) from eBL dump
+│   └── fetch_photos.py                  # Resumable CDLI/eBL photo fetcher (--manifest, --from-results, --ids, --all)
+├── seed/
+│   ├── photo_manifest.txt               # Exact 2,883-photo list used in the v9.0/v9.1 runs
+│   └── ebl_live_*.json                  # Small eBL live-API snapshots (joins / notes) used by the research runs
 ├── results/
 │   ├── v9_indirect/                     # v9.0/v9.1 benchmark metrics, GT manifest, sweep rankings, & 12-pair curated catalog
 │   ├── nineveh_v82_unified_resweep.json # Full v8.2 unified 118.1M-pair Nineveh sweep output
+│   ├── v82_stage1_pool.json             # v8.2 stage-1 candidate pool (input to v9.0 indirect sweep)
 │   ├── nineveh_27_v81_bugfixed_audit.json
 │   ├── global_v81_cross_museum_rescored.json
 │   ├── real_separate_photo_joins.json   # 60 verified post-CDLI BM ground-truth separate-photo joins
@@ -70,20 +80,37 @@ cuneiform-nineveh-jigsaw/
 
 ---
 
-## Data Sources & Quickstart
+## Data Sources & Regenerating Everything
 
-Raw photos (~4 GB), `.pkl` caches, and SQLite/CDLI dumps (~350 MB) are excluded via `.gitignore`. All data comes from open public Assyriological archives:
-- **Electronic Babylonian Library (eBL):** `https://www.ebl.lmu.de/api/fragments/{museum_number}` and `/photo`
-- **Cuneiform Digital Library Initiative (CDLI):** `cdli_cat.csv`, `cdliatf_unblocked.atf`, and `https://cdli.earth/dl/photo/{P-number}.jpg`
+Large inputs (photos ~3.6 GB, the eBL dump, SQLite) and binary caches (`.pkl`) are **not committed**. They are rebuilt from public sources by the scripts in [`scripts/`](scripts/):
+
+| What | Source | Script |
+|---|---|---|
+| `data/ebl_fragments.json` | eBL Zenodo snapshot [10.5281/zenodo.10018951](https://doi.org/10.5281/zenodo.10018951) (md5 `71538e2d…d3`; byte-identical to the research runs) | `scripts/fetch_ebl_dump.py` |
+| `data/kuyunjik.sqlite` | Derived from the dump (15,537 Kuyunjik fragments; every column matches the original DB, except `top_broken`, which matches 99.6%) | `scripts/build_kuyunjik_db.py` |
+| `data/images/*.jpg` | `https://cdli.earth/dl/photo/{P}.jpg`, fallback `https://www.ebl.lmu.de/api/fragments/{id}/photo` | `scripts/fetch_photos.py` |
+| eBL live-API snapshots (joins / notes) | Committed small JSON copies in [`seed/`](seed/) | installed by `regenerate_v9.sh` |
+| `.pkl` model + fingerprint caches | Trained locally | `engine/v9_indirect/train_benchmark_indirect_v9.py` |
 
 ```bash
 python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 
-# Open either standalone viewer locally:
+# One command: data -> photos -> ground truth -> model -> v9.0 sweep -> v9.1 sweep -> viewer
+PYTHON=.venv/bin/python scripts/regenerate_v9.sh
+# Resume from a stage:  FROM=train scripts/regenerate_v9.sh   (data|photos|harvest|train|sweep|expand|desk)
+# Skip the 3.6 GB photo download (sweep universe shrinks, so numbers will differ): SKIP_PHOTOS=1 scripts/regenerate_v9.sh
+```
+
+All paths come from [`engine/jigsaw_paths.py`](engine/jigsaw_paths.py). Override them with `JIGSAW_DATA`, `JIGSAW_IMAGES`, `JIGSAW_WORK` or `JIGSAW_ARTIFACTS`. By default, inputs go in `data/` and intermediate state (legacy v5–v7 stores, proof plates) goes in `work/`. Both folders are gitignored.
+
+> **Exact reproduction:** the v9.1 expansion only scores fragments that have a cached photo. `seed/photo_manifest.txt` lists the exact 2,883 photos used, and `regenerate_v9.sh` downloads exactly that set.
+
+```bash
+# Open either standalone viewer:
 python3 -m http.server 8000 --directory viewer
-# Direct touching-join (+) 3D desk:       http://localhost:8000/nineveh_master_desk.html
-# Separate indirect (+) & (~) explorer:   http://localhost:8000/nineveh_indirect_desk.html
+# nineveh_master_desk.html   – direct touching-join (+) 3D desk
+# nineveh_indirect_desk.html – separate indirect (+) & same-scribe (~) explorer
 ```
 
 ---

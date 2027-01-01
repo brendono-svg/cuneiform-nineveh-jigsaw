@@ -18,6 +18,9 @@ Upgrades in v5.1:
      - Mathematically crushes lamentation/letter/omen hub cliques while preserving 1-to-1 physical joins!
   4. Calibrated v5.1 Weights saved to pilot_500/v51_model.json for Phase-3 Full 15,202-Tablet Sweep!
 """
+import os as _os, sys as _sys  # --- jigsaw bootstrap: repo-relative paths ---
+_sys.path.insert(0, _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))
+from jigsaw_paths import *  # noqa: E402,F401,F403
 import os, sys, json, math, time, re, sqlite3
 from collections import Counter, defaultdict
 import numpy as np
@@ -26,11 +29,11 @@ from sklearn.linear_model import LogisticRegression
 from sklearn.model_selection import GroupKFold
 from sklearn.metrics import roc_auc_score, average_precision_score
 
-SRC_DB = '/home/antigravity/nineveh_joins/data/kuyunjik.sqlite'
-BM_DB = '/home/antigravity/nineveh_joins/nineveh_engine/benchmark_v3/features_v3.sqlite'
-BM_GT = '/home/antigravity/nineveh_joins/nineveh_engine/benchmark_v3/real_separate_photo_joins.json'
-PILOT_AUDIT = '/home/antigravity/nineveh_joins/nineveh_engine/pilot_500/pilot_500_v50_audit.json'
-OUT_DIR = '/home/antigravity/nineveh_joins/nineveh_engine/pilot_500'
+SRC_DB = f'{DATA_DIR}/kuyunjik.sqlite'
+BM_DB = f'{LEGACY_STATE}/benchmark_v3/features_v3.sqlite'
+BM_GT = f'{LEGACY_STATE}/benchmark_v3/real_separate_photo_joins.json'
+PILOT_AUDIT = f'{LEGACY_STATE}/pilot_500/pilot_500_v50_audit.json'
+OUT_DIR = f'{LEGACY_STATE}/pilot_500'
 
 WORD_RE = re.compile(r'[A-Za-zŠšṢṣṬṭḪḫĀāĒēĪīŪūÂâÊêÎîÛû₀-₉0-9\-]+')
 DET_RE = re.compile(r'\{([a-zA-Z0-9₀-₉]+)\}')

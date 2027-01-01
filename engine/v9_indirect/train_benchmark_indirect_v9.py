@@ -12,6 +12,9 @@ Tests:
       5. FULL v9.0 Indirect Bayes Engine (All 4 Pillars: Monotone HGB + Calibrated Logistic Regression!)
   - Saves trained v9.0 Indirect Model (`v9_indirect_model.pkl`) & exact OOF metrics (`v9_indirect_benchmark_metrics.json`).
 """
+import os as _os, sys as _sys  # --- jigsaw bootstrap: repo-relative paths ---
+_sys.path.insert(0, _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))
+from jigsaw_paths import *  # noqa: E402,F401,F403
 import os, sys, json, re, time, pickle, sqlite3
 from collections import defaultdict
 from concurrent.futures import ProcessPoolExecutor
@@ -22,17 +25,14 @@ from sklearn.linear_model import LogisticRegression
 from sklearn.ensemble import HistGradientBoostingClassifier
 from sklearn.metrics import roc_auc_score, average_precision_score
 
-sys.path.insert(0, '/home/antigravity/nineveh_joins/nineveh_engine')
-sys.path.insert(0, '/home/antigravity/cuneiform_v8/engine')
-sys.path.insert(0, '/home/antigravity/cuneiform-nineveh-jigsaw/engine/v9_indirect')
 from audit_all_49_true_1to1 import load_bm_dims
 from stage2_precision_jigsaw_v8 import parse_atf_col_and_breaks
 from scribe_fingerprint_v9 import (
     extract_visual_fingerprint_v9, extract_atf_indirect_profile, compute_indirect_pair_features
 )
 
-KUY_DB   = '/home/antigravity/nineveh_joins/data/kuyunjik.sqlite'
-OUT_DIR  = '/home/antigravity/cuneiform-nineveh-jigsaw/results/v9_indirect'
+KUY_DB   = f'{DATA_DIR}/kuyunjik.sqlite'
+OUT_DIR  = f'{V9_RESULTS}'
 BENCH_JS = os.path.join(OUT_DIR, 'indirect_gt_benchmark.json')
 FP_CACHE = os.path.join(OUT_DIR, 'v9_bench_fp_cache.pkl')
 

@@ -16,6 +16,9 @@ Closes EVERY recall gap & fixes EVERY code bug uncovered in our v8.1 audit:
      flipV reverse fabric check)!
   5. Renders crisp 3-Panel Zoomed Seam Proof Plates for the TOP 24 fresh candidates for 100% visual verification!
 """
+import os as _os, sys as _sys  # --- jigsaw bootstrap: repo-relative paths ---
+_sys.path.insert(0, _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))
+from jigsaw_paths import *  # noqa: E402,F401,F403
 import os, sys, json, math, time, re, sqlite3, heapq, pickle, urllib.request, urllib.parse
 from collections import Counter, defaultdict
 from concurrent.futures import ThreadPoolExecutor, ProcessPoolExecutor
@@ -25,9 +28,6 @@ from scipy.signal import find_peaks
 from sklearn.decomposition import TruncatedSVD
 import cv2
 
-sys.path.insert(0, '/home/antigravity/nineveh_joins')
-sys.path.insert(0, '/home/antigravity/nineveh_joins/nineveh_engine')
-sys.path.insert(0, '/home/antigravity/cuneiform_v8/engine')
 from train_v7_stage1 import extract_v7_doc, compute_pair_structural_v7
 from retune_v52 import build_shrunk_csr_tfidf
 from full_nineveh_v52 import assign_bucket, compute_csls_blocked
@@ -40,11 +40,11 @@ from stage2_precision_jigsaw_v8 import (
     parse_atf_col_and_breaks, compute_inscribed_height_mm, PX_PER_MM
 )
 
-SRC_DB   = '/home/antigravity/nineveh_joins/data/kuyunjik.sqlite'
-V7_DIR   = '/home/antigravity/nineveh_joins/nineveh_engine/v7_model'
-BM_IMG   = '/home/antigravity/nineveh_joins/images'
-OUT_DIR  = '/home/antigravity/cuneiform_v8/results'
-SCRATCH  = '/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/f422b216-99bb-4a4f-97bc-9a24499922fe/scratch'
+SRC_DB   = f'{DATA_DIR}/kuyunjik.sqlite'
+V7_DIR   = f'{LEGACY_STATE}/v7_model'
+BM_IMG   = f'{IMG_DIR}'
+OUT_DIR  = f'{V8_RESULTS}'
+SCRATCH  = f'{SCRATCH_DIR}'
 os.makedirs(OUT_DIR, exist_ok=True)
 os.makedirs(SCRATCH, exist_ok=True)
 
@@ -338,7 +338,7 @@ def main():
 
     # Exclude ONLY the 27 models we just 100% visually audited at 3x zoom (12 kept + 15 confirmed bad)!
     skip_pairs = set()
-    prev_27 = json.load(open('/home/antigravity/cuneiform_v8/results/nineveh_27_v8_precision_audit.json'))
+    prev_27 = json.load(open(f'{V8_RESULTS}/nineveh_27_v8_precision_audit.json'))
     for r in prev_27:
         skip_pairs.add(tuple(sorted((r['a'], r['b']))))
     print(f"Excluding ONLY the 27 already-3x-visually-audited Nineveh models (re-admitting ALL other pairs + 331 v7 rescue pool!)", flush=True)
@@ -580,9 +580,9 @@ def main():
     # 4. Live 2026 eBL API verification (reuse caches + parallel fetch!)
     ebl_cache = {}
     for cp in (
-        '/home/antigravity/nineveh_joins/nineveh_engine/store_nb/ebl_live_cache.json',
-        '/home/antigravity/nineveh_joins/nineveh_engine/store_epic/ebl_live_cache.json',
-        '/home/antigravity/nineveh_joins/nineveh_engine/full_15202_v52/ebl_live_cache.json',
+        f'{LEGACY_STATE}/store_nb/ebl_live_cache.json',
+        f'{LEGACY_STATE}/store_epic/ebl_live_cache.json',
+        f'{LEGACY_STATE}/full_15202_v52/ebl_live_cache.json',
         os.path.join(V7_DIR, 'ebl_live_cache.json'),
     ):
         if os.path.exists(cp):

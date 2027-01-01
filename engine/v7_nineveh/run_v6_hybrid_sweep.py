@@ -21,6 +21,9 @@ Upgrades v5.2 -> v6.0 using EVERY lesson proven by our leak-free 5-fold GroupKFo
          - `THICK_CLASH`: verified BM catalog thickness diff > 8.0 mm
          - `NO_SEAM_FIT`: zero-overlap flush_mm < 7.0 mm AND flush_ratio < 0.06
 """
+import os as _os, sys as _sys  # --- jigsaw bootstrap: repo-relative paths ---
+_sys.path.insert(0, _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))
+from jigsaw_paths import *  # noqa: E402,F401,F403
 import os, sys, json, math, time, re, pickle, sqlite3, urllib.request
 from concurrent.futures import ThreadPoolExecutor, ProcessPoolExecutor
 import numpy as np
@@ -30,14 +33,12 @@ from sklearn.model_selection import GroupKFold
 from sklearn.linear_model import LogisticRegression
 from sklearn.preprocessing import StandardScaler
 
-sys.path.insert(0, '/home/antigravity/nineveh_joins')
-sys.path.insert(0, '/home/antigravity/nineveh_joins/nineveh_engine')
 from v6_visual_forensics import extract_v6_tablet, _worker_init, _worker_extract, OUT_DIR, RAW_DIR
 from geo_matcher import match_fracture_pair
 from audit_all_49_true_1to1 import load_bm_dims
 from build_final_joined_master_desk import snap_exact_webgl_contact, _rot_cw_ydown
 
-SRC_DB = '/home/antigravity/nineveh_joins/data/kuyunjik.sqlite'
+SRC_DB = f'{DATA_DIR}/kuyunjik.sqlite'
 CACHE_PKL = os.path.join(OUT_DIR, 'tablet_cache.pkl')
 MODEL_V6_JSON = os.path.join(OUT_DIR, 'v6_hybrid_model.json')
 V6_SWEEP_JSON = os.path.join(OUT_DIR, 'v6_reranked_122_candidates.json')
@@ -195,11 +196,11 @@ def main():
     cache = pickle.load(open(CACHE_PKL, 'rb')) if os.path.exists(CACHE_PKL) else {}
 
     # ==================== PART 1: CALIBRATE v6.0 HYBRID MODEL ON 58 GT JOINS + 57 HARD FPs + 175 RAND ====================
-    gt_list = json.load(open('/home/antigravity/nineveh_joins/nineveh_engine/benchmark_v3/real_separate_photo_joins.json'))
-    b_all = json.load(open('/home/antigravity/nineveh_joins/nineveh_engine/full_15202_v52/full15k_desk_bundle.json'))
-    b_nb  = json.load(open('/home/antigravity/nineveh_joins/nineveh_engine/store_nb/review_desk_bundle.json'))
-    b_ep  = json.load(open('/home/antigravity/nineveh_joins/nineveh_engine/store_epic/epic_desk_bundle.json'))
-    html = open('/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/f422b216-99bb-4a4f-97bc-9a24499922fe/nineveh_master_desk.html').read()
+    gt_list = json.load(open(f'{LEGACY_STATE}/benchmark_v3/real_separate_photo_joins.json'))
+    b_all = json.load(open(f'{LEGACY_STATE}/full_15202_v52/full15k_desk_bundle.json'))
+    b_nb  = json.load(open(f'{LEGACY_STATE}/store_nb/review_desk_bundle.json'))
+    b_ep  = json.load(open(f'{LEGACY_STATE}/store_epic/epic_desk_bundle.json'))
+    html = open(f'{ARTIFACT_DIR}/nineveh_master_desk.html').read()
     B_cur = json.loads(re.search(r'const BUNDLE = (\{.*?\});\n', html, re.S).group(1))
     kept_pairs = set(tuple(sorted((v['a'], v['b']))) for v in B_cur['deep_3d'].values())
     gt_pairs = set(tuple(sorted((x['a'], x['b']))) for x in gt_list)
@@ -313,7 +314,7 @@ def main():
     json.dump(model_v6, open(MODEL_V6_JSON, 'w'), indent=2)
 
     # ==================== PART 2: DOWNLOAD PHOTOS & RERANK ALL 122 LIVE-2026-eBL NOVEL CANDIDATES! ====================
-    v52_res = json.load(open('/home/antigravity/nineveh_joins/nineveh_engine/full_15202_v52/nineveh_full_15202_v52_results.json'))
+    v52_res = json.load(open(f'{LEGACY_STATE}/full_15202_v52/nineveh_full_15202_v52_results.json'))
     all_122 = []
     for bname, items in v52_res['tier2_novel_by_bucket'].items():
         for it in items:

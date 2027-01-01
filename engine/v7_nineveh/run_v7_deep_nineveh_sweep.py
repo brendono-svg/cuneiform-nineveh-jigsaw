@@ -12,6 +12,9 @@ Combines:
   - Stage-2 v7.0 Pruned Monotone Visual Ensemble (HGB + LR, OOF AUC 0.661 GT vs HardFP) + Dual-Face BM flipV verification!
   - Renders 1:1 Dual-Face (Obverse + BM flipV Reverse) visual audit contact sheets for the top 32 fresh discoveries!
 """
+import os as _os, sys as _sys  # --- jigsaw bootstrap: repo-relative paths ---
+_sys.path.insert(0, _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))
+from jigsaw_paths import *  # noqa: E402,F401,F403
 import os, sys, json, math, time, re, sqlite3, heapq, pickle, urllib.request, urllib.parse
 from collections import Counter, defaultdict
 from concurrent.futures import ThreadPoolExecutor, ProcessPoolExecutor
@@ -20,8 +23,6 @@ from scipy.sparse import hstack
 from sklearn.decomposition import TruncatedSVD
 import cv2
 
-sys.path.insert(0, '/home/antigravity/nineveh_joins')
-sys.path.insert(0, '/home/antigravity/nineveh_joins/nineveh_engine')
 from train_v7_stage1 import extract_v7_doc, compute_pair_structural_v7
 from train_v7_stage2_visual import parse_atf_face_stats
 from retune_v52 import build_shrunk_csr_tfidf, is_physical_dup_or_clash
@@ -32,10 +33,10 @@ from audit_all_49_true_1to1 import load_bm_dims
 from build_final_joined_master_desk import snap_exact_webgl_contact, _rot_cw_ydown
 from geo_matcher import match_fracture_pair
 
-SRC_DB = '/home/antigravity/nineveh_joins/data/kuyunjik.sqlite'
-V7_DIR = '/home/antigravity/nineveh_joins/nineveh_engine/v7_model'
-V6_CACHE = '/home/antigravity/nineveh_joins/nineveh_engine/v6_model/tablet_cache.pkl'
-SCRATCH = '/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/f422b216-99bb-4a4f-97bc-9a24499922fe/scratch'
+SRC_DB = f'{DATA_DIR}/kuyunjik.sqlite'
+V7_DIR = f'{LEGACY_STATE}/v7_model'
+V6_CACHE = f'{LEGACY_STATE}/v6_model/tablet_cache.pkl'
+SCRATCH = f'{SCRATCH_DIR}'
 os.makedirs(V7_DIR, exist_ok=True)
 os.makedirs(SCRATCH, exist_ok=True)
 
@@ -460,14 +461,14 @@ def main():
 
     # Build skip set of prior 20 Master Desk models + prior culled Hard FPs so every candidate is FRESH!
     skip_pairs = set()
-    html = open('/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/f422b216-99bb-4a4f-97bc-9a24499922fe/nineveh_master_desk.html').read()
+    html = open(f'{ARTIFACT_DIR}/nineveh_master_desk.html').read()
     B_cur = json.loads(re.search(r'const BUNDLE = (\{.*?\});\n', html, re.S).group(1))
     for v in B_cur['deep_3d'].values():
         skip_pairs.add(tuple(sorted((v['a'], v['b']))))
     for bp in (
-        '/home/antigravity/nineveh_joins/nineveh_engine/full_15202_v52/full15k_desk_bundle.json',
-        '/home/antigravity/nineveh_joins/nineveh_engine/store_nb/review_desk_bundle.json',
-        '/home/antigravity/nineveh_joins/nineveh_engine/store_epic/epic_desk_bundle.json',
+        f'{LEGACY_STATE}/full_15202_v52/full15k_desk_bundle.json',
+        f'{LEGACY_STATE}/store_nb/review_desk_bundle.json',
+        f'{LEGACY_STATE}/store_epic/epic_desk_bundle.json',
     ):
         if os.path.exists(bp):
             for w in json.load(open(bp)).get('wall', []):
@@ -510,9 +511,9 @@ def main():
     # Live 2026 eBL API verification (reuse ALL caches first!)
     ebl_cache = {}
     for cp in (
-        '/home/antigravity/nineveh_joins/nineveh_engine/store_nb/ebl_live_cache.json',
-        '/home/antigravity/nineveh_joins/nineveh_engine/store_epic/ebl_live_cache.json',
-        '/home/antigravity/nineveh_joins/nineveh_engine/full_15202_v52/ebl_live_cache.json',
+        f'{LEGACY_STATE}/store_nb/ebl_live_cache.json',
+        f'{LEGACY_STATE}/store_epic/ebl_live_cache.json',
+        f'{LEGACY_STATE}/full_15202_v52/ebl_live_cache.json',
         os.path.join(V7_DIR, 'ebl_live_cache.json'),
     ):
         if os.path.exists(cp):

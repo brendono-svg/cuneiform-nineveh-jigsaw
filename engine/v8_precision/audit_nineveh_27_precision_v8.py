@@ -13,13 +13,13 @@ Fixes ALL 5 code bugs caught during the 27-for-27 visual audit:
   - BUG #5 FIX (Intact-Rim Topology Guard): Checks ATF broken-edge flags (`tb/bb/lb/rb`) from `kuyunjik.sqlite`
       and flags `INTACT_RIM` if opposing edges are NOT broken on either shard!
 """
+import os as _os, sys as _sys  # --- jigsaw bootstrap: repo-relative paths ---
+_sys.path.insert(0, _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))
+from jigsaw_paths import *  # noqa: E402,F401,F403
 import os, sys, json, re, math, time, sqlite3
 import numpy as np
 import cv2
 
-sys.path.insert(0, '/home/antigravity/nineveh_joins')
-sys.path.insert(0, '/home/antigravity/nineveh_joins/nineveh_engine')
-sys.path.insert(0, '/home/antigravity/cuneiform_v8/engine')
 from audit_all_49_true_1to1 import load_bm_dims
 from test_hypotheses_v45 import detect_bm_bar_and_calibrate
 from stage2_precision_jigsaw_v8 import (
@@ -27,11 +27,11 @@ from stage2_precision_jigsaw_v8 import (
     parse_atf_col_and_breaks, compute_inscribed_height_mm, PX_PER_MM
 )
 
-BM_IMG    = '/home/antigravity/nineveh_joins/images'
-KUY_DB    = '/home/antigravity/nineveh_joins/data/kuyunjik.sqlite'
-PREV_AUD  = '/home/antigravity/cuneiform_v8/results/nineveh_27_v8_precision_audit.json'
-SCRATCH   = '/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/f422b216-99bb-4a4f-97bc-9a24499922fe/scratch'
-OUT_JSON  = '/home/antigravity/cuneiform_v8/results/nineveh_27_v81_bugfixed_audit.json'
+BM_IMG    = f'{IMG_DIR}'
+KUY_DB    = f'{DATA_DIR}/kuyunjik.sqlite'
+PREV_AUD  = f'{V8_RESULTS}/nineveh_27_v8_precision_audit.json'
+SCRATCH   = f'{SCRATCH_DIR}'
+OUT_JSON  = f'{V8_RESULTS}/nineveh_27_v81_bugfixed_audit.json'
 
 
 def _unscorched_lab_median(bgr_img, mask_bool):

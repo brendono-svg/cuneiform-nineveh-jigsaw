@@ -17,6 +17,9 @@ Fixes EVERY confounder & bug discovered by our visual + statistical autopsy:
   4. Runs 5-Fold GroupKFold Out-of-Fold Stage-1 Retrieval Recall@K over ALL 173,755 pairs (Zero-Text, Text-Only, v4.5 Hybrid)
      AND Unbiased Stage-2 Geometry + Fusion Leave-One-Group-Out Ablation!
 """
+import os as _os, sys as _sys  # --- jigsaw bootstrap: repo-relative paths ---
+_sys.path.insert(0, _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))
+from jigsaw_paths import *  # noqa: E402,F401,F403
 import os, sys, json, math, time, re, sqlite3
 from collections import Counter, defaultdict, OrderedDict
 from concurrent.futures import ProcessPoolExecutor
@@ -26,18 +29,16 @@ from sklearn.linear_model import LogisticRegression
 from sklearn.model_selection import GroupKFold
 from sklearn.metrics import roc_auc_score, average_precision_score
 
-sys.path.insert(0, '/home/antigravity/nineveh_joins')
-sys.path.insert(0, '/home/antigravity/nineveh_joins/nineveh_engine')
 from geo_matcher import build_fracture_fields, match_fracture_pair, PX_PER_MM
 from test_hypotheses_v45 import detect_bm_bar_and_calibrate
 from benchmark_v3_eval import compute_seam_local_clay_dE, rim_aware_thick_err
 
-SRC_DB = '/home/antigravity/nineveh_joins/data/kuyunjik.sqlite'
-RAW_DIR = '/home/antigravity/nineveh_joins/images'
-BM_DIR = '/home/antigravity/nineveh_joins/nineveh_engine/benchmark_v3'
+SRC_DB = f'{DATA_DIR}/kuyunjik.sqlite'
+RAW_DIR = f'{IMG_DIR}'
+BM_DIR = f'{LEGACY_STATE}/benchmark_v3'
 FEAT_DB = os.path.join(BM_DIR, 'features_v3.sqlite')
 GT_JSON = os.path.join(BM_DIR, 'real_separate_photo_joins.json')
-EBL_JSON = '/home/antigravity/nineveh_joins/data/ebl_fragments.json'
+EBL_JSON = f'{DATA_DIR}/ebl_fragments.json'
 
 # ---------------- PHILOLOGICAL & SCRIBAL ORTHOGRAPHY EXTRACTOR ----------------
 DET_RE = re.compile(r'\{([a-zA-Z0-9₀-₉]+)\}')

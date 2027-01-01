@@ -9,6 +9,9 @@ Combines:
       (1) benchmark_v3 (104k pairs, 5-fold GroupKFold OOF) -> check full recall + AUC!
       (2) pilot_500 (124,750 unseen pairs) + live 2026 eBL check on Top-25 -> verify blind rediscoveries & cleanliness!
 """
+import os as _os, sys as _sys  # --- jigsaw bootstrap: repo-relative paths ---
+_sys.path.insert(0, _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))
+from jigsaw_paths import *  # noqa: E402,F401,F403
 import os, sys, json, math, time, re, sqlite3
 from collections import Counter, defaultdict
 from concurrent.futures import ThreadPoolExecutor
@@ -18,16 +21,15 @@ from sklearn.linear_model import LogisticRegression
 from sklearn.model_selection import GroupKFold
 from sklearn.metrics import roc_auc_score, average_precision_score
 
-sys.path.insert(0, '/home/antigravity/nineveh_joins/nineveh_engine')
 from retune_v51 import parse_preserved_atf, compute_csls_hub_means
 from benchmark_v45_honest import parse_abz_signs
 from pilot_500_v5 import fetch_ebl_live
 
-SRC_DB = '/home/antigravity/nineveh_joins/data/kuyunjik.sqlite'
-BM_DB = '/home/antigravity/nineveh_joins/nineveh_engine/benchmark_v3/features_v3.sqlite'
-BM_GT = '/home/antigravity/nineveh_joins/nineveh_engine/benchmark_v3/real_separate_photo_joins.json'
-PILOT_AUDIT = '/home/antigravity/nineveh_joins/nineveh_engine/pilot_500/pilot_500_v50_audit.json'
-OUT_DIR = '/home/antigravity/nineveh_joins/nineveh_engine/pilot_500'
+SRC_DB = f'{DATA_DIR}/kuyunjik.sqlite'
+BM_DB = f'{LEGACY_STATE}/benchmark_v3/features_v3.sqlite'
+BM_GT = f'{LEGACY_STATE}/benchmark_v3/real_separate_photo_joins.json'
+PILOT_AUDIT = f'{LEGACY_STATE}/pilot_500/pilot_500_v50_audit.json'
+OUT_DIR = f'{LEGACY_STATE}/pilot_500'
 
 def build_shrunk_csr_tfidf(counters_list, max_df_frac=0.22, shrink_lam=6.0):
     """L2-regularized TF-IDF matrix: divides by sqrt(||v||^2 + shrink_lam) so 1-token shards can NEVER hit cosine=1.00!"""

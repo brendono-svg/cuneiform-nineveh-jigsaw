@@ -3,14 +3,17 @@ Step 1 (Fixed): Harvest 50-80 REAL post-CDLI separate-photo Nineveh DIRECT_JOIN 
 Uses real HTTP GET (CDLI rejects HEAD) + perceptual image dHash check so we guarantee
 A and B are truly TWO SEPARATE UNGLUED PHOTOGRAPHS of a real eBL DIRECT_JOIN!
 """
+import os as _os, sys as _sys  # --- jigsaw bootstrap: repo-relative paths ---
+_sys.path.insert(0, _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))
+from jigsaw_paths import *  # noqa: E402,F401,F403
 import os, json, time, sqlite3, urllib.request, urllib.parse, random
 from concurrent.futures import ThreadPoolExecutor
 import cv2
 import numpy as np
 
-SRC_DB = '/home/antigravity/nineveh_joins/data/kuyunjik.sqlite'
-RAW_DIR = '/home/antigravity/nineveh_joins/images'
-OUT_DIR = '/home/antigravity/nineveh_joins/nineveh_engine/benchmark_v3'
+SRC_DB = f'{DATA_DIR}/kuyunjik.sqlite'
+RAW_DIR = f'{IMG_DIR}'
+OUT_DIR = f'{LEGACY_STATE}/benchmark_v3'
 os.makedirs(OUT_DIR, exist_ok=True)
 os.makedirs(RAW_DIR, exist_ok=True)
 
@@ -22,8 +25,8 @@ id_to_meta = {r[0]: {'cdli': r[1], 'script': r[2], 'genres': r[3], 'n_lines': r[
 
 ebl_cache = {}
 for cp in (
-    '/home/antigravity/nineveh_joins/nineveh_engine/store_nb/ebl_live_cache.json',
-    '/home/antigravity/nineveh_joins/nineveh_engine/store_epic/ebl_live_cache.json',
+    f'{LEGACY_STATE}/store_nb/ebl_live_cache.json',
+    f'{LEGACY_STATE}/store_epic/ebl_live_cache.json',
 ):
     if os.path.exists(cp):
         ebl_cache.update(json.load(open(cp)))

@@ -29,3 +29,7 @@ __pycache__/
 venv/
 .DS_Store
 *.log
+
+# Regenerable local state (see scripts/regenerate_v9.sh)
+/data/
+/work/

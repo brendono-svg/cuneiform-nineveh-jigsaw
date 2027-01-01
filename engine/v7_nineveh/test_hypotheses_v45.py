@@ -6,6 +6,9 @@ Tests 4 concrete physics/vision/philology fixes BEFORE touching the full 15,202-
   H3: Auto-Deskew (-35..+35 deg Radon) -> Deskewed Line Pitch, Deskewed Ruling Lines, Resolution-Invariant Mid-Band Ductus!
   H4: Full Philological Spectrum (Sign/Word TF-IDF, ABZ n-grams vs Verbatim-Dup, Scribal Orthography Fingerprint, Museum Number Proximity)
 """
+import os as _os, sys as _sys  # --- jigsaw bootstrap: repo-relative paths ---
+_sys.path.insert(0, _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))
+from jigsaw_paths import *  # noqa: E402,F401,F403
 import os, sys, json, math, time, re, sqlite3
 from collections import Counter, defaultdict
 from concurrent.futures import ProcessPoolExecutor
@@ -13,12 +16,12 @@ import numpy as np
 import cv2
 from sklearn.metrics import roc_auc_score
 
-RAW_DIR = '/home/antigravity/nineveh_joins/images'
-BM_DIR = '/home/antigravity/nineveh_joins/nineveh_engine/benchmark_v3'
+RAW_DIR = f'{IMG_DIR}'
+BM_DIR = f'{LEGACY_STATE}/benchmark_v3'
 FEAT_DB = os.path.join(BM_DIR, 'features_v3.sqlite')
 GT_JSON = os.path.join(BM_DIR, 'real_separate_photo_joins.json')
-EBL_JSON = '/home/antigravity/nineveh_joins/data/ebl_fragments.json'
-ATFS_DIR = '/home/antigravity/nineveh_joins/data'
+EBL_JSON = f'{DATA_DIR}/ebl_fragments.json'
+ATFS_DIR = f'{DATA_DIR}'
 
 def detect_bm_bar_and_calibrate(img):
     """
@@ -357,7 +360,7 @@ def main():
         if os.path.exists(p):
             print("Found text file:", fn)
     # Use load_text_signals + direct eBL text parsing!
-    sys.path.insert(0, '/home/antigravity/nineveh_joins/nineveh_engine')
+    pass  # import path set by jigsaw_paths
     from benchmark_v3_eval import load_text_signals
     # Also parse eBL/CDLI transliteration directly for TF-IDF & Scribal Orthography!
     trans = {}

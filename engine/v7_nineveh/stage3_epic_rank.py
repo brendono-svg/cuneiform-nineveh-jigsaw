@@ -4,6 +4,9 @@ Parallel Live 2026 eBL Blind Validation + Out-of-Fold Calibrated Ranker +
 Sub-Genre & Known-Parallel (//) Culling + Pose-Graph Multi-Piece Clustering +
 Stratified Top-20 Epic/Historical/Literary Verification Plate Rendering!
 """
+import os as _os, sys as _sys  # --- jigsaw bootstrap: repo-relative paths ---
+_sys.path.insert(0, _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))
+from jigsaw_paths import *  # noqa: E402,F401,F403
 import os, sys, json, time, math, urllib.request, urllib.parse
 from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor
@@ -11,15 +14,13 @@ import numpy as np
 from sklearn.linear_model import LogisticRegression
 from sklearn.model_selection import StratifiedKFold, cross_val_predict
 
-sys.path.insert(0, '/home/antigravity/nineveh_joins')
-sys.path.insert(0, '/home/antigravity/nineveh_joins/nineveh_engine')
 from geo_matcher import extract_tablet_features, render_stitched
 from stage2_epic_judge import rescale_faces_to_guarded
 from stage3_rank_and_cull import feature_vector, DEFAULT_WEIGHTS, score_linear
 import sqlite3
 
-STORE_DIR = '/home/antigravity/nineveh_joins/nineveh_engine/store_epic'
-RAW_CACHE = '/home/antigravity/nineveh_joins/images'
+STORE_DIR = f'{LEGACY_STATE}/store_epic'
+RAW_CACHE = f'{IMG_DIR}'
 FEAT_DB = os.path.join(STORE_DIR, 'features.sqlite')
 STAGE2_JSON = os.path.join(STORE_DIR, 'stage2_judged.json')
 RANK_JSON = os.path.join(STORE_DIR, 'rank.json')
@@ -45,7 +46,7 @@ def run_stage3_and_4():
 
     # Load existing eBL cache (and seed from store_nb cache too!)
     ebl_cache = {}
-    nb_cache = '/home/antigravity/nineveh_joins/nineveh_engine/store_nb/ebl_live_cache.json'
+    nb_cache = f'{LEGACY_STATE}/store_nb/ebl_live_cache.json'
     if os.path.exists(nb_cache):
         ebl_cache.update(json.load(open(nb_cache)))
     if os.path.exists(EBL_CACHE_PATH):

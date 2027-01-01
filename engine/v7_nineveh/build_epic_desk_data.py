@@ -2,17 +2,18 @@
 Builds compact JSON bundle for the expanded Nineveh Epic, Historical & Literary 3D Review Desk
 (combining the 2.47M-pair Wave-1 Stratified Nineveh Epic/Historical scan + top Neo-Babylonian discoveries = 3.86M pairs!).
 """
+import os as _os, sys as _sys  # --- jigsaw bootstrap: repo-relative paths ---
+_sys.path.insert(0, _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))
+from jigsaw_paths import *  # noqa: E402,F401,F403
 import os, sys, json, math, base64, sqlite3
 import cv2
 import numpy as np
 
-sys.path.insert(0, '/home/antigravity/nineveh_joins')
-sys.path.insert(0, '/home/antigravity/nineveh_joins/nineveh_engine')
 from build_review_desk_data import b64_webp, build_3d_pair
 
-STORE_EPIC = '/home/antigravity/nineveh_joins/nineveh_engine/store_epic'
-STORE_NB = '/home/antigravity/nineveh_joins/nineveh_engine/store_nb'
-RAW_DIR = '/home/antigravity/nineveh_joins/images'
+STORE_EPIC = f'{LEGACY_STATE}/store_epic'
+STORE_NB = f'{LEGACY_STATE}/store_nb'
+RAW_DIR = f'{IMG_DIR}'
 OUT_BUNDLE = os.path.join(STORE_EPIC, 'epic_desk_bundle.json')
 
 def thumb_b64(pnum):

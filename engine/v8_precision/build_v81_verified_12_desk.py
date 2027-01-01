@@ -20,12 +20,13 @@ AND re-verified after fixing ALL 7 code bugs caught during the audit:
      12. BENCH-01    : K.11957 + K.16457 (Verified BM direct join with 612 BCE scorch)
   - REMOVED (15 Truly Bad Models — all 15 visually verified at 3x zoom, including NJ-V7-04 removed from Tier 2!).
 """
+import os as _os, sys as _sys  # --- jigsaw bootstrap: repo-relative paths ---
+_sys.path.insert(0, _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))
+from jigsaw_paths import *  # noqa: E402,F401,F403
 import os, sys, json, re, math
 import numpy as np
 import cv2
 
-sys.path.insert(0, '/home/antigravity/nineveh_joins')
-sys.path.insert(0, '/home/antigravity/nineveh_joins/nineveh_engine')
 from build_final_joined_master_desk import (
     extract_top_obverse_1to1, build_tight_joined_3d, snap_exact_webgl_contact,
     load_bm_dims, dummy_transects
@@ -34,11 +35,11 @@ from test_hypotheses_v45 import detect_bm_bar_and_calibrate
 from geo_matcher import build_fracture_fields, PX_PER_MM
 from build_review_desk_data import b64_webp
 
-RAW_DIR    = '/home/antigravity/nineveh_joins/images'
-ART_DIR    = '/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/f422b216-99bb-4a4f-97bc-9a24499922fe'
+RAW_DIR    = f'{IMG_DIR}'
+ART_DIR    = f'{ARTIFACT_DIR}'
 OUT_MASTER = os.path.join(ART_DIR, 'nineveh_master_desk.html')
 OUT_15K    = os.path.join(ART_DIR, 'nineveh_full15k_v52_desk.html')
-BCL_JSON   = '/home/antigravity/nineveh_joins/nineveh_engine/full_15202_v52/clean_audited_16_bundle.json'
+BCL_JSON   = f'{LEGACY_STATE}/full_15202_v52/clean_audited_16_bundle.json'
 
 
 def extract_top_obverse_1to1_caliper_fixed(fid, cdli, bm_dims, prefer_bottom=False, open_k=5):

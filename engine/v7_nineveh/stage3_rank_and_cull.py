@@ -1,14 +1,16 @@
+import os as _os, sys as _sys  # --- jigsaw bootstrap: repo-relative paths ---
+_sys.path.insert(0, _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))
+from jigsaw_paths import *  # noqa: E402,F401,F403
 import os, sys, json, time, math, urllib.request, urllib.parse
 from collections import defaultdict
 import numpy as np
 from sklearn.linear_model import LogisticRegression
 from sklearn.model_selection import StratifiedKFold, cross_val_predict
 
-sys.path.insert(0, '/home/antigravity/nineveh_joins')
 from geo_matcher import extract_tablet_features, render_stitched
 
-STORE_DIR = '/home/antigravity/nineveh_joins/nineveh_engine/store_nb'
-RAW_CACHE = '/home/antigravity/nineveh_joins/images'
+STORE_DIR = f'{LEGACY_STATE}/store_nb'
+RAW_CACHE = f'{IMG_DIR}'
 STAGE2_JSON = os.path.join(STORE_DIR, 'stage2_judged.json')
 RANK_JSON = os.path.join(STORE_DIR, 'rank.json')
 CULLED_JSON = os.path.join(STORE_DIR, 'candidates_culled.json')

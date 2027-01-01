@@ -3,17 +3,19 @@ Step 3: Distill the Ground-Truth Benchmark Corpus (60 real separate-photo Nineve
 + 500 local cached Nineveh distractors = ~595 tablets / ~177,000 pairs) using distill_v3.py!
 Runs 100% from local disk in ~25 seconds using 8 worker processes!
 """
+import os as _os, sys as _sys  # --- jigsaw bootstrap: repo-relative paths ---
+_sys.path.insert(0, _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))
+from jigsaw_paths import *  # noqa: E402,F401,F403
 import os, sys, json, time, sqlite3, random
 from concurrent.futures import ProcessPoolExecutor
 import numpy as np
 
-sys.path.insert(0, '/home/antigravity/nineveh_joins/nineveh_engine')
 from distill_v3 import distill_jpeg_bytes_v3
 
-SRC_DB = '/home/antigravity/nineveh_joins/data/kuyunjik.sqlite'
-EBL_JSON = '/home/antigravity/nineveh_joins/data/ebl_fragments.json'
-RAW_DIR = '/home/antigravity/nineveh_joins/images'
-BM_DIR = '/home/antigravity/nineveh_joins/nineveh_engine/benchmark_v3'
+SRC_DB = f'{DATA_DIR}/kuyunjik.sqlite'
+EBL_JSON = f'{DATA_DIR}/ebl_fragments.json'
+RAW_DIR = f'{IMG_DIR}'
+BM_DIR = f'{LEGACY_STATE}/benchmark_v3'
 FEAT_DB = os.path.join(BM_DIR, 'features_v3.sqlite')
 MS_NPZ = os.path.join(BM_DIR, 'ms_curvelets_v3.npz')
 

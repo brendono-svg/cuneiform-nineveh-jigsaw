@@ -3,12 +3,13 @@ Nineveh Join Engine v2 — Pure-RAM 6-Layer Distiller built on distill.py with:
 1. Upgrade #6 (BM-Catalog Dimension Guard): fixes 600 DPI no-scale-bar photos AND 2cm/5cm bar misreads!
 2. Dual-Face Curvelet Extraction: extracts 24D broken-only curvature curvelets from BOTH obverse & reverse!
 """
+import os as _os, sys as _sys  # --- jigsaw bootstrap: repo-relative paths ---
+_sys.path.insert(0, _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))
+from jigsaw_paths import *  # noqa: E402,F401,F403
 import os, sys, json
 import numpy as np
 import cv2
 
-sys.path.insert(0, '/home/antigravity/nineveh_joins')
-sys.path.insert(0, '/home/antigravity/nineveh_joins/nineveh_engine')
 from geo_matcher import detect_scale_bar, measure_line_pitch_mm, measure_clay_lab, PX_PER_MM
 from distill import (
     extract_contour_curvelets,

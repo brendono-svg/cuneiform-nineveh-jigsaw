@@ -14,6 +14,9 @@ checks Top 80 pairs LIVE against 2026 eBL API (separating Blind Rediscovered Rea
 downloads CDLI images for the Top 50 pairs, computes Exposure-Invariant Clay Chromaticity + BM White-Balance +
 Auto-Deskewed Tier-2 Seam Fit, and saves full audit JSON + visual contact sheets for Phase-2 retuning!
 """
+import os as _os, sys as _sys  # --- jigsaw bootstrap: repo-relative paths ---
+_sys.path.insert(0, _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))
+from jigsaw_paths import *  # noqa: E402,F401,F403
 import os, sys, json, math, time, re, sqlite3, urllib.request, urllib.parse
 from collections import Counter, defaultdict
 from concurrent.futures import ThreadPoolExecutor, ProcessPoolExecutor
@@ -22,17 +25,15 @@ from scipy.sparse import csr_matrix
 import cv2
 from sklearn.linear_model import LogisticRegression
 
-sys.path.insert(0, '/home/antigravity/nineveh_joins')
-sys.path.insert(0, '/home/antigravity/nineveh_joins/nineveh_engine')
 from benchmark_v45_honest import clean_atf_tokens, parse_abz_signs, _eval_s2_deskewed, _init_w
 from test_hypotheses_v45 import extract_v45_visual
 
-SRC_DB = '/home/antigravity/nineveh_joins/data/kuyunjik.sqlite'
-EBL_JSON = '/home/antigravity/nineveh_joins/data/ebl_fragments.json'
-BM_DB = '/home/antigravity/nineveh_joins/nineveh_engine/benchmark_v3/features_v3.sqlite'
-BM_GT = '/home/antigravity/nineveh_joins/nineveh_engine/benchmark_v3/real_separate_photo_joins.json'
-RAW_DIR = '/home/antigravity/nineveh_joins/images'
-OUT_DIR = '/home/antigravity/nineveh_joins/nineveh_engine/pilot_500'
+SRC_DB = f'{DATA_DIR}/kuyunjik.sqlite'
+EBL_JSON = f'{DATA_DIR}/ebl_fragments.json'
+BM_DB = f'{LEGACY_STATE}/benchmark_v3/features_v3.sqlite'
+BM_GT = f'{LEGACY_STATE}/benchmark_v3/real_separate_photo_joins.json'
+RAW_DIR = f'{IMG_DIR}'
+OUT_DIR = f'{LEGACY_STATE}/pilot_500'
 os.makedirs(OUT_DIR, exist_ok=True)
 
 def build_sparse_tfidf_matrix(fids, doc_counters, max_df_frac=0.25):
@@ -357,7 +358,7 @@ def main():
         rows_img.append(np.hstack([cA, np.full((200,8,3), 90, np.uint8), cB]))
     if rows_img:
         sheet = np.vstack(rows_img)
-        sp = '/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/f422b216-99bb-4a4f-97bc-9a24499922fe/scratch/pilot500_top12_novel.jpg'
+        sp = f'{SCRATCH_DIR}/pilot500_top12_novel.jpg'
         cv2.imwrite(sp, sheet, [cv2.IMWRITE_JPEG_QUALITY, 85])
         print(f"Saved visual audit sheet -> {sp}")
 

@@ -16,15 +16,15 @@ Candidate sources (explicitly targeting NON-TOUCHING pairs that touching-jigsaw 
   4. Renders crisp 3-Panel Indirect Forensic Proof Plates (1:1 Obverse A | B [10mm gap] | 4x Zoomed Top-Matching
      Scribe-Hand & Clay Patches | 1:1 flipV Reverse A | B) for mandatory 100% visual + full-ATF audit!
 """
+import os as _os, sys as _sys  # --- jigsaw bootstrap: repo-relative paths ---
+_sys.path.insert(0, _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))
+from jigsaw_paths import *  # noqa: E402,F401,F403
 import os, sys, json, re, math, time, pickle, sqlite3, heapq, urllib.request, urllib.parse
 from collections import Counter, defaultdict
 from concurrent.futures import ThreadPoolExecutor, ProcessPoolExecutor
 import numpy as np
 import cv2
 
-sys.path.insert(0, '/home/antigravity/nineveh_joins/nineveh_engine')
-sys.path.insert(0, '/home/antigravity/cuneiform_v8/engine')
-sys.path.insert(0, '/home/antigravity/cuneiform-nineveh-jigsaw/engine/v9_indirect')
 from audit_all_49_true_1to1 import load_bm_dims
 from test_hypotheses_v45 import detect_bm_bar_and_calibrate
 from pilot_500_v5 import fetch_ebl_live
@@ -35,16 +35,16 @@ from scribe_fingerprint_v9 import (
 )
 from train_benchmark_indirect_v9 import parse_lot, project_patches
 
-KUY_DB     = '/home/antigravity/nineveh_joins/data/kuyunjik.sqlite'
-V7_DIR     = '/home/antigravity/nineveh_joins/nineveh_engine/v7_model'
-V82_RES    = '/home/antigravity/cuneiform_v8/results/nineveh_v82_unified_resweep.json'
-V82_S1     = '/home/antigravity/cuneiform_v8/results/v82_stage1_pool.json'
-OUT_DIR    = '/home/antigravity/cuneiform-nineveh-jigsaw/results/v9_indirect'
+KUY_DB     = f'{DATA_DIR}/kuyunjik.sqlite'
+V7_DIR     = f'{LEGACY_STATE}/v7_model'
+V82_RES    = f'{V8_RESULTS}/nineveh_v82_unified_resweep.json'
+V82_S1     = f'{V8_RESULTS}/v82_stage1_pool.json'
+OUT_DIR    = f'{V9_RESULTS}'
 BENCH_JS   = os.path.join(OUT_DIR, 'indirect_gt_benchmark.json')
 MODEL_PKL  = os.path.join(OUT_DIR, 'v9_indirect_model.pkl')
 FP_CACHE   = os.path.join(OUT_DIR, 'v9_sweep_fp_cache.pkl')
 BENCH_FP   = os.path.join(OUT_DIR, 'v9_bench_fp_cache.pkl')
-SCRATCH    = '/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/f422b216-99bb-4a4f-97bc-9a24499922fe/scratch'
+SCRATCH    = f'{SCRATCH_DIR}'
 os.makedirs(OUT_DIR, exist_ok=True)
 os.makedirs(SCRATCH, exist_ok=True)
 
@@ -219,7 +219,7 @@ def main():
     print(f"Loaded v9.0 Indirect Model (OOF AUC={mdl['metrics']['full_blend']['auc']}, P@20={100*mdl['metrics']['full_blend']['p20']:.1f}%) | Excluding {len(known_ind)} known (+) pairs", flush=True)
 
     # Also exclude our 14 Master Desk pairs so every candidate is 100% FRESH!
-    desk_html = open('/home/antigravity/cuneiform-nineveh-jigsaw/viewer/nineveh_master_desk.html').read()
+    desk_html = open(f'{VIEWER_DIR}/nineveh_master_desk.html').read()
     B_desk = json.loads(re.search(r'const BUNDLE = (\{.*?\});\n', desk_html, re.S).group(1))
     desk_pairs = set(tuple(sorted((v['a'].rstrip('+'), v['b'].rstrip('+')))) for v in B_desk['deep_3d'].values())
     desk_pairs |= set(tuple(sorted((v['a'], v['b']))) for v in B_desk['deep_3d'].values())

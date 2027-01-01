@@ -7,18 +7,19 @@ caliper dimensions from ebl_fragments.json + H+V scale-bar detection + full bar 
 on every row, and prints true 1:1 physical dimensions, clay Lab delta-E, chromaticity, and line-height check
 so we can visually inspect EVERY SINGLE ONE of the 49 pairs and ruthlessly cull all false positives!
 """
+import os as _os, sys as _sys  # --- jigsaw bootstrap: repo-relative paths ---
+_sys.path.insert(0, _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))
+from jigsaw_paths import *  # noqa: E402,F401,F403
 import os, sys, json, re, math
 import numpy as np
 import cv2
 
-sys.path.insert(0, '/home/antigravity/nineveh_joins')
-sys.path.insert(0, '/home/antigravity/nineveh_joins/nineveh_engine')
 from test_hypotheses_v45 import detect_bm_bar_and_calibrate
 
-MASTER_HTML = '/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/f422b216-99bb-4a4f-97bc-9a24499922fe/nineveh_master_desk.html'
-EBL_JSON = '/home/antigravity/nineveh_joins/data/ebl_fragments.json'
-RAW_DIR = '/home/antigravity/nineveh_joins/images'
-SCRATCH = '/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/f422b216-99bb-4a4f-97bc-9a24499922fe/scratch'
+MASTER_HTML = f'{ARTIFACT_DIR}/nineveh_master_desk.html'
+EBL_JSON = f'{DATA_DIR}/ebl_fragments.json'
+RAW_DIR = f'{IMG_DIR}'
+SCRATCH = f'{SCRATCH_DIR}'
 os.makedirs(SCRATCH, exist_ok=True)
 
 def load_bm_dims():

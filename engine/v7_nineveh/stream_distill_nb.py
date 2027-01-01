@@ -1,14 +1,16 @@
+import os as _os, sys as _sys  # --- jigsaw bootstrap: repo-relative paths ---
+_sys.path.insert(0, _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))
+from jigsaw_paths import *  # noqa: E402,F401,F403
 import os, sys, json, time, sqlite3, urllib.request
 import numpy as np
 from concurrent.futures import ThreadPoolExecutor, as_completed
 
-sys.path.insert(0, '/home/antigravity/nineveh_joins')
-from nineveh_engine.distill import distill_tablet_image
+from distill import distill_tablet_image
 
-SRC_DB = '/home/antigravity/nineveh_joins/data/kuyunjik.sqlite'
-STORE_DIR = '/home/antigravity/nineveh_joins/nineveh_engine/store_nb'
+SRC_DB = f'{DATA_DIR}/kuyunjik.sqlite'
+STORE_DIR = f'{LEGACY_STATE}/store_nb'
 THUMB_DIR = os.path.join(STORE_DIR, 'thumbs')
-RAW_CACHE = '/home/antigravity/nineveh_joins/images'
+RAW_CACHE = f'{IMG_DIR}'
 os.makedirs(THUMB_DIR, exist_ok=True)
 
 OUT_DB = os.path.join(STORE_DIR, 'features.sqlite')

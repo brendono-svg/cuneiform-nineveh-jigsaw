@@ -1,3 +1,6 @@
+import os as _os, sys as _sys  # --- jigsaw bootstrap: repo-relative paths ---
+_sys.path.insert(0, _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))
+from jigsaw_paths import *  # noqa: E402,F401,F403
 import os, cv2, math, json, sqlite3
 import numpy as np
 from geo_matcher import detect_scale_bar, measure_line_pitch_mm, measure_clay_lab, PX_PER_MM
