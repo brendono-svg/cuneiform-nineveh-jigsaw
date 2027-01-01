@@ -77,7 +77,7 @@ cuneiform-nineveh-jigsaw/
 
 ## Key Docs for Handoff (Read in This Order)
 
-1. **[`CLAUDE.md`](CLAUDE.md)** — **Start here for Claude / Opus sessions.** Concise state-of-the-repo briefing (what is already built so you don't redo it), exact commands, architectural guardrails, and the prioritized v10 roadmap.
+1. **[`CLAUDE.md`](CLAUDE.md)** — **Start here for Claude / Opus sessions.** Concise state-of-the-repo briefing (what is already built—and welcome to improve if you see a better way), exact commands, domain pitfalls, and the prioritized v10 roadmap.
 2. **[`docs/LESSONS_LEARNED.md`](docs/LESSONS_LEARNED.md)** — Every bug and trap we hit (white-balance blowup, multi-column pitch, scorch-dragged `L*`, coarse slide grid, loose BM scale-bar drift, `flipV` reverse orientation, dot-variant parallel copies, seed-manifest reproducibility, and mobile UX).
 3. **[`docs/INDIRECT_JOINS_OPUS_HANDOFF.md`](docs/INDIRECT_JOINS_OPUS_HANDOFF.md)** — Detailed v9.1 → v10 scaling blueprint on top of our working `engine/v9_indirect/` baseline (`OOF AUC = 0.790 / P@20 = 85.0%`): DINOv2/ConvNeXt patch embeddings, canonical eBL line coordinates, and full `15,375`-shard FAISS retrieval.
 4. **[`docs/METHODOLOGY_AND_ARCHITECTURE.md`](docs/METHODOLOGY_AND_ARCHITECTURE.md)** — Algorithms, calibrated thresholds, and v8.2 + v9.0/v9.1 + unified workbench architecture.

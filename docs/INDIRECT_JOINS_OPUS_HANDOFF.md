@@ -4,9 +4,9 @@
 
 ---
 
-## 0. Current Baseline Already Implemented (Do Not Rebuild!)
+## 0. Current Baseline Already Implemented (Improve Anything You Can!)
 
-The **Precision v9.0 / v9.1** baseline is **already built, benchmarked, audited, and integrated into the unified workbench** (`CLAUDE.md` has the quick commands):
+The **Precision v9.0 / v9.1** baseline is already built, benchmarked, audited, and integrated into the unified workbench (`CLAUDE.md` has the quick commands). You don't have to start from zero — and if you see a way to improve any existing stage, feel free to refactor or replace it:
 
 | Component | Status | File / Output | Key Result |
 |---|---|---|---|
@@ -75,30 +75,30 @@ Even when two shards don't touch, they are samples from **one continuous 3D clay
 
 ---
 
-## 3. Existing Ground-Truth Benchmark & v10 Acceptance Bar
+## 3. Existing Ground-Truth Benchmark & v10 Targets
 
-Do **NOT** rebuild the benchmark from scratch — reuse and expand [`results/v9_indirect/indirect_gt_benchmark.json`](../results/v9_indirect/indirect_gt_benchmark.json) (`engine/v9_indirect/harvest_indirect_gt.py`), which already contains `155` confirmed eBL `(+)` pairs vs `222` confirmed parallel-copy (`//`) negatives:
+We already have a working benchmark at [`results/v9_indirect/indirect_gt_benchmark.json`](../results/v9_indirect/indirect_gt_benchmark.json) (`engine/v9_indirect/harvest_indirect_gt.py`) with `155` confirmed eBL `(+)` pairs vs `222` confirmed parallel-copy (`//`) negatives — feel free to reuse, expand, or refine it:
 
 1. **Expand GT coverage (optional quick win):** Fetching photos for the remaining Kuyunjik shards (beyond the 2,883 in `seed/photo_manifest.txt`) automatically unlocks additional confirmed eBL `(+)` pairs already indexed in `ebl_fragments.json` and multi-group live eBL `joins` arrays (e.g., `joins = [[K.2208, K.9434, Rm-II.136], [1879,0708.330]]`).
-2. **Keep strict 5-Fold `GroupKFold` (zero shard leakage):** Group by connected tablet/join-group and fit all scalers, PCA/LDA whiteners, and contrastive heads strictly inside each training fold.
-3. **v10 Acceptance Bar (beating v9.0's `OOF AUC = 0.7897 / AP = 0.7132 / P@20 = 85.0%`):**
-   - Standalone visual patch channel (`S_obv_patch + S_rev_patch`): beat v9.0's `0.579` → target **`≥ 0.78`**.
-   - Full ensemble on Indirect GT vs Parallel-Copy (`//`) Hard Negatives: beat v9.0's `0.790` → target **`OOF AUC ≥ 0.88`**, **`P@20 ≥ 0.90`**, **`P@40 ≥ 0.85`**.
-4. **Mandatory Forensic Proof Plates & Workbench Integration:**
-   - Every new candidate must pass visual inspection of its 3-panel proof plate (1:1 Obverse with `10 mm` gap, 4× Scribe & Clay Loupe, 1:1 `flipV` Reverse) AND full-ATF audit.
-   - Add approved pairs to `engine/v9_indirect/build_indirect_desk_v9.py` (keeping `(+)` and `(~)` cleanly separated), rebuild `viewer/nineveh_indirect_desk.html`, and run `python3 engine/build_unified_workbench.py` to update `viewer/nineveh_workbench.html`.
+2. **Keep strict 5-Fold `GroupKFold` (zero shard leakage):** Group by connected tablet/join-group and fit all scalers, PCA/LDA whiteners, and contrastive heads inside each training fold.
+3. **v10 Target Metrics (building on v9.0's `OOF AUC = 0.7897 / AP = 0.7132 / P@20 = 85.0%`):**
+   - Standalone visual patch channel (`S_obv_patch + S_rev_patch`): improve on v9.0's `0.579` → target **`≥ 0.78`**.
+   - Full ensemble on Indirect GT vs Parallel-Copy (`//`) Hard Negatives: improve on v9.0's `0.790` → target **`OOF AUC ≥ 0.88`**, **`P@20 ≥ 0.90`**, **`P@40 ≥ 0.85`**.
+4. **Forensic Proof Plates & Workbench Integration:**
+   - Visually checking 3-panel proof plates (1:1 Obverse with `10 mm` gap, 4× Scribe & Clay Loupe, 1:1 `flipV` Reverse) alongside full ATF caught most false positives in v9.
+   - New approved pairs can be added to `engine/v9_indirect/build_indirect_desk_v9.py` (keeping `(+)` and `(~)` clearly labeled), then rebuilt with `python3 engine/build_unified_workbench.py` to refresh `viewer/nineveh_workbench.html`.
 
 ---
 
-## 4. Recommended v10 Sprints for Claude
+## 4. Suggested v10 Sprints for Claude
 
 1. **Sprint 1 — Self-Supervised Vision Patch Encoder (`AUC 0.579 → ≥ 0.78` on visual patches alone):**
-   - Start from `engine/v9_indirect/scribe_fingerprint_v9.py` (keep exact `6.0 px/mm` scale-locked cropping and the `joins == []` caliper rule!).
+   - Start from `engine/v9_indirect/scribe_fingerprint_v9.py` (keeping `6.0 px/mm` physical scale and the `joins == []` caliper rule in mind).
    - Fine-tune **DINOv2 ViT-S/14** (or **ConvNeXt-Tiny**) with frozen early layers + L2-normalized 256-D projection head using SupCon / InfoNCE loss on same-tablet `96×96 px` (`16×16 mm`) interior patches vs same-script/same-genre/same-color (`Δab < 6`) different-tablet patches with strong illumination/soot jitter.
-   - Drop the new patch embeddings straight into `train_benchmark_indirect_v9.py` and verify strict 5-fold GroupKFold gain.
+   - Drop the new patch embeddings into `train_benchmark_indirect_v9.py` and measure strict 5-fold GroupKFold gain.
 2. **Sprint 2 — Canonical eBL Coordinate & Upgraded Bilingual/Logogram Anti-Duplicate Veto:**
    - Upgrade `dot_norm_lines` in `run_indirect_expansion_v91.py` to strip bilingual Sum/Akk interleaving and normalize logogram synonyms (`DU/GUB`, `U₄/UD`, `{im}/{tum₉}`, `KAM/KAM@v`).
-   - Parse eBL `// L` / composite-text line coordinates to enforce hard zero-overlap vetoes and physically plausible line gaps (`ΔL · pitch_mm + h_A + h_B ≤ 280 mm` or column/obv→rev wrap).
+   - Parse eBL `// L` / composite-text line coordinates to catch parallel overlaps and verify physically plausible line gaps (`ΔL · pitch_mm + h_A + h_B ≤ 280 mm` or column/obv→rev wrap).
 3. **Sprint 3 — Full 15,375-Shard Photo Index & ANN Pure-Visual Retrieval:**
    - Expand photo cache beyond the `2,883` photos in `seed/photo_manifest.txt` (`scripts/fetch_photos.py --all --min-lines 2`) and build a FAISS/HNSW index over `6.0 px/mm` shard patch embeddings.
    - Run a **zero-text-overlap** same-tablet discovery sweep (unlocking `Obverse ↔ Reverse`, `Col. i ↔ Col. iii`, and untransliterated fragments).
@@ -108,13 +108,12 @@ Do **NOT** rebuild the benchmark from scratch — reuse and expand [`results/v9_
 
 ---
 
-## 5. Non-Negotiable Guardrails (Do Not Regress!)
+## 5. Key Domain Pitfalls to Watch Out For
 
-- Never clamp multi-piece already-joined BM photos to 1889 Bezold single-piece calipers (`len(ebl['joins']) > 1` → trust scale bar).
-- Never apply unbounded `wb_gains` (`min(raw, bounded_wb)` with gains clipped to `[0.85, 1.22]`).
-- Never use `20–85th` pct `L*` (use `55–85th` pct unscorched clay `L*` for 612 BCE fire scorch).
-- Never use `flipH` on BM reverses (Mesopotamian tablets tumble top-over-bottom → `flipV`!).
-- Never jam indirect `(+)` or same-scribe `(~)` pairs together in 3D or 2D (always keep an explicit `8–10 mm` honest gap and `seam_pts = []`).
-- Never conflate same-scribe sister editions `(~)` with same-tablet indirect joins `(+)`.
-- Never add or purge models without inspecting zoomed proof plates AND full ATF + live eBL `joins`/`notes`.
-- Keep `engine/v8_precision/` and `engine/v9_indirect/` cleanly decoupled in code; only unify presentation in `engine/build_unified_workbench.py` (`viewer/nineveh_workbench.html`, zero external CDN).
+- **Multi-piece joined BM photos:** Clamping already-joined photos (`len(ebl['joins']) > 1`) to 1889 Bezold single-piece calipers distorts physical scale — trust the BM scale bar when `joins` is non-empty.
+- **White-balance gain blowups:** Shadowed scale bars can distort `wb_gains`; taking `min(raw, bounded_wb)` with gains clipped to `[0.85, 1.22]` prevented false clay-color rejections.
+- **612 BCE fire scorch:** Sampling unscorched clay at `55–85th` pct `L*` avoids soot-dragged false negatives seen with `20–85th` pct.
+- **BM reverse orientation:** Tablets tumble top-over-bottom, so BM fatcross reverses use `flipV` (vertical flip), not `flipH`.
+- **Honest gap for indirect/same-scribe pairs:** Separating `(+)` and `(~)` pairs by an explicit `8–10 mm` gap (`seam_pts = []`) clearly distinguishes them from physical touching joins (`+`).
+- **Same-scribe `(~)` vs same-tablet `(+)`:** Keep these labels distinct, and cross-check zoomed proof plates + full ATF + live eBL `joins`/`notes` before finalizing new discoveries.
+- **Clean code separation:** Keeping `engine/v8_precision/` and `engine/v9_indirect/` decoupled in code while merging their outputs in `engine/build_unified_workbench.py` (`viewer/nineveh_workbench.html`, zero external CDN) has worked well — improve either layer freely!
