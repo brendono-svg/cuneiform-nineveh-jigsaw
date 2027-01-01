@@ -43,6 +43,7 @@ cuneiform-nineveh-jigsaw/
 │   └── reports/                         # Historical milestone reports (v4.5, full15k, v7, v8.1/v8.2)
 ├── engine/
 │   ├── jigsaw_paths.py                  # Central repo-relative & env-overridable path config for all engines
+│   ├── build_unified_workbench.py       # Combines Direct (+) & Indirect (+)/(~) apps into viewer/nineveh_workbench.html
 │   ├── v9_indirect/                     # SEPARATE v9.0/v9.1 non-touching (+) & (~) module (harvest, Gabor FP, GroupKFold, sweeps, desk)
 │   ├── v8_precision/                    # Bug-fixed Precision v8.0 / v8.1 / v8.2 direct touching-join (+) engine & desk builders
 │   ├── v7_nineveh/                      # v5.2, v6.0, v7.0 training (Virtual Fractures, GroupKFold), sweeps & visual forensics
@@ -65,8 +66,10 @@ cuneiform-nineveh-jigsaw/
 │   ├── v7_stage1_metrics.json
 │   └── v7_stage2_metrics.json
 └── viewer/
-    ├── nineveh_master_desk.html         # Direct touching-join (+) 3D WebGL inspection desk (14 verified models)
-    └── nineveh_indirect_desk.html       # SEPARATE non-touching (+) & same-scribe (~) 1:1 + 4x loupe explorer (12 verified pairs)
+    ├── index.html                       # Instant redirect to nineveh_workbench.html
+    ├── nineveh_workbench.html           # UNIFIED zero-CDN workbench (all 22 pairs: Direct + 3D, Indirect (+) 1:1/4x, Scribe (~), & Benchmarks)
+    ├── nineveh_master_desk.html         # Legacy standalone direct touching-join (+) 3D WebGL desk (14 models)
+    └── nineveh_indirect_desk.html       # Legacy standalone indirect (+) & same-scribe (~) explorer (12 pairs)
 ```
 
 ---
@@ -100,6 +103,8 @@ pip install -r requirements.txt
 PYTHON=.venv/bin/python scripts/regenerate_v9.sh
 # Resume from a stage:  FROM=train scripts/regenerate_v9.sh   (data|photos|harvest|train|sweep|expand|desk)
 # Skip the 3.6 GB photo download (sweep universe shrinks, so numbers will differ): SKIP_PHOTOS=1 scripts/regenerate_v9.sh
+# Rebuild the unified workbench after updating either viewer:
+python3 engine/build_unified_workbench.py
 ```
 
 All paths come from [`engine/jigsaw_paths.py`](engine/jigsaw_paths.py). Override them with `JIGSAW_DATA`, `JIGSAW_IMAGES`, `JIGSAW_WORK` or `JIGSAW_ARTIFACTS`. By default, inputs go in `data/` and intermediate state (legacy v5–v7 stores, proof plates) goes in `work/`. Both folders are gitignored.
@@ -107,10 +112,9 @@ All paths come from [`engine/jigsaw_paths.py`](engine/jigsaw_paths.py). Override
 > **Exact reproduction:** the v9.1 expansion only scores fragments that have a cached photo. `seed/photo_manifest.txt` lists the exact 2,883 photos used, and `regenerate_v9.sh` downloads exactly that set.
 
 ```bash
-# Open either standalone viewer:
+# Open the unified workbench (combines Direct +, Indirect (+), Same-Scribe (~), & Benchmarks):
 python3 -m http.server 8000 --directory viewer
-# nineveh_master_desk.html   – direct touching-join (+) 3D desk
-# nineveh_indirect_desk.html – separate indirect (+) & same-scribe (~) explorer
+# Opens viewer/index.html -> nineveh_workbench.html (all 22 pairs in one searchable list)
 ```
 
 ---

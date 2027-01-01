@@ -58,6 +58,10 @@ if run_stage harvest; then banner "3/7 harvest ground truth: (+) pairs vs // par
 if run_stage train;   then banner "4/7 train + OOF benchmark (expect AUC ~0.79, P@20 ~85%)"; "$PY" train_benchmark_indirect_v9.py; fi
 if run_stage sweep;   then banner "5/7 v9.0 sweep (leads -> finalists + proof plates in work/scratch)"; "$PY" run_indirect_sweep_v9.py; fi
 if run_stage expand;  then banner "6/7 v9.1 genre expansion sweep"; "$PY" run_indirect_expansion_v91.py; fi
-if run_stage desk;    then banner "7/7 build viewer/nineveh_indirect_desk.html"; "$PY" build_indirect_desk_v9.py; fi
+if run_stage desk;    then
+  banner "7/7 build viewer/nineveh_indirect_desk.html + unified viewer/nineveh_workbench.html"
+  "$PY" build_indirect_desk_v9.py
+  "$PY" "$ROOT/engine/build_unified_workbench.py"
+fi
 
-banner "done. Metrics: results/v9_indirect/v9_indirect_benchmark_metrics.json  Viewer: viewer/nineveh_indirect_desk.html"
+banner "done. Metrics: results/v9_indirect/v9_indirect_benchmark_metrics.json  Viewer: viewer/nineveh_workbench.html"
