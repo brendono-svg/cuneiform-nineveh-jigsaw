@@ -33,13 +33,14 @@ The architecture cleanly separates **two distinct physical-matching engines and 
 
 ```text
 cuneiform-nineveh-jigsaw/
+├── CLAUDE.md                            # START HERE for Claude / Opus: current state, commands, guardrails & v10 roadmap
 ├── README.md
 ├── requirements.txt
 ├── docs/
-│   ├── LESSONS_LEARNED.md               # Full v1->v8.2 post-mortem: ALL 8 bugs caught & fixed, 3D/UX & epigraphic traps
-│   ├── METHODOLOGY_AND_ARCHITECTURE.md  # Mathematical spec: CSLS, Virtual Fractures, 6-Gate Jigsaw, visual pitch, flipV
-│   ├── INDIRECT_JOINS_OPUS_HANDOFF.md   # Architecture & next-frontier roadmap for indirect (+) matching (DINOv2/LoRA/etc.)
-│   ├── DISCOVERIES_CATALOG.md           # Full verified catalog of Direct (+), Indirect (+), Same-Scribe (~), & curator email
+│   ├── LESSONS_LEARNED.md               # Full v1->v9.1 + UX post-mortem: all bugs caught, epigraphic & mobile traps
+│   ├── METHODOLOGY_AND_ARCHITECTURE.md  # Mathematical spec: v8.2 Direct (+), v9.0/v9.1 Indirect (+)/(~), & unified workbench
+│   ├── INDIRECT_JOINS_OPUS_HANDOFF.md   # v9.1 -> v10 scaling blueprint (DINOv2/ConvNeXt patch encoder, 15k ANN, canonical coords)
+│   ├── DISCOVERIES_CATALOG.md           # Full verified catalog of all 22 Direct (+), Indirect (+), & Same-Scribe (~) pairs
 │   └── reports/                         # Historical milestone reports (v4.5, full15k, v7, v8.1/v8.2)
 ├── engine/
 │   ├── jigsaw_paths.py                  # Central repo-relative & env-overridable path config for all engines
@@ -76,10 +77,11 @@ cuneiform-nineveh-jigsaw/
 
 ## Key Docs for Handoff (Read in This Order)
 
-1. **[`docs/LESSONS_LEARNED.md`](docs/LESSONS_LEARNED.md)** — **Start here.** Every bug we hit (white-balance blowup, multi-column pitch, scorch-dragged `L*`, coarse slide grid, loose BM scale-bar drift, `flipV` reverse orientation, mobile touch scrolling, dot-variant parallel copies, and uninspected automated purges) so you never repeat them.
-2. **[`docs/INDIRECT_JOINS_OPUS_HANDOFF.md`](docs/INDIRECT_JOINS_OPUS_HANDOFF.md)** — Next-step scaling guide on top of our now-working `engine/v9_indirect/` baseline (`OOF AUC = 0.790 / P@20 = 85.0%`): GPU DINOv2/SigLIP patch embeddings, LoRA fine-tuning on confirmed `(+)`, and full-corpus `15,375`-shard approximate nearest-neighbor patch retrieval.
-3. **[`docs/METHODOLOGY_AND_ARCHITECTURE.md`](docs/METHODOLOGY_AND_ARCHITECTURE.md)** — Exact algorithms, feature definitions, and calibrated thresholds.
-4. **[`docs/DISCOVERIES_CATALOG.md`](docs/DISCOVERIES_CATALOG.md)** — Complete catalog of all Direct (`+`), Indirect (`(+)`), and Same-Scribe (`(~)`) discoveries.
+1. **[`CLAUDE.md`](CLAUDE.md)** — **Start here for Claude / Opus sessions.** Concise state-of-the-repo briefing (what is already built so you don't redo it), exact commands, architectural guardrails, and the prioritized v10 roadmap.
+2. **[`docs/LESSONS_LEARNED.md`](docs/LESSONS_LEARNED.md)** — Every bug and trap we hit (white-balance blowup, multi-column pitch, scorch-dragged `L*`, coarse slide grid, loose BM scale-bar drift, `flipV` reverse orientation, dot-variant parallel copies, seed-manifest reproducibility, and mobile UX).
+3. **[`docs/INDIRECT_JOINS_OPUS_HANDOFF.md`](docs/INDIRECT_JOINS_OPUS_HANDOFF.md)** — Detailed v9.1 → v10 scaling blueprint on top of our working `engine/v9_indirect/` baseline (`OOF AUC = 0.790 / P@20 = 85.0%`): DINOv2/ConvNeXt patch embeddings, canonical eBL line coordinates, and full `15,375`-shard FAISS retrieval.
+4. **[`docs/METHODOLOGY_AND_ARCHITECTURE.md`](docs/METHODOLOGY_AND_ARCHITECTURE.md)** — Algorithms, calibrated thresholds, and v8.2 + v9.0/v9.1 + unified workbench architecture.
+5. **[`docs/DISCOVERIES_CATALOG.md`](docs/DISCOVERIES_CATALOG.md)** — Complete catalog of all 22 Direct (`+`), Indirect (`(+)`), and Same-Scribe (`(~)`) pairs.
 
 ---
 

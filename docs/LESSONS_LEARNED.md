@@ -88,3 +88,12 @@ Even after passing ALL 6 visual & geometric gates (`ΔE < 4`, `RMS < 0.65 mm`, `
 - **Always check existing eBL joins first.** Several leads were already joined to other pieces (K.12296, K.17183, multi-piece K.15510 / K.2874 assemblies), and the hands differed once the full join was considered.
 - **Scale check is mandatory.** Line height and sign size in mm must match. K.12186 / K.5963 failed on this alone.
 - **Benchmark honestly.** OOF AUC 0.790, P@20 85% (155 `(+)` vs 222 `//`). Of 33 + 15 finalists, only 12 pairs survived visual + ATF audit.
+
+## 5. Reproducibility & Unified Workbench UX Lessons (`viewer/nineveh_workbench.html`)
+
+- **Photo cache determines candidate universe:** `run_indirect_expansion_v91.py` only loads fragments with an existing cached photo, and `harvest_indirect_gt.py` prioritizes cached photos. Committing `seed/photo_manifest.txt` (exact 2,883-photo list) and `seed/ebl_live_*.json` snapshots—plus centralizing all paths in `engine/jigsaw_paths.py`—made `scripts/regenerate_v9.sh` reproducible end-to-end in a fresh clone.
+- **Zero external CDNs for standalone viewers:** Legacy `nineveh_master_desk.html` loaded Tailwind from CDN, which fails offline. `viewer/nineveh_workbench.html` uses 100% pure Vanilla CSS + raw WebGL so it runs offline as a single self-contained file.
+- **Always verify mobile layout (`390×844`) in a real headless browser:** Two subtle mobile bugs only showed up under real viewport inspection and are now fixed:
+  1. Single-row `.topbar` caused the `Inspector | All 22 Grid | Benchmarks` nav pill to occlude the `#btn-open-drawer` (`☰ Pairs`) button on narrow screens → fixed with a 2-row wrapping mobile header (`order: 3; width: 100%` on `.nav-seg`).
+  2. A floating zoom pill (`position: absolute; bottom: 20px`) sat directly over the `10 mm gap` caption on 1:1 obverse plates → removed (zoom hint lives cleanly in the toolbar above the plate).
+  3. Monospace `<pre>` ATF blocks inside CSS Grid require `min-width: 0; max-width: 100%; overflow-x: auto;` on both the grid track (`minmax(0, 1fr)`) and card so long lines never trigger page-level horizontal scroll.

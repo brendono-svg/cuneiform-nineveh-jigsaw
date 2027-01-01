@@ -69,3 +69,23 @@ To close the 10% tiny-shard, 5% cross-script, and same-basket blind spots uncove
 - `results/v7_stage2_metrics.json`: Visual reranker Hard-FP vs GT OOF AUC (`0.6606`).
 - `results/nineveh_27_v81_bugfixed_audit.json`: Full 27-model before/after bug-fix audit table.
 - `results/nineveh_v82_unified_resweep.json`: Complete output of the 118.1M-pair unified sweep.
+- `results/v9_indirect/indirect_gt_benchmark.json`: `155` confirmed eBL indirect `(+)` pairs vs `222` confirmed parallel duplicate copies (`//`).
+- `results/v9_indirect/v9_indirect_benchmark_metrics.json`: Strict 5-fold GroupKFold ablation table (`color_only` → `patches_only` → `physical_all` → `full_blend` `AUC = 0.7897 / P@20 = 85.0%`).
+
+---
+
+## 5. Precision v9.0 / v9.1 Separate Indirect (`(+)`) & Same-Scribe (`(~)`) Architecture (`engine/v9_indirect/`)
+
+Maintained strictly separate from `engine/v8_precision/` so touching-join fracture gates never reject non-touching pairs:
+
+1. **Scale-Locked Scribe & Clay Fingerprinting (`scribe_fingerprint_v9.py`):** Extracts `6.0 px/mm` interior patches (multi-orientation Gabor wedge filterbank + clay-temper/Lab stats), unscorched `55–85th` percentile obverse & `flipV` reverse CIE-Lab color, autocorrelation wedge pitch, and firing-hole presence.
+2. **Leak-Free 5-Fold `GroupKFold` Classifier (`train_benchmark_indirect_v9.py`):** Fits within-tablet Fisher/LDA patch whitening strictly inside each training fold, combining top-patch Chamfer similarity, clay/pitch/reverse cues, dot-normalized anti-duplicate veto, EAE Month/Day disjoint span parsing, and excavation-lot proximity in an `LR + Monotone HistGradientBoosting` blend (`OOF AUC = 0.7897`, `AP = 0.7132`, `P@20 = 85.0%`, `P@40 = 80.0%`).
+3. **Sweeps & Curated Audit (`run_indirect_sweep_v9.py`, `run_indirect_expansion_v91.py`):** Screened v8.2 non-touching leads + `2,662` photo-ready fragments across all genres; 3-panel proof plates (1:1 Obverse with `10 mm` gap, 4× Scribe-Hand Loupe, 1:1 `flipV` Reverse) + full-ATF audit yielded **3 new `(+)`**, **5 new `(~)`**, and **4 existing Tier-2 pairs**.
+
+---
+
+## 6. Reproducible Data Pipeline & Unified Workbench
+
+- **Central Paths (`engine/jigsaw_paths.py`):** All 55+ scripts resolve inputs (`DATA_DIR`, `IMG_DIR`), intermediates (`WORK_DIR`), and outputs (`RESULTS_DIR`, `VIEWER_DIR`) relative to the repository root (overridable via `JIGSAW_*` env vars).
+- **One-Command Rebuild (`scripts/regenerate_v9.sh`):** Downloads the MD5-verified eBL Zenodo dump (`10.5281/zenodo.10018951`), builds `data/kuyunjik.sqlite` (15,537 fragments), fetches the exact `seed/photo_manifest.txt` 2,883-photo cache, harvests GT, trains the v9 model, runs both sweeps, and builds the viewers.
+- **Unified Zero-CDN UI (`engine/build_unified_workbench.py` → `viewer/nineveh_workbench.html`):** Merges all **22 unique verified pairs** from Direct `+` (`nineveh_master_desk.html`) and Indirect `(+)` / Scribe `(~)` (`nineveh_indirect_desk.html`) into one self-contained master-detail workbench (desktop sidebar + mobile slide-over drawer, raw-WebGL 3D + 1:1/4× plates unified on overlapping Tier-2 pairs, `All 22 Grid`, combined `Benchmarks`, and unified `Curator Export`).

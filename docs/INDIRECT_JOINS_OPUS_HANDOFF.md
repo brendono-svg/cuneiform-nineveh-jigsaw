@@ -1,6 +1,23 @@
-# Handoff Blueprint for Claude Opus 5.6: High-Precision Indirect Same-Tablet (`(+)`) Join Engine
+# Handoff Blueprint for Claude: Scaling Indirect Same-Tablet (`(+)`) & Same-Scribe (`(~)`) Matching (v9.1 → v10)
 
-> **The User's Question:** *"Is there any way we can analyze better for shards that are not joined [touching] but look like they are from the same tablet? We seem to have found four or five with high confidence. Can we do better with a different analytical approach—without too many false positives?"*
+> **Origin:** *"Is there any way we can analyze better for shards that are not joined [touching] but look like they are from the same tablet? We seem to have found four or five with high confidence. Can we do better with a different analytical approach—without too many false positives?"*
+
+---
+
+## 0. Current Baseline Already Implemented (Do Not Rebuild!)
+
+The **Precision v9.0 / v9.1** baseline is **already built, benchmarked, audited, and integrated into the unified workbench** (`CLAUDE.md` has the quick commands):
+
+| Component | Status | File / Output | Key Result |
+|---|---|---|---|
+| **Ground-Truth Benchmark** | **DONE** | `engine/v9_indirect/harvest_indirect_gt.py` → `results/v9_indirect/indirect_gt_benchmark.json` | `155` confirmed eBL `(+)` indirect joins vs `222` confirmed parallel copies (`//`) |
+| **Scale-Locked CPU Visual Fingerprint** | **DONE** | `engine/v9_indirect/scribe_fingerprint_v9.py` | `6.0 px/mm` interior 24-D Gabor + clay-temper patches, unscorched `55–85th` `L*`, `flipV` reverse, firing-hole cue |
+| **Strict 5-Fold GroupKFold Classifier** | **DONE** | `engine/v9_indirect/train_benchmark_indirect_v9.py` → `results/v9_indirect/v9_indirect_benchmark_metrics.json` | **`OOF AUC = 0.7897`**, **`AP = 0.7132`**, **`P@20 = 85.0%`**, **`P@40 = 80.0%`** (within-fold Fisher/LDA patch whitening + LR/Monotone-HGB blend) |
+| **v9.0 & v9.1 Sweeps + Visual/ATF Audit** | **DONE** | `run_indirect_sweep_v9.py`, `run_indirect_expansion_v91.py` → `results/v9_indirect/v9_curated_indirect_12.json` | **3 brand-new `(+)`** (`1879,0708.301/70`, `K.17448/20240`, `K.18245/18304`) + **5 brand-new `(~)`** (`K.2131+/2278`, `K.2907/2920+`, `K.2346/8900`, `K.2236+/2342+`, `K.24/58`) + 4 existing Tier-2 |
+| **Reproducible Repo & Data Pipeline** | **DONE** | `engine/jigsaw_paths.py`, `scripts/regenerate_v9.sh`, `seed/photo_manifest.txt` | Fresh-clone 7-stage rebuild verified end-to-end; zero hardcoded paths |
+| **Unified Zero-CDN Workbench UI** | **DONE** | `engine/build_unified_workbench.py` → `viewer/nineveh_workbench.html` (`viewer/index.html`) | All **22 unique pairs** (Direct `+` 3D + Indirect `(+)` 1:1/4× + Scribe `(~)` + Benchmarks) in one searchable master-detail app, desktop & mobile verified |
+
+**Your mission in v10:** push the indirect visual & canonical engine from our CPU Gabor baseline (**`AUC = 0.790`**, **`2,662`** photo-ready shards) to **`AUC ≥ 0.88`** across **all `15,375` Kuyunjik fragments** (unlocking zero-text-overlap & `Obverse ↔ Reverse` indirect joins) and deepen the unified workbench UX.
 
 ---
 
@@ -10,13 +27,13 @@ In our v8.2 engine, **touching direct joins (`+`)** rely on **broken-edge contou
 
 1. **You lose contour interlock completely** — running `solve_precision_jigsaw` on indirect joins is actively harmful (it either rejects real indirect joins or jams unrelated edges together).
 2. **Naive text similarity gets swamped by Parallel Copies (~95% false-positive rate!)** — Ashurbanipal's Library contained **3 to 15 duplicate manuscripts** of *Enūma Anu Enlil*, *Gilgamesh*, *Lugal-e*, *Šumma Ālu*, *Maqlû*, and Royal Annals. Two shards from *different copies* of the same canonical text share huge vocabulary and often even similar beige clay!
-3. **Yet Assyriologists DO reliably find indirect joins (`(+)`)** — in fact, eBL has confirmed **hundreds of `(+)` indirect joins** in Kuyunjik! How? By combining **four orthogonal constraints** that virtually never coincide across two *different* copies of the same composition.
+3. **Same-Scribe (`(~)`) ≠ Same-Tablet (`(+)`)** — Even with matching hand, clay, firing holes, and pitch (`1.00×`), two fragments may come from *companion tablets* written by the same scribe (e.g., `K.2131+` and `K.2278` by the son of *Lūṣa-ina-nūr-marduk*). Always separate `(+)` from `(~)` using text continuity, colophons, and physical scale.
 
 ---
 
-## 2. The 4-Pillar Precision Architecture for Indirect Joins (`(+)`)
+## 2. The 4-Pillar Upgrade Architecture (v9.1 Baseline → v10 Target)
 
-To achieve high precision (`Precision@25 ≥ 65–75%`) without drowning in parallel copies, build a dedicated **Indirect-Join Bayes-Factor Engine (v9.0)** around four orthogonal pillars:
+Our v9.0/v9.1 engine already validates that combining physical scribe-hand cues with anti-duplicate text constraints separates `(+)` from `//` (`P@20 = 85%`), but the standalone patch channel is still handcrafted 24-D Gabor/Lab (`patches_only AUC = 0.579`). Here are the four concrete upgrades to reach **`OOF AUC ≥ 0.88`**:
 
 ### Pillar 1: Self-Supervised Same-Tablet Visual Fingerprinting (The Biggest Unused Signal!)
 Our v8.2 engine only summarizes clay with 4 scalar numbers (`L*, a*, b*, grain_std`). That cannot distinguish two tan Neo-Assyrian tablets written by *different scribes* with slightly different stylus angles, clay inclusions, firing patina, and wedge proportions.
@@ -58,50 +75,46 @@ Even when two shards don't touch, they are samples from **one continuous 3D clay
 
 ---
 
-## 3. Exact Ground-Truth Benchmark & Evaluation Protocol for Opus 5.6
+## 3. Existing Ground-Truth Benchmark & v10 Acceptance Bar
 
-Do **NOT** train or tune on heuristics alone! Build an exact ground-truth indirect-join benchmark first:
-1. **Harvest Ground-Truth Indirect Joins (`(+)`):** Query the local `ebl_fragments.json` / eBL API (`https://www.ebl.lmu.de/api/fragments/...`) for all confirmed **indirect joins** (in eBL JSON, `joins` is a list of groups — **separate sub-lists inside `joins` represent confirmed indirect joins `(+)` of the same tablet that do not physically touch!** Look at `K.2208` in our `task-1703.log` earlier: `joins = [[K.2208, K.9434, Rm-II.136], [1879,0708.330]]` — `1879,0708.330` is a **confirmed indirect join (`(+)`)** to `K.2208+`!!).
-   - **WHOA — READ THAT AGAIN!** eBL's live JSON **already encodes hundreds of confirmed ground-truth indirect joins (`(+)`)** as multi-group `joins` arrays!
-2. **Construct Hard Negatives (THE Critical Step!):**
-   - For every ground-truth indirect join `(A, B)`, generate **20 Hard Negatives `(A, N_k)`** sampled from:
-     - **Parallel copies** of the same canonical composition (`// F` witnesses or high TF-IDF duplicates!),
-     - **Same-genre, same-script, same-color** fragments (`Δab < 6`) from different tablets!
-3. **Train a Calibrated Monotone Classifier / Bayes Factor** under strict **5-Fold `GroupKFold`** (grouped by tablet join-group):
-   - Inputs: `[S_obv_patch, S_rev_patch, pitch_ratio, firing_hole_compat, rev_state_compat, th_compat, ortho_sim, canon_disjoint_bonus, rare_quirk_score, same_lot_prior]`.
-   - **Hard Acceptance Bar before Running Full Sweep:**
-     - `OOF AUC ≥ 0.88` on **Indirect GT vs Same-Genre Parallel-Copy Hard Negatives**, AND
-     - `Precision@25 ≥ 0.70`!
-4. **Mandatory Proof Plates for Indirect Joins (`(+)`):**
-   - Render a **4-Panel Forensic Comparison Plate** (NOT jammed together!):
-     - Panel 1: 1:1 Obverse A & B side-by-side with `10 mm` gap + scale bar
-     - Panel 2: **4× Zoomed Wedge & Clay Temper Side-by-Side Tile** (3 top-matching `12×12 mm` patches from A directly next to their nearest patches in B!)
-     - Panel 3: 1:1 `flipV` Reverse A & B side-by-side
-     - Panel 4: Canonical line/column diagram showing disjoint spans `[a1..a2]` vs `[b1..b2]` and missing line gap `ΔL`!
+Do **NOT** rebuild the benchmark from scratch — reuse and expand [`results/v9_indirect/indirect_gt_benchmark.json`](../results/v9_indirect/indirect_gt_benchmark.json) (`engine/v9_indirect/harvest_indirect_gt.py`), which already contains `155` confirmed eBL `(+)` pairs vs `222` confirmed parallel-copy (`//`) negatives:
+
+1. **Expand GT coverage (optional quick win):** Fetching photos for the remaining Kuyunjik shards (beyond the 2,883 in `seed/photo_manifest.txt`) automatically unlocks additional confirmed eBL `(+)` pairs already indexed in `ebl_fragments.json` and multi-group live eBL `joins` arrays (e.g., `joins = [[K.2208, K.9434, Rm-II.136], [1879,0708.330]]`).
+2. **Keep strict 5-Fold `GroupKFold` (zero shard leakage):** Group by connected tablet/join-group and fit all scalers, PCA/LDA whiteners, and contrastive heads strictly inside each training fold.
+3. **v10 Acceptance Bar (beating v9.0's `OOF AUC = 0.7897 / AP = 0.7132 / P@20 = 85.0%`):**
+   - Standalone visual patch channel (`S_obv_patch + S_rev_patch`): beat v9.0's `0.579` → target **`≥ 0.78`**.
+   - Full ensemble on Indirect GT vs Parallel-Copy (`//`) Hard Negatives: beat v9.0's `0.790` → target **`OOF AUC ≥ 0.88`**, **`P@20 ≥ 0.90`**, **`P@40 ≥ 0.85`**.
+4. **Mandatory Forensic Proof Plates & Workbench Integration:**
+   - Every new candidate must pass visual inspection of its 3-panel proof plate (1:1 Obverse with `10 mm` gap, 4× Scribe & Clay Loupe, 1:1 `flipV` Reverse) AND full-ATF audit.
+   - Add approved pairs to `engine/v9_indirect/build_indirect_desk_v9.py` (keeping `(+)` and `(~)` cleanly separated), rebuild `viewer/nineveh_indirect_desk.html`, and run `python3 engine/build_unified_workbench.py` to update `viewer/nineveh_workbench.html`.
 
 ---
 
-## 4. Suggested First Sprint for Claude Opus 5.6
+## 4. Recommended v10 Sprints for Claude
 
-1. **Sprint 1 (Benchmark Harvest — ~30 min):** Parse `ebl_fragments.json` / eBL API to extract all multi-group confirmed `(+)` indirect joins + parallel-copy hard negatives (`results/indirect_gt_benchmark.json`).
-2. **Sprint 2 (Self-Supervised Patch Encoder — ~1–2 hrs on GPU or fast CPU features):**
-   - Extract `6.0 px/mm` interior `96×96` patches (keeping `joins == []` BM caliper `0.88–1.14×` rule and `len(joins) > 1` scale-bar rule from `LESSONS_LEARNED.md`!).
-   - Train a DINOv2-small (or ResNet-34 / multi-scale Gabor + LBP + HOG + Lab patch baseline if CPU-only) contrastive scribe/clay fingerprint encoder on same-tablet vs different-tablet same-genre patches.
-   - Measure standalone `S_obv_patch + S_rev_patch` AUC on Indirect GT vs Parallel-Copy Hard Negatives!
-3. **Sprint 3 (Upgraded Anti-Duplicate + Disjoint Canonical Coordinate Matcher):**
-   - Strip bilingual Sum/Akk interleaving and normalize logogram variants (`DU/GUB`, `U₄/UD`, `{im}/{tum₉}`, `KAM/KAM@v`) before computing overlap.
-   - Use eBL `// L` canonical line citations + composition IDs to verify disjoint spans and physically plausible line gaps.
-4. **Sprint 4 (Full-Nineveh `(+)` Sweep + Pure-Visual Untransliterated Pilot):**
-   - Run the calibrated Indirect-Join Bayes-Factor engine across all `15,371` Nineveh fragments (specifically unlocking zero-text-overlap same-tablet joins AND `Obverse ↔ Reverse` / `Col. i ↔ Col. iii` indirect joins!).
-   - Visually inspect 100% of top 30 4-panel proof plates before adding a single `(+)` pair to `viewer/nineveh_master_desk.html` (always with an explicit `8.0 mm` honest gap!).
+1. **Sprint 1 — Self-Supervised Vision Patch Encoder (`AUC 0.579 → ≥ 0.78` on visual patches alone):**
+   - Start from `engine/v9_indirect/scribe_fingerprint_v9.py` (keep exact `6.0 px/mm` scale-locked cropping and the `joins == []` caliper rule!).
+   - Fine-tune **DINOv2 ViT-S/14** (or **ConvNeXt-Tiny**) with frozen early layers + L2-normalized 256-D projection head using SupCon / InfoNCE loss on same-tablet `96×96 px` (`16×16 mm`) interior patches vs same-script/same-genre/same-color (`Δab < 6`) different-tablet patches with strong illumination/soot jitter.
+   - Drop the new patch embeddings straight into `train_benchmark_indirect_v9.py` and verify strict 5-fold GroupKFold gain.
+2. **Sprint 2 — Canonical eBL Coordinate & Upgraded Bilingual/Logogram Anti-Duplicate Veto:**
+   - Upgrade `dot_norm_lines` in `run_indirect_expansion_v91.py` to strip bilingual Sum/Akk interleaving and normalize logogram synonyms (`DU/GUB`, `U₄/UD`, `{im}/{tum₉}`, `KAM/KAM@v`).
+   - Parse eBL `// L` / composite-text line coordinates to enforce hard zero-overlap vetoes and physically plausible line gaps (`ΔL · pitch_mm + h_A + h_B ≤ 280 mm` or column/obv→rev wrap).
+3. **Sprint 3 — Full 15,375-Shard Photo Index & ANN Pure-Visual Retrieval:**
+   - Expand photo cache beyond the `2,883` photos in `seed/photo_manifest.txt` (`scripts/fetch_photos.py --all --min-lines 2`) and build a FAISS/HNSW index over `6.0 px/mm` shard patch embeddings.
+   - Run a **zero-text-overlap** same-tablet discovery sweep (unlocking `Obverse ↔ Reverse`, `Col. i ↔ Col. iii`, and untransliterated fragments).
+4. **Sprint 4 — Visual Rim/Bevel + Reverse-State Classifiers & Workbench UX Polish:**
+   - Add a visual bevel/rim classifier to `v8_precision` (hardening Gate 6 beyond ATF break flags) and a 4-class reverse-surface classifier (`inscribed` / `rough_core` / `smooth_blank` / `vitrified`) + explicit firing-hole spacing to `v9_indirect`.
+   - Enhance `engine/build_unified_workbench.py` with: (a) synchronized hover/touch magnifying loupe over 1:1 plates, (b) multi-fragment cluster/triad grouping (e.g., `K.2131+ / K.2278 / K.2326` and `K.24 / K.58 / K.193`), and (c) direct JSON loading so the unified workbench doesn't scrape legacy HTMLs.
 
 ---
 
 ## 5. Non-Negotiable Guardrails (Do Not Regress!)
 
-- Never clamp multi-piece already-joined BM photos to 1889 Bezold single-piece calipers.
-- Never apply unbounded `wb_gains` (`min(raw, bounded_wb)` always).
+- Never clamp multi-piece already-joined BM photos to 1889 Bezold single-piece calipers (`len(ebl['joins']) > 1` → trust scale bar).
+- Never apply unbounded `wb_gains` (`min(raw, bounded_wb)` with gains clipped to `[0.85, 1.22]`).
 - Never use `20–85th` pct `L*` (use `55–85th` pct unscorched clay `L*` for 612 BCE fire scorch).
 - Never use `flipH` on BM reverses (Mesopotamian tablets tumble top-over-bottom → `flipV`!).
-- Never jam indirect `(+)` pairs together in 3D (always keep an explicit `8.0 mm` gap and `seam_pts = []`).
-- Never add or purge models without inspecting zoomed proof plates AND full ATF!
+- Never jam indirect `(+)` or same-scribe `(~)` pairs together in 3D or 2D (always keep an explicit `8–10 mm` honest gap and `seam_pts = []`).
+- Never conflate same-scribe sister editions `(~)` with same-tablet indirect joins `(+)`.
+- Never add or purge models without inspecting zoomed proof plates AND full ATF + live eBL `joins`/`notes`.
+- Keep `engine/v8_precision/` and `engine/v9_indirect/` cleanly decoupled in code; only unify presentation in `engine/build_unified_workbench.py` (`viewer/nineveh_workbench.html`, zero external CDN).

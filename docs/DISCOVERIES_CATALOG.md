@@ -1,6 +1,6 @@
-# Curated Discoveries Catalog (Precision v8.2 — Dec 2026)
+# Curated Discoveries Catalog (Precision v8.2 Direct `+` & v9.0/v9.1 Indirect `(+)` / `(~)`)
 
-Every candidate below is included in [`viewer/nineveh_master_desk.html`](../viewer/nineveh_master_desk.html), has been **visually audited at 3× zoomed seam close-up**, checked line-by-line in **full ATF**, and verified as **100% unjoined in the live December 2026 eBL API** (except `BENCH-01`, kept as our physical ground-truth control).
+All **22 unique verified fragment pairs** below (9 Tier-1 Direct `+`, 6 Indirect `(+)`, 6 Same-Scribe `(~)`, and 1 Ground-Truth Control `BENCH-01`) can be browsed together in the unified zero-CDN workbench [`viewer/nineveh_workbench.html`](../viewer/nineveh_workbench.html) (via [`viewer/index.html`](../viewer/index.html)). Every candidate has been **visually audited** (3× zoomed seam close-up for direct joins; 4× scribe-hand loupe + `flipV` reverse for indirect/scribe pairs), checked line-by-line in **full ATF**, and verified **100% unjoined in the live December 2026 eBL API** (except `BENCH-01`, kept as our physical ground-truth control).
 
 ---
 
@@ -20,14 +20,14 @@ Every candidate below is included in [`viewer/nineveh_master_desk.html`](../view
 
 ---
 
-## 2. Tier 2 — Proposed Honest-Gap Indirect / Same-Scribe Pairs (`(+)`) [4 Models, 8 mm Gap]
+## 2. Tier 2 — Proposed Honest-Gap Indirect / Same-Scribe Pairs (`(+)`) [4 Models, 8 mm Gap + Full v9 1:1/4× Plates]
 
 | Rank | Desk ID | Museum Numbers (CDLI) | Content & Key Evidence |
 |---|---|---|---|
-| 10 | `NJ-NB-0183` | `1881,0204.201` (P236999) `(+) ` `BM.99101` (P366015) | **Same-Scribe Companion Extispicy Tablets (Bēl-aḫu-iddina).** Identical dark clay with firing holes (`Δab=3.6, ΔL*=10`); intact colophon indicates sister tablets. |
-| 11 | `NJ-V7-02` | `K.17588` (P402916) `(+) ` `K.19651` (P404446) | **Annals of Ashurbanipal — 663 BCE Sack of Thebes.** Identical buff-ochre clay (`Δab=4.1, ΔL*=3`); lines 32–37 (Tantamani / Thebes / Heliopolis) vs lines 72–77 (entering Thebes / palace), ~35 lines apart. |
-| 12 | `NJ-NV-0236` | `K.4827` (P357102) `(+) ` `K.5036+` (P357108) | ***Lugal-e* Epic + Ashurbanipal Colophon.** Identical clay (`Δab=1.4, ΔL*=5`) and script scale. |
-| 13 | `NJ-V7-07` | `K.17127` (P402501) `(+) ` `K.19427` (P404256) | **Unclassified `tedišti` Temple/Statue Renewal Ritual.** Identical orange-terracotta hue (`Δab=1.4, pitR=1.04×`, exposure offset on upper photo), sharing rare cultic term `tedišti` (`{d}30`, `4 {dug}ŠAGAN`, `sig₄`). |
+| 10 | `NJ-NB-0183` | `1881,0204.201` (P236999) `(~)` `BM.99101` (P366015) | **Same-Scribe Companion Extispicy Tablets (Bēl-aḫu-iddina).** Identical dark clay with firing holes (`Δab=3.6, ΔL*=10`); intact colophon indicates sister tablets. |
+| 11 | `NJ-V7-02` | `K.17588` (P402916) `(+)` `K.19651` (P404446) | **Annals of Ashurbanipal — 663 BCE Sack of Thebes.** Identical buff-ochre clay (`Δab=4.1, ΔL*=3`); lines 32–37 (Tantamani / Thebes / Heliopolis) vs lines 72–77 (entering Thebes / palace), ~35 lines apart. |
+| 12 | `NJ-NV-0236` | `K.4827` (P357102) `(+)` `K.5036+` (P357108) | ***Lugal-e* Epic + Ashurbanipal Colophon.** Identical clay (`Δab=1.4, ΔL*=5`) and script scale. |
+| 13 | `NJ-V7-07` | `K.17127` (P402501) `(+)` `K.19427` (P404256) | **Unclassified `tedišti` Temple/Statue Renewal Ritual.** Identical orange-terracotta hue (`Δab=1.4, pitR=1.04×`, exposure offset on upper photo), sharing rare cultic term `tedišti` (`{d}30`, `4 {dug}ŠAGAN`, `sig₄`). |
 
 ---
 
@@ -53,7 +53,7 @@ Our unified v8.2 sweep blindly rediscovered **9 real British Museum joins** alre
 
 ## 5. Separate Precision v9.0 / v9.1 Indirect Same-Tablet (`(+)`) & Same-Scribe (`(~)`) Discoveries
 
-Maintained in the completely separate module [`engine/v9_indirect/`](../engine/v9_indirect/) and standalone explorer [`viewer/nineveh_indirect_desk.html`](../viewer/nineveh_indirect_desk.html) (benchmarked at `OOF AUC = 0.7897`, `P@20 = 85.0%` on `155` confirmed eBL indirect joins vs `222` parallel duplicate copies). Every entry below was visually audited on its 3-panel **4× Scribe-Hand & Clay-Temper Loupe + `flipV` Reverse** plate and checked line-by-line in full ATF against the live December 2026 eBL API.
+Built in the completely separate module [`engine/v9_indirect/`](../engine/v9_indirect/) (benchmarked at `OOF AUC = 0.7897`, `P@20 = 85.0%` on `155` confirmed eBL indirect joins vs `222` parallel duplicate copies) and browsable inside the unified [`viewer/nineveh_workbench.html`](../viewer/nineveh_workbench.html) (as well as the standalone [`viewer/nineveh_indirect_desk.html`](../viewer/nineveh_indirect_desk.html)). Every entry below was visually audited on its 3-panel **4× Scribe-Hand & Clay-Temper Loupe + `flipV` Reverse** plate and checked line-by-line in full ATF against the live December 2026 eBL API.
 
 ### 5a. Brand-New Candidate Indirect Same-Tablet Joins (`(+)`) [3 Pairs]
 
