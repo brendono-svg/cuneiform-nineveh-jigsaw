@@ -1,5 +1,7 @@
 # Nineveh v7.0 Deep Join Engine — Model Ablation & Discovery Report
 
+> **Historical report, kept as written.** Its accuracy figures and discovery claims are superseded. See the [catalogue](../DISCOVERIES_CATALOG.md) for the current status of each pair.
+
 > [!IMPORTANT]
 > **Upgraded 3D Interactive Workbench:** All **7 brand-new, live-2026-eBL-unjoined, full-ATF + 1:1 visually verified discoveries** (`NJ-V7-01` through `NJ-V7-07`) have been snapped in exact WebGL coordinates (`0.00–0.25 mm` contact, authentic BM `flipV` reverses) and promoted into [nineveh_master_desk.html](file:///home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/f422b216-99bb-4a4f-97bc-9a24499922fe/nineveh_master_desk.html) (**20 → 27 museum-grade 3D models**).
 

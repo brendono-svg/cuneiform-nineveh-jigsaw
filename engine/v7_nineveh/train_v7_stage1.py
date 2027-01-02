@@ -29,7 +29,6 @@ from sklearn.linear_model import LogisticRegression
 from sklearn.ensemble import HistGradientBoostingClassifier
 from sklearn.neural_network import MLPClassifier
 from sklearn.preprocessing import StandardScaler
-from sklearn.model_selection import GroupKFold
 from sklearn.metrics import roc_auc_score, average_precision_score
 
 from retune_v51 import parse_preserved_atf, compute_csls_hub_means
@@ -38,7 +37,7 @@ from benchmark_v45_honest import parse_abz_signs
 
 SRC_DB = f'{DATA_DIR}/kuyunjik.sqlite'
 BM_DB  = f'{LEGACY_STATE}/benchmark_v3/features_v3.sqlite'
-BM_GT  = f'{LEGACY_STATE}/benchmark_v3/real_separate_photo_joins.json'
+BM_GT  = f'{RESULTS_DIR}/real_separate_photo_joins.json'
 OUT_DIR = f'{LEGACY_STATE}/v7_model'
 os.makedirs(OUT_DIR, exist_ok=True)
 
@@ -250,9 +249,19 @@ def build_feature_block(docs, pairs_ij, Sw1, Sw2, Sa2, Sa3, Sc3, Slsa, Cw1, Cw2,
 
 def main():
     t0 = time.time()
-    bconn = sqlite3.connect(BM_DB)
-    b_ids = set(r[0] for r in bconn.execute('SELECT id FROM distilled').fetchall())
-    bconn.close()
+    if os.path.exists(BM_DB):
+        bconn = sqlite3.connect(BM_DB)
+        b_ids = set(r[0] for r in bconn.execute('SELECT id FROM distilled').fetchall())
+        bconn.close()
+        distractor_src = 'original benchmark_v3 (fragments whose photo was cached)'
+    else:
+        # The original distractor list was never committed. Stage 1 uses only text, so draw a random one.
+        gt_ids = {r[k] for r in json.load(open(BM_GT)) for k in ('a', 'b')}
+        c0 = sqlite3.connect(SRC_DB)
+        pool = [r[0] for r in c0.execute("SELECT id FROM fragments WHERE cdli!='' AND n_lines>=4 ORDER BY id") if r[0] not in gt_ids]
+        c0.close()
+        b_ids = gt_ids | set(np.random.default_rng(42).choice(pool, 500, replace=False).tolist())
+        distractor_src = '500 random fragments with >=4 lines (seed 42)'
 
     sconn = sqlite3.connect(SRC_DB)
     q = """SELECT id, script, genres, n_lines, atf, signs, description, length, width, thickness,
@@ -401,36 +410,47 @@ def main():
         tag = "NEW v7!" if k >= 8 else "v5.2"
         print(f"  {fn:14s} [{tag:7s}] | AUC={auc_f:.4f} | AP={ap_f:.4f}")
 
-    gkf = GroupKFold(n_splits=5)
+    # Tablet-disjoint cross-validation. Every fragment (not only the joined ones) belongs to a fold;
+    # a pair in folds (i, j) is scored by a model trained on pairs that touch neither fold.
+    # The old version grouped positives only, so test fragments also appeared in training negatives.
+    K = 5
+    rng_f = np.random.default_rng(42)
+    sizes = Counter(comp_id.values())
+    fold_of, load_pos, load_all = {}, np.zeros(K), np.zeros(K)
+    for c in sorted(rng_f.permutation(sorted(sizes)), key=lambda c: -sizes[c]):
+        k = int(np.lexsort((load_all, load_pos if sizes[c] > 1 else np.zeros(K)))[0])
+        fold_of[c] = k; load_all[k] += sizes[c]; load_pos[k] += sizes[c] - 1
+    frag_fold = np.array([fold_of[comp_id[f]] for f in fids])
+    pf = np.sort(np.array([(frag_fold[i], frag_fold[j]) for i, j in real_pairs]), axis=1)
 
-    def eval_cv(name, feat_cols, model_fn, use_vf=False, vf_w=0.20):
-        rng = np.random.default_rng(42)
-        Xf = X[:, feat_cols]
-        Xvf_f = X_vf[:, feat_cols]
-        oof = np.zeros(len(y), dtype=np.float64); nsum = np.zeros(len(neg_idx), dtype=np.float64)
-        for tr_p, te_p in gkf.split(pos_idx, y[pos_idx], g_arr[pos_idx]):
-            tr_n = rng.choice(neg_idx, size=14000, replace=False)
-            tr = np.concatenate([pos_idx[tr_p], tr_n])
-            Xtr, ytr = Xf[tr], y[tr]
-            # Base class weights for real data
-            sw_real = np.where(ytr == 1, len(ytr) / (2.0 * max(1, (ytr == 1).sum())), len(ytr) / (2.0 * max(1, (ytr == 0).sum())))
-            if use_vf:
-                sw_vf = np.where(y_vf == 1, len(y_vf) / (2.0 * (y_vf == 1).sum()), len(y_vf) / (2.0 * (y_vf == 0).sum())) * vf_w
-                Xtr_in = np.vstack([Xtr, Xvf_f])
-                ytr_in = np.concatenate([ytr, y_vf])
-                sw_in  = np.concatenate([sw_real, sw_vf])
-            else:
-                Xtr_in, ytr_in, sw_in = Xtr, ytr, sw_real
-            scores_te, scores_neg = model_fn(Xtr_in, ytr_in, sw_in, Xf[pos_idx[te_p]], Xf[neg_idx])
-            oof[pos_idx[te_p]] = scores_te
-            nsum += scores_neg
-        oof[neg_idx] = nsum / 5.0
-        auc = roc_auc_score(y, oof); ap = average_precision_score(y, oof)
-        ord_i = np.argsort(-oof)
-        recs = {K: int(y[ord_i[:K]].sum()) for K in (50, 100, 300, 1000, 3000)}
+    def metrics_of(name, oof):
+        auc, ap = roc_auc_score(y, oof), average_precision_score(y, oof)
+        o = np.argsort(-oof)
+        recs = {n: int(y[o[:n]].sum()) for n in (50, 100, 300, 1000, 3000)}
         print(f"  {name:34s} | AUC={auc:.4f} | AP={ap:.4f} | " +
-              " ".join(f"R@{k}={v:2d}/{len(pos_idx)}({100*v/len(pos_idx):4.1f}%)" for k, v in recs.items()), flush=True)
-        return oof, auc, ap, recs
+              " ".join(f"R@{k}={v:2d}/{len(pos_idx)}" for k, v in recs.items()), flush=True)
+        return {'auc': round(float(auc), 4), 'ap': round(float(ap), 4), 'rec': recs}
+
+    def eval_cv(feat_cols, model_fn, use_vf=True, vf_w=0.18):
+        rng = np.random.default_rng(42)
+        Xf, Xvf_f = X[:, feat_cols], X_vf[:, feat_cols]
+        oof = np.zeros(len(y), dtype=np.float64)
+        for fi in range(K):
+            for fj in range(fi, K):
+                te = np.where((pf[:, 0] == fi) & (pf[:, 1] == fj))[0]
+                clean = ~np.isin(pf, (fi, fj)).any(axis=1)
+                if len(te) == 0:
+                    continue
+                tp, tn = np.where(clean & (y == 1))[0], np.where(clean & (y == 0))[0]
+                tr = np.concatenate([tp, rng.choice(tn, size=min(14000, len(tn)), replace=False)])
+                Xtr, ytr = Xf[tr], y[tr]
+                sw = np.where(ytr == 1, len(ytr) / (2.0 * len(tp)), len(ytr) / (2.0 * (len(tr) - len(tp))))
+                if use_vf:
+                    sw_vf = np.where(y_vf == 1, len(y_vf) / (2.0 * (y_vf == 1).sum()), len(y_vf) / (2.0 * (y_vf == 0).sum())) * vf_w
+                    Xtr, ytr, sw = np.vstack([Xtr, Xvf_f]), np.concatenate([ytr, y_vf]), np.concatenate([sw, sw_vf])
+                s_te, s_tr = model_fn(Xtr, ytr, sw, Xf[te], Xf[tr])
+                oof[te] = (s_te - s_tr.mean()) / (s_tr.std() + 1e-6)     # same scale across the 15 models
+        return oof
 
     def m_lr(Xtr, ytr, sw, Xte, Xneg):
         sc = StandardScaler().fit(Xtr)
@@ -459,48 +479,29 @@ def main():
         p_ng = np.clip(clf.predict_proba(sc.transform(Xneg))[:, 1], 1e-6, 1 - 1e-6)
         return np.log(p_te / (1 - p_te)), np.log(p_ng / (1 - p_ng))
 
-    print("\n=== APPLES-TO-APPLES 5-FOLD GROUPKFOLD STAGE-1 ABLATION (104,154 REAL PAIRS) ===")
+    print(f"\n=== TABLET-DISJOINT 5-FOLD STAGE-1 TEST ({len(y):,} PAIRS, {len(pos_idx)} JOINS) ===")
     all_cols = list(range(len(FNAMES)))
-    oof_v52, auc52, ap52, rec52       = eval_cv("1. v5.2 Baseline (8f, LR)", list(range(8)), m_lr, use_vf=False)
-    oof_lr_r, auclrr, aplrr, reclrr   = eval_cv("2a. v7.0 Pruned LR (20f, Real)", all_cols, m_lr, use_vf=False)
-    oof_lr_v, auclrv, aplrv, reclrv   = eval_cv("2b. v7.0 Pruned LR (20f +VF)", all_cols, m_lr, use_vf=True, vf_w=0.18)
-    oof_hg_r, auchgr, aphgr, rechgr   = eval_cv("3a. v7.0 Monotone HGB (20f, Real)", all_cols, m_hgb_factory(all_cols), use_vf=False)
-    oof_hg_v, auchgv, aphgv, rechgv   = eval_cv("3b. v7.0 Monotone HGB (20f +VF)", all_cols, m_hgb_factory(all_cols), use_vf=True, vf_w=0.18)
-    oof_ml_r, aucmlr, apmlr, recmlr   = eval_cv("4a. v7.0 Neural MLP (20f, Real)", all_cols, m_mlp, use_vf=False)
-    oof_ml_v, aucmlv, apmlv, recmlv   = eval_cv("4b. v7.0 Neural MLP (20f +VF)", all_cols, m_mlp, use_vf=True, vf_w=0.18)
-
-    # Pick winning variant (Real vs +VF) for each architecture strictly by OOF composite (AUC + AP + 0.25*R@300)!
-    def score_var(auc, ap, rec): return auc + 1.5 * ap + 0.35 * (rec[300] / len(pos_idx)) + 0.25 * (rec[3000] / len(pos_idx))
-    use_vf_lr = score_var(auclrv, aplrv, reclrv) > score_var(auclrr, aplrr, reclrr)
-    use_vf_hg = score_var(auchgv, aphgv, rechgv) > score_var(auchgr, aphgr, rechgr)
-    use_vf_ml = score_var(aucmlv, apmlv, recmlv) > score_var(aucmlr, apmlr, recmlr)
-
-    best_lr_oof = oof_lr_v if use_vf_lr else oof_lr_r
-    best_hg_oof = oof_hg_v if use_vf_hg else oof_hg_r
-    best_ml_oof = oof_ml_v if use_vf_ml else oof_ml_r
-
-    # Calibrated tail-preserving sigmoid/log-odds ensemble (preserves top-end HGB AP AND tail recall!)
-    def znorm(v): return (v - v.mean()) / (v.std() + 1e-6)
-    def pnorm(v): return 1.0 / (1.0 + np.exp(-np.clip(v, -12, 12)))
-
-    blends = [
-        ("5a. Z-Blend (0.25 LR + 0.45 HGB + 0.30 MLP)",    'z',    (0.25, 0.45, 0.30), 0.25 * znorm(best_lr_oof) + 0.45 * znorm(best_hg_oof) + 0.30 * znorm(best_ml_oof)),
-        ("5b. Prob-Blend (0.25 LR + 0.40 HGB + 0.35 MLP)", 'prob', (0.25, 0.40, 0.35), 0.25 * pnorm(best_lr_oof) + 0.40 * pnorm(best_hg_oof) + 0.35 * pnorm(best_ml_oof)),
-        ("5c. Prob-Blend (0.20 LR + 0.35 HGB + 0.45 MLP)", 'prob', (0.20, 0.35, 0.45), 0.20 * pnorm(best_lr_oof) + 0.35 * pnorm(best_hg_oof) + 0.45 * pnorm(best_ml_oof)),
-        ("5d. Z-Blend (0.20 LR + 0.35 HGB + 0.45 MLP)",    'z',    (0.20, 0.35, 0.45), 0.20 * znorm(best_lr_oof) + 0.35 * znorm(best_hg_oof) + 0.45 * znorm(best_ml_oof)),
-    ]
-    best_ens = None
-    for bname, bmode, bwgts, boof in blends:
-        auc_e = roc_auc_score(y, boof); ap_e = average_precision_score(y, boof)
-        ord_e = np.argsort(-boof)
-        rec_e = {K: int(y[ord_e[:K]].sum()) for K in (50, 100, 300, 1000, 3000)}
-        print(f"  {bname:46s} | AUC={auc_e:.4f} | AP={ap_e:.4f} | " +
-              " ".join(f"R@{k}={v:2d}/{len(pos_idx)}({100*v/len(pos_idx):4.1f}%)" for k, v in rec_e.items()), flush=True)
-        sc_e = auc_e + 1.5 * ap_e + 0.25 * (rec_e[100] / len(pos_idx)) + 0.30 * (rec_e[300] / len(pos_idx)) + 0.25 * (rec_e[3000] / len(pos_idx))
-        if best_ens is None or sc_e > best_ens[0]:
-            best_ens = (sc_e, bname, auc_e, ap_e, rec_e, bmode, bwgts)
-
-    print(f"\nWINNERS -> LR(+VF={use_vf_lr}), HGB(+VF={use_vf_hg}), MLP(+VF={use_vf_ml}) | Best Ensemble: {best_ens[1]}")
+    oofs = {
+        'baseline LR (8 features)': eval_cv(list(range(8)), m_lr, use_vf=False),
+        'LR': eval_cv(all_cols, m_lr),
+        'HGB': eval_cv(all_cols, m_hgb_factory(all_cols)),
+        'MLP': eval_cv(all_cols, m_mlp),
+    }
+    # Fixed in advance: a plain average. The old script tried four blends and kept the best on the test.
+    oofs['ensemble (equal average)'] = oofs['LR'] / 3 + oofs['HGB'] / 3 + oofs['MLP'] / 3
+    metrics = {k: metrics_of(k, v) for k, v in oofs.items()}
+    comps = np.array([comp_id[fids[i]] for i, _ in real_pairs])
+    pos_s, neg_s = oofs['ensemble (equal average)'][pos_idx], np.sort(oofs['ensemble (equal average)'][neg_idx])
+    per_pos = np.searchsorted(neg_s, pos_s) / len(neg_s)               # AUC contribution of each join
+    by_c = defaultdict(list)
+    for v, c in zip(per_pos, comps[pos_idx]):
+        by_c[c].append(v)
+    bl = list(by_c.values()); rb = np.random.default_rng(0)
+    boots = [np.mean(np.concatenate([bl[k] for k in rb.integers(0, len(bl), len(bl))])) for _ in range(1000)]
+    metrics['ensemble (equal average)']['auc_ci95'] = [round(float(v), 3) for v in np.percentile(boots, [2.5, 97.5])]
+    metrics['benchmark'] = {'n_fragments': N_real, 'n_pairs': len(y), 'n_joins': len(pos_idx), 'distractors': distractor_src}
+    print('  ensemble AUC 95% CI', metrics['ensemble (equal average)']['auc_ci95'])
+    use_vf_lr = use_vf_hg = use_vf_ml = True
 
     # Fit final production v7.0 Stage-1 Ensemble on full benchmark (+VF where proven!)
     rng = np.random.default_rng(42)
@@ -537,8 +538,7 @@ def main():
     p_ml = np.clip(clf_mlp.predict_proba(sc_mlp.transform(Xtr_r))[:, 1], 1e-6, 1 - 1e-6)
     l_ml = np.log(p_ml / (1 - p_ml))
 
-    blend_mode = best_ens[5]
-    weights = best_ens[6]
+    blend_mode, weights = 'z', (1 / 3, 1 / 3, 1 / 3)
 
     bundle_m = {
         'fnames': FNAMES, 'mono': MONO,
@@ -552,19 +552,10 @@ def main():
             'hgb': (float(l_hg.mean()), float(l_hg.std())),
             'mlp': (float(l_ml.mean()), float(l_ml.std())),
         },
-        'metrics': {
-            'v52': {'auc': round(auc52, 4), 'ap': round(ap52, 4), 'rec': rec52},
-            'lr_real': {'auc': round(auclrr, 4), 'ap': round(aplrr, 4), 'rec': reclrr},
-            'lr_vf':   {'auc': round(auclrv, 4), 'ap': round(aplrv, 4), 'rec': reclrv},
-            'hgb_real':{'auc': round(auchgr, 4), 'ap': round(aphgr, 4), 'rec': rechgr},
-            'hgb_vf':  {'auc': round(auchgv, 4), 'ap': round(aphgv, 4), 'rec': rechgv},
-            'mlp_real':{'auc': round(aucmlr, 4), 'ap': round(apmlr, 4), 'rec': recmlr},
-            'mlp_vf':  {'auc': round(aucmlv, 4), 'ap': round(apmlv, 4), 'rec': recmlv},
-            'best_ens':{'name': best_ens[1], 'auc': round(best_ens[2], 4), 'ap': round(best_ens[3], 4), 'rec': best_ens[4]},
-        }
+        'metrics': metrics,
     }
     pickle.dump(bundle_m, open(os.path.join(OUT_DIR, 'v7_stage1_ensemble.pkl'), 'wb'))
-    json.dump(bundle_m['metrics'], open(os.path.join(OUT_DIR, 'v7_stage1_metrics.json'), 'w'), indent=2)
+    json.dump(metrics, open(os.path.join(RESULTS_DIR, 'v7_stage1_metrics.json'), 'w'), indent=2)
     print(f"Saved refined v7.0 Stage-1 Ensemble -> {OUT_DIR}/v7_stage1_ensemble.pkl ({time.time()-t0:.1f}s)")
 
 

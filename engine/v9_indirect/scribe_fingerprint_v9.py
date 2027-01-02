@@ -20,7 +20,7 @@ import numpy as np
 import cv2
 from scipy.signal import find_peaks
 
-import sys
+from common import img_path_for, calibrated_mm_per_px, pitch_ratio
 from test_hypotheses_v45 import detect_bm_bar_and_calibrate
 from stage2_precision_jigsaw_v8 import parse_atf_col_and_breaks, compute_inscribed_height_mm
 
@@ -40,23 +40,29 @@ for _lam_mm in (1.0, 2.0, 3.5):
         _kn = float(np.linalg.norm(_kern)) + 1e-6
         _GABOR_BANK.append(_kern / _kn)
 
-# Normalized synonyms for upgraded parallel-copy detection (catches Sm.1349 vs Sm.1946, K.2208 vs K.2187, K.9235 vs K.4819!)
-_SYN_MAP = {
-    'gub': 'du', 'gub-iz': 'du', 'u4': 'ud', 'tum9': 'im', 'kam@v': 'kam', 'kam2': 'kam',
-    'me': 'mesz', 'meš': 'mesz', 'an.ge6': 'an.gi6', '30': 'sin', '20': 'utu',
-    'ša2': 'sa', 'ša₂': 'sa', 'ša': 'sa', 'šu2': 'su', 'šu₂': 'su', 'šu': 'su',
-    'ku3.si22': 'ku3.sig17', 'iri': 'uru', 'digir': 'dingir', 'u2': 'u', 'u₃': 'u',
-}
+# Sub/superscript digits -> ASCII. eBL ATF writes u₄, du₆, tum₉; the tables below are ASCII.
+_DIGITS = str.maketrans('₀₁₂₃₄₅₆₇₈₉ₓ', '0123456789x')
+
+# Whole-token synonyms for parallel-copy detection, and logogram synonyms applied to each sign of
+# a compound (U₄.14.KAM@v == UD.14.KAM). Only real graphic variants belong here: the previous
+# table also merged distinct syllables (ša₂/sa, šu₂/su) and never matched subscripted keys.
+_SYN_TOKEN = {'an.ge6': 'an.gi6', 'iri': 'uru', 'digir': 'dingir', 'ku3.si22': 'ku3.sig17'}
+_SYN_SIGN = {'u4': 'ud', 'kam@v': 'kam', 'kam2': 'kam', 'me': 'mesz', 'meš': 'mesz', 'gub': 'du'}
+
+
+def norm_token(t):
+    """Canonical lower-case ASCII-digit form of one ATF token, with graphic variants merged."""
+    t = t.lower().translate(_DIGITS).replace('{tum9}', '{im}')
+    t = _SYN_TOKEN.get(t, t)
+    if t.startswith('{'):
+        return t
+    return '.'.join(_SYN_SIGN.get(x, x) for x in t.split('.'))
+
 
 _MONTH_IDX = {
-    'bara2': 1, 'gu4': 2, 'sig4': 3, 'szu': 4, 'šu': 4, 'ne': 5, 'kin': 6,
-    'du6': 7, 'apin': 8, 'gan': 9, 'ab': 10, 'ziz2': 11, 'sze': 12, 'še': 12, 'diri.še': 13,
+    'bara2': 1, 'bar2': 1, 'gu4': 2, 'gud': 2, 'sig4': 3, 'szu': 4, 'šu': 4, 'ne': 5, 'izi': 5, 'kin': 6,
+    'du6': 7, 'dul': 7, 'apin': 8, 'gan': 9, 'ab': 10, 'ud5': 10, 'ziz2': 11, 'aš2': 11, 'sze': 12, 'še': 12, 'diri.še': 13, 'diri': 13,
 }
-
-
-def img_path_for(fid, cdli):
-    key = cdli if cdli else ('FID_' + re.sub(r'[^A-Za-z0-9._-]', '_', fid))
-    return os.path.join(BM_IMG, f"{key}.jpg")
 
 
 def _unscorched_lab(bgr, mask_b):
@@ -274,13 +280,7 @@ def extract_visual_fingerprint_v9(fid, cdli, bm_dims, atf_info, is_multi_joined=
             b_rev, m_rev = br, mr
 
     bw, bl, bth = bm_dims.get(fid.rstrip('+'), (None, None, None))
-    if mm_per_px is None:
-        mm_per_px = 10.0 / 118.11
-    # BUG #6 FIX: Tighten caliper override to 0.88..1.14 ONLY for single unjoined shards!
-    if bw and bl and bw > 5 and bl > 5 and (not fid.endswith('+')) and (not is_multi_joined):
-        bm_max = max(bw, bl); cur_max = max(ow, oh) * mm_per_px; ratio = cur_max / bm_max
-        if not has_bar or ratio < 0.88 or ratio > 1.14:
-            mm_per_px = bm_max / max(ow, oh)
+    mm_per_px = calibrated_mm_per_px(mm_per_px, has_bar, (bw, bl), max(ow, oh), is_multi_joined or fid.endswith('+'))
 
     w_mm, h_mm = ow * mm_per_px, oh * mm_per_px
     if w_mm < 7.0 or h_mm < 7.0 or w_mm > 280.0 or h_mm > 280.0:
@@ -370,7 +370,7 @@ def extract_atf_indirect_profile(atf):
             n_rul += 1; continue
         if low.startswith('#') or low.startswith('//') or low.startswith('@') or low.startswith('$'):
             continue
-        m = re.match(r"^[0-9a-zA-Z']+\.\s+(.*)$", s)
+        m = re.match(r"^[0-9a-zA-Z'′+-]+\.\s+(.*)$", s)
         if not m: continue
         body = m.group(1).strip()
         n_lines += 1
@@ -391,14 +391,19 @@ def extract_atf_indirect_profile(atf):
         v_sa    += len(re.findall(r'\bša\b', body))
 
         # Extract EAE Month / Day coordinates!
-        for mm in re.finditer(r'\{iti\}([A-Za-zŠš₀-₉0-9.]+)', body):
-            mk = mm.group(1).lower().replace('₂', '2').replace('₃', '3').replace('₄', '4')
-            if mk in _MONTH_IDX:
-                cur_m = _MONTH_IDX[mk]
-                months.add(cur_m)
-        if cur_m is not None:
-            for dm in re.finditer(r'(?:U₄|UD)\.(\d{1,2})\.', body):
-                month_days.add((cur_m, int(dm.group(1))))
+        # Walk month names and day numbers in text order. Damage marks are dropped first, and an
+        # unknown month name clears cur_m so its days are never credited to the month before.
+        # Only preserved text counts: an editor's [restoration] is not evidence.
+        plain = re.sub(r'\[[^\]]*(?:\]|$)|^[^\[\]]*\]', ' ', body)
+        plain = re.sub(r'[#?!*°<>\\]', '', plain).translate(_DIGITS)
+        for cm in re.finditer(r'\{iti\}([^\s{}]+)|(?:U4|UD)[. ](\d{1,2})(?=\.|\s|$)', plain):
+            if cm.group(1):
+                mk = cm.group(1).lower().rstrip('.,')
+                cur_m = _MONTH_IDX.get(mk) or _MONTH_IDX.get(mk.split('.')[0])
+                if cur_m:
+                    months.add(cur_m)
+            elif cur_m and 1 <= int(cm.group(2)) <= 30:
+                month_days.add((cur_m, int(cm.group(2))))
 
         # Remove restored [...] text so editorial restorations never create fake overlap!
         pres = re.sub(r'\[[^\]]*\]', ' ', body)
@@ -409,7 +414,7 @@ def extract_atf_indirect_profile(atf):
         for t in raw_t:
             if t in ('x', '...', 'diš', 'ina', 'ana', 'ša', 'u', 'ki', 'ma', 'šu', 'bi', 'nu'):
                 continue
-            t_norm = _SYN_MAP.get(t, t)
+            t_norm = norm_token(t)
             nt.add(t_norm)
             all_toks.add(t_norm)
         if len(nt) >= 2:
@@ -433,6 +438,36 @@ def extract_atf_indirect_profile(atf):
         'months': sorted(months), 'month_days': sorted(month_days),
         'has_ortho_sig': bool((v_kam_v + v_kam + v_mesz + v_me + v_im + v_tum9 + v_u4 + v_ud + v_sa2 + v_sa) >= 3),
     }
+
+
+def canonical_lines(atf):
+    """{(work, line): preserved tokens} from eBL line references such as '// (Lugal-e 80-81)'."""
+    out, tokens = {}, set()
+    for ln in (atf or '').splitlines():
+        ln = ln.strip()
+        t = re.match(r"^[0-9a-zA-Z'′+-]+\.\s+(.*)$", ln)
+        if t:
+            body = re.sub(r'\[[^\]]*(?:\]|$)|^[^\[\]]*\]', ' ', t.group(1))        # drop restorations
+            body = re.sub(r'[#?!*°<>()\\&:]|\$___\$|%\w+', ' ', body)
+            tokens = {norm_token(x) for x in body.split()} - {'x', '...', '$___$', ''}
+            continue
+        m = re.match(r'^//\s*\((.+?)\s+(\d+)[a-z]?(?:-(\d+)[a-z]?)?\)$', ln) or \
+            re.match(r'^//\s*(D .+?)\s+(\d+)[a-z]?(?:-(\d+)[a-z]?)?$', ln)
+        if m:
+            lo, hi = int(m.group(2)), int(m.group(3) or m.group(2))
+            for k in range(lo, min(hi, lo + 60) + 1):
+                out.setdefault((m.group(1), k), set()).update(tokens)
+    return out
+
+
+def is_parallel_copy(atf_a, atf_b, min_words=3):
+    """
+    Both pieces preserve the same WORDS of the same line of a work: two copies, not one tablet.
+    Sharing a line is not enough. When a tablet breaks down the middle, each half keeps part of
+    every line. Few fragments carry these references, so False means "no evidence", not "safe".
+    """
+    la, lb = canonical_lines(atf_a), canonical_lines(atf_b)
+    return sum(len(la[k] & lb[k]) for k in la.keys() & lb.keys()) >= min_words
 
 
 def compute_upgraded_dup_score(pa, pb):
@@ -501,9 +536,8 @@ def compute_indirect_pair_features(va, vb, pa, pb, same_pfx=0, same_lot150=0, s1
     # 3. Grain, anisotropy, visual wedge pitch, firing holes, reverse finish, thickness
     grain_r = max(va['grain_std'], vb['grain_std']) / max(0.5, min(va['grain_std'], vb['grain_std']))
     hv_d = abs(va['hv_obv'] - vb['hv_obv'])
-    pr_vis = max(va['vis_pitch'], vb['vis_pitch']) / min(va['vis_pitch'], vb['vis_pitch']) if (va['vis_pitch'] >= 2.0 and vb['vis_pitch'] >= 2.0) else 9.9
-    pr_atf = max(va['atf_pitch'], vb['atf_pitch']) / min(va['atf_pitch'], vb['atf_pitch']) if (va['atf_pitch'] >= 1.8 and vb['atf_pitch'] >= 1.8) else 9.9
-    pitch_r = min(pr_vis, pr_atf) if min(pr_vis, pr_atf) < 9.0 else 1.15
+    pr, _ = pitch_ratio(va, vb)
+    pitch_r = pr if pr is not None else 1.15   # neutral value when neither estimate exists
 
     # Firing-hole compatibility: +1 if BOTH have holes, -1 if one has >=2 holes on large area & other has 0, 0 otherwise
     ha, hb = va['n_holes'], vb['n_holes']

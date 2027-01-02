@@ -26,6 +26,8 @@ import cv2
 from sklearn.linear_model import LogisticRegression
 
 from benchmark_v45_honest import clean_atf_tokens, parse_abz_signs, _eval_s2_deskewed, _init_w
+import ebl_client
+from common import split_by_status
 from test_hypotheses_v45 import extract_v45_visual
 
 SRC_DB = f'{DATA_DIR}/kuyunjik.sqlite'
@@ -143,42 +145,9 @@ def fit_v50_weights_on_benchmark():
     print("Calibrated v5.0 weights (trained strictly on benchmark_v3):", {k: round(v, 3) for k, v in zip(names, w)}, f"bias={b:.3f}", flush=True)
     return np.array(w, dtype=np.float32), b, b_ids
 
-def fetch_ebl_live(fid):
-    url = f"https://www.ebl.lmu.de/api/fragments/{urllib.parse.quote(fid)}"
-    req = urllib.request.Request(url, headers={'User-Agent': 'NinevehJoinEngine/5.0'})
-    try:
-        with urllib.request.urlopen(req, timeout=10) as resp:
-            obj = json.loads(resp.read().decode('utf-8'))
-        joins = set()
-        for grp in (obj.get('joins') or []):
-            for item in grp:
-                mn = item.get('museumNumber')
-                if isinstance(mn, dict):
-                    s = f"{mn.get('prefix','')}.{mn.get('number','')}{mn.get('suffix','')}"
-                    joins.add(s)
-                elif isinstance(mn, str):
-                    joins.add(mn)
-        genres = [' > '.join(g.get('category', [])) for g in (obj.get('genres') or [])]
-        return fid, {'joins': sorted(joins), 'genres': genres, 'ok': True}
-    except Exception as e:
-        return fid, {'joins': [], 'genres': [], 'ok': False, 'err': str(e)}
-
 def download_cdli_img(args):
     fid, cdli = args
-    out = os.path.join(RAW_DIR, f"{cdli}.jpg")
-    if os.path.exists(out) and os.path.getsize(out) > 4000:
-        return fid, True
-    url = f"https://cdli.mpiwg-berlin.mpg.de/dl/photo/{cdli}.jpg"
-    req = urllib.request.Request(url, headers={'User-Agent': 'NinevehJoinEngine/5.0'})
-    try:
-        with urllib.request.urlopen(req, timeout=15) as resp:
-            data = resp.read()
-        if len(data) > 4000 and data[:2] == b'\xff\xd8':
-            with open(out, 'wb') as f: f.write(data)
-            return fid, True
-    except Exception:
-        pass
-    return fid, False
+    return fid, ebl_client.fetch_cdli_photo(cdli, os.path.join(RAW_DIR, f"{cdli}.jpg")) is None
 
 def main():
     t0 = time.time()
@@ -264,21 +233,11 @@ def main():
 
     # Check LIVE 2026 eBL API for ALL fragments in Top 80 pairs!
     top80 = scored[:80]
-    uniq_ids = sorted(set(x['a'] for x in top80) | set(x['b'] for x in top80))
-    print(f"Querying live 2026 eBL API for {len(uniq_ids)} fragments in Top 80 pairs...", flush=True)
-    ebl_live = {}
-    with ThreadPoolExecutor(max_workers=8) as ex:
-        for fid, rec in ex.map(fetch_ebl_live, uniq_ids):
-            ebl_live[fid] = rec
-
-    n_redisc = 0
+    by_status, _ = split_by_status(top80)
+    n_redisc = len(by_status['joined'])
     for item in top80:
-        ja = set(ebl_live.get(item['a'], {}).get('joins', []))
-        jb = set(ebl_live.get(item['b'], {}).get('joins', []))
-        already = (item['b'] in ja) or (item['a'] in jb)
-        item['already_joined_ebl'] = already
-        if already: n_redisc += 1
-    print(f"LIVE 2026 eBL AUDIT OF TOP 80: {n_redisc} BLIND REDISCOVERED REAL JOINS | {80 - n_redisc} NOVEL UNJOINED CANDIDATES!\n", flush=True)
+        item['already_joined_ebl'] = item['ebl_status'] == 'joined'
+    print(f"LIVE 2026 eBL AUDIT OF TOP 80: {n_redisc} BLIND REDISCOVERED REAL JOINS | {len(by_status['unjoined'])} unjoined CANDIDATES!\n", flush=True)
 
     # Download CDLI photos for all tablets in Top 50 pairs + run v4.5 Clay Chromaticity & Deskewed Seam Fit!
     top50 = top80[:50]

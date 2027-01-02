@@ -4,6 +4,7 @@
 #   scripts/regenerate_v9.sh                 # full run: data -> photos -> benchmark -> model -> sweeps -> viewer
 #   FROM=train scripts/regenerate_v9.sh      # resume from a stage: data|photos|harvest|train|sweep|expand|desk
 #   SKIP_PHOTOS=1 scripts/regenerate_v9.sh   # skip the ~3.6 GB photo download (results will differ)
+#   Downloads are paced at 10 s per eBL photo, so the full photo set takes about 9 hours.
 #   PYTHON=.venv/bin/python scripts/regenerate_v9.sh
 #
 # Locations follow engine/jigsaw_paths.py (override with JIGSAW_DATA / JIGSAW_IMAGES / JIGSAW_WORK).
@@ -18,7 +19,7 @@ STAGES=(data photos harvest train sweep expand desk)
 eval "$("$PY" - <<'EOF'
 import sys; sys.path.insert(0, 'engine')
 import jigsaw_paths as p
-for k in ('DATA_DIR', 'IMG_DIR', 'LEGACY_STATE', 'V9_RESULTS', 'SEED_DIR', 'WORK_DIR'):
+for k in ('DATA_DIR', 'IMG_DIR', 'SEED_DIR', 'WORK_DIR'):
     print(f'{k}="{getattr(p, k)}"')
 EOF
 )"
@@ -35,13 +36,6 @@ if run_stage data; then
   banner "1/7 eBL dump (Zenodo 10018951) + Kuyunjik SQLite"
   "$PY" scripts/fetch_ebl_dump.py
   [[ -f "$DATA_DIR/kuyunjik.sqlite" ]] || "$PY" scripts/build_kuyunjik_db.py
-
-  banner "    installing seed eBL live-API caches (joins / notes snapshots used in the research runs)"
-  install_seed() { mkdir -p "$(dirname "$2")"; [[ -f "$2" ]] || { cp "$1" "$2"; echo "  seeded $2"; }; }
-  install_seed "$SEED_DIR/ebl_live_store_nb.json"   "$LEGACY_STATE/store_nb/ebl_live_cache.json"
-  install_seed "$SEED_DIR/ebl_live_store_epic.json" "$LEGACY_STATE/store_epic/ebl_live_cache.json"
-  install_seed "$SEED_DIR/ebl_live_v7_model.json"   "$LEGACY_STATE/v7_model/ebl_live_cache.json"
-  install_seed "$SEED_DIR/ebl_live_v9.json"         "$V9_RESULTS/ebl_live_cache_v9.json"
 fi
 
 if run_stage photos; then
@@ -55,12 +49,13 @@ fi
 
 cd "$ROOT/engine/v9_indirect"
 if run_stage harvest; then banner "3/7 harvest ground truth: (+) pairs vs // parallel copies"; "$PY" harvest_indirect_gt.py; fi
-if run_stage train;   then banner "4/7 train + OOF benchmark (expect AUC ~0.79, P@20 ~85%)"; "$PY" train_benchmark_indirect_v9.py; fi
+if run_stage train;   then banner "4/7 train + out-of-fold benchmark"; "$PY" train_benchmark_indirect_v9.py; fi
 if run_stage sweep;   then banner "5/7 v9.0 sweep (leads -> finalists + proof plates in work/scratch)"; "$PY" run_indirect_sweep_v9.py; fi
 if run_stage expand;  then banner "6/7 v9.1 genre expansion sweep"; "$PY" run_indirect_expansion_v91.py; fi
 if run_stage desk;    then
-  banner "7/7 build viewer/nineveh_indirect_desk.html + unified viewer/nineveh_workbench.html"
-  "$PY" build_indirect_desk_v9.py
+  banner "7/7 measure the workbench pairs + build viewer/nineveh_workbench.html"
+  "$PY" "$ROOT/engine/measure_pairs.py" calibrate
+  "$PY" "$ROOT/engine/measure_pairs.py" workbench
   "$PY" "$ROOT/engine/build_unified_workbench.py"
 fi
 

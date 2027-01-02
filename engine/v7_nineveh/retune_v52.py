@@ -23,7 +23,7 @@ from sklearn.metrics import roc_auc_score, average_precision_score
 
 from retune_v51 import parse_preserved_atf, compute_csls_hub_means
 from benchmark_v45_honest import parse_abz_signs
-from pilot_500_v5 import fetch_ebl_live
+from common import split_by_status
 
 SRC_DB = f'{DATA_DIR}/kuyunjik.sqlite'
 BM_DB = f'{LEGACY_STATE}/benchmark_v3/features_v3.sqlite'
@@ -209,21 +209,15 @@ def main():
 
     # Live 2026 eBL check on Top-30 v5.2 pilot leads!
     top30 = kept[:30]
-    u_ids = sorted(set(x['a'] for x in top30) | set(x['b'] for x in top30))
-    with ThreadPoolExecutor(max_workers=8) as ex:
-        ebl_live = dict(ex.map(fetch_ebl_live, u_ids))
-    n_redisc = 0
+    n_redisc = len(split_by_status(top30)[0]['joined'])
     for x in top30:
-        ja = set(ebl_live.get(x['a'], {}).get('joins', []))
-        jb = set(ebl_live.get(x['b'], {}).get('joins', []))
-        x['blind_join'] = (x['b'] in ja) or (x['a'] in jb)
-        if x['blind_join']: n_redisc += 1
+        x['blind_join'] = x['ebl_status'] == 'joined'
 
     k58_rk = next((rk for rk, x in enumerate(kept, 1) if {x['a'], x['b']} == {'K.5864', 'K.7230'}), None)
     print(f"================ PILOT 500 FINAL RETUNED (v5.2): VETOED={vetoed}/3000 | BLIND REAL JOINS IN TOP-30 = {n_redisc}! ================")
     print(f"  BLIND REAL JOIN K.5864 + K.7230 RANK: v5.0 = #70  -->  v5.1 = #65  -->  v5.2 = #{k58_rk} !!\n")
     for rk, x in enumerate(top30[:25], 1):
-        tag = "BLIND-JOIN!" if x['blind_join'] else "NOVEL-CLEAN"
+        tag = x['ebl_status']
         print(f"  #{rk:2d} [{tag}] {x['a']:12s} + {x['b']:12s} | sc={x['sc']:5.2f} | pw1={x['pw1']:.2f} a2={x['a2']:.2f} a3={x['a3']:.2f} ca2={x['ca2']:+.2f} od={x['od']:.2f} p4={x['p4']:.2f} | {x['ga']} <-> {x['gb']}")
 
 if __name__ == '__main__':

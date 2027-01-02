@@ -1,5 +1,7 @@
 # Cuneiform Precision v8.1 — Full Bug Audit, 27-for-27 Visual Verification & Cross-Museum Re-Check
 
+> **Historical report, kept as written.** Its accuracy figures and discovery claims are superseded. See the [catalogue](../DISCOVERIES_CATALOG.md) for the current status of each pair.
+
 > [!IMPORTANT]
 > **Why this audit happened:** When our flagship **8-piece join (`NJ-NB-0186`: `K.18918+` + `K.8678+`)** disappeared in the v8.0 purge (`27 → 9`), it exposed **7 distinct code/calibration bugs** plus a **process failure** (purging 18 models from automated flags before visually inspecting all 27 3× zoomed seam plates). Every single code bug has now been located, fixed, and verified experimentally, **all 27/27 Nineveh seam plates** have been visually audited at 3× zoom, and all **165 photo-ready cross-museum pairs** across 7 dispersed sites have been re-scored under the fixed engine.
 

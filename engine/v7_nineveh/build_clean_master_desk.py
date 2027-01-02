@@ -16,6 +16,7 @@ Fixes ALL 3D geometry bugs:
 import os as _os, sys as _sys  # --- jigsaw bootstrap: repo-relative paths ---
 _sys.path.insert(0, _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))
 from jigsaw_paths import *  # noqa: E402,F401,F403
+from common import is_multi_piece  # noqa: E402
 import os, sys, json, math, re, base64, sqlite3
 import cv2
 import numpy as np
@@ -85,7 +86,7 @@ def extract_calibrated_faces(fid, cdli, bm_dims):
     bw, bl, bth = bm_dims.get(base_fid, (None, None, None))
     if mm_per_px is None:
         mm_per_px = 10.0 / 118.11
-    if bw and bl and bw > 5 and bl > 5 and not fid.endswith('+'):
+    if bw and bl and bw > 5 and bl > 5 and not is_multi_piece(fid):
         bm_max = max(bw, bl)
         cur_max = max(ow, oh) * mm_per_px
         ratio = cur_max / bm_max
@@ -241,12 +242,10 @@ def build_strict_1to1_3d_pair(fa, fb, force_side_by_side=False):
         'layout_mode': layout_mode,
     }
 
-def dummy_transects(thA, thB):
-    tA = [round(thA * (0.68 + 0.32 * math.sin(math.pi * i / 15.0)), 1) for i in range(16)]
-    tB = [round(thB * (0.68 + 0.32 * math.sin(math.pi * i / 15.0)), 1) for i in range(16)]
-    pA = [round(math.sin(i * 0.52) * 0.65, 3) for i in range(48)]
-    pB = [round(math.sin(i * 0.52 + 0.18) * 0.65, 3) for i in range(48)]
-    return {'thick_a': tA, 'thick_b': tB, 'phase_a': pA, 'phase_b': pB}
+def dummy_transects(*_args, **_kwargs):
+    """Removed: this drew sine waves that the viewer labelled as measured thickness and row phase."""
+    return None
+
 
 def main():
     bm_dims = load_bm_dims()

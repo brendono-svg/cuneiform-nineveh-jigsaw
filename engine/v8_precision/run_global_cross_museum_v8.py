@@ -32,6 +32,8 @@ import os, sys, csv, re, json, math, time, sqlite3, heapq, urllib.request, urlli
 from collections import Counter, defaultdict
 from concurrent.futures import ThreadPoolExecutor, ProcessPoolExecutor
 import numpy as np
+
+import ebl_client
 from scipy.sparse import hstack
 from sklearn.decomposition import TruncatedSVD
 import cv2
@@ -211,14 +213,7 @@ def download_photo_any(item):
         return True
     # If BM Kuyunjik tablet, try eBL photo API!
     if src == 'BM_KUY' and fid:
-        try:
-            url = f"https://www.ebl.lmu.de/api/fragments/{urllib.parse.quote(fid)}/photo"
-            data = urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': 'CuneiformV8'}), timeout=10).read()
-            if len(data) > 4000 and data[:2] == b'\xff\xd8':
-                open(out_p, 'wb').write(data)
-                return True
-        except Exception:
-            pass
+        return ebl_client.fetch_photo(fid, out_p) is None
     return False
 
 

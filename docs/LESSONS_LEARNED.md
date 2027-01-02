@@ -1,5 +1,7 @@
 # Lessons Learned — Engineering Post-Mortem (v1.0 → Precision v8.2)
 
+> **Corrected January 2027.** This document is the original post-mortem. Its engineering lessons still hold, but its accuracy figures and discovery claims are superseded. Section 6 adds what the January 2027 review found. Current figures are in the [README](../README.md) and `results/`; the current status of every pair is in the [catalogue](DISCOVERIES_CATALOG.md).
+
 > **Purpose:** This document is a brutally honest log of every failure mode, silent bug, false-positive trap, and process mistake we uncovered while building and auditing this cuneiform join engine. Read this before writing a single line of v9 / Indirect-Join code.
 
 ---
@@ -97,3 +99,25 @@ Even after passing ALL 6 visual & geometric gates (`ΔE < 4`, `RMS < 0.65 mm`, `
   1. Single-row `.topbar` caused the `Inspector | All 22 Grid | Benchmarks` nav pill to occlude the `#btn-open-drawer` (`☰ Pairs`) button on narrow screens → fixed with a 2-row wrapping mobile header (`order: 3; width: 100%` on `.nav-seg`).
   2. A floating zoom pill (`position: absolute; bottom: 20px`) sat directly over the `10 mm gap` caption on 1:1 obverse plates → removed (zoom hint lives cleanly in the toolbar above the plate).
   3. Monospace `<pre>` ATF blocks inside CSS Grid require `min-width: 0; max-width: 100%; overflow-x: auto;` on both the grid track (`minmax(0, 1fr)`) and card so long lines never trigger page-level horizontal scroll.
+
+## 6. January 2027 review
+
+**Evidence**
+
+- **Read the notes, not just the join list.** eBL's `joins` field lags behind its `notes`. The flagship "discovery", K.3903+ + K.3912+, was already published and cited in both notes. K.4497/K.15968 and DT.223/K.6459 had been proposed by eBL editors. `ebl_client.join_status` now checks both fields.
+- **A failed lookup is not an answer.** The old code counted an API error as "unjoined". It is now `unknown`, and unknown pairs are not promoted.
+- **Never draw a measurement.** Ten of fourteen 3D models showed sine waves as line-alignment charts, and several thicknesses, rank scores and line spacings were typed in. Viewer numbers now come only from `results/`.
+- **Zero can mean "not measured".** The flagship's row correlation of 0.0 was the solver failing to compare rows.
+- **Check who a colophon names, and which tablet it is on.** One colophon was credited to the wrong fragment, and one "same scribe" match had no colophon at all.
+
+**Benchmarks**
+
+- **Look for shortcuts in the test set.** In the v9 benchmark, "same museum-number prefix" alone scored AUC 0.74, close to the full model's 0.79, because positives and negatives were collected differently. The model no longer sees museum numbers, and the headline is measured on same-prefix pairs only.
+- **Split by tablet, on both sides.** The old stage 1 split grouped pairs by one fragment only, so the other could appear in training.
+- **Count tablets, not pairs.** One tablet supplied a quarter of the v9 positives. It is now capped at three pairs per tablet, and intervals resample whole tablets.
+- **Compare with mismatched pairs.** The fitting program always returns its best fit. A good-looking gap means nothing until you know how often unrelated fragments do as well. Run `engine/measure_pairs.py calibrate`.
+
+**Text**
+
+- **Sharing a canonical line does not prove two copies.** A vertical break leaves half of every line on each piece. `is_parallel_copy` therefore needs the same *words* of the same line on both.
+- **Few fragments cite line numbers.** Only about 500 in the corpus do, so that check rarely fires. None of the 223 benchmark copies has references on both sides.

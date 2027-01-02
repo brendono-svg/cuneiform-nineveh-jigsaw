@@ -16,22 +16,19 @@ _sys.path.insert(0, _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)
 from jigsaw_paths import *  # noqa: E402,F401,F403
 import os, re, sys, json, time, pickle, sqlite3
 from collections import defaultdict, Counter
-from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
 import numpy as np
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-from audit_all_49_true_1to1 import load_bm_dims
-from pilot_500_v5 import fetch_ebl_live
+import ebl_client
+from common import load_bm_dims, split_by_status, img_path_for, parse_lot
 from stage2_precision_jigsaw_v8 import parse_atf_col_and_breaks
 from scribe_fingerprint_v9 import (
-    extract_atf_indirect_profile, compute_upgraded_dup_score,
-    compute_indirect_pair_features, img_path_for,
+    extract_atf_indirect_profile, compute_upgraded_dup_score, is_parallel_copy,
+    compute_indirect_pair_features,
 )
-from run_indirect_sweep_v9 import (
-    parse_lot, project_patches, _w_init, _w_ext, render_indirect_proof_plate,
-    BENCH_FP, FP_CACHE,
-)
+from run_indirect_sweep_v9 import render_indirect_proof_plate
+from train_benchmark_indirect_v9 import score_pairs
 
 DB_PATH    = f'{DATA_DIR}/kuyunjik.sqlite'
 EBL_JSON   = f'{DATA_DIR}/ebl_fragments.json'
@@ -198,106 +195,29 @@ def main():
     cands = sorted([(v[0], v[1], pk, v[2]) for pk, v in pair_score.items()], reverse=True)[:240]
     print(f"Total v9.1 expansion leads to check & fingerprint: {len(cands)}", flush=True)
 
-    # Live 2026 eBL check
-    ebl_cache = json.load(open(EBL_CACHE)) if os.path.exists(EBL_CACHE) else {}
-    uniq_ids = sorted({fid for _, _, pk, _ in cands for fid in pk})
-    miss_ebl = [f for f in uniq_ids if f not in ebl_cache]
-    print(f"Live 2026 eBL check: {len(uniq_ids)} shards ({len(miss_ebl)} live queries)...", flush=True)
-    if miss_ebl:
-        with ThreadPoolExecutor(max_workers=12) as ex:
-            for fid, rec in ex.map(fetch_ebl_live, miss_ebl):
-                ebl_cache[fid] = rec
-        json.dump(ebl_cache, open(EBL_CACHE, 'w'))
-
-    def all_joined_ids(fid):
-        js = set()
-        for grp in (ebl_cache.get(fid, {}).get('joins') or []):
-            if isinstance(grp, list):
-                for it in grp:
-                    if isinstance(it, str): js.add(it)
-                    elif isinstance(it, dict):
-                        mn = it.get('museumNumber')
-                        if isinstance(mn, dict): js.add(f"{mn.get('prefix','')}.{mn.get('number','')}{mn.get('suffix','')}")
-                        elif isinstance(mn, str): js.add(mn)
-            elif isinstance(grp, str): js.add(grp)
-        return js
-
-    novel, blind_redisc = [], []
-    for tot, sh, (a, b), bk in cands:
-        ja, jb = all_joined_ids(a), all_joined_ids(b)
-        if (b in ja) or (a in jb) or (b.rstrip('+') in ja) or (a.rstrip('+') in jb):
-            blind_redisc.append({'a': a, 'b': b, 'reason': bk, 's1_text': round(float(tot), 2), 'n_rare6': sh})
-        else:
-            novel.append({'a': a, 'b': b, 'reason': bk, 's1_text': round(float(tot), 2), 'n_rare6': sh})
+    shortlist = [{'a': a, 'b': b, 'reason': bk, 's1_text': round(float(tot), 2), 'n_rare6': sh}
+                 for tot, sh, (a, b), bk in cands]
+    shortlist = [it for it in shortlist if not is_parallel_copy(db_map[it['a']]['atf'], db_map[it['b']]['atf'])]
+    # eBL check: joins AND scholars' notes. Failed lookups are 'unknown', never 'novel'.
+    by_status, ebl_cache = split_by_status(shortlist)
+    novel, blind_redisc = by_status['unjoined'], by_status['joined']
     print(f"Live 2026 eBL: {len(blind_redisc)} BLINDLY REDISCOVERED real 2026 joins | {len(novel)} 100% NOVEL!", flush=True)
     for r in blind_redisc[:10]:
         print(f"  [BLIND 2026 REDISCOVERY!] {r['a']:15s} (+) {r['b']:15s} | {r['reason']:12s} | idf={r['s1_text']:.2f}")
 
-    # Extract scale-locked v9 fingerprints (reusing both caches!)
-    fps = {}
-    for cp in (BENCH_FP, FP_CACHE):
-        if os.path.exists(cp):
-            fps.update(pickle.load(open(cp, 'rb')))
-    uniq_t = sorted({(x['a'], db_map[x['a']]['cdli']) for x in novel} | {(x['b'], db_map[x['b']]['cdli']) for x in novel})
-    atf_brk = {f: parse_atf_col_and_breaks(db_map[f]['atf']) for f, _ in uniq_t}
-    miss_fp = [(f, c, atf_brk[f], f.endswith('+') or len(all_joined_ids(f)) > 1)
-               for f, c in uniq_t if f not in fps]
-    print(f"Extracting v9 fingerprints for {len(miss_fp)} new shards ({len(uniq_t)-len(miss_fp)} cached)...", flush=True)
-    if miss_fp:
-        with ProcessPoolExecutor(max_workers=4, initializer=_w_init) as ex:
-            for fid, obj in ex.map(_w_ext, miss_fp):
-                if obj is not None:
-                    fps[fid] = obj
-        pickle.dump(fps, open(FP_CACHE, 'wb'))
-    print(f"  Fingerprints ready ({time.time()-t0:.1f}s)!", flush=True)
-
-    # Score with trained v9.0 model + strict v9.1 scribe/clay hygiene!
-    W_proj = mdl['W_patch']; fnames = mdl['fnames']
-    scored = []
-    for it in novel:
-        a, b = it['a'], it['b']
-        if a not in fps or b not in fps: continue
-        va, vb = fps[a], fps[b]
-        la, lb = parse_lot(a), parse_lot(b)
-        spfx = int(la[0] == lb[0])
-        slot = int(spfx and la[1] >= 0 and lb[1] >= 0 and abs(la[1] - lb[1]) <= 150)
-        d = compute_indirect_pair_features(va, vb, atf_prof[a], atf_prof[b], same_pfx=spfx, same_lot150=slot,
-                                           s1_text=it['s1_text'], n_rare6=it['n_rare6'])
-        # Strict visual-audit hygiene!
-        if d['ab_d'] > 5.8 or d['L_d'] > 22.0 or d['pitch_r'] > 1.16 or d['grain_r'] > 1.55: continue
-        if d['obv_p_chamf'] < 0.960: continue
-        Pa_w, Pb_w = project_patches(va['obv_patches'], W_proj), project_patches(vb['obv_patches'], W_proj)
-        d['obv_w_top3'] = round(float(np.mean(np.sort((Pa_w @ Pb_w.T).ravel())[::-1][:3])), 4) if (len(Pa_w) and len(Pb_w)) else d['obv_p_top3']
-        Ra_w, Rb_w = project_patches(va['rev_patches'], W_proj), project_patches(vb['rev_patches'], W_proj)
-        d['rev_w_top3'] = round(float(np.mean(np.sort((Ra_w @ Rb_w.T).ravel())[::-1][:3])), 4) if (len(Ra_w) and len(Rb_w)) else d['obv_w_top3'] * 0.92
-
-        x_vec = np.array([[d[c] for c in fnames]], dtype=np.float32)
-        p_lr  = float(mdl['clf_lr'].predict_proba(mdl['sc_lr'].transform(x_vec))[0, 1])
-        p_hgb = float(mdl['clf_hgb'].predict_proba(x_vec)[0, 1])
-        p_v9  = 0.50 * p_lr + 0.50 * p_hgb
-
-        rec = dict(it)
-        rec['p_v9'] = round(p_v9, 4); rec['p_lr'] = round(p_lr, 4); rec['p_hgb'] = round(p_hgb, 4)
-        rec['v9_feats'] = d
-        rec['ga'] = db_map[a]['genres'] or 'UNCLASSIFIED'
-        rec['gb'] = db_map[b]['genres'] or 'UNCLASSIFIED'
-        rec['lines_a'] = db_map[a]['n_lines']; rec['lines_b'] = db_map[b]['n_lines']
-        rec['script'] = db_map[a]['script']
-        scored.append(rec)
-
-    scored.sort(key=lambda x: x['p_v9'], reverse=True)
+    scored = score_pairs(novel, db_map, ebl_cache, atf_prof, mdl, {'max': {'ab_d': 5.8, 'L_d': 22.0, 'pitch_r': 1.16, 'grain_r': 1.55}, 'min': {'obv_p_chamf': 0.960}})
     print(f"\n=== PRECISION v9.1 GENRE-EXPANSION SWEEP COMPLETE ({time.time()-t0:.1f}s) ===")
-    print(f"  Strict v9.1 finalists: {len(scored)} | P_v9 >= 0.72: {sum(1 for x in scored if x['p_v9'] >= 0.72)}")
+    print(f"  Strict v9.1 finalists: {len(scored)} | score >= 0.72: {sum(1 for x in scored if x['score_v9'] >= 0.72)}")
     for rk, r in enumerate(scored[:15], 1):
         f = r['v9_feats']
-        print(f"  {rk:02d}. [P_v9={r['p_v9']:.3f} | {r['reason']:10s}] {r['a']:15s} (+) {r['b']:15s} | "
+        print(f"  {rk:02d}. [score={r['score_v9']:.3f} | {r['reason']:10s}] {r['a']:15s} (+) {r['b']:15s} | "
               f"obvCh={f['obv_p_chamf']:.3f} dAB={f['ab_d']:3.1f} dL={f['L_d']:2.0f} revAB={f['rev_ab']:3.1f} pitR={f['pitch_r']:.2f} | "
               f"sh={r['n_rare6']} {r['script'][:2]} | {r['ga'][:24]} <-> {r['gb'][:24]}")
 
     bm_dims = load_bm_dims()
     for rk, r in enumerate(scored[:12], 1):
         outp = os.path.join(SCRATCH, f"v91_exp_proof_{rk:02d}_{re.sub(r'[^A-Za-z0-9._-]','_',r['a'])}_{re.sub(r'[^A-Za-z0-9._-]','_',r['b'])}.jpg")
-        render_indirect_proof_plate(r, db_map, bm_dims, outp)
+        render_indirect_proof_plate(r, db_map, bm_dims, outp, ebl_cache)
         r['proof_plate'] = outp
         print(f"  Saved v9.1 #{rk:02d} -> {outp}", flush=True)
 

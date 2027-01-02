@@ -58,7 +58,7 @@ for _d in (DATA_DIR, IMG_DIR, WORK_DIR, LEGACY_STATE, SCRATCH_DIR, ARTIFACT_DIR,
 
 # Make every engine generation importable by bare module name
 # (v9 imports helpers from v8 and v7; order matters only for name clashes).
-for _sub in ('early_prototypes', 'v7_nineveh', 'v8_precision', 'v9_indirect'):
+for _sub in ('archive', 'early_prototypes', 'v7_nineveh', 'v8_precision', 'v9_indirect'):
     _p = os.path.join(ENGINE_DIR, _sub)
     if _p not in sys.path:
         sys.path.insert(0, _p)

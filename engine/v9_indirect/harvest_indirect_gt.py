@@ -13,13 +13,13 @@ Extracts:
 import os as _os, sys as _sys  # --- jigsaw bootstrap: repo-relative paths ---
 _sys.path.insert(0, _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))
 from jigsaw_paths import *  # noqa: E402,F401,F403
-import os, re, json, sqlite3, urllib.request, urllib.parse
-from collections import defaultdict
-from concurrent.futures import ThreadPoolExecutor
+import os, re, json, sqlite3
+
+import ebl_client
+from common import img_path_for, load_ebl_cache
 
 EBL_JSON = f'{DATA_DIR}/ebl_fragments.json'
 KUY_DB   = f'{DATA_DIR}/kuyunjik.sqlite'
-BM_IMG   = f'{IMG_DIR}'
 OUT_DIR  = f'{V9_RESULTS}'
 os.makedirs(OUT_DIR, exist_ok=True)
 
@@ -28,7 +28,7 @@ FID_PAT = re.compile(r'\b((?:K|Sm|Rm|Rm-II|DT|BM|Th|Bu|Ki|81-2-4|82-5-22|83-1-18
 def fmt_mn(mn):
     if isinstance(mn, dict):
         p, n, s = mn.get('prefix', ''), mn.get('number', ''), mn.get('suffix', '')
-        return f"{p}.{n}{s}" if p and n else ''
+        return (f"{p}.{n}" + (f".{s}" if s else '')) if p and n else ''
     return str(mn or '')
 
 def norm_fid(raw, valid_ids):
@@ -43,25 +43,6 @@ def norm_fid(raw, valid_ids):
         if cand in valid_ids: return cand
         if cand + '+' in valid_ids: return cand + '+'
     return None
-
-def img_path_for(fid, cdli):
-    key = cdli if cdli else ('FID_' + re.sub(r'[^A-Za-z0-9._-]', '_', fid))
-    return os.path.join(BM_IMG, f"{key}.jpg")
-
-def download_ebl_photo(item):
-    fid, cdli = item
-    out_p = img_path_for(fid, cdli)
-    if os.path.exists(out_p) and os.path.getsize(out_p) > 4000:
-        return True
-    url = f"https://www.ebl.lmu.de/api/fragments/{urllib.parse.quote(fid)}/photo"
-    try:
-        data = urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': 'NinevehIndirectV9'}), timeout=12).read()
-        if len(data) > 4000 and data[:2] == b'\xff\xd8':
-            open(out_p, 'wb').write(data)
-            return True
-    except Exception:
-        pass
-    return False
 
 def main():
     conn = sqlite3.connect(KUY_DB)
@@ -112,32 +93,23 @@ def main():
                     if other and other != fid0:
                         gt_parallel_dups.add(tuple(sorted((fid0, other))))
 
-    # 2. Also harvest multi-group indirect joins from live eBL caches!
-    for cp in (
-        f'{LEGACY_STATE}/store_nb/ebl_live_cache.json',
-        f'{LEGACY_STATE}/store_epic/ebl_live_cache.json',
-    ):
-        if not os.path.exists(cp): continue
-        cache = json.load(open(cp))
-        for k, v in cache.items():
-            js = v.get('joins')
-            if isinstance(js, list) and len(js) >= 2 and isinstance(js[0], list):
-                groups = []
-                for grp in js:
-                    g_ids = []
-                    for it in grp:
-                        raw = fmt_mn(it.get('museumNumber')) if isinstance(it, dict) else str(it)
-                        nf = norm_fid(raw, valid_ids)
-                        if nf: g_ids.append(nf)
-                    if g_ids: groups.append(g_ids)
-                for gi in range(len(groups)):
-                    for gj in range(gi + 1, len(groups)):
-                        for a in groups[gi]:
-                            for b in groups[gj]:
-                                if a != b:
-                                    pk = tuple(sorted((a, b)))
-                                    all_known_indirect.add(pk)
-                                    gt_indirect_clean.add(pk)
+    # 2. Separate join groups in eBL records (live caches) are indirect joins; pieces inside ONE
+    #    group are direct joins and must not be positives here.
+    direct_pairs = set()
+    for rec in load_ebl_cache().values():
+        groups = [[g for g in (norm_fid(x, valid_ids) for x in grp) if g] for grp in rec['joins']]
+        for gi, ga in enumerate(groups):
+            direct_pairs |= {tuple(sorted((a, b))) for a in ga for b in ga if a != b}
+            if len(groups) < 2:
+                continue
+            for gb in groups[gi + 1:]:
+                for a in ga:
+                    for b in gb:
+                        if a != b:
+                            pk = tuple(sorted((a, b)))
+                            all_known_indirect.add(pk)
+                            gt_indirect_clean.add(pk)
+    gt_indirect_clean -= direct_pairs
 
     # 3. Also harvest explicit // F parallel copies directly from kuyunjik.sqlite ATF!
     for fid, info in db_map.items():
@@ -173,10 +145,10 @@ def main():
     uniq = sorted(set((f, db_map[f]['cdli']) for p in (bench_pos + bench_neg) for f in p))
     miss = [u for u in uniq if not (os.path.exists(img_path_for(u[0], u[1])) and os.path.getsize(img_path_for(u[0], u[1])) > 4000)]
     print(f"Benchmark photos: {len(uniq)} unique shards ({len(uniq)-len(miss)} cached, {len(miss)} to download via eBL API)...", flush=True)
-    if miss:
-        with ThreadPoolExecutor(max_workers=12) as ex:
-            ok = sum(1 for r in ex.map(download_ebl_photo, miss) if r)
-        print(f"  Downloaded {ok}/{len(miss)} new BM photos!", flush=True)
+    for fid, cdli in miss:
+        err = ebl_client.fetch_photo(fid, img_path_for(fid, cdli))
+        if err:
+            print(f"  no photo for {fid}: {err}")
 
     bench_pos_ok = [p for p in bench_pos if has_both_local(p)]
     bench_neg_ok = [p for p in bench_neg if has_both_local(p)]

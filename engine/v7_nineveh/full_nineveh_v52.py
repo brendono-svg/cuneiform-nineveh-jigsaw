@@ -25,7 +25,8 @@ from retune_v51 import parse_preserved_atf
 from retune_v52 import build_shrunk_csr_tfidf, is_physical_dup_or_clash
 from benchmark_v45_honest import parse_abz_signs, _eval_s2_deskewed, _init_w
 from test_hypotheses_v45 import extract_v45_visual
-from pilot_500_v5 import fetch_ebl_live, download_cdli_img
+from common import split_by_status
+from pilot_500_v5 import download_cdli_img
 
 SRC_DB = f'{DATA_DIR}/kuyunjik.sqlite'
 EBL_JSON = f'{DATA_DIR}/ebl_fragments.json'
@@ -222,53 +223,9 @@ def main():
         print(f"  Bucket {bname:18s}: top score={clean_b[0]['score_v52'] if clean_b else 0:.2f} | shortlisted {len(clean_b)} diverse pairs")
         shortlist.extend(clean_b)
 
-    # Query LIVE 2026 eBL API for ALL fragments in our stratified shortlist (~300 tablets, fast 10-thread parallel)!
-    # Reuse existing eBL caches first to be super fast & polite to eBL servers!
-    ebl_cache = {}
-    for cp in (
-        f'{LEGACY_STATE}/store_nb/ebl_live_cache.json',
-        f'{LEGACY_STATE}/store_epic/ebl_live_cache.json',
-    ):
-        if os.path.exists(cp):
-            raw = json.load(open(cp))
-            for k, v in raw.items():
-                # Normalize join set format
-                js = set()
-                for grp in (v.get('joins') or []):
-                    if isinstance(grp, list):
-                        for item in grp:
-                            if isinstance(item, str): js.add(item)
-                            elif isinstance(item, dict):
-                                mn = item.get('museumNumber')
-                                if isinstance(mn, dict): js.add(f"{mn.get('prefix','')}.{mn.get('number','')}{mn.get('suffix','')}")
-                                elif isinstance(mn, str): js.add(mn)
-                    elif isinstance(grp, str):
-                        js.add(grp)
-                ebl_cache[k] = {'joins': sorted(js), 'genres': v.get('genres', []), 'ok': True}
-
-    uniq_ids = sorted(set(x['a'] for x in shortlist) | set(x['b'] for x in shortlist))
-    to_fetch = [fid for fid in uniq_ids if fid not in ebl_cache]
-    print(f"\nLive 2026 eBL check: {len(uniq_ids)} fragments ({len(to_fetch)} live queries, {len(uniq_ids)-len(to_fetch)} cached)...", flush=True)
-    with ThreadPoolExecutor(max_workers=10) as ex:
-        for fid, rec in ex.map(fetch_ebl_live, to_fetch):
-            ebl_cache[fid] = rec
-
-    novel_all, blind_redisc = [], []
-    for it in shortlist:
-        ja = set(ebl_cache.get(it['a'], {}).get('joins', []))
-        jb = set(ebl_cache.get(it['b'], {}).get('joins', []))
-        if (it['b'] in ja) or (it['a'] in jb):
-            it['already_joined_ebl'] = True
-            blind_redisc.append(it)
-        else:
-            it['already_joined_ebl'] = False
-            # Update live genres if eBL had fresher classifications!
-            ga_l = ebl_cache.get(it['a'], {}).get('genres', [])
-            gb_l = ebl_cache.get(it['b'], {}).get('genres', [])
-            if ga_l: it['ga_live'] = ga_l[0]
-            if gb_l: it['gb_live'] = gb_l[0]
-            novel_all.append(it)
-
+    # eBL check: joins AND scholars' notes. Failed lookups are 'unknown', never 'novel'.
+    by_status, ebl_cache = split_by_status(shortlist)
+    novel_all, blind_redisc = by_status['unjoined'], by_status['joined']
     print(f"LIVE 2026 eBL VERIFICATION: {len(blind_redisc)} BLIND REDISCOVERED REAL JOINS | {len(novel_all)} 100% UNJOINED NOVEL LEADS!", flush=True)
 
     # Take top 15 NOVEL leads per bucket (~115 pairs total) -> download CDLI photos + Tier-2 Clay Chromaticity & Deskewed Seam Fit!

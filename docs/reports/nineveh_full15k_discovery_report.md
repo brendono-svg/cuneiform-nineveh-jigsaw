@@ -1,5 +1,7 @@
 # Library of Ashurbanipal (15,202 Tablets / 77.0M Pairs) — Staged Pilot, v5.2 Retune & Full Sweep Discoveries
 
+> **Historical report, kept as written.** Its accuracy figures and discovery claims are superseded. See the [catalogue](../DISCOVERIES_CATALOG.md) for the current status of each pair.
+
 > [!IMPORTANT]
 > **Three-Phase Rollout Complete:** We ran a **500-tablet unseen pilot (`124,750` pairs)**, audited its exact failure modes, retuned the engine into **calibrated v5.2** (lifting leak-free benchmark AUC from `0.847 → 0.8933` and `R@3,000` to **`64.2%`**), and then swept **all 77,000,865 same-script Nineveh pairs** (`12,256` Neo-Assyrian + `1,951` Neo-Babylonian) in **44.5 seconds**—surfacing **4 blind rediscovered real eBL joins** and **208 verified unjoined novel leads** across 9 stratified genres.
 

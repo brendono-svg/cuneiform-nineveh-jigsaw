@@ -1,5 +1,7 @@
 # Nineveh Join Engine: Rigorous Ground-Truth Benchmark & Small-Shard Autopsy (v2 → v4.5)
 
+> **Historical report, kept as written.** Its accuracy figures and discovery claims are superseded. See the [catalogue](../DISCOVERIES_CATALOG.md) for the current status of each pair.
+
 > [!IMPORTANT]
 > **Bottom Line:** Benchmarking against **53–55 real, verified post-CDLI separate-photo Nineveh direct joins** (of which **87% involve small shards `< 38 mm`**) inside **103,303 same-script pairs** exposed critical bugs in 2D photo matching, disproved several plausible-sounding visual heuristics, and lifted leak-free Stage-1 retrieval from **0.0% → 56.6% Recall@3,000** (and **19.6% Recall@50 on small shards — a ~400× lift over random**).
 

@@ -10,6 +10,7 @@ so we can visually inspect EVERY SINGLE ONE of the 49 pairs and ruthlessly cull 
 import os as _os, sys as _sys  # --- jigsaw bootstrap: repo-relative paths ---
 _sys.path.insert(0, _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))
 from jigsaw_paths import *  # noqa: E402,F401,F403
+from common import is_multi_piece  # noqa: E402
 import os, sys, json, re, math
 import numpy as np
 import cv2
@@ -22,19 +23,7 @@ RAW_DIR = f'{IMG_DIR}'
 SCRATCH = f'{SCRATCH_DIR}'
 os.makedirs(SCRATCH, exist_ok=True)
 
-def load_bm_dims():
-    ebl_raw = json.load(open(EBL_JSON))
-    out = {}
-    for f in ebl_raw:
-        m = f.get('museumNumber')
-        if isinstance(m, dict):
-            fid = f"{m.get('prefix','')}.{m.get('number','')}{m.get('suffix','')}"
-            def gv(k):
-                v = f.get(k)
-                val = v.get('value') if isinstance(v, dict) else v
-                return float(val) * 10.0 if (val and val > 0) else None
-            out[fid] = (gv('width'), gv('length'), gv('thickness'))
-    return out
+from common import load_bm_dims  # noqa: E402
 
 def extract_true_1to1_obverse(fid, cdli, bm_dims):
     """Extract ONLY the main obverse face (bar-masked) with TRUE mm_per_px calibrated against H+V BM bar & BM catalog!"""
@@ -71,7 +60,7 @@ def extract_true_1to1_obverse(fid, cdli, bm_dims):
     if mm_per_px is None:
         mm_per_px = 10.0 / 118.11
     src = f"bar({orient})" if has_bar else "300dpi"
-    if bw and bl and bw > 5 and bl > 5 and not fid.endswith('+'):
+    if bw and bl and bw > 5 and bl > 5 and not is_multi_piece(fid):
         bm_max = max(bw, bl)
         cur_max = max(ow, oh) * mm_per_px
         ratio = cur_max / bm_max

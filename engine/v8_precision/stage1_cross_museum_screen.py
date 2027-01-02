@@ -27,6 +27,8 @@ import os, sys, re, json, math, time, sqlite3, heapq, urllib.request
 from collections import Counter, defaultdict
 from concurrent.futures import ThreadPoolExecutor
 import numpy as np
+
+import ebl_client
 from scipy.sparse import csr_matrix, hstack
 from sklearn.decomposition import TruncatedSVD
 
@@ -226,15 +228,8 @@ def check_pair_continuity_and_veto(da, db, token_idf):
 
 
 def check_cdli_photo(pid):
-    out_p = os.path.join(IMG_DIR, f"{pid}.jpg")
-    if os.path.exists(out_p) and os.path.getsize(out_p) > 4000:
-        return pid, True
-    try:
-        req = urllib.request.Request(f"https://cdli.earth/dl/photo/{pid}.jpg", method='HEAD', headers={'User-Agent': 'CuneiformV8'})
-        with urllib.request.urlopen(req, timeout=6) as r:
-            return pid, (r.status == 200)
-    except Exception:
-        return pid, False
+    """Fetches the photo (rate-limited) rather than probing for it first: it is needed next anyway."""
+    return pid, ebl_client.fetch_cdli_photo(pid, os.path.join(IMG_DIR, f"{pid}.jpg")) is None
 
 
 def main():

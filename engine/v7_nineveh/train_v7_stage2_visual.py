@@ -21,6 +21,7 @@ Compares v6.0 Baseline vs v7.0 Monotone Logistic vs v7.0 Monotone HistGradientBo
 import os as _os, sys as _sys  # --- jigsaw bootstrap: repo-relative paths ---
 _sys.path.insert(0, _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))
 from jigsaw_paths import *  # noqa: E402,F401,F403
+from common import is_multi_piece  # noqa: E402
 import os, sys, json, math, time, re, sqlite3, pickle
 from concurrent.futures import ProcessPoolExecutor
 import numpy as np
@@ -109,7 +110,7 @@ def extract_v7_visual_extra(fid, cdli, bm_dims):
     bw, bl, _ = bm_dims.get(fid.rstrip('+'), (None, None, None))
     if mm_per_px is None:
         mm_per_px = 10.0 / 118.11
-    if bw and bl and bw > 5 and bl > 5 and not fid.endswith('+'):
+    if bw and bl and bw > 5 and bl > 5 and not is_multi_piece(fid):
         bm_max = max(bw, bl); cur_max = max(ow, oh) * mm_per_px; ratio = cur_max / bm_max
         if not has_bar or ratio < 0.65 or ratio > 1.55:
             if 0.75 <= (cur_max * 2.5) / bm_max <= 1.35: mm_per_px *= 2.5

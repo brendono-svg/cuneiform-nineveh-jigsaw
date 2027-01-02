@@ -12,6 +12,8 @@ import os, sys, json, time, sqlite3, urllib.request
 from collections import OrderedDict
 from concurrent.futures import ThreadPoolExecutor, ProcessPoolExecutor
 import numpy as np
+
+import ebl_client
 import cv2
 
 from geo_matcher import extract_tablet_features, match_fracture_pair, PX_PER_MM
@@ -154,12 +156,7 @@ def run_stage2(max_cands=320):
     if missing:
         def dl(it):
             _, pnum = it
-            try:
-                req = urllib.request.Request(f"https://cdli.earth/dl/photo/{pnum}.jpg", headers={'User-Agent': 'NinevehJoinEngine/2.5'})
-                with urllib.request.urlopen(req, timeout=12) as resp:
-                    open(os.path.join(RAW_CACHE, f"{pnum}.jpg"), 'wb').write(resp.read())
-            except Exception:
-                pass
+            ebl_client.fetch_cdli_photo(pnum, os.path.join(RAW_CACHE, f"{pnum}.jpg"))
         with ThreadPoolExecutor(max_workers=12) as ex:
             list(ex.map(dl, missing))
     print(f"All cached photos ready ({len(needed)-len(missing)} already cached, fetched {len(missing)}) in {time.time()-t0:.1f}s.", flush=True)

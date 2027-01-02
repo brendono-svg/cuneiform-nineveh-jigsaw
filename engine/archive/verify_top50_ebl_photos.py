@@ -1,8 +1,5 @@
 """
 Fast Tier-2 Visual & Clay Chromaticity Verification of the Top 54 Stratified Novel Leads
-import os as _os, sys as _sys  # --- jigsaw bootstrap: repo-relative paths ---
-_sys.path.insert(0, _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))
-from jigsaw_paths import *  # noqa: E402,F401,F403
 from our Full 15,202-Tablet (77M-pair) Nineveh Sweep using the fast live eBL British Museum Photo API!
 Computes:
   - Exposure-Invariant Clay Chromaticity (chr_raw_d)
@@ -11,6 +8,9 @@ Computes:
   - Auto-Deskewed Tier-2 2D Seam Fit (+180-deg flip)
   - Visual Audit Contact Sheets (2 sheets of 10 flagship leads each) so we inspect EVERY top discovery by eye!
 """
+import os as _os, sys as _sys  # --- jigsaw bootstrap: repo-relative paths ---
+_sys.path.insert(0, _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))
+from jigsaw_paths import *  # noqa: E402,F401,F403
 import os, sys, json, time, urllib.request, urllib.parse
 from concurrent.futures import ThreadPoolExecutor, ProcessPoolExecutor
 import numpy as np

@@ -5,6 +5,8 @@ import os, sys, json, time, sqlite3, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 import numpy as np
 
+import ebl_client
+
 from geo_matcher import extract_tablet_features, match_fracture_pair, render_stitched, PX_PER_MM
 
 STORE_DIR = f'{LEGACY_STATE}/store_nb'
@@ -124,17 +126,7 @@ def run_stage2(max_cands=300):
     def dl_one(item):
         fid, pnum = item
         out = os.path.join(RAW_CACHE, f"{pnum}.jpg")
-        if os.path.exists(out) and os.path.getsize(out) > 2000:
-            return fid, out
-        try:
-            req = urllib.request.Request(f"https://cdli.earth/dl/photo/{pnum}.jpg", headers={'User-Agent': 'NinevehJoinEngine/2.0'})
-            with urllib.request.urlopen(req, timeout=14) as resp:
-                data = resp.read()
-            with open(out, 'wb') as f:
-                f.write(data)
-            return fid, out
-        except Exception:
-            return fid, None
+        return fid, (out if ebl_client.fetch_cdli_photo(pnum, out) is None else None)
 
     paths = {}
     with ThreadPoolExecutor(max_workers=8) as ex:

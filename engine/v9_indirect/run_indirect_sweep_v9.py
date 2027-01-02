@@ -19,21 +19,19 @@ Candidate sources (explicitly targeting NON-TOUCHING pairs that touching-jigsaw 
 import os as _os, sys as _sys  # --- jigsaw bootstrap: repo-relative paths ---
 _sys.path.insert(0, _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))
 from jigsaw_paths import *  # noqa: E402,F401,F403
-import os, sys, json, re, math, time, pickle, sqlite3, heapq, urllib.request, urllib.parse
+import os, sys, json, re, math, time, pickle, sqlite3, heapq
 from collections import Counter, defaultdict
-from concurrent.futures import ThreadPoolExecutor, ProcessPoolExecutor
 import numpy as np
 import cv2
 
-from audit_all_49_true_1to1 import load_bm_dims
+import ebl_client
+from common import load_bm_dims, split_by_status, calibrated_mm_per_px, img_path_for, parse_lot
 from test_hypotheses_v45 import detect_bm_bar_and_calibrate
-from pilot_500_v5 import fetch_ebl_live
 from stage2_precision_jigsaw_v8 import parse_atf_col_and_breaks
 from scribe_fingerprint_v9 import (
-    extract_visual_fingerprint_v9, extract_atf_indirect_profile,
-    compute_upgraded_dup_score, compute_indirect_pair_features, img_path_for, PX_PER_MM
+    extract_atf_indirect_profile, compute_upgraded_dup_score, is_parallel_copy, PX_PER_MM
 )
-from train_benchmark_indirect_v9 import parse_lot, project_patches
+from train_benchmark_indirect_v9 import score_pairs
 
 KUY_DB     = f'{DATA_DIR}/kuyunjik.sqlite'
 V7_DIR     = f'{LEGACY_STATE}/v7_model'
@@ -42,41 +40,12 @@ V82_S1     = f'{V8_RESULTS}/v82_stage1_pool.json'
 OUT_DIR    = f'{V9_RESULTS}'
 BENCH_JS   = os.path.join(OUT_DIR, 'indirect_gt_benchmark.json')
 MODEL_PKL  = os.path.join(OUT_DIR, 'v9_indirect_model.pkl')
-FP_CACHE   = os.path.join(OUT_DIR, 'v9_sweep_fp_cache.pkl')
-BENCH_FP   = os.path.join(OUT_DIR, 'v9_bench_fp_cache.pkl')
 SCRATCH    = f'{SCRATCH_DIR}'
 os.makedirs(OUT_DIR, exist_ok=True)
 os.makedirs(SCRATCH, exist_ok=True)
 
 
-def download_ebl_photo(item):
-    fid, cdli = item
-    out_p = img_path_for(fid, cdli)
-    if os.path.exists(out_p) and os.path.getsize(out_p) > 4000:
-        return True
-    url = f"https://www.ebl.lmu.de/api/fragments/{urllib.parse.quote(fid)}/photo"
-    try:
-        data = urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': 'NinevehIndirectV9'}), timeout=12).read()
-        if len(data) > 4000 and data[:2] == b'\xff\xd8':
-            open(out_p, 'wb').write(data)
-            return True
-    except Exception:
-        pass
-    return False
-
-
-_BM_DIMS = None
-def _w_init():
-    global _BM_DIMS
-    _BM_DIMS = load_bm_dims()
-
-
-def _w_ext(item):
-    fid, cdli, atf_info, is_mj = item
-    return fid, extract_visual_fingerprint_v9(fid, cdli, _BM_DIMS, atf_info, is_multi_joined=is_mj)
-
-
-def render_indirect_proof_plate(it, db_map, bm_dims, out_path):
+def render_indirect_proof_plate(it, db_map, bm_dims, out_path, ebl_cache=None):
     """
     Render crisp 3-Panel Indirect Same-Tablet (+) Proof Plate (NEVER jammed together!):
       Panel 1: 1:1 Obverse A & B side-by-side with explicit 10 mm gap
@@ -113,11 +82,8 @@ def render_indirect_proof_plate(it, db_map, bm_dims, out_path):
             if float(((mo > 0) & (mrf > 0)).sum()) / max(1, ((mo > 0) | (mrf > 0)).sum()) >= 0.52:
                 br = br0
         bw, bl, _ = bm_dims.get(fid.rstrip('+'), (None, None, None))
-        if mpp is None: mpp = 10.0 / 118.11
-        if bw and bl and bw > 5 and bl > 5 and not fid.endswith('+'):
-            bm_max = max(bw, bl); ratio = (max(ow, oh) * mpp) / bm_max
-            if not has_b or ratio < 0.88 or ratio > 1.14:
-                mpp = bm_max / max(ow, oh)
+        multi = ebl_client.is_multi_piece(fid, (ebl_cache or {}).get(ebl_client.bare(fid)))
+        mpp = calibrated_mm_per_px(mpp, has_b, (bw, bl), max(ow, oh), multi)
         px_mm = 6.0
         nw, nh = max(24, int(round(ow * mpp * px_mm))), max(24, int(round(oh * mpp * px_mm)))
         if max(nw, nh) > 680:
@@ -197,7 +163,7 @@ def render_indirect_proof_plate(it, db_map, bm_dims, out_path):
 
     f = it['v9_feats']
     plate = np.full((ph + 84, pw * 3 + 20, 3), 16, dtype=np.uint8)
-    hdr1 = f"INDIRECT (+): {it['a']} ({db_map[it['a']]['cdli'] or 'eBL'}) (+) {it['b']} ({db_map[it['b']]['cdli'] or 'eBL'})  |  P_v9={it['p_v9']:.3f}  [{it['reason']}]"
+    hdr1 = f"INDIRECT (+): {it['a']} ({db_map[it['a']]['cdli'] or 'eBL'}) (+) {it['b']} ({db_map[it['b']]['cdli'] or 'eBL'})  |  score={it['score_v9']:.3f}  [{it['reason']}]"
     hdr2 = (f"SCRIBE PATCHES: obvChamf={f['obv_p_chamf']:.3f} obvW={f['obv_w_top3']:.3f} hvD={f['hv_d']:.2f} pitR={f['pitch_r']:.2f}x | "
             f"CLAY: dAB={f['ab_d']:.1f} dL={f['L_d']:.0f} revAB={f['rev_ab']:.1f} grR={f['grain_r']:.2f} | HOLES={f['hole_compat']:+.0f}")
     hdr3 = f"TEXT: nDup={f['n_dup']} (frac={f['dup_frac']:.2f}) eaeDisj={f['eae_disjoint']:.0f} samePfx={f['same_pfx']:.0f} lot150={f['same_lot150']:.0f} | {db_map[it['a']]['genres'][:36]} <-> {db_map[it['b']]['genres'][:36]}"
@@ -323,113 +289,28 @@ def main():
         if len(shortlist) >= 320: break
     print(f"Assembled {len(shortlist)} high-signal non-touching indirect (+) leads (from {len(cand_map)} dup-vetoed cands; EAE disjoint={n_eae_c})!", flush=True)
 
-    # 3. Live 2026 eBL API verification (tracks blind rediscoveries of real 2026 INDIRECT (+) joins!)
-    ebl_cache = {}
-    cache_p = os.path.join(V7_DIR, 'ebl_live_cache.json')
-    if os.path.exists(cache_p):
-        ebl_cache = json.load(open(cache_p))
-    uniq_ids = sorted(set(x['a'] for x in shortlist) | set(x['b'] for x in shortlist))
-    miss_ebl = [f for f in uniq_ids if f not in ebl_cache]
-    print(f"Live 2026 eBL check: {len(uniq_ids)} shards ({len(miss_ebl)} live queries)...", flush=True)
-    if miss_ebl:
-        with ThreadPoolExecutor(max_workers=12) as ex:
-            for fid, rec in ex.map(fetch_ebl_live, miss_ebl):
-                ebl_cache[fid] = rec
-        json.dump(ebl_cache, open(cache_p, 'w'))
-
-    def all_joined_ids(fid):
-        js = set()
-        raw = ebl_cache.get(fid, {}).get('joins') or []
-        for grp in raw:
-            if isinstance(grp, list):
-                for it in grp:
-                    if isinstance(it, str): js.add(it)
-                    elif isinstance(it, dict):
-                        mn = it.get('museumNumber')
-                        if isinstance(mn, dict): js.add(f"{mn.get('prefix','')}.{mn.get('number','')}{mn.get('suffix','')}")
-                        elif isinstance(mn, str): js.add(mn)
-            elif isinstance(grp, str):
-                js.add(grp)
-        return js
-
-    novel, blind_redisc = [], []
-    for it in shortlist:
-        ja, jb = all_joined_ids(it['a']), all_joined_ids(it['b'])
-        if (it['b'] in ja) or (it['a'] in jb) or (it['b'].rstrip('+') in ja) or (it['a'].rstrip('+') in jb):
-            blind_redisc.append(it)
-        else:
-            novel.append(it)
+    shortlist = [it for it in shortlist if not is_parallel_copy(db_map[it['a']]['atf'], db_map[it['b']]['atf'])]
+    # eBL check: joins AND scholars' notes. Failed lookups are 'unknown', never 'novel'.
+    by_status, ebl_cache = split_by_status(shortlist)
+    novel, blind_redisc = by_status['unjoined'], by_status['joined']
     print(f"Live 2026 eBL: {len(blind_redisc)} BLINDLY REDISCOVERED real 2026 joins | {len(novel)} 100% NOVEL indirect leads!", flush=True)
     for r in blind_redisc[:10]:
         print(f"  [BLIND 2026 REDISCOVERY] {r['a']:15s} (+) {r['b']:15s} | {r['reason']:18s} | S1={r['s1_text']:.2f}")
 
     # 4. Download missing BM photos & extract scale-locked 6 px/mm scribe/clay fingerprints (reusing caches!)
     uniq_t = sorted(set((x['a'], db_map[x['a']]['cdli']) for x in novel) | set((x['b'], db_map[x['b']]['cdli']) for x in novel))
-    miss_dl = [t for t in uniq_t if not (os.path.exists(img_path_for(t[0], t[1])) and os.path.getsize(img_path_for(t[0], t[1])) > 4000)]
-    if miss_dl:
-        print(f"Downloading {len(miss_dl)} missing BM photos via eBL photo API...", flush=True)
-        with ThreadPoolExecutor(max_workers=12) as ex:
-            ok = sum(1 for r in ex.map(download_ebl_photo, miss_dl) if r)
-        print(f"  Downloaded {ok}/{len(miss_dl)} photos!", flush=True)
+    for fid, cdli in uniq_t:
+        err = ebl_client.fetch_photo(fid, img_path_for(fid, cdli))
+        if err:
+            print(f"  no photo for {fid}: {err}")
 
-    fps = {}
-    for cp in (BENCH_FP, FP_CACHE):
-        if os.path.exists(cp):
-            fps.update(pickle.load(open(cp, 'rb')))
-    atf_brk = {f: parse_atf_col_and_breaks(db_map[f]['atf']) for f, _ in uniq_t}
-    miss_fp = [(f, c, atf_brk[f], f.endswith('+') or len(all_joined_ids(f)) > 1)
-               for f, c in uniq_t if f not in fps and os.path.exists(img_path_for(f, c))]
-    print(f"Extracting v9.0 scale-locked scribe/clay fingerprints for {len(miss_fp)} new shards ({len(uniq_t)-len(miss_fp)} cached)...", flush=True)
-    if miss_fp:
-        with ProcessPoolExecutor(max_workers=4, initializer=_w_init) as ex:
-            for fid, obj in ex.map(_w_ext, miss_fp):
-                if obj is not None:
-                    fps[fid] = obj
-        pickle.dump(fps, open(FP_CACHE, 'wb'))
-    print(f"  Fingerprints ready ({time.time()-t0:.1f}s)!", flush=True)
-
-    # 5. Score EVERY photo-ready novel pair with our GroupKFold-validated v9.0 Indirect Bayes Model!
-    W_proj = mdl['W_patch']; fnames = mdl['fnames']
-    scored = []
-    for it in novel:
-        a, b = it['a'], it['b']
-        if a not in fps or b not in fps: continue
-        va, vb = fps[a], fps[b]
-        la, lb = parse_lot(a), parse_lot(b)
-        spfx = int(la[0] == lb[0])
-        slot = int(spfx and la[1] >= 0 and lb[1] >= 0 and abs(la[1] - lb[1]) <= 150)
-        d = compute_indirect_pair_features(va, vb, atf_prof[a], atf_prof[b], same_pfx=spfx, same_lot150=slot,
-                                           s1_text=it['s1_text'], n_rare6=it['n_rare6'])
-        # Strict physical hygiene guards (prevent off-color / huge pitch clash from sneaking in!)
-        if d['ab_d'] > 8.0 or d['L_d'] > 28.0 or d['pitch_r'] > 1.25 or d['grain_r'] > 1.65:
-            continue
-        Pa_w, Pb_w = project_patches(va['obv_patches'], W_proj), project_patches(vb['obv_patches'], W_proj)
-        d['obv_w_top3'] = round(float(np.mean(np.sort((Pa_w @ Pb_w.T).ravel())[::-1][:3])), 4) if (len(Pa_w) and len(Pb_w)) else d['obv_p_top3']
-        Ra_w, Rb_w = project_patches(va['rev_patches'], W_proj), project_patches(vb['rev_patches'], W_proj)
-        d['rev_w_top3'] = round(float(np.mean(np.sort((Ra_w @ Rb_w.T).ravel())[::-1][:3])), 4) if (len(Ra_w) and len(Rb_w)) else d['obv_w_top3'] * 0.92
-
-        x_vec = np.array([[d[c] for c in fnames]], dtype=np.float32)
-        p_lr  = float(mdl['clf_lr'].predict_proba(mdl['sc_lr'].transform(x_vec))[0, 1])
-        p_hgb = float(mdl['clf_hgb'].predict_proba(x_vec)[0, 1])
-        p_v9  = 0.50 * p_lr + 0.50 * p_hgb
-
-        rec = dict(it)
-        rec['p_v9'] = round(p_v9, 4)
-        rec['p_lr'] = round(p_lr, 4)
-        rec['p_hgb'] = round(p_hgb, 4)
-        rec['v9_feats'] = d
-        rec['ga'] = db_map[a]['genres'] or 'UNCLASSIFIED'
-        rec['gb'] = db_map[b]['genres'] or 'UNCLASSIFIED'
-        rec['lines_a'] = db_map[a]['n_lines']; rec['lines_b'] = db_map[b]['n_lines']
-        scored.append(rec)
-
-    scored.sort(key=lambda x: x['p_v9'], reverse=True)
+    scored = score_pairs(novel, db_map, ebl_cache, atf_prof, mdl, {'max': {'ab_d': 8.0, 'L_d': 28.0, 'pitch_r': 1.25, 'grain_r': 1.65}})
     print(f"\n=== PRECISION v9.0 INDIRECT SAME-TABLET (+) SWEEP COMPLETE ({time.time()-t0:.1f}s) ===")
-    print(f"  Scored clean indirect (+) finalists: {len(scored)} | High-confidence (P_v9 >= 0.72): {sum(1 for x in scored if x['p_v9'] >= 0.72)}")
+    print(f"  Scored clean indirect (+) finalists: {len(scored)} | High-confidence (score >= 0.72): {sum(1 for x in scored if x['score_v9'] >= 0.72)}")
     print("\n--- TOP 20 BRAND-NEW INDIRECT SAME-TABLET (+) CANDIDATES ---")
     for rk, r in enumerate(scored[:20], 1):
         f = r['v9_feats']
-        print(f"  {rk:02d}. [P_v9={r['p_v9']:.3f} | {r['reason'][:16]:16s}] {r['a']:15s} (+) {r['b']:15s} | "
+        print(f"  {rk:02d}. [score={r['score_v9']:.3f} | {r['reason'][:16]:16s}] {r['a']:15s} (+) {r['b']:15s} | "
               f"obvCh={f['obv_p_chamf']:.3f} dAB={f['ab_d']:3.1f} dL={f['L_d']:2.0f} revAB={f['rev_ab']:3.1f} pitR={f['pitch_r']:.2f} | "
               f"nDup={f['n_dup']} eaeD={f['eae_disjoint']:.0f} | ln={r['lines_a']}/{r['lines_b']} | {r['ga'][:22]} <-> {r['gb'][:22]}")
 
@@ -438,7 +319,7 @@ def main():
     print(f"\nRendering 3-Panel Indirect Proof Plates (4x Scribe Loupe + 10mm Gap) for TOP {min(18, len(scored))}...", flush=True)
     for rk, r in enumerate(scored[:18], 1):
         outp = os.path.join(SCRATCH, f"v9_indirect_proof_{rk:02d}_{re.sub(r'[^A-Za-z0-9._-]','_',r['a'])}_{re.sub(r'[^A-Za-z0-9._-]','_',r['b'])}.jpg")
-        render_indirect_proof_plate(r, db_map, bm_dims, outp)
+        render_indirect_proof_plate(r, db_map, bm_dims, outp, ebl_cache)
         print(f"  Saved #{rk:02d} -> {outp}", flush=True)
 
     out_js = os.path.join(OUT_DIR, 'v9_indirect_sweep_ranked.json')

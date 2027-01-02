@@ -8,7 +8,7 @@ Combines:
   - Strict v7.0 Anti-Duplicate Guard (explicit `// F` witnesses + preserved ABZ 4-gram + interior parallel-line veto + format-clash veto)
   - 9 Stratified Discovery Buckets (~450 fresh diverse candidates, explicitly excluding prior 20 kept joins & prior culled Hard FPs!)
   - Live 2026 eBL API verification (records blind rediscoveries + filters to 100% novel unjoined leads)
-  - Fast parallel BM photo downloads via eBL photo API (`https://www.ebl.lmu.de/api/fragments/{fid}/photo`)
+  - Photos through ebl_client (rate-limited)
   - Stage-2 v7.0 Pruned Monotone Visual Ensemble (HGB + LR, OOF AUC 0.661 GT vs HardFP) + Dual-Face BM flipV verification!
   - Renders 1:1 Dual-Face (Obverse + BM flipV Reverse) visual audit contact sheets for the top 32 fresh discoveries!
 """
@@ -27,7 +27,8 @@ from train_v7_stage1 import extract_v7_doc, compute_pair_structural_v7
 from train_v7_stage2_visual import parse_atf_face_stats
 from retune_v52 import build_shrunk_csr_tfidf, is_physical_dup_or_clash
 from full_nineveh_v52 import assign_bucket, compute_csls_blocked
-from pilot_500_v5 import fetch_ebl_live
+import ebl_client
+from common import split_by_status
 from v6_visual_forensics import extract_v6_tablet, score_v6_pair, RAW_DIR
 from audit_all_49_true_1to1 import load_bm_dims
 from build_final_joined_master_desk import snap_exact_webgl_contact, _rot_cw_ydown
@@ -266,21 +267,7 @@ def sweep_cohort_v7(rows_db, script_name, m1, skip_pairs, heaps, heap_cap=110):
 
 def download_ebl_photo(item):
     fid, cdli = item
-    out_p = os.path.join(RAW_DIR, f"{cdli}.jpg")
-    if os.path.exists(out_p) and os.path.getsize(out_p) > 4000:
-        return True
-    url = f"https://www.ebl.lmu.de/api/fragments/{urllib.parse.quote(fid)}/photo"
-    try:
-        req = urllib.request.Request(url, headers={'User-Agent': 'NinevehJoinEngine/7.0'})
-        with urllib.request.urlopen(req, timeout=12) as resp:
-            data = resp.read()
-        if len(data) > 4000 and data[:2] == b'\xff\xd8':
-            with open(out_p, 'wb') as f:
-                f.write(data)
-            return True
-    except Exception:
-        pass
-    return False
+    return ebl_client.fetch_photo(fid, os.path.join(RAW_DIR, f"{cdli}.jpg")) is None
 
 
 _BM_DIMS = None
@@ -508,49 +495,9 @@ def main():
         print(f"  Bucket {bname:20s}: top={clean_b[0]['s1_ens'] if clean_b else 0:+.3f} | shortlisted {len(clean_b)} fresh diverse pairs")
         shortlist.extend(clean_b)
 
-    # Live 2026 eBL API verification (reuse ALL caches first!)
-    ebl_cache = {}
-    for cp in (
-        f'{LEGACY_STATE}/store_nb/ebl_live_cache.json',
-        f'{LEGACY_STATE}/store_epic/ebl_live_cache.json',
-        f'{LEGACY_STATE}/full_15202_v52/ebl_live_cache.json',
-        os.path.join(V7_DIR, 'ebl_live_cache.json'),
-    ):
-        if os.path.exists(cp):
-            raw = json.load(open(cp))
-            for k, v in raw.items():
-                js = set()
-                for grp in (v.get('joins') or []):
-                    if isinstance(grp, list):
-                        for item in grp:
-                            if isinstance(item, str): js.add(item)
-                            elif isinstance(item, dict):
-                                mn = item.get('museumNumber')
-                                if isinstance(mn, dict): js.add(f"{mn.get('prefix','')}.{mn.get('number','')}{mn.get('suffix','')}")
-                                elif isinstance(mn, str): js.add(mn)
-                    elif isinstance(grp, str):
-                        js.add(grp)
-                ebl_cache[k] = {'joins': sorted(js), 'genres': v.get('genres', []), 'ok': True}
-
-    uniq_ids = sorted(set(x['a'] for x in shortlist) | set(x['b'] for x in shortlist))
-    to_fetch = [fid for fid in uniq_ids if fid not in ebl_cache]
-    print(f"\nLive 2026 eBL check: {len(uniq_ids)} fragments ({len(to_fetch)} live queries, {len(uniq_ids)-len(to_fetch)} cached)...", flush=True)
-    if to_fetch:
-        with ThreadPoolExecutor(max_workers=10) as ex:
-            for fid, rec in ex.map(fetch_ebl_live, to_fetch):
-                ebl_cache[fid] = rec
-        json.dump(ebl_cache, open(os.path.join(V7_DIR, 'ebl_live_cache.json'), 'w'))
-
-    novel, blind_redisc = [], []
-    for it in shortlist:
-        ja = set(ebl_cache.get(it['a'], {}).get('joins', []))
-        jb = set(ebl_cache.get(it['b'], {}).get('joins', []))
-        if (it['b'] in ja) or (it['a'] in jb):
-            it['already_joined_ebl'] = True
-            blind_redisc.append(it)
-        else:
-            it['already_joined_ebl'] = False
-            novel.append(it)
+    # eBL check: joins AND scholars' notes. Failed lookups are 'unknown', never 'novel'.
+    by_status, ebl_cache = split_by_status(shortlist)
+    novel, blind_redisc = by_status['unjoined'], by_status['joined']
     print(f"Live 2026 eBL result: {len(blind_redisc)} BLINDLY REDISCOVERED real 2026 joins | {len(novel)} 100% NOVEL unjoined leads!", flush=True)
 
     # Download missing BM photos for ALL novel leads via fast eBL photo API!

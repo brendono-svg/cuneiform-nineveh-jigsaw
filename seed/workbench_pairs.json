@@ -1,0 +1,1035 @@
+{
+ "note": "Hand-maintained. status: published | proposed | related | open | doubtful | refuted | control. Measurements live in results/workbench_measurements.json, never here.",
+ "pairs": [
+  {
+   "id": "NJ-V8-01",
+   "claim": "+",
+   "status": "published",
+   "title": "Lunar-eclipse omens, Enūma Anu Enlil",
+   "subtitle": "Celestial divination · Neo-Assyrian",
+   "summary": "Already joined in the literature. Both eBL records cite Rochberg as reading K.3903 + K.11554 + K.3912 as one tablet. The search found a real join, but not a new one.",
+   "evidence_for": [
+    "Two eBL records independently cite the same published join.",
+    "The months run on: K.3903+ covers months II–III, K.3912+ continues from month III day 15."
+   ],
+   "evidence_against": [
+    "eBL has not merged the two records, so its join list still shows them apart."
+   ],
+   "prior_work": [
+    "eBL notes on K.3903 and K.3912: \"Rochberg: K.3903 + K.11554 + K.3912\""
+   ],
+   "a": "K.3903+",
+   "b": "K.3912+",
+   "cdli_a": "P395299",
+   "cdli_b": "P395304",
+   "lines_a": [
+    {
+     "ln": "2'-17'",
+     "atf": "DIŠ ina {iti}GU₄ U₄.14/15/17.KAM AN.GI₆ GAR-ma ... ($ single ruling)",
+     "en": "Month II (Ayyāru) Days 14, 15 & 17 lunar eclipses (4 winds, watches, abundance of Nisaba) ..."
+    },
+    {
+     "ln": "18'-25'",
+     "atf": "DIŠ ina {iti}SIG₄ U₄.14.KAM AN.GI₆ GAR-ma ina {tum₉}1/2/3/4 MU₂-ma ZALAG₂ ... MUL₄ GAL ŠUB-ut",
+     "en": "Month III (Simānu) Day 14 lunar eclipse clearing in North/South/East/West wind ... great shooting star falls ..."
+    },
+    {
+     "ln": "26'-28'",
+     "atf": "[DIŠ ina {iti}SIG₄ U₄.14.KAM] AN.GI₆ GAR-ma ZALAG₂ / GI₆ BA-e ŠE u I[N.NU]",
+     "en": "Month III Day 14 lunar eclipse bright / dark: loss of barley and straw!"
+    }
+   ],
+   "lines_b": [
+    {
+     "ln": "1'-6'",
+     "atf": "[DIŠ ina {iti}SIG₄ U₄.15.KAM@v AN.GI₆] GAR-ma SA₅ / SIG₇ / GUN₃.A / {im}1/2/4 DU-ik",
+     "en": "Month III (Simānu) Day 15 lunar eclipse: red, yellow, variegated, 4 winds ..."
+    },
+    {
+     "ln": "7'-13'",
+     "atf": "DIŠ ina {iti}SIG₄ U₄.15/19/20.KAM@v AN.GI₆ GAR-ma ... ($ single ruling)",
+     "en": "Month III Days 15, 19 & 20 lunar eclipses (watch prolonged, shooting star, white glow, regular rains) ..."
+    },
+    {
+     "ln": "14'-20'",
+     "atf": "DIŠ ina {iti}ŠU U₄.14.KAM@v AN.GI₆ GAR-ma ina {im}1/2/3/4 MU₂-ma ZALAG₂ ... DINGIR-MEŠ ze-nu-ti ana KUR GUR-MEŠ-ni",
+     "en": "Month IV (Duʾūzu) Day 14 lunar eclipses (4 winds, shooting star, angry gods return to the land) ..."
+    }
+   ],
+   "measure_fit": true
+  },
+  {
+   "id": "NJ-V8-02",
+   "claim": "+",
+   "status": "open",
+   "title": "Lunar-eclipse omens with repeated day formula",
+   "subtitle": "Enūma Anu Enlil (Rm-II.597: EAE 19 per eBL) · Neo-Assyrian",
+   "summary": "No join, note or comparison in eBL. This is the clearest remaining lead for a touching join.",
+   "evidence_for": [
+    "Both use the same long formula, AN.GI₆ 30 GAR-ma KAN₅-su-ma KU₄, for the same run of days.",
+    "One preserves line beginnings and the other middles and ends, so they could complete each other.",
+    "No line is preserved twice."
+   ],
+   "evidence_against": [
+    "The formula repeats through the whole chapter, so any two pieces of it would look alike.",
+    "The months are lost on Rm-II.597, so the order of the two pieces cannot be checked from the text."
+   ],
+   "prior_work": [],
+   "a": "1879,0708.246",
+   "b": "Rm-II.597",
+   "cdli_a": "P451911",
+   "cdli_b": "P425200",
+   "lines_a": [
+    {
+     "ln": "2'-3'",
+     "atf": "DIŠ ina {iti}KIN U₄.14/15/16/20 AN.GI₆ 30 GAR-ma KAN₅-su-ma KU₄ / sa-ma-nu A.ŠA₃ A.GAR₃ GU₇",
+     "en": "Month VI (Elul) Days 14–20 lunar eclipse occurs, is dark, and enters: red blight devours field and meadow; death of the king of Akkad ..."
+    },
+    {
+     "ln": "4'",
+     "atf": "DIŠ ina {iti}KIN U₄.21.KAM₂ AN.GI₆ 30 GAR-ma ... ($ single ruling)",
+     "en": "Month VI Day 21 lunar eclipse occurs: onset of a deluge and destruction ..."
+    },
+    {
+     "ln": "5'-7'",
+     "atf": "DIŠ ina {iti}DU₆ U₄.14/15/16/20 & U₄.21 AN.GI₆ 30 GAR-ma ... {d}U.GUR GU₇",
+     "en": "Month VII (Tašrītu) Days 14–20 & Day 21 lunar eclipses: Nergal (plague) will devour ..."
+    }
+   ],
+   "lines_b": [
+    {
+     "ln": "1'-2'",
+     "atf": "[... U₄].x.KAM₂ AN.GI₆ 30 [GAR-ma KAN₅-su-ma KU₄] / [... LU]GAL a-gi-i GAL₂-m[a ...]",
+     "en": "[Subsequent month] lunar eclipse of Sîn occurs, is dark, and enters: there will be a crowned king ..."
+    },
+    {
+     "ln": "3'-4'",
+     "atf": "[... AN.G]I₆ 30 GAR-ma KA[N₅-su-ma KU₄] / [... ka-m]u-us-su ina E₂.GAL-šu₂ E[D₂ ...] ($ single ruling)",
+     "en": "... lunar eclipse of Sîn occurs, is dark, and enters: he will be led out captive from his palace ..."
+    },
+    {
+     "ln": "5'-6'",
+     "atf": "[... U₄].x.KAM₂ U₄.16.KAM U₄.20.KAM₂ AN.GI₆ [GAR-ma KAN₅-su-ma KU₄] / [...] UGU KUR [...]",
+     "en": "[Next month] Days ..., 16 & 20 lunar eclipse occurs, is dark, and enters: ... against the land ..."
+    }
+   ],
+   "measure_fit": true
+  },
+  {
+   "id": "NJ-NB-0186",
+   "claim": "+",
+   "status": "open",
+   "title": "Medical recipes with suppositories",
+   "subtitle": "Therapeutic medicine · Babylonian script",
+   "summary": "Would bring eight pieces together: K.18918+ (three) and K.8678+ (five). eBL has no link between the two groups.",
+   "evidence_for": [
+    "Same kind of text: drug lists and instructions in the same Babylonian script.",
+    "No line is preserved twice."
+   ],
+   "evidence_against": [
+    "The shared words are standard in medical recipes.",
+    "Neither group has a line that continues into the other."
+   ],
+   "prior_work": [],
+   "a": "K.18918+",
+   "b": "K.8678+",
+   "cdli_a": "P239675",
+   "cdli_b": "P238756",
+   "lines_a": [
+    {
+     "ln": "2'",
+     "atf": "[...] ti U₂.UTU [NA₄] ga-be₂-e u₂ [...]",
+     "en": "[...] \"sun-plant\", alum-mineral (NA₄ gabû), [...]"
+    },
+    {
+     "ln": "3'",
+     "atf": "[... Š]IM.LI {u₂}ak-tam {u₂}MAŠ.TAB.BA [...]",
+     "en": "[...] juniper aromatic (ŠIM.LI), aktam-herb, \"twin\"-plant [...]"
+    },
+    {
+     "ln": "4'",
+     "atf": "[...] MUN eme-sal-lim ka-lab an da [...]",
+     "en": "[...] fine emesallu-salt, [...]"
+    },
+    {
+     "ln": "5'",
+     "atf": "[...] 15 U₂.MEŠ ŠEŠ.MEŠ 1-niš HI.HI [...]",
+     "en": "[...] these 15 medicinal plants you mix together [...]"
+    },
+    {
+     "ln": "6'",
+     "atf": "[...] LI.TAR ŠIM.HAL ŠIM.[...]",
+     "en": "[...] [...], baluḫḫu-resin (ŠIM.HAL), aromatic [...]"
+    },
+    {
+     "ln": "7'",
+     "atf": "[... HI].HI ina SIG₂.ŠID NIGI[N ...]",
+     "en": "[... you mi]x, you wrap in combed wool (a pessary/suppository) [...]"
+    },
+    {
+     "ln": "8'",
+     "atf": "[...] x-uš-šu₂ te-lem-m[a ...]",
+     "en": "[... into] his [...] you insert/apply [...]"
+    },
+    {
+     "ln": "11'-12'",
+     "atf": "[... {u₂}]IGI-20 U₂.NAM.[TI.LA ...] / [...] ina UL tuš-bat [...]",
+     "en": "[...] imḫur-ešrā-plant, \"plant of life\" [...] / [...] you leave overnight under the stars [...]"
+    }
+   ],
+   "lines_b": [
+    {
+     "ln": "2'-3'",
+     "atf": "[... D]UH.LAL U₂ NAM.TI.LA / [...] 6+[x] U₂.MEŠ al-la-nu DUR₂ GIG",
+     "en": "[...] beeswax, \"plant of life\" / [...] 6+[x] medicinal plants: a suppository (allānu) for a sick anus (DUR₂ GIG)."
+    },
+    {
+     "ln": "4'-5'",
+     "atf": "[... I₃].UDU DUH.LAL₃ ŠIM.GUR₂.GUR₂ ŠIM.LI / [...] {na₄}ga-bu-u [MU]N {u₂}NAGA.SI U₂ NAM.TI.LA",
+     "en": "[...] tallow, beeswax, kukru-aromatic, juniper (ŠIM.LI) / [...] alum-mineral ({na₄}gabû), salt, horned alkali, \"plant of life\"."
+    },
+    {
+     "ln": "6'",
+     "atf": "[...] PAP 10 U₂-[ME]Š al-la-nu DUR₂ GIG",
+     "en": "[...] Total: 10 medicinal plants — suppository for a sick anus."
+    },
+    {
+     "ln": "8'",
+     "atf": "[x] I₃.BA I₃.UDU DUH.LAL₃ PAP 6 al-[la]-nu DUR₂ GIG",
+     "en": "[...] oil, tallow, beeswax: Total: 6 suppositories for a sick anus."
+    },
+    {
+     "ln": "9'",
+     "atf": "[x G]IN₂ hi-li ŠIM.HAL 1 GIN₂ {šim}HAB [...]",
+     "en": "[x shek]els of baluḫḫu-resin sap (ŠIM.HAL), 1 shekel of ṭūru-resin [...]"
+    },
+    {
+     "ln": "11'",
+     "atf": "[1 GI]N₂ NAGA.SI 4-ut U₂ BABBAR 4-ut U₅ ARG[AB{mušen}]",
+     "en": "[1 shek]el horned alkali, a quarter (shekel) white-plant, a quarter (shekel) bat guano [...]"
+    }
+   ],
+   "measure_fit": true
+  },
+  {
+   "id": "NJ-V6-01",
+   "claim": "+",
+   "status": "proposed",
+   "title": "Sumerian–Akkadian lament over the Ekur",
+   "subtitle": "Bilingual lament, parallel to K.2870 · Neo-Assyrian",
+   "summary": "Proposed earlier by [EJ] in eBL, who writes \"probably + K.15968\" on one record and \"probably + K.4497\" on the other. [TM] adds K.9395 as a probable non-touching piece.",
+   "evidence_for": [
+    "The sign group nu-bar-r|e-da is split between the two pieces and reads correctly across the break.",
+    "The following Akkadian line also continues across the break: na[p-l]u-si.",
+    "An eBL editor reached the same conclusion independently."
+   ],
+   "evidence_against": [
+    "Still only marked \"probably\". The tablets have to be tried together."
+   ],
+   "prior_work": [
+    "eBL notes on K.4497 and K.15968 [EJ], [TM]"
+   ],
+   "a": "K.4497",
+   "b": "K.15968",
+   "cdli_a": "P395592",
+   "cdli_b": "P401706",
+   "lines_a": [
+    {
+     "ln": "obv 4'-5'",
+     "atf": "%es [a]d mu-un-ma-al-la-ta / ($___$) u₂-sah-hi-ru ri-gi[m ...]",
+     "en": "When the cry/wail was raised ... they turned back the outcry ..."
+    },
+    {
+     "ln": "obv 6'-7'",
+     "atf": "%es [m]e₃ an-il₂-la-ta / ($___$) iš-šu-u₂ ta-ha-z[a ...]",
+     "en": "When battle was raised up ... they lifted up warfare ..."
+    },
+    {
+     "ln": "obv 8'-9'",
+     "atf": "%es e₂-kur-ra ki sag nu-ze₂-[eg₃-ga₂] / ($___$) ana E₂.KUR a-šar la ha-[ši-i]",
+     "en": "Into Ekur, the place that must not be entered ..."
+    },
+    {
+     "ln": "obv 10'",
+     "atf": "%es [gi-gu]n₄-na i-bi₂ nu-bar-r[e-da ...]",
+     "en": "Into the gigunû-sanctuary, (the place) not to be gazed"
+    },
+    {
+     "ln": "obv 11'",
+     "atf": "($___$) [ana MIN a]-šar la na[p-lu-si ...]",
+     "en": "(Akkadian) Into ditto, the place not to be"
+    }
+   ],
+   "lines_b": [
+    {
+     "ln": "obv 1'",
+     "atf": "%es [gi-gun₄-na i-bi₂ nu-bar-r]e-da i-bi₂ nu-u[n-bar-ra]",
+     "en": "...-upon, he gazed (with his eyes)!"
+    },
+    {
+     "ln": "obv 2'",
+     "atf": "($___$) [ana MIN a-šar la nap-l]u-si ip-pa[l-is]",
+     "en": "...-gazed upon, he looked!"
+    },
+    {
+     "ln": "obv 3'-4'",
+     "atf": "%es [a-ra-li eg₃ nu-u₆-ta] u₃-bi₂-in-du[g₄] / ($___$) [a-šar la a-ma-r]i i-m[u-ur]",
+     "en": "Into Arali, the place not to be seen, he looked!"
+    },
+    {
+     "ln": "obv 5'-6'",
+     "atf": "%es [u₄ e₂-kur-ta mu-lu {kuš}e-si]r₂ ma-al-la im-ku₄-[ra] / ($___$) [i-nu ana e₂-kur] lu-ʾ-u₂",
+     "en": "When into Ekur the defiled one wearing sandals entered ..."
+    }
+   ],
+   "measure_fit": true
+  },
+  {
+   "id": "NJ-15K-030",
+   "claim": "(+)",
+   "status": "proposed",
+   "title": "Water-clock table, day and night lengths",
+   "subtitle": "Enūma Anu Enlil 14 · Neo-Assyrian",
+   "summary": "Proposed earlier by [TM] in eBL as a non-touching join with \"five lines missing in between\". The 3D model on this page shows them touching, which contradicts that reading.",
+   "evidence_for": [
+    "eBL: \"probably (+) K.6459 (five lines missing in between)\".",
+    "Both belong to the table discussed by Al-Rawi and George, AfO 38–39."
+   ],
+   "evidence_against": [
+    "If five lines are missing, the fracture fit shown in the 3D view is wrong."
+   ],
+   "prior_work": [
+    "eBL notes on DT.223 and K.6459 [TM], [AH]; Al-Rawi & George, AfO 38–39"
+   ],
+   "a": "DT.223",
+   "b": "K.6459",
+   "cdli_a": "P424536",
+   "cdli_b": "P396552",
+   "lines_a": [
+    {
+     "ln": "obv 1-3",
+     "atf": "[... 3 ŠUŠANA / 3 SA₉ / 3 ŠANABI MA.NA EN.NUN U₄] & 2 ŠANABI / 2 SA₉ / 2 ŠUŠANA EN.NUN GI₆",
+     "en": "Day watch rising from 3⅓ → 3½ → 3⅔ minas; night watch falling 2⅔ → 2½ → 2⅓ minas."
+    },
+    {
+     "ln": "obv 5",
+     "atf": "[... 4 MA EN.NUN U₄] & 2 MA EN.NUN GI₆",
+     "en": "Summer Solstice: 4 minas watch of day, 2 minas watch of night (canonical 2:1 ratio)."
+    },
+    {
+     "ln": "obv 6",
+     "atf": "[... ur-ru ana GI₆ i-na-pal U₄-M]E LUGUD₂#-ME# GI₆-ME GID₂-M[E]",
+     "en": "[Day yields to night]: days grow short, nights grow long!"
+    }
+   ],
+   "lines_b": [
+    {
+     "ln": "obv 1'",
+     "atf": "[DIŠ ina {iti}KIN U₄.16.KAM₂ ... U₄-ME LUGUD₂-ME] GI₆#-ME# GID₂#-ME#",
+     "en": "[Month VI (Elūlu) Day 16 ... days grow short], nights grow long!"
+    },
+    {
+     "ln": "obv 2'-4'",
+     "atf": "[... {iti}KIN 30 / {iti}DU₆ 15 / 30] ... 3 MA 10 GIN₂ / 3⅓ / 3½ MA EN.NUN GI₆",
+     "en": "Autumn Equinox progression: night watch lengthening from 3m 10s → 3⅓ → 3½ minas."
+    },
+    {
+     "ln": "obv 7'",
+     "atf": "[DIŠ ina {iti}GAN U₄.15.KAM₂ ... 4] MA? EN.NUN GI₆",
+     "en": "[Month IX (Kislīmu) Day 15 — Winter Solstice]: 4 minas watch of night!"
+    }
+   ],
+   "measure_fit": true
+  },
+  {
+   "id": "NJ-V7-03",
+   "claim": "+",
+   "status": "related",
+   "title": "Bilingual exorcism with a refrain",
+   "subtitle": "Incantation (pu-ṭur, dup-pir ina a-hat) · Neo-Assyrian",
+   "summary": "eBL connects each piece to the same third tablet, K.5165 + K.5334 + Sm.1818. It calls K.7613 \"Part of K.5165\" [EJ], and on K.5302 says \"See also K.5334\". Check all three together.",
+   "evidence_for": [
+    "K.5302 ends by changing refrain to \"dup-pir ina a-hat pu-ṭur\", and K.7613 has that refrain.",
+    "eBL's notes point both pieces at the same tablet."
+   ],
+   "evidence_against": [
+    "A refrain change can also be found on a duplicate copy.",
+    "eBL suggests a different partner for K.5302: \"(+) K.19003 ? [TM]\"."
+   ],
+   "prior_work": [
+    "eBL notes on K.5302 [HS], [UG], [TM] and K.7613 [EJ]"
+   ],
+   "a": "K.5302",
+   "b": "K.7613",
+   "cdli_a": "P238388",
+   "cdli_b": "P238694",
+   "lines_a": [
+    {
+     "ln": "1'-6'",
+     "atf": "[...] pu-ṭur ni-in-sih₂ / %sux [... si]l₇ zi-zi (x3)",
+     "en": "... Be gone! Be torn away! / (Sum.) Depart, be removed!"
+    },
+    {
+     "ln": "7'-10'",
+     "atf": "[... pu]-ṭur ni-in-sih₂ / %sux [... si]l₇ zi-zi (x2)",
+     "en": "... Be gone! Be torn away! / (Sum.) Depart, be removed!"
+    },
+    {
+     "ln": "11'",
+     "atf": "[...] u₂-ga-ri dup-pir ina a-hat pu-ṭur [x x x]",
+     "en": "... of the meadow, begone! Depart to the side, be gone!"
+    }
+   ],
+   "lines_b": [
+    {
+     "ln": "1'-2'",
+     "atf": "%sux [... bar]-ra x [...] / [... dup]-pir ina a-hat pu-ṭur [...]",
+     "en": "(Sum.) ... go outside! / (Akk.) ... begone! Depart to the side, be gone!"
+    },
+    {
+     "ln": "3'-4'",
+     "atf": "%sux [...] x bar-ra sil₆? [...] / [...-i]a nu? dup-pir ina a-hat pu-[ṭur ...]",
+     "en": "(Sum.) ... depart outside! / (Akk.) ... begone, depart to the side, be gone!"
+    },
+    {
+     "ln": "5'-6'",
+     "atf": "%sux [...] x bar-ra sil₆? [...] / [...] x a? dup-pir ana a-hat pu-[ṭur ...]",
+     "en": "(Sum.) ... depart outside! / (Akk.) ... begone, depart to the side, be gone!"
+    }
+   ],
+   "measure_fit": true
+  },
+  {
+   "id": "NJ-V6-02",
+   "claim": "+",
+   "status": "related",
+   "title": "Omens, \"the observer saw\"",
+   "subtitle": "Terrestrial omens (Šumma ālu 42 per eBL) · Babylonian script",
+   "summary": "eBL already compares these two with each other. K.19319 has since been joined to a 17-piece tablet, K.8903+, so the question is now whether K.19347 belongs to that tablet.",
+   "evidence_for": [
+    "eBL: \"cf. K.19319\" and \"cf. K.19347\".",
+    "Both preserve a-mi-ru i-mur, \"the observer saw\"."
+   ],
+   "evidence_against": [
+    "a-mi-ru i-mur stands complete on both pieces, so those two lines cannot be one broken line.",
+    "The model was fitted to K.19319 alone, not to the 17-piece tablet it is now part of."
+   ],
+   "prior_work": [
+    "eBL notes on K.19347 and K.19319; join to K.8903+ [ES]"
+   ],
+   "a": "K.19347",
+   "b": "K.19319",
+   "cdli_a": "P239843",
+   "cdli_b": "P239828",
+   "lines_a": [
+    {
+     "ln": "obv 2'",
+     "atf": "[...] x UD/ša-mi-ru (x) ŠUB-at [...]",
+     "en": "... is cast down / falls ... (single ruling)"
+    },
+    {
+     "ln": "obv 3'",
+     "atf": "[...] x-pu-uš li-diš mit-gur URU da-[...]",
+     "en": "... concord/agreement of the city ..."
+    },
+    {
+     "ln": "obv 4'-5'",
+     "atf": "[...] is-si TA lib₃-bi ... / [...] a-mi-ru i-mur x [...]",
+     "en": "... calls out from within ... the observer saw ..."
+    }
+   ],
+   "lines_b": [
+    {
+     "ln": "obv 2'-3'",
+     "atf": "[...] KAŠ₃ tap-pe-šu i[m? ...] / [...]-ši-tu₂ i-kul [...]",
+     "en": "... the urine of his companion ... he ate ..."
+    },
+    {
+     "ln": "obv 4'-5'",
+     "atf": "[...] ina SILA la i-la-x [...] / [...] {giš}AL la ik-r[u ...]",
+     "en": "... in the street he does not ... with a hoe he does not dig ..."
+    },
+    {
+     "ln": "obv 6'-7'",
+     "atf": "[...] a-mi-ru i-mur x [...] / [... E₂] LU₂ GU₄ KU₄ [...]",
+     "en": "... the observer saw ... (single ruling) ... an ox enters a man's house ..."
+    }
+   ],
+   "measure_fit": true
+  },
+  {
+   "id": "NJ-NB-0087",
+   "claim": "+",
+   "status": "open",
+   "title": "Babylonian letter fragments",
+   "subtitle": "Letter · Babylonian script",
+   "summary": "No mention in eBL. The case rests on the shape of the break.",
+   "evidence_for": [
+    "Both came in the same 1883 accession and are catalogued as letters."
+   ],
+   "evidence_against": [
+    "No word or sentence runs from one piece to the other.",
+    "The break shape is weak evidence on its own (see Benchmarks)."
+   ],
+   "prior_work": [],
+   "a": "1883,0118.736",
+   "b": "1883,0118.810",
+   "cdli_a": "P237400",
+   "cdli_b": "P237419",
+   "lines_a": [
+    {
+     "ln": "2'",
+     "atf": "[x x]-e MU.13? [...]",
+     "en": "[...] year 13(?) [...]"
+    },
+    {
+     "ln": "6'",
+     "atf": "i-di ul-tu [x ...]",
+     "en": "side / alongside, from [...]"
+    },
+    {
+     "ln": "7'",
+     "atf": "i-qa[b-b]u x",
+     "en": "they say / he speaks [...]"
+    },
+    {
+     "ln": "8'",
+     "atf": "LUGAL KUR.KUR U[N ...]",
+     "en": "the King of the Lands (šar mātāti), the peo[ple ...]"
+    },
+    {
+     "ln": "9'",
+     "atf": "2 1/2(diš) ana IGI-M[U ...]",
+     "en": "2½ [measures/shekels?] before m[e ...]"
+    },
+    {
+     "ln": "12'",
+     "atf": "a-na {m}{d}x [...]",
+     "en": "to [Personal Name, theophoric] [...]"
+    }
+   ],
+   "lines_b": [
+    {
+     "ln": "1",
+     "atf": "[... k]a?-a-a-nu",
+     "en": "[... con]stantly / regularly (kayyānu)"
+    },
+    {
+     "ln": "2",
+     "atf": "[...] ŠA₃? te x šu₂",
+     "en": "[...] heart / inside [...] his"
+    },
+    {
+     "ln": "3",
+     "atf": "[... l]i ir x x e? ma",
+     "en": "[...] ..."
+    },
+    {
+     "ln": "4",
+     "atf": "[...] x ŠA₃ te en x x x",
+     "en": "[...] heart / midst [...]"
+    }
+   ],
+   "measure_fit": true
+  },
+  {
+   "id": "NJ-V7-05",
+   "claim": "+",
+   "status": "open",
+   "title": "Bilingual litany, \"great hero, honoured lord\"",
+   "subtitle": "Emesal Sumerian with Akkadian · Babylonian script",
+   "summary": "K.18736 has the Sumerian and K.18679 the Akkadian translation beside it. eBL does not link them.",
+   "evidence_for": [
+    "Same litany on both, alternating ur-sag gal and alim-ma.",
+    "One keeps the left of each line and the other the right."
+   ],
+   "evidence_against": [
+    "The word gal survives on both pieces in several lines. If they really join, those signs must line up exactly.",
+    "eBL compares K.18736 with a different fragment, K.17989."
+   ],
+   "prior_work": [
+    "eBL note on K.18736: \"cf. K.17989\""
+   ],
+   "a": "K.18736",
+   "b": "K.18679",
+   "cdli_a": "P239620",
+   "cdli_b": "P239594",
+   "lines_a": [
+    {
+     "ln": "1'-4'",
+     "atf": "%es [ur-sag ga]l [...] / %es [alim-m]a? umun [...]",
+     "en": "(Emesal Sum., left half) Great hero ... Honored lord ..."
+    },
+    {
+     "ln": "5'-6'",
+     "atf": "%es [ur-sa]g? gal & gal/dumu x [...] / %es [...] x mu umun-si-g[al ...]",
+     "en": "(Emesal Sum.) Great hero ... great lord ..."
+    },
+    {
+     "ln": "7'",
+     "atf": "[...] mu-ki-na-at na x x x x [...]",
+     "en": "(Akkadian) ... she who establishes ..."
+    }
+   ],
+   "lines_b": [
+    {
+     "ln": "2'-3'",
+     "atf": "%es [...] %sb x be-lu₄ {d}[x ...] / %es [ur-sag ga]l %sb [qa]r-ra-du GAL-u₂ [...]",
+     "en": "(Right Akkadian half) ... lord god ... Great warrior ..."
+    },
+    {
+     "ln": "4'",
+     "atf": "%es [alim?-ma? %sb kab-t]i? ša₂ {d}a-num {d}+e[n-lil₂ ...]",
+     "en": "(Right Akkadian half) ... honored one of Anu and Enlil ..."
+    },
+    {
+     "ln": "7'-9'",
+     "atf": "%es [ur-sa]g gal %sb a-šib? [...] / %es [ur-sag g]al %sb [...]",
+     "en": "(Right Akkadian half) Great warrior, dwelling in ..."
+    }
+   ],
+   "measure_fit": true
+  },
+  {
+   "id": "IND-V9-01",
+   "claim": "(+)",
+   "status": "doubtful",
+   "title": "Lament naming temples and cities",
+   "subtitle": "Emesal litany · Neo-Assyrian",
+   "summary": "Both pieces list the same temples in the same order: Sippar, Babylon, Borsippa, each with its shrines. That usually means two copies or two separate passages, not one broken passage.",
+   "evidence_for": [
+    "Same 1879 accession and same type of text."
+   ],
+   "evidence_against": [
+    "Lines 12–18 of 1879,0708.301 and lines 3–9 of 1879,0708.70 give the same sequence.",
+    "The refrains differ (-gu₁₀ against -ta nigin₂), so if this is one tablet, these are different sections of it."
+   ],
+   "prior_work": [],
+   "a": "1879,0708.301",
+   "b": "1879,0708.70",
+   "cdli_a": "P414106",
+   "cdli_b": "P414122",
+   "lines_a": [],
+   "lines_b": [],
+   "measure_fit": false
+  },
+  {
+   "id": "IND-V9-02",
+   "claim": "(+)",
+   "status": "related",
+   "title": "Grant mentioning vineyard and orchard",
+   "subtitle": "Royal grant or decree · Neo-Assyrian",
+   "summary": "[ZsF] had already compared these two in eBL. The comparison is a hint, not a statement that they join.",
+   "evidence_for": [
+    "eBL: \"compare K.20240\" and \"compare K.17448\" [ZsF].",
+    "Both mention orchards, and K.17448 also a vineyard."
+   ],
+   "evidence_against": [
+    "Each has only five damaged lines, with few complete words."
+   ],
+   "prior_work": [
+    "eBL notes on K.17448 and K.20240 [ZsF]"
+   ],
+   "a": "K.17448",
+   "b": "K.20240",
+   "cdli_a": "P336731",
+   "cdli_b": "P418694",
+   "lines_a": [],
+   "lines_b": [],
+   "measure_fit": false
+  },
+  {
+   "id": "IND-V9-03",
+   "claim": "(+)",
+   "status": "doubtful",
+   "title": "Small omen flakes",
+   "subtitle": "K.18304: Šumma ālu 12 per eBL · Neo-Assyrian",
+   "summary": "K.18245 preserves almost nothing except the beginning of one verb form, so the text cannot confirm or rule out a match.",
+   "evidence_for": [
+    "Museum numbers 59 apart."
+   ],
+   "evidence_against": [
+    "No shared words.",
+    "No distinctive word survives on K.18245.",
+    "Close museum numbers are common among fragments that do not belong together."
+   ],
+   "prior_work": [
+    "eBL note on K.18304: \"ŠA XII 53-70 [TM]\""
+   ],
+   "a": "K.18245",
+   "b": "K.18304",
+   "cdli_a": "P403478",
+   "cdli_b": "P403531",
+   "lines_a": [],
+   "lines_b": [],
+   "measure_fit": false
+  },
+  {
+   "id": "NJ-V7-02",
+   "claim": "(+)",
+   "status": "open",
+   "title": "Annals of Ashurbanipal, campaign against Thebes",
+   "subtitle": "Royal inscription · Neo-Assyrian",
+   "summary": "Two passages of the same inscription, about 35 lines apart. eBL identifies each but does not link them.",
+   "evidence_for": [
+    "The passages follow in the right order and do not overlap."
+   ],
+   "evidence_against": [
+    "Many copies of Ashurbanipal's annals were kept at Nineveh. Two passages from the same work are more likely to come from two copies.",
+    "eBL calls K.17588 a duplicate of the published text."
+   ],
+   "prior_work": [
+    "eBL notes on K.17588 (\"Dup. VAB VII p. 16 32-37\") and K.19651"
+   ],
+   "a": "K.17588",
+   "b": "K.19651",
+   "cdli_a": "P402916",
+   "cdli_b": "P404446",
+   "lines_a": [
+    {
+     "ln": "32-33",
+     "atf": "[... ina ir-ti-i]a il-li-k[u ...]",
+     "en": "... marched out against me ..."
+    },
+    {
+     "ln": "34",
+     "atf": "[... {m}UR-da-m]a-ne₂-e har-r[a-nu ...]",
+     "en": "... Tantamani (Urdamanê) [heard of the advance of my] expedition ..."
+    },
+    {
+     "ln": "35-36",
+     "atf": "[... {ur]u}ni-iʾ {uru}u₂-[nu ...] / [...] dan-ni [e-mur-ma ...]",
+     "en": "... Thebes (Niʾ) and Heliopolis (Unu) ... he saw my mighty [onslaught and fled] ..."
+    }
+   ],
+   "lines_b": [
+    {
+     "ln": "72",
+     "atf": "[...] x e-ru-ub [...]",
+     "en": "... [into Thebes] I/he entered ..."
+    },
+    {
+     "ln": "73-74",
+     "atf": "[...] x URU ni-ʾ URU d[an-nu-ti-šu₂ ...]",
+     "en": "... Thebes (Niʾ), his fortified stronghold city ..."
+    },
+    {
+     "ln": "77",
+     "atf": "[...] x E₂.GAL [...]",
+     "en": "... the royal palace [of Thebes] ..."
+    }
+   ],
+   "measure_fit": false
+  },
+  {
+   "id": "NJ-NV-0236",
+   "claim": "(+)",
+   "status": "refuted",
+   "title": "Lugal-e and an incantation quoting it",
+   "subtitle": "Literary · Neo-Assyrian",
+   "summary": "These are two different tablets. Both reach line 87 of the poem Lugal-e, then continue with completely different text.",
+   "evidence_for": [
+    "Both contain lines from Lugal-e."
+   ],
+   "evidence_against": [
+    "After line 87, K.5036+ continues with an incantation, then lists of plants and stones. K.4827 continues with the poem and ends with its colophon.",
+    "eBL calls K.5036+ an \"Incantation with passage from Lugal-e\".",
+    "The Ashurbanipal colophon is on K.4827. The earlier page wrongly put it on K.5036+."
+   ],
+   "prior_work": [
+    "eBL note on K.5036 [EJ]"
+   ],
+   "a": "K.4827",
+   "b": "K.5036+",
+   "cdli_a": "P357102",
+   "cdli_b": "P357108",
+   "lines_a": [
+    {
+     "ln": "rev 1'-2'",
+     "atf": "[giš-mah-bi dub₂-bi-a mu-un-bal-e {giš}tir-ra ...] / [iṣ-ṣa ṣi-i-ra] iš-da-nu-uš-šu₂-nu uš-ta-nab-lak-k[at qiš-ta u₂-ka-ap-pir]",
+     "en": "He uproots its mighty trees from their foundations, he strips bare the forest! (Lugal-e line 87, bilingual)"
+    },
+    {
+     "ln": "rev 5'-6'",
+     "atf": "{i₇}idigna i₃-suh₃ i₃-ur₄-ur₄ i₃-lu₃ / [i-d]i-ig-lat e-ša₂-at ar-rat dal-hat u mar-s[a-at]",
+     "en": "The Tigris was churned, convulsed, muddied, and fouled!"
+    },
+    {
+     "ln": "rev 7'",
+     "atf": "@catchline: {giš}ma₂-gur₈-nun-ta-e₃ me₃-še₃ giri₃ im-ma-abul-e",
+     "en": "Catchline (Tablet 3): \"The Magur-boat coming forth from the prince marched into battle!\""
+    },
+    {
+     "ln": "rev 9'-13'",
+     "atf": "[DUB.2.KAM₂] lugal-e u₄ me-lam-bi₂ nir-gal₂ / [E₂.GAL {m}AN.Š]AR₂-DU₃-IBILA LUGAL ŠU₂ LUGAL {kur}aš-šur{ki} ...",
+     "en": "Colophon: Tablet 2 of \"Lugal-e, O King, storm of majestic radiance\" — Palace of Ashurbanipal, King of the World, King of Assyria, to whom Nabû and Tašmētu granted broad wisdom!"
+    }
+   ],
+   "lines_b": [
+    {
+     "ln": "i 1'-2'",
+     "atf": "%sux [en-e u₈-a bi₂-i]n-du₁₁ an dub₂ k[i sig₃] / [ki giri₃]-a-ni-še₃ [ba-gub]",
+     "en": "The Lord (Ninurta) cried \"Woe!\", Heaven shook, Earth trembled, [the earth] gave way beneath his feet! (Lugal-e 70)"
+    },
+    {
+     "ln": "i 5'-8'",
+     "atf": "%sux {d}a-nun-na ba-tar-[ra-aš] / ur-sag haš₂ tibir₂-ra bi₂-[in-ra] / dingir ba-bir-b[ir-eš] / {d}a-nun-na udu-gin₇ ki-šar₂-ra ba-an-u[r₄-re-eš]",
+     "en": "The Anunnaki scattered; the Hero slapped his thigh in fury; the gods fled — the Anunnaki huddled like sheep on the horizon! (Lugal-e 72–73)"
+    },
+    {
+     "ln": "i 10'",
+     "atf": "%sux [{d}ni]n-urta me₃-še₃ du-a-ni gaba 60 danna ...",
+     "en": "When Ninurta marched into battle, a storm-front sixty leagues wide... (Lugal-e 76)"
+    },
+    {
+     "ln": "i 19'-20'",
+     "atf": "%sux izi-diri i₃-šeg₃ izi su₃-su₃ ... / giš mah-bi dub₂-be₂-a mu-un-bal-[e]",
+     "en": "Raging fire rained down, glowing embers blazed / he uproots its mighty trees from their foundations! (Lugal-e 86–87)"
+    }
+   ],
+   "measure_fit": false
+  },
+  {
+   "id": "NJ-V7-07",
+   "claim": "(+)",
+   "status": "open",
+   "title": "Small ritual fragments with tēdištu, \"renewal\"",
+   "subtitle": "Unidentified · Neo-Assyrian",
+   "summary": "The case is one shared word, te-diš-ti. eBL has no comment on either piece.",
+   "evidence_for": [
+    "te-diš-ti is uncommon and appears on both."
+   ],
+   "evidence_against": [
+    "The word is complete on both, so they are not two halves of one line.",
+    "Nothing else in the text connects them."
+   ],
+   "prior_work": [],
+   "a": "K.17127",
+   "b": "K.19427",
+   "cdli_a": "P402501",
+   "cdli_b": "P404256",
+   "lines_a": [
+    {
+     "ln": "2'-3'",
+     "atf": "[... t]e-diš-ti / [...] x-a-tu ($ single ruling)",
+     "en": "... of the renewal/renovation ..."
+    },
+    {
+     "ln": "4'-6'",
+     "atf": "[...-r]a-su / [...] x-lu₄ / [...] {d}30 ($ single ruling)",
+     "en": "... [before] the Moon God Sîn ..."
+    },
+    {
+     "ln": "7'-8'",
+     "atf": "[...-t]a / [...-t]u₄ ($ single ruling)",
+     "en": "... [ruled ritual instructions] ..."
+    }
+   ],
+   "lines_b": [
+    {
+     "ln": "2'",
+     "atf": "[... t]e-diš-ti [...]",
+     "en": "... of the renewal/renovation ..."
+    },
+    {
+     "ln": "3'-4'",
+     "atf": "[...] x {dug}ŠAGAN [...] / [...] 4? {dug}ŠAGAN [...]",
+     "en": "... ritual oil-flask(s) ... 4 oil-flasks ..."
+    },
+    {
+     "ln": "5'",
+     "atf": "[...] sig₄ [...]",
+     "en": "... mudbrick [for the sanctuary foundation] ..."
+    }
+   ],
+   "measure_fit": false
+  },
+  {
+   "id": "IND-V9-04",
+   "claim": "(~)",
+   "status": "related",
+   "title": "Celestial omens, a similar hand",
+   "subtitle": "Enūma Anu Enlil · Neo-Assyrian",
+   "summary": "[SC] compares the handwriting of K.2131+ with that of a named scribe, the son of Lūṣa-ina-nūr-marduk. That is a comparison, not a signature, and it does not mention K.2278.",
+   "evidence_for": [
+    "Both are celestial omens."
+   ],
+   "evidence_against": [
+    "No colophon names the scribe of either tablet.",
+    "Same-hand matching has never been tested on tablets with known scribes, so this score has no known error rate."
+   ],
+   "prior_work": [
+    "eBL note on K.2131 [SC]"
+   ],
+   "a": "K.2131+",
+   "b": "K.2278",
+   "cdli_a": "P238145",
+   "cdli_b": "P238155",
+   "lines_a": [],
+   "lines_b": [],
+   "measure_fit": false
+  },
+  {
+   "id": "IND-V9-05",
+   "claim": "(~)",
+   "status": "open",
+   "title": "Celestial omens and a commentary",
+   "subtitle": "Enūma Anu Enlil 59–60 commentary (K.2907) · Babylonian script",
+   "summary": "A suggestion that one scribe wrote both. eBL says nothing about the hand.",
+   "evidence_for": [
+    "Same type of text, and museum numbers 13 apart."
+   ],
+   "evidence_against": [
+    "Same-hand matching has never been tested on tablets with known scribes."
+   ],
+   "prior_work": [],
+   "a": "K.2907",
+   "b": "K.2920+",
+   "cdli_a": "P238212",
+   "cdli_b": "P236954",
+   "lines_a": [],
+   "lines_b": [],
+   "measure_fit": false
+  },
+  {
+   "id": "IND-V9-06",
+   "claim": "(~)",
+   "status": "open",
+   "title": "Venus commentary and star omens",
+   "subtitle": "Enūma Anu Enlil · Babylonian script",
+   "summary": "A suggestion that one scribe wrote both. eBL links each piece to other tablets, not to each other.",
+   "evidence_for": [
+    "Same type of text."
+   ],
+   "evidence_against": [
+    "Same-hand matching has never been tested on tablets with known scribes."
+   ],
+   "prior_work": [
+    "eBL notes: K.2346 \"(+) K.8611 (see CAD Š I 406)\"; K.8900 \"EAE 68?, parallel 1881,0204.234\""
+   ],
+   "a": "K.2346",
+   "b": "K.8900",
+   "cdli_a": "P238168",
+   "cdli_b": "P238822",
+   "lines_a": [],
+   "lines_b": [],
+   "measure_fit": false
+  },
+  {
+   "id": "IND-V9-07",
+   "claim": "(~)",
+   "status": "open",
+   "title": "Sun and star omens in very small script",
+   "subtitle": "Enūma Anu Enlil (K.2342: EAE 55) · Babylonian script",
+   "summary": "A suggestion that one scribe wrote both. They are different chapters, so they are not one tablet.",
+   "evidence_for": [
+    "Same type of text in similarly small writing."
+   ],
+   "evidence_against": [
+    "Same-hand matching has never been tested on tablets with known scribes."
+   ],
+   "prior_work": [
+    "eBL note on K.2342 [HS], [ZsF]"
+   ],
+   "a": "K.2236+",
+   "b": "K.2342+",
+   "cdli_a": "P238153",
+   "cdli_b": "P238166",
+   "lines_a": [],
+   "lines_b": [],
+   "measure_fit": false
+  },
+  {
+   "id": "IND-V9-08",
+   "claim": "(~)",
+   "status": "open",
+   "title": "Emesal laments",
+   "subtitle": "Balaĝ litanies · Neo-Assyrian",
+   "summary": "A suggestion that one scribe wrote both. K.24 has an Ashurbanipal library colophon, K.58 does not.",
+   "evidence_for": [
+    "Same type of text."
+   ],
+   "evidence_against": [
+    "The catalogued thickness differs: 16 mm against 22 mm.",
+    "A library colophon names the king, not the scribe."
+   ],
+   "prior_work": [],
+   "a": "K.24",
+   "b": "K.58",
+   "cdli_a": "P393714",
+   "cdli_b": "P393733",
+   "lines_a": [],
+   "lines_b": [],
+   "measure_fit": false
+  },
+  {
+   "id": "NJ-NB-0183",
+   "claim": "(~)",
+   "status": "doubtful",
+   "title": "Liver omens",
+   "subtitle": "Extispicy · Babylonian script",
+   "summary": "The earlier page said both were written by Bēl-aḫu-iddina. The text does not support that: only 1881,0204.201 has a colophon, its scribe's name is damaged, and BM.99101 has none.",
+   "evidence_for": [
+    "Both are liver omens in similar small writing."
+   ],
+   "evidence_against": [
+    "BM.99101 has no colophon, so there is no named scribe to compare.",
+    "The damaged name on 1881,0204.201 reads Bēl-x-…, son of Šamaš-bāri."
+   ],
+   "prior_work": [
+    "eBL note on 1881,0204.201 [HS]"
+   ],
+   "a": "1881,0204.201",
+   "b": "BM.99101",
+   "cdli_a": "P236999",
+   "cdli_b": "P366015",
+   "lines_a": [
+    {
+     "ln": "obv 1-2",
+     "atf": "[BE ZE₂ SUHUŠ-MEŠ-ša₂ ...] ZI-MEŠ-ha / SUHUŠ ERIN₂-MU GI.NA-MEŠ",
+     "en": "[If the base of the gall-bladder] is torn out: the foundation of my army will be firm, that of the enemy torn out."
+    },
+    {
+     "ln": "obv 5-6",
+     "atf": "BE šal-šu MU-NI ZE₂ [15]-at ... NA GIR₂ KA DU₁₀.GA KAL",
+     "en": "Third entry: if the gall-bladder is on the right... Presence, Path, Good Word, Strength."
+    }
+   ],
+   "lines_b": [
+    {
+     "ln": "obv 1'-2'",
+     "atf": "[BE MIN-ma] ina SILIM-ti 150 / 15 ŠU.SI [...]",
+     "en": "[If ditto] in the well-being of the left / right of the Finger (of the liver) [...]"
+    },
+    {
+     "ln": "obv 5'-7'",
+     "atf": "[BE MIN-m]a ina SILIM-ti SAG ŠU.SI BAR-ma ... NU SILIM-at₂ [KIMIN]",
+     "en": "[If ditto] at the head of the Finger it is split ... unfavorable [ditto]."
+    }
+   ],
+   "measure_fit": false
+  },
+  {
+   "id": "BENCH-01",
+   "claim": "+",
+   "status": "control",
+   "title": "Known join used as a control",
+   "subtitle": "Medical text · Neo-Assyrian",
+   "summary": "eBL already lists these as joined (K.11568 + K.11957 + K.13500 + K.16457). It is here to show what the measurements look like on a real join.",
+   "evidence_for": [
+    "Confirmed join in eBL."
+   ],
+   "evidence_against": [],
+   "prior_work": [
+    "eBL join list"
+   ],
+   "a": "K.11957",
+   "b": "K.16457",
+   "cdli_a": "P399541",
+   "cdli_b": "P399322",
+   "lines_a": [],
+   "lines_b": [],
+   "measure_fit": true
+  }
+ ]
+}

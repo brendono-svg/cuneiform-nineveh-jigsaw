@@ -32,8 +32,11 @@ from train_v7_stage1 import extract_v7_doc, compute_pair_structural_v7
 from retune_v52 import build_shrunk_csr_tfidf
 from full_nineveh_v52 import assign_bucket, compute_csls_blocked
 from run_v7_deep_nineveh_sweep import compute_csls_dense_blocked, is_parallel_duplicate_v7, score_stage1_ensemble
-from pilot_500_v5 import fetch_ebl_live
-from audit_all_49_true_1to1 import load_bm_dims
+import ebl_client
+from scribe_fingerprint_v9 import is_parallel_copy
+from common import (
+    img_path_for, parse_lot, load_bm_dims, split_by_status, calibrated_mm_per_px, pitch_ratio
+)
 from test_hypotheses_v45 import detect_bm_bar_and_calibrate
 from stage2_precision_jigsaw_v8 import (
     solve_precision_jigsaw, measure_row_alignment, render_3panel_proof_plate,
@@ -47,34 +50,6 @@ OUT_DIR  = f'{V8_RESULTS}'
 SCRATCH  = f'{SCRATCH_DIR}'
 os.makedirs(OUT_DIR, exist_ok=True)
 os.makedirs(SCRATCH, exist_ok=True)
-
-
-def img_path_for(fid, cdli):
-    key = cdli if cdli else ('FID_' + re.sub(r'[^A-Za-z0-9._-]', '_', fid))
-    return os.path.join(BM_IMG, f"{key}.jpg")
-
-
-def download_ebl_photo_any(item):
-    fid, cdli = item
-    out_p = img_path_for(fid, cdli)
-    if os.path.exists(out_p) and os.path.getsize(out_p) > 4000:
-        return True
-    url = f"https://www.ebl.lmu.de/api/fragments/{urllib.parse.quote(fid)}/photo"
-    try:
-        req = urllib.request.Request(url, headers={'User-Agent': 'NinevehPrecisionV82'})
-        data = urllib.request.urlopen(req, timeout=12).read()
-        if len(data) > 4000 and data[:2] == b'\xff\xd8':
-            with open(out_p, 'wb') as f:
-                f.write(data)
-            return True
-    except Exception:
-        pass
-    return False
-
-
-def parse_lot(fid):
-    m = re.match(r'^([A-Za-z0-9,-]+?)\.(\d+)', fid)
-    return (m.group(1), int(m.group(2))) if m else (fid[:4], -1)
 
 
 def _unscorched_lab_median(bgr_img, mask_bool):
@@ -128,7 +103,7 @@ def _w_init():
 
 
 def _w_seg_bm_v82(item, keep_rgb=False):
-    fid, cdli, atf_info = item
+    fid, cdli, atf_info, multi = item
     img_p = img_path_for(fid, cdli)
     if not os.path.exists(img_p):
         return fid, None
@@ -167,13 +142,7 @@ def _w_seg_bm_v82(item, keep_rgb=False):
             b_rev = br
 
     bw, bl, bth = _BM_DIMS.get(fid.rstrip('+'), (None, None, None))
-    if mm_per_px is None:
-        mm_per_px = 10.0 / 118.11
-    if bw and bl and bw > 5 and bl > 5 and not fid.endswith('+'):
-        bm_max = max(bw, bl); cur_max = max(ow, oh) * mm_per_px; ratio = cur_max / bm_max
-        # BUG #6 FIX: Trust BM caliper whenever scale-bar drifts >14% on single unjoined shards!
-        if not has_bar or ratio < 0.88 or ratio > 1.14:
-            mm_per_px = bm_max / max(ow, oh)
+    mm_per_px = calibrated_mm_per_px(mm_per_px, has_bar, (bw, bl), max(ow, oh), multi)
 
     w_mm, h_mm = ow * mm_per_px, oh * mm_per_px
     if w_mm < 7.0 or h_mm < 7.0 or w_mm > 260.0 or h_mm > 260.0:
@@ -262,7 +231,7 @@ def _w_eval_v82(args):
     rev_ab = float(np.linalg.norm(fa['rev_lab'][1:3] - fb['rev_lab'][1:3])) if (fa['rev_lab'] is not None and fb['rev_lab'] is not None) else 0.0
 
     # Fast physical veto: blatant color/fabric/thickness mismatch -> skip expensive 1.2s fine jigsaw!
-    if ab_d > 11.5 or L_d > 44.0 or gr_r > 1.95 or th_d > 5.0:
+    if not it.get('full_eval') and (ab_d > 11.5 or L_d > 44.0 or gr_r > 1.95 or th_d > 5.0):
         return idx, {'fast_reject': True, 'ab_d': round(ab_d, 1), 'L_d': round(L_d, 1), 'gr_r': round(gr_r, 2), 'th_d': round(th_d, 1)}
 
     # BUG #5 FIX: Strict ATF broken-edge allowed modes!
@@ -284,11 +253,10 @@ def _w_eval_v82(args):
     fb_r = dict(fb, gy_abs=fb['gy_abs'].astype(np.float32))
     row_m = measure_row_alignment(fa_r, fb_r, jig)
 
-    # Best pitch agreement across visual autocorrelation AND inscribed ATF (so neither artifact creates fake pitch clash!)
-    pr_vis = (max(fa['vis_pitch'], fb['vis_pitch']) / min(fa['vis_pitch'], fb['vis_pitch'])) if (fa['vis_pitch'] >= 2.0 and fb['vis_pitch'] >= 2.0) else 9.9
-    pr_atf = (max(fa['atf_pitch'], fb['atf_pitch']) / min(fa['atf_pitch'], fb['atf_pitch'])) if (fa['atf_pitch'] >= 1.8 and fb['atf_pitch'] >= 1.8) else 9.9
-    best_pr = min(pr_vis, pr_atf) if min(pr_vis, pr_atf) < 9.0 else 1.0
-    row_m['pitch_ratio'] = round(best_pr, 3)
+    pr, pr_src = pitch_ratio(fa, fb)
+    row_m['pitch_ratio'] = round(pr, 3) if pr is not None else None
+    row_m['pitch_source'] = pr_src
+    best_pr = pr if pr is not None else 1.0
 
     clay_m = {'ab_d': round(ab_d, 1), 'L_d': round(L_d, 1), 'dE': round(dE, 1),
               'grain_r': round(gr_r, 2), 'th_d': round(th_d, 1), 'rev_ab': round(rev_ab, 1)}
@@ -356,6 +324,7 @@ def main():
     print(f"Loaded UNIFIED Nineveh Corpus: {N:,} tablets ({tot_pairs:,} pairs! Includes 908 tiny 2-3 line shards, cross-script, & cdli==''!)", flush=True)
 
     fids    = [r[0] for r in rows_db]
+    atf_of  = {r[0]: r[5] or '' for r in rows_db}
     cdlis   = [r[1] or '' for r in rows_db]
     scripts = [r[2] or '' for r in rows_db]
     genres  = [r[3] or '' for r in rows_db]
@@ -577,59 +546,20 @@ def main():
         n_res += 1
     print(f"  Channel 4 (v7.0 Unseen + Buggy-Veto Rescue): added {n_res} pairs -> TOTAL UNIFIED POOL = {len(shortlist)} pairs!", flush=True)
 
-    # 4. Live 2026 eBL API verification (reuse caches + parallel fetch!)
-    ebl_cache = {}
-    for cp in (
-        f'{LEGACY_STATE}/store_nb/ebl_live_cache.json',
-        f'{LEGACY_STATE}/store_epic/ebl_live_cache.json',
-        f'{LEGACY_STATE}/full_15202_v52/ebl_live_cache.json',
-        os.path.join(V7_DIR, 'ebl_live_cache.json'),
-    ):
-        if os.path.exists(cp):
-            raw = json.load(open(cp))
-            for k, v in raw.items():
-                js = set()
-                for grp in (v.get('joins') or []):
-                    if isinstance(grp, list):
-                        for item in grp:
-                            if isinstance(item, str): js.add(item)
-                            elif isinstance(item, dict):
-                                mn = item.get('museumNumber')
-                                if isinstance(mn, dict): js.add(f"{mn.get('prefix','')}.{mn.get('number','')}{mn.get('suffix','')}")
-                                elif isinstance(mn, str): js.add(mn)
-                    elif isinstance(grp, str):
-                        js.add(grp)
-                ebl_cache[k] = {'joins': sorted(js), 'genres': v.get('genres', []), 'ok': True}
-
-    uniq_ids = sorted(set(x['a'] for x in shortlist) | set(x['b'] for x in shortlist))
-    to_fetch = [fid for fid in uniq_ids if fid not in ebl_cache]
-    print(f"\nLive 2026 eBL API check: {len(uniq_ids)} fragments ({len(to_fetch)} live queries, {len(uniq_ids)-len(to_fetch)} cached)...", flush=True)
-    if to_fetch:
-        with ThreadPoolExecutor(max_workers=12) as ex:
-            for fid, rec in ex.map(fetch_ebl_live, to_fetch):
-                ebl_cache[fid] = rec
-        json.dump(ebl_cache, open(os.path.join(V7_DIR, 'ebl_live_cache.json'), 'w'))
-
-    novel, blind_redisc = [], []
-    for it in shortlist:
-        ja = set(ebl_cache.get(it['a'], {}).get('joins', []))
-        jb = set(ebl_cache.get(it['b'], {}).get('joins', []))
-        if (it['b'] in ja) or (it['a'] in jb):
-            blind_redisc.append(it)
-        else:
-            novel.append(it)
+    shortlist = [it for it in shortlist if not is_parallel_copy(atf_of[it['a']], atf_of[it['b']])]
+    # eBL check: joins AND scholars' notes. Failed lookups are 'unknown', never 'novel'.
+    by_status, ebl_cache = split_by_status(shortlist)
+    novel, blind_redisc = by_status['unjoined'], by_status['joined']
     print(f"Live 2026 eBL result: {len(blind_redisc)} BLINDLY REDISCOVERED real 2026 joins | {len(novel)} 100% NOVEL unjoined leads! ({time.time()-t0:.1f}s)", flush=True)
     for r in blind_redisc[:12]:
         print(f"  [BLIND 2026 REDISCOVERY] {r['a']:15s} + {r['b']:15s} | {r['bucket']:18s} | S1={r['s1_ens']:+.3f} | lines={r['lines_a']}/{r['lines_b']}")
 
-    # 5. Download missing BM photos via eBL photo API (works even when cdli==''!)
+    # 5. Missing photos
     uniq_tabs = sorted(set((x['a'], x['cdli_a']) for x in novel) | set((x['b'], x['cdli_b']) for x in novel))
-    miss_dl = [t for t in uniq_tabs if not (os.path.exists(img_path_for(t[0], t[1])) and os.path.getsize(img_path_for(t[0], t[1])) > 4000)]
-    print(f"\nBM Photos: {len(uniq_tabs)} unique shards ({len(miss_dl)} to download via eBL photo API)...", flush=True)
-    if miss_dl:
-        with ThreadPoolExecutor(max_workers=12) as ex:
-            ok_dl = sum(1 for ok in ex.map(download_ebl_photo_any, miss_dl) if ok)
-        print(f"  Downloaded {ok_dl}/{len(miss_dl)} new BM photos ({time.time()-t0:.1f}s)", flush=True)
+    for fid, cdli in uniq_tabs:
+        err = ebl_client.fetch_photo(fid, img_path_for(fid, cdli))
+        if err:
+            print(f"  no photo for {fid}: {err}")
 
     # 6. Free Stage-1 matrices before Stage-2 + lean cached BM calibration!
     import gc
@@ -638,7 +568,7 @@ def main():
 
     cache_p = os.path.join(OUT_DIR, 'v82_tabs_lean.pkl')
     tabs = pickle.load(open(cache_p, 'rb')) if os.path.exists(cache_p) else {}
-    seg_items = [(fid, cdli, atf_brk[fid]) for fid, cdli in uniq_tabs if fid not in tabs and os.path.exists(img_path_for(fid, cdli))]
+    seg_items = [(fid, cdli, atf_brk[fid], ebl_client.is_multi_piece(fid, ebl_cache.get(fid))) for fid, cdli in uniq_tabs if fid not in tabs and os.path.exists(img_path_for(fid, cdli))]
     print(f"Segmenting & calibrating {len(seg_items)} new shards ({len(tabs)} cached) with ALL 7 bug fixes + visual AC pitch...", flush=True)
     if seg_items:
         for b0 in range(0, len(seg_items), 300):
@@ -699,7 +629,7 @@ def main():
     for rk, (it, sp, off_b) in enumerate(top_show[:24], 1):
         for fid, cdli in ((it['a'], it['cdli_a']), (it['b'], it['cdli_b'])):
             if fid not in rgb_cache:
-                _, obj = _w_seg_bm_v82((fid, cdli, atf_brk[fid]), keep_rgb=True)
+                _, obj = _w_seg_bm_v82((fid, cdli, atf_brk[fid], ebl_client.is_multi_piece(fid, ebl_cache.get(fid))), keep_rgb=True)
                 rgb_cache[fid] = obj
         fa, fb = rgb_cache.get(it['a']), rgb_cache.get(it['b'])
         if fa is None or fb is None:

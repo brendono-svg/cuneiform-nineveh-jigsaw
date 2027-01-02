@@ -1,0 +1,614 @@
+{
+ "K.3903": {
+  "ok": true,
+  "joins": [
+   [
+    "K.3903",
+    "K.11554"
+   ]
+  ],
+  "notes": "Rochberg: K.3903 + K.11554 + K.3912",
+  "introduction": "",
+  "genres": [
+   "CANONICAL > Divination > Celestial"
+  ],
+  "atf": "1'. [...] x [...]\n$ single ruling\n2'. [DIŠ ina {iti}G]U₄ U₄.14.K[AM AN.GI₆ GAR-ma SIG₇ ...]\n3'. ($___$) [...] E₃#-a IRI BI# x [...]\n4'. [DIŠ ina {iti}]GU₄ U₄.14.KAM AN.GI₆ GAR-ma S[U₄? ...]\n5'. [DIŠ ina {it]i}GU₄ U₄.14.KAM AN.GI₆ GAR-ma EN ZAL[AG₂ DU ...]\n6'. [DIŠ ina {i]ti}GU₄ U₄.15.KAM AN.GI₆ GAR-ma {tum₉}1# [DU ...]\n7'. [DIŠ ina {i]ti}GU₄ U₄.15.KAM AN.GI₆ GAR-ma {tum₉}2 [DU ...]\n8'. [DIŠ ina {i]ti}GU₄ U₄.15.KAM AN.GI₆ GAR-ma {tum₉}3 DU# [...]\n9'. [DIŠ ina {i]ti}GU₄ U₄.15.KAM AN.GI₆ GAR-ma {tum₉}4 DU [...]\n10'. DIŠ ina {iti}GU₄ U₄.15.KAM AN.GI₆ GAR-ma EN [ZALAG₂ ...]\n11'. ($___$) LUGAL KI IDIM-MEŠ-šu₂ i-qa[l-lil ...]\n12'. DIŠ ina {iti}GU₄ U₄.15.KAM AN.GI₆ GAR-ma KI 20 i[m-hur ...]\n13'. ($___$) na-pa-aš {d}ni-sa-b[a ...]\n14'. DIŠ ina {iti}GU₄ U₄.17.KAM AN.GI₆ GAR-ma A[B? ...]\n15'. ($___$) AN.GI₆ EGIR AN.GI₆ GAR-ma UN-M[E/M[EŠ ...]\n16'. DIŠ ina {iti}GU₄ AN.GI₆ GAR-ma SA₅ mi-še[r₃-tu/tu₂/tu₄ ina KUR GAL₂-ši]\n17'. DIŠ ina {iti}GU₄ AN.GI₆ GAR-ma KAN₅?#-šu₂ SU₃# BA-e ŠE [u IN.NU]\n$ single ruling\n18'. DIŠ ina {iti}SIG₄ U₄.14#.KAM AN.GI₆ GAR-ma ina {tum₉}1 MU₂-ma ZALAG₂ K[UR₂ (...)]\n19'. ($___$) ina KUR ZI-ma ŠUB-ti₃ x [...]\n20'. [DIŠ ina {it]i}SIG₄ U₄.14.KAM AN.GI₆ GAR-ma ina {tum₉}2 MU₂-ma ZALAG₂ A.MA.RU KU[Š₇-ti₃ GAR]\n21'. [DIŠ ina {it]i}SIG₄ U₄.14.KAM AN.GI₆ GAR-ma ina {tum₉}3 MU₂-ma ZALAG₂ AN.GI₆ KUR URI[{ki}]\n22'. ($___$) ana SU.BIR₄ u gu-ti [NU TE]\n23'. [DIŠ ina {it]i}SIG₄ U₄.14.KAM AN.GI₆ GAR-ma ina {tum₉}4 MU₂-ma ZALAG₂ LUGAL KI x [...]\n24'. ($___$) NAM.KUR₂ GAL₂ UŠ₂-MEŠ i[na KUR GAL₂-MEŠ]\n25'. [DIŠ ina {iti}]SIG₄# U₄#.14?#.KAM AN.GI₆ GAR-ma MUL₄ GAL ŠUB-ut ša₂ la-mat-su AŠ.[TE DAB-bat]\n26'. [DIŠ ina {iti}SIG₄ U₄.14.KAM A]N.GI₆ GAR-ma ZALAG₂ IRI KI IRI E₂ KI E₂# [KUR₂-ir]\n27'. ($___$) [...] x-UD GAL₂ ŠEŠ ŠEŠ-[šu₂ GU₇]\n28'. [DIŠ ina {iti}SIG₄ U₄.14.KAM AN.GI₆ GAR-m]a GI₆ BA-e ŠE u I[N.NU]\n29'. [...] x x x x [...]",
+  "checked_at": "2027-01-02T00:45:01Z"
+ },
+ "K.3912": {
+  "ok": true,
+  "joins": [
+   [
+    "K.3912",
+    "Sm.868"
+   ]
+  ],
+  "notes": "EAE 16\n\nRochberg: K.3903 + K.11554 + K.3912\n\n+Sm.868 [ZsF], included here",
+  "introduction": "",
+  "genres": [
+   "CANONICAL > Divination > Celestial > Enūma Anu Enlil > Sîn (EAE 1–22)"
+  ],
+  "atf": "@obverse\n1'. [DIŠ ina {iti}SIG₄ U₄.15.KAM@v AN.GI₆ GA]R-ma# S[A₅ KUR KI.KAL IGI-mar]\n2'. [DIŠ ina {iti}SIG₄ U₄.15.KAM@v AN.GI₆] GAR#-ma# SI[G₇ ša₂ la-mat-su AŠ.TE DAB-bat]\n3'. [DIŠ ina {iti}SIG₄ U₄.15.KAM@v AN].GI₆ GAR-ma GUN₃.A# [KUR NIM.MA{ki} ZAH₂]\n4'. [DIŠ ina {iti}SIG₄ U₄.15.KA]M@v AN.GI₆ GAR-ma {im}U₁₈#.[LU DU-ik KUR NIM.MA{ki} KUR-ad₂]\n5'. [DIŠ ina {iti}SIG₄ U₄].15#.KAM@v AN.GI₆ GAR-ma {im}2 DU-ik [KUR URI{ki} KUR-ad₂]\n6'. [DIŠ ina {iti}SIG₄] U₄.15.KAM@v AN.GI₆ GAR-ma {im}4 [DU-ik KUR MAR.TU{ki} KUR-ad₂]\n7'. DIŠ# ina# {iti}SIG₄ U₄.15.KAM@v AN.GI₆ GAR-ma EN.NUN u[š-ta-ni-ih ŠUB-ti₃ KUR NIM{ki} u gu-ti-i]\n8'. DIŠ ina {iti}SIG₄ U₄.15.KAM@v AN.GI₆ GAR-ma KI 20# [im-hur ina KUR NIM.MA{ki} SU.GU₇ GAL₂]\n9'. DIŠ ina {iti}SIG₄ U₄.15.KAM@v AN.GI₆ GAR-ma GI[M] x (x) [(...) BA-e ŠE.GIŠ.I₃ qu-ma-nu DAB]\n10'. DIŠ ina {iti}SIG₄ U₄.15.KAM@v AN.GI₆ GAR-ma KAN₅-su S[U₃] ZAH₂# SU{ki} u# [gu-ti-i]\n11'. DIŠ ina {iti}SIG₄ U₄.15.KAM@v AN.GI₆ GAR-ma# MUL GAL ŠUB-ut LUGAL ana LUGAL {munus}KUR₂ KIN-ar₂ ša₂ l[a KUR-su AŠ.TE DAB-bat]\n12'. DIŠ ina {iti}SIG₄ U₄.19.KAM@v AN.GI₆# GAR-ma mi-ši-ih-šu₂ BABBAR LUGAL ana LUGAL SILI[M-ma KIN-ar₂]\n13'. DIŠ ina {iti}SIG₄ U₄.20.KAM@v AN.GI₆# GAR-ma EN ZALAG₂ DU IM.ŠEG₃ sad-ru BUR[U₁₄ SI.SA₂]\n$ single ruling\n14'. DIŠ ina {iti}ŠU U₄.14.KAM@v AN.GI₆ GAR-ma ina {im}1 MU₂-ma ZALAG₂ LUGAL GAL [(BA).UŠ₂]\n15'. DIŠ ina {iti}ŠU U₄.14.KAM@v AN.GI₆ GAR-ma ina {im}2 MU₂-ma ZALAG₂ LUGAL KI LUGAL [KUR₂-ir]\n16'. DIŠ ina {iti}ŠU U₄.14.KAM@v AN.GI₆ GAR-ma ina {im}3 MU₂-ma ZALAG₂ ŠEG₃-ME u ILLU-MEŠ [sad]-ru?#\n17'. DIŠ ina {iti}ŠU U₄.14.KAM@v AN.GI₆ GAR-ma ina {im}4 MU₂-ma ZALAG₂ ina KUR MAR{ki} BURU₁₄ SI#.SA₂\n18'. DIŠ ina {iti}ŠU U₄.14.KAM@v AN.GI₆ GAR-ma MUL GAL ŠUB-ut SU.GU₇ ina KUR GAL₂-ši\n19'. DIŠ ina {iti}ŠU U₄.14.KAM@v AN.GI₆ GAR-ma BABBAR {d}30 ik-ri-bi URU₄-eš\n20'. DIŠ ina {iti}ŠU U₄.14.KAM@v AN.GI₆ GAR-ma GI₆ DINGIR-MEŠ ze-nu-°x\\ti° ana KUR GUR-MEŠ-ni\n21'. DIŠ ina {iti}ŠU U₄.14.KAM@v AN.GI₆ GAR-ma SA₅ A.ŠA₃ u A.GAR₃ ŠUB-di\n22'. DIŠ ina {iti}ŠU U₄.14.KAM@v AN.GI₆ GAR-ma SIG₇ NIG₂.ŠU KUR KUR₂ GU₇\n23'. DIŠ ina {iti}ŠU U₄.14.KAM@v AN.GI₆ GAR-ma GUN₃ ina KUR URI{ki} GAN₂.BA SI.SA₂\n24'. DIŠ ina {iti}ŠU U₄.14.KAM@v AN.GI₆ GAR-ma EN ZALAG₂ DU NIG₂.GA KUR E₃-a\n25'. DIŠ ina {iti}ŠU U₄.14.KAM@v AN.GI₆ GAR-ma EN.NUN uš-ta-ni-ih HE₂.NUN GAL₂\n26'. DIŠ ina {iti}ŠU U₄.15.KAM@v AN.GI₆ GAR-ma {im}1 DU GAN₂.BA SI.SA₂-ir\n27'. DIŠ ina {iti}ŠU U₄.15.KAM@v AN.GI₆ GAR-ma {im}2 DU HE₂.NUN GAL₂-ši\n28'. DIŠ ina {iti}ŠU U₄.15.KAM@v AN.GI₆ GAR-ma {im}3 DU UŠ₂-MEŠ GAL₂-MEŠ\n$ end of side",
+  "checked_at": "2027-01-02T00:45:11Z"
+ },
+ "1879,0708.246": {
+  "ok": true,
+  "joins": [],
+  "notes": "Firing holes",
+  "introduction": "",
+  "genres": [
+   "CANONICAL > Divination > Celestial > Enūma Anu Enlil > Sîn (EAE 1–22)"
+  ],
+  "atf": "1'. DIŠ# an?# ud?# [...]\n$ single ruling\n2'. DIŠ ina {iti}KIN U₄.1[4.KAM₂ U₄.15.KAM₂ U₄.16.KAM₂ U₄.20.KAM₂ AN.GI₆ 30 GAR-ma KAN₅-su-ma KU₄ ...]\n3'. ($___$) sa-ma-nu A.ŠA₃ A.GAR₃# G[U₇ AN.GI₆ KUR/LUGAL URI{ki} LUGAL URI{ki} UŠ₂ (...)]\n4'. DIŠ ina {iti}KIN U₄.21.KAM₂ AN.GI₆ 30 GAR#-[ma KAN₅-su-ma KU₄ ZI-ut a-bu-bi x NIG₂.HA.LAM.MA ...]\n$ single ruling\n5'. DIŠ ina {iti}DU₆ U₄.14.KAM₂ U₄.15.KAM₂ U₄#.[16.KAM₂ U₄.20.KAM₂ AN.GI₆ 30 GAR-ma KAN₅-su-ma KU₄ (...)]\n6'. ($___$) {d}U.GUR GU₇# [...]\n7'. [DIŠ ina] {iti#}D[U₆ U₄.21.KAM₂ AN.GI₆ 30 GAR-ma KAN₅-su-ma KU₄ ...]",
+  "checked_at": "2027-01-02T00:45:21Z"
+ },
+ "Rm-II.597": {
+  "ok": true,
+  "joins": [],
+  "notes": "EAE 19",
+  "introduction": "",
+  "genres": [
+   "CANONICAL > Divination > Celestial"
+  ],
+  "atf": "1'. [... U₄].x.KAM₂ AN#.GI₆# 30# [GAR-ma KAN₅-su-ma KU₄ ...]\n2'. [... LU]GAL a#-gi-i GAL₂-m[a ...]\n3'. [... AN.G]I₆ 30 GAR-ma KA[N₅-su-ma KU₄ ...]\n4'. ($___$) [... ka-m]u-us-su ina E₂.GAL-šu₂ E[D₂ ...]\n$ single ruling\n5'. [... U₄].x.KAM₂ U₄.16.KAM U₄.20.KAM₂ AN.GI₆ [GAR-ma KAN₅-su-ma KU₄ ...]\n6'. ($___$) [...] UGU KUR [...]\n7'. [...] x x x x x [...]",
+  "checked_at": "2027-01-02T00:45:31Z"
+ },
+ "K.18918": {
+  "ok": true,
+  "joins": [
+   [
+    "K.18918",
+    "K.18977",
+    "K.20195"
+   ]
+  ],
+  "notes": "Bab. script",
+  "introduction": "",
+  "genres": [],
+  "atf": "1'. [...] ša₂ be x [...]\n2'. [...] ti U₂.UTU [NA₄] ga-be₂-e u₂ [...]\n3'. [... Š]IM.LI {u₂}ak-tam {u₂}MAŠ.TAB.BA u₂# [...]\n4'. [...] MUN eme-sal-lim ka-lab an da x [...]\n5'. [...] 15 U₂.MEŠ ŠEŠ.MEŠ 1-niš HI.HI [...]\n$ single ruling\n6'. [...] LI.TAR ŠIM.HAL ŠIM.[...]\n7'. [... HI].HI ina SIG₂.ŠID NIGI[N ...]\n8'. [...] x-uš-šu₂ te-lem-m[a ...]\n$ single ruling\n9'. [...] ina še-rim la-am [...]\n10'. [...] x ši?-ma [...]\n11'. [... {u₂}]IGI-20 U₂.NAM.[TAR/TAL/TI.LA ...]\n12'. [...] ina UL tuš-bat [...]\n13'. [...]-uš-šu₂ te-lem-ma [...]",
+  "checked_at": "2027-01-02T00:44:41Z"
+ },
+ "K.8678": {
+  "ok": true,
+  "joins": [
+   [
+    "K.8678",
+    "K.10567",
+    "K.13901",
+    "K.16461",
+    "K.19344"
+   ]
+  ],
+  "notes": "%(portrait)%",
+  "introduction": "",
+  "genres": [
+   "CANONICAL > Technical > Medicine > Therapeutic"
+  ],
+  "atf": "@obverse\n1'. [... sah]-le-e as-ne₂#-e [...]\n2'. [... D]UH.LAL U₂ NAM.TI.LA#\n3'. [...] 6+[x] U₂.MEŠ al-la-nu DUR₂ GIG\n$ single ruling\n4'. [... I₃].UDU# DUH.LAL₃ ŠIM.GUR₂.GUR₂ ŠIM.LI\n5'. [...] {na₄}ga-bu-u [MU]N? {u₂}NAGA.SI U₂ NAM.TI.LA\n6'. [...] a#?-gap-pi₂ PAP 10 U₂-[ME]Š al-la-nu DUR₂ GIG\n$ single ruling\n7'. [... {u₂}]ni-nu-u₂ U₂ NAM.TI.LA {u₂}[KI?].KAL NU TI\n8'. [x] I₃?.BA I₃.UDU DUH.LAL₃ PAP 6 al-[la]-nu DUR₂ GIG\n$ single ruling\n9'. [x G]IN₂ hi-li ŠIM.HAL 1 GIN₂ {šim}HAB x [...]\n10'. [4]-ut DUH.LAL₃ 4 ZU₂.LUM.MA 4 {šim} [...]\n11'. [1 GI]N₂ NAGA.SI 4-ut U₂ BABBAR 4-ut U₅ ARG[AB{mušen}]\n12'. 2 gi-re-e {šim}GIG 4 {giš}EREN.SUMUN [...]\n13'. 4 {u₂}KUR.KUR 2 gi-re-e U₂.HUR.SAG.GA₂ [x] {u₂} [...]\n14'. 2 gi-re-e qut-ra-nu 5-aš rit-tu₂ u₂?-pi-i[n?-ze-er]\n15'. 2# gi-re-e {šim}MUG 2 gi-re-e sah-le#-[e]\n16'. [x] x U₂ NAM.TI.LA ina l[ib₃-b]i U₂-HI.A ta-[x x]\n17'. [PAP x]+2 U₂-MEŠ ALLA DIŠ MURUB₄-[š]u₂ TU₁₅ G[IG]\n$ single ruling\n18'. [x x] I₃.UDU 1 GIN₃ DUH.LAL₃ SA₉ GIN₂ as-ne₂-[e]\n19'. [...] x 1 GIN₂ [I]LLU {šim}HAL [...]\n20'. [...] x [x] x x x [...]\n@reverse\n1'. [x] ra ta[g x x] x [...]\n2'. HI.HI maš-ši?-[t]a? u x [...]\n$ single ruling\n3'. DIŠ MUNUS A.MEŠ GUR-at₂ x [...] SIG₄?# [...]\n4'. [x x] GAR#-an TINUR GAR-an BAR# GI[Š.NU].UR₂.M[A]\n5'. [{u₂}nam-r]uq?-qa ni-nu-u₂ MAR k[i x (x)] ka# m[a? x]\n6'. [kan?-na?]-tu₂ ša₂ TUG₂ ta-kan-na-an i[na? x x S]I[G₄? x]\n#note: restoration [kan?-na?]-tu₂ based on Lamaštu Tablet II 118; Tablet III 36, 41, 43; proposal courtesy of U. Steinert. [HS]\n7'. [ina UG]U? TUŠ-šeb-ši-ma TUG₂.HI.A [x x x]\n8'. [D]UL? ta-pa-as-sa₃-am K[I.MIN]\n$ single ruling\n9'. ana KI.MIN TUL₂ BAD-ma 2 ŠU.SI tu-š[ap-pal]\n10'. [x x] DUL-ma TUG₂/ZI₃ ina lib₃-bi ŠUB-di 1 NINDA k[a x x]\n11'. [x] hu-ṣab hi-li 3-šu₂ NINDA {šim}HAB [x x]\n12'. [x x U]GU UDUB DUB-aq MUNUS BI ina UG[U-hi K]I.M[IN]\n$ single ruling\n13'. [MUNUS ana ŠA₃-Š]A₃-ša₃ ŠUB-e {u₂}NU.LUH#.HA {u₂}[GA]ZI{sar}\n14'. [x x x SIG₂].ZA.GIN₃ ša₂ ni-[i]p?-še mit-har SUD₂ i[n]a DUH.ŠE.GIŠ.I₃\n15'. [HI.HI ina ŠA₃].TUR₃-šu₂ [GAR]-an\n$ single ruling\n16'. [ana KI.MIN x x] x [K]UR.RA {u₂}nam-ruq-qu\n17'. [ina x x HI].HI KI.MIN\n$ single ruling\n18'. [ana KI.MIN ... m]a-gal NU GAZ ina KAŠ₃ 3 u₄-me GAR-an\n19'. [...] x SIG₂.ZA.GIN₃.NA KI.MIN\n$ single ruling\n20'. [ana KI.MIN ...] x x [x] MUNUS# PEŠ₄# ŠA₃#-ŠA₃#-ša₃# ŠUB-di",
+  "checked_at": "2027-01-02T00:44:51Z"
+ },
+ "K.4497": {
+  "ok": true,
+  "joins": [],
+  "notes": "// K.2870 (4R2 24 n2), probably + K.15968 [EJ] // and probably (+) K.9395 [TM]",
+  "introduction": "",
+  "genres": [
+   "CANONICAL > Literature > Lamentations"
+  ],
+  "atf": "1'. ($___$) [x x (x)] mu?#-ti₃?# [...]\n2'. %es [x ga]šan-ti-lu-ba x [...]\n3'. ($___$) [...]\n4'. %es [a]d?/g]u₃?/še]g₁₀? mu-un-ma-al-la-ta [...]\n5'. ($___$) u₂#-sah-hi-ru ri-gi[m? ...]\n6'. %es [m]e₃? an-il₂-la-ta A[N? ...]\n7'. ($___$) iš-šu-u₂ ta-ha-z[a ...]\n8'. %es e₂#-kur-ra ki sag nu-ze₂-[eg₃-ga₂ sag?# ...]\n9'. ($___$) a?#-na E₂.KUR a-šar la ha#-[ši-i ...]\n10'. %es [gi-gu]n₄-na i-bi₂ nu-bar-r[e-da i-bi₂ nu-un-bar-ra ...]\n11'. ($___$) [ana MIN a]-šar# la na[p-lu-si ip-pal ...]",
+  "checked_at": "2027-01-02T00:45:41Z"
+ },
+ "K.15968": {
+  "ok": true,
+  "joins": [],
+  "notes": "// K.2870 (4R2 24 n2), probably + K.4497 [EJ] // and probably (+) K.9395 [TM]",
+  "introduction": "",
+  "genres": [
+   "CANONICAL > Literature > Lamentations"
+  ],
+  "atf": "1'. %es [gi-gun₄!-na i-bi₂ nu-bar-r]e-da i-bi₂ nu#-u[n?-bar-ra]\n2'. ($___$) [ana MIN a-šar la nap-l]u-si ip-pa[l-...]\n3'. %es [a-ra-li eg₃ nu-u₆-ta] u₃-bi₂-in-du[g₄-ga-ni?]\n4'. ($___$) [MIN a-šar la a-ma-r]i i-m[u-ur ...]\n5'. %es [u₄ e₂-kur-ta mu-lu {kuš}e-si]r₂ ma-al-la im-ku₄#-[ra ...]\n6'. ($___$) [i-nu ana e₂-kur] lu-ʾ-u₂ i#-[...]\n7'. %es [...] IM-ta?#-x x [...]",
+  "checked_at": "2027-01-02T00:45:51Z"
+ },
+ "DT.223": {
+  "ok": true,
+  "joins": [],
+  "notes": "cf. K.6459, K.6427, K.12296, K.17069 probably (+) K.6459 (five lines missing in between), cf. al-Rawi & George AfO 38-39 57f.\n\nreverse might have table B of the AfO article, as might be the case with K.6459.",
+  "introduction": "",
+  "genres": [
+   "CANONICAL > Divination > Celestial"
+  ],
+  "atf": "@obverse\n1. [... 3 ŠUŠANA MA.NA EN.NUN U₄ & 2] ŠANABI MA.NA EN.NUN G[I₆]\n2. [... 3 SA₉ MA EN.NUN U₄] & 2 SA₉ MA EN.NUN G[I₆]\n3. [... 3 ŠANABI MA EN.NUN U₄] & 2 ŠUŠANA-ma EN.NUN G[I₆]\n4. [... 3 KINGUSILA MA EN.NUN U₄] & 2 MA 10 GIN₂ EN.NUN G[I₆]\n5. [... 4 MA EN.NUN U₄] & 2 MA EN.NUN G[I₆]\n6. [... ur-ru ana GI₆ i-na-pal U₄-M]E LUGUD₂#-ME# GI₆-ME GID₂-M[E]\n7. [... 3 KINGUSILA MA EN.NUN U₄ & 2 MA 10 GI]N₂ EN.NUN [GI₆]\n8. [... 3 ŠANABI MA EN.NUN U₄ & 2 ŠUŠANA MA] EN.N[UN GI₆]\n9. [... 3 SA₉ MA EN.NUN U₄ & 2 SA₉ MA] EN#.[NUN GI₆]\n@reverse\n1'. [...] x 3?# [MA?.NA?]\n$ single ruling\n@colophon\n2'. [30 ni-ip-lu ša₂ u₄-mi G]ABA.RI KA₂.DINGIR.RA#[{ki}]\n$ end of side",
+  "checked_at": "2027-01-02T00:46:01Z"
+ },
+ "K.6459": {
+  "ok": true,
+  "joins": [],
+  "notes": "waterclock table, cf. Al-Rawi & George, AfO 38-39, 57-58 [AH]\n\n(+) DT.223 ? [TM], reverse might be table B [TM]",
+  "introduction": "",
+  "genres": [
+   "CANONICAL > Technical > Astronomy"
+  ],
+  "atf": "@obverse\n1'. [DIŠ ina {iti}KIN U₄.16.KAM₂ ... U₄-ME LUGUD₂-ME] GI₆#-ME# GID₂#-ME#\n2'. [DIŠ ina {iti}KIN U₄.30.KAM₂ ... 3 MA] 10 GIN₂ EN.NUN GI₆\n3'. [DIŠ ina {iti}DU₆ U₄.15.KAM₂ ... 3 ŠUŠANA] MA EN.NUN GI₆\n4'. [DIŠ ina {iti}DU₆ U₄.30.KAM₂ ... 3 SA₉] MA EN.NUN GI₆\n5'. [DIŠ ina {iti}APIN U₄.15.KAM₂ ... 3 ŠANAB]I MA EN.NUN GI₆\n6'. [DIŠ ina {iti}APIN U₄.30.KAM₂ ... 3 KINGUSIL]A MA EN.NUN GI₆\n7'. [DIŠ ina {iti}GAN U₄.15.KAM₂ ... 4] MA? (x) EN.NUN GI₆\n8'. [DIŠ ina {iti}GAN U₄.16.KAM₂ ... U₄]-ME GID₂-ME GI₆-ME LUGUD₂-ME\n9'. [DIŠ ina {iti}GAN U₄.30.KAM₂ ... 3] KINGUSILA/ŠANABI MA EN.NUN GI₆\n10'. [DIŠ ina {iti}AB U₄.15.KAM₂ ... 3] ŠANABI EN.NUN GI₆\n11'. [DIŠ ina {iti}AB U₄.30.KAM₂ ... 3] SA₉ MA EN.NUN GI₆\n12'. [DIŠ ina {iti}ZIZ₂ U₄.15.KAM₂ ... ŠUŠAN]A MA# EN.NUN GI₆\n13'. [DIŠ ina {iti}ZIZ₂ U₄.30.KAM₂ ... M]A EN.NUN GI₆\n14'. [DIŠ ina {iti}ŠE U₄.15.KAM₂ ...] EN.NUN GI₆\n15'. [DIŠ ina {iti}ŠE U₄.16.KAM₂ ...] GI₆ LUGUD₂-ME [...]\n16'. [DIŠ ina {iti}ŠE U₄.30.KAM₂ ... EN.NUN G]I₆\n@reverse\n1'. [...] x\n2'. [...] šu₂?\n3'. [...] x\n4'. [...] x\n5'. [...] x\n6'. [...] du?#\n7'. [...] x\n8'. [...] x\n9'. [...] x\n10'. [...] x\n11'. [...] na#/ud#\n12'. [...] x\n13'. [...] x\n14'. [...] x",
+  "checked_at": "2027-01-02T00:46:11Z"
+ },
+ "K.5302": {
+  "ok": true,
+  "joins": [],
+  "notes": "See also K.5334\n\nHul.ba.zi.zi? [HS]\n\nUH 10? [UG]\n\n(+) K.19003 ? [TM]",
+  "introduction": "",
+  "genres": [
+   "CANONICAL > Magic",
+   "CANONICAL > Magic > Exorcistic > Ḫulbazizi",
+   "CANONICAL > Magic > Exorcistic > Udugḫul"
+  ],
+  "atf": "1'. [...] pu#-ṭur# ni#-in#-sih₂#\n2'. %sux [... si]l₇ zi-zi\n3'. [... pu-ṭur] ni-in-sih₂\n4'. %sux [... si]l₇ zi-zi\n5'. [... p]u-ṭur ni-in-sih₂\n6'. %sux [... si]l₇ zi-zi\n7'. [... pu]-ṭur# ni-in-sih₂\n8'. %sux [... si]l₇ zi-zi\n9'. [... p]u-ṭur ni-in-sih₂\n10'. %sux [... si]l₇ zi-zi\n11'. [...] u₂-ga#-ri dup-pir?# ina# a-hat pu-ṭur [x x x]",
+  "checked_at": "2027-01-02T00:46:21Z"
+ },
+ "K.7613": {
+  "ok": true,
+  "joins": [],
+  "notes": "Part of K.5165 [EJ]",
+  "introduction": "",
+  "genres": [
+   "CANONICAL > Magic > Exorcistic > Udugḫul"
+  ],
+  "atf": "1'. %sux [... bar]-ra# x [...]\n2'. [... dup]-pir# ina a-hat pu-ṭur [...]\n3'. %sux [...] x bar-ra sil₆? [...]\n4'. [...-i]a nu?# dup-pir ina a-hat pu-[ṭur ...]\n5'. %sux [...] x bar-ra sil₆? [...]\n6'. [...] x a? dup-pir ana a#-hat# pu#-[ṭur ...]\n7'. [...] x dup?-[pir? ...]",
+  "checked_at": "2027-01-02T00:46:31Z"
+ },
+ "K.19347": {
+  "ok": true,
+  "joins": [],
+  "notes": "Bab.; cf. K.19319",
+  "introduction": "",
+  "genres": [],
+  "atf": "1'. [...] x [...] x x [...]\n2'. [...] x UD/ša-mi-ru (x) ŠUB-at [...]\n$ single ruling\n3'. [...] x-pu-uš li-diš mit-gur URU da-[...]\n#note: or bu-uš-li ana MUD₂ GUR? [ES]\n4'. [...] x kam is-si TA lib₃-bi x [...]\n5'. [...] a-mi-ru i-mur x [...]\n6'. [...] x is-si lu x [...]\n7'. [...] x [...]",
+  "checked_at": "2027-01-02T00:46:41Z"
+ },
+ "K.19319": {
+  "ok": true,
+  "joins": [
+   [
+    "K.2937",
+    "K.6136",
+    "K.8903",
+    "K.10173",
+    "K.11813",
+    "K.12101",
+    "K.12214",
+    "K.12532",
+    "K.12701",
+    "K.12853",
+    "K.18783",
+    "K.18888",
+    "K.19046",
+    "K.19224",
+    "K.19319",
+    "K.19801",
+    "K.22095"
+   ]
+  ],
+  "notes": "Bab.; cf. K.19347\njoined K.8903+, Alu 42, REPAC [ES]",
+  "introduction": "",
+  "genres": [],
+  "atf": "1'. [...] x-rat# [...]\n2'. [...] KAŠ₃ tap-pe-šu i[m? ...]\n3'. [...]-ši-tu₂ i-kul ši-x [...]\n4'. [...] ina SILA la i-la-x [...]\n5'. [...] x {giš}AL la ik-r[u?-...]\n6'. [...] a-mi-ru i-mur x [...]\n$ single ruling\n7'. [... E₂] LU₂# GU₄ KU₄ [...]\n8'. [...] x x KU₄ [...]",
+  "checked_at": "2027-01-02T00:46:50Z"
+ },
+ "1883,0118.736": {
+  "ok": true,
+  "joins": [],
+  "notes": "",
+  "introduction": "",
+  "genres": [
+   "ARCHIVAL > Letter"
+  ],
+  "atf": "1'. [x x-n]i? tar x [...]\n2'. [x x]-e# MU.13?# [...]\n3'. [x] i-ma-li [...]\n4'. [(x)] x-la?-a-ni-šu₂-n[u? ...]\n5'. x-nu na-a-t[a ...]\n6'. i-di ul-tu# [x ...]\n7'. i-qa[b-b]u x\n8'. LUGAL KUR.KUR U[N ...]\n9'. 2 1/2(diš) ana IGI-M[U ...]\n10'. i-la-[...]\n11'. di-l[i ...]\n12'. a-na {m}{d}x [...]\n13'. x u₂ [...]\n14'. x x [...]",
+  "checked_at": "2027-01-02T00:47:01Z"
+ },
+ "1883,0118.810": {
+  "ok": true,
+  "joins": [],
+  "notes": "",
+  "introduction": "",
+  "genres": [
+   "ARCHIVAL > Letter > Report"
+  ],
+  "atf": "1. [... k]a?-a-a-nu\n2. [...] ŠA₃?# te x šu₂\n3. [... l]i ir x x e? ma#\n4. [...] x ŠA₃ te en x x x\n5. [...] x x x x",
+  "checked_at": "2027-01-02T00:47:03Z"
+ },
+ "K.18736": {
+  "ok": true,
+  "joins": [],
+  "notes": "Bab. script, cf. K.17989",
+  "introduction": "",
+  "genres": [],
+  "atf": "1'. %es [ur-sag ga]l [...]\n2'. %es [alim?-ma?] [...]\n3'. %es [ur-sag] gal [...]\n4'. %es [alim-m]a? umun [...]\n5'. %es [ur-sa]g? gal & gal#/dumu# x [...]\n6'. %es [...] x mu umun-si-g[al ...]\n7'. [...] mu-ki-na-at na x x x x [...]\n8'. [...] x x x [...]",
+  "checked_at": "2027-01-02T00:47:13Z"
+ },
+ "K.18679": {
+  "ok": true,
+  "joins": [],
+  "notes": "Bab. script. Black p.78",
+  "introduction": "",
+  "genres": [],
+  "atf": "1'. %es [...] %sb x x [...]\n2'. %es [...] %sb x be-lu₄ {d#}[x ...]\n3'. %es [ur-sag ga]l %sb [qa]r-ra-du GAL-u₂ [...]\n4'. %es [alim?-ma? %sb kab-t]i? ša₂?# {d}a-num {d}+e[n-lil₂ ...]\n5'. %es [ur-sag g]al [...]\n6'. %es [alim?-ma?] %sb ma? maš? diš? k[a? ...]\n7'. %es [ur-sa]g gal %sb a-šib? [...]\n8'. %es [alim?-m]a? %sb x [...]\n9'. %es [ur-sag g]al %sb [...]",
+  "checked_at": "2027-01-02T00:47:23Z"
+ },
+ "1879,0708.301": {
+  "ok": true,
+  "joins": [],
+  "notes": "%(portrait)%",
+  "introduction": "",
+  "genres": [
+   "CANONICAL > Literature > Lamentations > Balaĝ"
+  ],
+  "atf": "1'. [...] x [...]\n2'. [...]-pa#/di# u₂-AN?#/TI?# [...]\n3'. [...] & ar x x [...]\n4'. %es [...] & še-eb e₂-[...]\n5'. %es [...]-igi?#-gu₁₀ & eš₃ e₂-na[m?-...]\n6'. %es [...-g]u₁₀? & še-eb urim₂{ki#}-[ma ...]\n7'. %es [... e₂]-giš-nu₁₁-gal & eš₃ e₂-ni₂-te-[en-du₁₀ ...]\n8'. %es [...]-gu₁₀ & še-eb# e₂-dub-la₂-m[ah ...]\n9'. %es [...] e₂#-aga-du₇-du₇ & eš₃ e₂#-gissu-[bi-du₁₀-ga ...]\n10'. %es [...]-x-gu₁₀ & še-eb e₂#-mud-k[ur-ra ...]\n11'. %es [...] e₂?# gi₆-par₃ & [e]š₃ e₂-ti#-la?# [...]\n12'. %es [...]-x-gu₁₀ & [še]-eb# zimbir{ki} x [...]\n13'. %es [... e₂-bab]bar-ra [x (x)] e₂#-di-ku₅-kalam-m[a ...]\n14'. %es [...] x [x x x & še]-eb tin#-tir{ki} x [...]\n15'. %es [... e₂]-sag#-il₂#-la# eš₃ e₂-tur₃#-kalam#-[ma ...]\n16'. %es [...-g]u₁₀ & še-eb bad₃-s[i-ab-ba{ki} ...]\n17'. %es [... e₂-z]i-da-ta# & eš₃ e₂-[mah-ti-la ...]\n18'. %es [... e₂-te]-me#-an-ki# & eš₃ e₂-[dara₃-an-na ...]\n19'. %es [... i₃-si-in]{ki#}-na-ta#? [še]-eb# [e₂?-gal?-mah? ...]",
+  "checked_at": "2027-01-02T00:49:14Z"
+ },
+ "1879,0708.70": {
+  "ok": true,
+  "joins": [],
+  "notes": "",
+  "introduction": "",
+  "genres": [
+   "CANONICAL > Literature > Lamentations > Eršema (Kidudû)"
+  ],
+  "atf": "1'. %es [uru₂-zu] nibru#{ki#}-ta# & [nigin₂-<(u₃/na uru₂-zu u₆ ga-e-du₁₁)>]\n2'. %es [še-eb] e₂#-kur-ra-ta °NIGIN₂\\° & k[i-ur₃ e₂-nam-ti-la]\n3'. %es [še-eb z]imbir{ki#}-ta# & n[igin₂-<(u₃/na uru₂-zu u₆ ga-e-du₁₁)>]\n4'. %es [eš₃] e₂-babbar-ru₃ & [e₂-di-ku₅-kalam-ma]\n5'. %es [še-e]b tin-tir{ki}-ta & n[igin₂-<(u₃/na uru₂-zu u₆ ga-e-du₁₁)>]\n6'. %es [še-e]b e₂-sag-il₂-la & [eš₃ e₂-tur₃-kalam-ma]\n7'. %es [še-e]b bad₃-si-ab-ba{ki}-ta & n[igin₂-<(u₃/na uru₂-zu u₆ ga-e-du₁₁)>]\n8'. %es [še]-eb# e₂-zi-da-ta & [eš₃ e₂-mah-ti-la]\n9'. %es [še]-eb# e₂-te-me-an-ki & [eš₃ e₂-dara₃-an-na]\n10'. %es [ur]u₂ a du₁₁-ga & [a gi₄-a-zu]\n11'. ($___$) a#-lu₄ ša₂ na-ak-ru# u₂#-ša₂?#-nu?# x [...]\n12'. %es [ni]bru{ki} a d[u₁₁-ga & a-ta mar-ra/a-zu]\n13'. [x x] x x x [...]",
+  "checked_at": "2027-01-02T00:49:24Z"
+ },
+ "K.17448": {
+  "ok": true,
+  "joins": [],
+  "notes": "compare K.20240 [ZsF]",
+  "introduction": "",
+  "genres": [
+   "ARCHIVAL > Legal > Decree"
+  ],
+  "atf": "1'. [x x x] x x [x x x]\n2'. [x x x] x {giš}til-lit [x x x]\n3'. [x x x] ina {u₂}x [x x x]\n4'. [x x x] 1 {giš}SA[R x x x]\n5'. [x x x x] {giš#?}S[AR? x x x]",
+  "checked_at": "2027-01-02T00:49:33Z"
+ },
+ "K.20240": {
+  "ok": true,
+  "joins": [],
+  "notes": "compare K.17448 [ZsF]",
+  "introduction": "",
+  "genres": [
+   "ARCHIVAL > Legal > Decree"
+  ],
+  "atf": "1'. [...] x me e x [...]\n2'. [...] pap 25? x [...]\n3'. [...] a x [...]\n4'. [...] x giš be let ša₂? [...]\n5'. [...] {giš}KI[RI₆? ...]",
+  "checked_at": "2027-01-02T00:49:43Z"
+ },
+ "K.18245": {
+  "ok": true,
+  "joins": [],
+  "notes": "",
+  "introduction": "",
+  "genres": [],
+  "atf": "1'. [...] x ir x [...]\n2'. [...] x [...]\n3'. [...] it-t[a-...]\n4'. [... k]i/k]u/š]e₃ ba-an-[...]\n5'. [...] it-ta-[...]\n6'. [...] x lu₂ it-ta-[...]\n7'. [...] x lu₂ it-ta-[...]\n8'. [...] i[t ...]",
+  "checked_at": "2027-01-02T00:49:53Z"
+ },
+ "K.18304": {
+  "ok": true,
+  "joins": [],
+  "notes": "ŠA XII 53-70 [TM]",
+  "introduction": "",
+  "genres": [
+   "CANONICAL > Divination > Terrestrial"
+  ],
+  "atf": "1'. [...] x [...]\n2'. [...] x sum [...]\n$ single ruling\n3'. [...] lu₂ a₂ x [...]\n4'. [...] du [...]\n5'. [...] ah e₂ [...]\n6'. [...]\n$ single ruling\n7'. [...] x x [...]",
+  "checked_at": "2027-01-02T00:50:03Z"
+ },
+ "K.17588": {
+  "ok": true,
+  "joins": [],
+  "notes": "Dup. VAB VII p. 16 32-37. Abp.",
+  "introduction": "",
+  "genres": [
+   "MONUMENTAL"
+  ],
+  "atf": "1'. [...] x x-MEŠ? x [...]\n#note: 32\n2'. [... ina ir-ti-i]a il#-li-k[u ...]\n#note: 33\n3'. [... {m}UR-da-m]a-ne₂-e har-r[a-nu ...]\n#note: 34\n4'. [... {ur]u}ni-iʾ {uru}u₂#-[nu ...]\n#note: 35\n5'. [...] dan-ni [e-mur-ma ...]\n#note: 36\n6'. [...] x x x [...]\n#note: 37",
+  "checked_at": "2027-01-02T00:47:53Z"
+ },
+ "K.19651": {
+  "ok": true,
+  "joins": [],
+  "notes": "Abp.",
+  "introduction": "",
+  "genres": [
+   "MONUMENTAL"
+  ],
+  "atf": "1'. [...] x x [...]\n2'. [...] x ša₂ {uru}x [...]\n3'. [...] nu-u₂-tu₂ [...]\n#note: p. 164\n4'. [...] x e-ru-ub [...]\n#note: 72\n5'. [...] x URU ni-ʾ URU d[an-nu-ti-šu₂ ...]\n#note: 73-74\n6'. [...] x ud? x x x x [...]\n7'. [... t]u₄? du x [...]\n8'. [...] x E₂.GAL [...]\n9'. [...] x [...]",
+  "checked_at": "2027-01-02T00:48:03Z"
+ },
+ "K.4827": {
+  "ok": true,
+  "joins": [],
+  "notes": "%(portrait)%",
+  "introduction": "",
+  "genres": [
+   "CANONICAL > Literature > Narrative > Lugal-e"
+  ],
+  "atf": "@obverse\n1'. [...] x x [...]\n$ single ruling\n2'. [...]\n3'. [...]\n4'. [...]\n5'. [...]\n6'. [...] x x [...]\n7'. [...] x x [...]\n$ single ruling\n8'. [...] x x x [...]\n9'. [...] x x x [...]\n$ single ruling\n10'. [...]\n11'. [...]\n$ single ruling\n12'. [...] x x x [...]\n13'. [...]\n$ single ruling\n14'. [...] x x x x [...]\n15'. [...] DIŠ E₂?/DUB?/U₂? x [...]\n$ single ruling\n16'. [...] x DINGIR x x [...]\n17'. [...] x x [...]\n@reverse\n1'. %sux [giš-mah-bi dub₂-bi-a mu-un-bal-e {giš}tir-ra guruš-uš am₃-me]\n2'. [iṣ-ṣa ṣi-i-ra] iš-da-nu-uš-šu₂-nu uš-ta-nab-lak-k[at qiš-ta u₂-ka-ap-pir]\n$ single ruling\n3'. %sux [...]-ši-ib₂-ri-ri a-gig-g[a i-i]\n4'. [er-ṣe-tu₄ qa-ta-ša₂] ina ŠA₃-ša₂ šu-te-ʾ-la-ma mar-ṣi-iš [i-nu-u₂-uq]\n$ single ruling\n5'. %sux {i₇#}idigna# i₃#-suh₃# i₃#-ur₄#-ur₄# i₃-lu₃ šu mi-ni-in-[tu-bu-ur]\n6'. [i-d]i-ig-lat e-ša₂-at ar-rat dal-hat u mar-s[a-at]\n$ single ruling\n@catchline\n7'. {giš}ma₂-gur₈-nun-ta-e₃ me₃-še₃ giri₃ im-ma-abul-e\n@colophon\n9. [DUB?.2?.KAM₂?] %sux lugal-e u₄ me-lam-bi₂ nir-gal₂\n10'. [E₂.GAL {m}AN.Š]AR₂-DU₃-IBILA LUGAL ŠU₂ LUGAL {kur}aš-šur{ki}\n11'. [ša {d}A]G u₃# {d#}taš#-me#-tu₄# GEŠTU#-MIN# DAGAL-tu₄ [iš-ru-ku-uš]\n12'. [i-hu-uz-zu IGI-MIN na-mir-tu₄ ni-siq ṭup-šar-ru-ti]\n13'. [ša ina LUGAL-MEŠ-ni a-lik ma]h-ri-ia [mam₂-ma šip-ru šu-a-tu la i-hu-zu]\n14'. [ne₂-me-eq {d}AG ti-k]ip sa-an-[tak-ki ma-la ba-aš₂-mu]\n$ broken",
+  "checked_at": "2027-01-02T00:48:14Z"
+ },
+ "K.5036": {
+  "ok": true,
+  "joins": [
+   [
+    "K.5036",
+    "K.6657",
+    "K.9762"
+   ]
+  ],
+  "notes": "Incantation with passage from Lugal-e. + K.9762 [EJ], transliterated here.\n\n%(portrait)%",
+  "introduction": "",
+  "genres": [
+   "CANONICAL > Literature > Narrative",
+   "CANONICAL > Magic"
+  ],
+  "atf": "@column 1'\n1'. %sux [en-e u₈-a bi₂-i]n-du₁₁ an# dub₂# k[i? sig₃?]\n// (Lugal-e 70a)\n2'. %sux [ki giri₃]-a#-ni-še₃ [ba-gub]\n// (Lugal-e 70b)\n3'. %sux [a-ba-ni]-gi {d}+en-lil₂-la₂ ba-suh₃ u₂ kur-r[a ba-ta-e₃]\n// (Lugal-e 71)\n4'. %sux kur#-ra# ba-gul-gul u₄-ba k[u₁₀-ku₁₀]\n// (Lugal-e 72a)\n5'. %sux {d#}a-nun-na ba-tar-[ra-aš]\n// (Lugal-e 72b)\n6'. %sux ur#-sag haš₂ tibir₂-ra bi₂#-[in-ra]\n// (Lugal-e 73a)\n7'. %sux dingir ba-bir-b[ir-(re)-eš]\n// (Lugal-e 73b)\n8'. %sux {d}a-nun-na udu!(KI)-gin₇ ki-šar₂-ra ba-an-u[r₄?-ur₄?-re?-eš?]\n// (Lugal-e 73)\n9'. %sux en# zi-ga-a-ni an-na i[m-us₂]\n// (Lugal-e 75)\n10'. %sux [{d}ni]n-urta# me₃#-še₃# du#-a-ni gaba 60 danna 1-ta-a[m₃ bi₂?-in?-sa₂?]\n// (Lugal-e 76)\n11'. %sux [u₄-gin₇] du₇#-du₇# ki#-bal#-a-še₃ im-ussu-a[m₃ mu-un-u₅]\n// (Lugal-e 77)\n12'. %sux [{giš}g]id₂-da a₂ mi-ni-ib₂-ur₄-[ur₄-e-d]e₃\n// (Lugal-e 78)\n13'. %sux [{g]iš}mitum kur-še₃ ka ba-[ab]-du₈\n// (Lugal-e 79)\n14'. %sux {giš}tukul gu₂-erim₂ teš₂-bi i₃-gu₇-gu₇ im-hu[l u₁₈-l]u giš+a mu-un-du₃\n// (Lugal-e 80-81)\n15'. %sux ma₂-uru₅ še-ba mu-un-gub\n// (Lugal-e 82)\n16'. %sux ur-sag-ra uru₂-mah-sag-ga₂-a igi-še₃ mu-un-na-an-gen\n// (Lugal-e 83)\n17'. %sux sahar i₃-zi#-zi sahar i₃#-ga₂-ga₂\n// (Lugal-e 84)\n18'. %sux du₆#-du₆ tul₂-la₂ mu-un-si₃-ga a-ga-zi i₃-dub-ba\n// (Lugal-e 85)\n19'. %sux izi#-diri i₃-šeg₃ izi su₃-su₃ de₃-da[l-b]i zal-la\n// (Lugal-e 86)\n20'. %sux giš mah-bi dub₂-be₂#-a mu#-un-bal-e\n// (Lugal-e 87a)\n21'. %sux {giš}tir-ra guru₅-uš i-i\n// (Lugal-e 87b)\n22'. %sux {d}nin-urta# lugal# dumu#-a#-ni nam-kala-g[a]-a-ni-še₃ hul₂-la\n// (Lugal-e 7)\n23'. %sux sil₇# igi#-gu₁₀#-ta# sil₇# [e]gir-gu₁₀-ta\n24'. %sux [zi {d}en-l]il₂-la₂ {d#}nin-urta he₂-pa₃ ir₃ {d}nin#-urta nam-kala-ga-me-en\n25'. %sux [ninta {d}nin-urta {d}+en-l]il₂-la₂ [n]am-b[a-t]e-ga₂-e-de₃\n26'. %sux [...-d]e₃\n@column 2\n$ single ruling\n1'. ša₂-niš ša x [...]\n2'. {u₂}tar-muš₈ {u₂#}[IGI-lim {u}IGI-20 ha-hi-in]\n3'. {u₂}LAL I₃.UDU UR.MA[H ...]\n4'. KU.KU {giš}ESI NUMUN {giš}TA[SKARIN ... {giš}ŠITA]\n5'. {u₂}el-kul-la {u₂}K[U₆ ...]\n6'. {u₂}ak-tam x [...]\n7'. 14 KA.KEŠDA KEŠ₂ [...]\n$ single ruling\n8'. {na₄}ZA.GIN₃ {na₄}MUŠ.GIR₂ {n[a₄}ŠUBA SIG₇ {na₄}ŠUBA A₂.ZI.DA]\n// F K.3010 ii 11'-12'\n9'. {na₄}ŠUBA A₂.GUB₃.BU {n[a₄}... {na₄}HI.LI.BI]\n// F K.3010 ii 12'-13'\n10'. {na₄}ŠURUN-{d}GU₄ {na₄}K[A.GI.NA.DAB.BA (...) {na₄}URUDU SA₅]\n// F K.3010 ii 13'-14'\n11'. {na₄}GUG ME.LUH.HA {na₄}A[N.BAR {na₄}PA {na₄}ni-bu]\n// F K.3010 ii 14'-15'\n12'. {na₄}eš₃-me-ku {na₄}ŠE.TIR [{na₄}AN.ZAH {na₄}sah-hu-u]\n// F K.3010 ii 15'-16'\n13'. {na₄}aš-pu₂-u {na₄}sa-a-bu N[A₄ IZI {na₄}šu-u NITA₂ u MUNUS]\n// F K.3010 ii 17'-18'\n14'. {na₄}lu-lu-tu {na₄}mu-ṣu {na₄}[PEŠ₄ A.AB.BA {na₄}aba₃-aš-mu]\n// F K.3010 ii 18'-19'\n$ single ruling\n15'. [27 NA₄-ME] ne-me-du ša₂ TAG ŠU.GID[IM.MA u SAG.HUL.HA.ZA]\n// F K.3010 ii 20'-21'\n16'. [ana LU₂ NU T]E-e {u₂}tar-muš {u₂}IGI-[lim {u₂}IGI-20]\n// F K.3010 ii 21'-22'\n17'. [{u₂}el-ku]l-la {u₂}eli-kul-la# [GIŠ BUR₂ U₂-HI.A]\n// F K.3010 ii 22'-23'\n18'. [an-nu-ti tala₂-pap ina] GU₂-šu₂ [GAR-an]\n// F K.3010 ii 24'\n$ single ruling ?",
+  "checked_at": "2027-01-02T00:48:24Z"
+ },
+ "K.17127": {
+  "ok": true,
+  "joins": [],
+  "notes": "",
+  "introduction": "",
+  "genres": [],
+  "atf": "1'. [...] x x\n2'. [... t]e-diš-ti\n3'. [...] x-a-tu\n$ single ruling\n4'. [...-r]a-su\n5'. [...] x-lu₄\n6'. [...] {d#}30\n$ single ruling\n7'. [...-t]a\n8'. [...-t]u₄\n$ single ruling\n9'. [...] x",
+  "checked_at": "2027-01-02T00:48:33Z"
+ },
+ "K.19427": {
+  "ok": true,
+  "joins": [],
+  "notes": "",
+  "introduction": "",
+  "genres": [],
+  "atf": "1'. [...] x [...]\n2'. [... t]e-diš-ti# [...]\n3'. [...] x {dug}ŠAGAN [...]\n4'. [...] 4?# {dug}ŠAGAN [...]\n5'. [...] sig₄# [...]",
+  "checked_at": "2027-01-02T00:48:43Z"
+ },
+ "K.2131": {
+  "ok": true,
+  "joins": [
+   [
+    "K.2131",
+    "K.2283",
+    "K.11824"
+   ],
+   [
+    "K.2932",
+    "K.14533"
+   ]
+  ],
+  "notes": "EAE 24/25\n\nTranslation of van Soldt 1995\n\ncompare the ductus written by the son of Lūṣa-ina-nūr-marduk, cf. 1891,0509.51, K.15883, K.19210, K.5787, K.2345, K.2161 [SC]\n\n+ K.17660? [JLP], included provisionally here\n\n%(portrait)%",
+  "introduction": "",
+  "genres": [
+   "CANONICAL > Divination > Celestial > Enūma Anu Enlil > Šamaš (EAE 23–35)"
+  ],
+  "atf": "@obverse\n1'. [DIŠ AŠ.ME ša₂ g]i-na-a IGI-MEŠ-ša₂ MURUB₄ kat₂-m[u ...]\n#tr.en: If the eyes of the normal solar disk are closed in the middle (of the sky).\n2'. [DIŠ AŠ.ME ša₂ g]i-na-a IGI-MEŠ-ša₂ kat₂-mu-ma [IM.Uₓ.LU rak-bat KUR BURU₅ HI.A]\n#tr.en: If the eyes of the normal solar disk are closed [and it rides the south wind: locusts will devour the land].\n3'. [DIŠ KI.MIN] IM.SI.SA₂ rak-bat TUR MAŠ₂.[ANŠE B]URU₅.[HI.A KUR TUR-MEŠ]\n#tr.en: [If ditto] and it rides the north wind: diminution of the her[ds loc]ust will diminish the land.\n4'. [DIŠ KI.MIN]-ma IM.KUR.RA rak-bat {giš}TUKUL gu-ti#-i# [MU.1.KAM ina-i-ru (MAŠ₂.ANŠE ZAH₂)]\n#tr.en: [If ditto] and it rides the east wind: the weapons of the Gutians will ravage for [a year (and destroy the herds)].\n5'. [DIŠ KI.M]IN-ma IM.MAR.TU rak-bat [{giš}TUKUL gu-ti-i i-šab-bir/HAŠ-ir]\n#tr.en: [If dit]to and it rides the westwind: the weapon of the Gutians will be broken.\n6'. DIŠ KI.MIN-ma IM.KUR DU ZI-ut ERIN₂ gu-ti-i KI.MIN ZI-ut N[IM.MA{ki} (...)]\n#tr.en: If ditto and the east wind blows: an attack of the Gutian army, variant attack of the E[lamites]\n7'. DIŠ KI.MIN-ma šad-da-tu₄ DUB.DU₆-sa ZI-ut {giš}TUKUL gu-ti-i KI.MIN ZI-[ut NIM.MA{ki}]\n#tr.en: If ditto and the east? wind? ...? : an attack of the Gutian weapons, variant an attack [of the elamites]\n8'. DIŠ KI.MIN-ma MUL-MEŠ ina ŠA₃-ša₂ GUB-MEŠ ZI-ut {giš}TUKUL gu-t[i-i ZI?-ut? KI?.MIN? NIM?.MA?{ki?}]\n#tr.en: If ditto and stars stand in it: Attack of the weapon of the Gutian:\n9'. DIŠ KI.MIN-ma IM.4.BA ZI-a ŠE.ER.ZI-ša₂ ud-du-KUR ina KUR taš-r[i-it ...]\n#tr.en: If ditto and the four winds rise and its brilliance is darkened, in the land the beginn[ing of ...]\n10'. DIŠ KI.MIN-ma MIN ŠE.ER.ZI na-ab-liš ŠUB [...]\n#tr.en: If ditto and ditto and the brilliance is streched? out? like a flame [...]\n11'. DIŠ AŠ.ME ša gi-na-a IGI-MEŠ-ša₂ kat₂-mu-ma ina IZI-GAR-ša₂ i-še-r[a KUR₂ MAN KUR-ad]\n#tr.en: If the eyes of the normal solar disk are closed and it is early in its shining forth: an enemy will defeat the king \n12'. DIŠ KI.MIN-ma ina AN.UR₂ KUR-ha [...]\n#tr.en: If ditto and it is appearing on the horizon [...].\n13'. DIŠ KI.MIN-ma ina AN.NE {d}TIR.AN.NA GIL [...]\n#tr.en: If ditto and in the afternoon a rainbow arches [...]\n14'. DIŠ AŠ.ME ša gi-na-a ŠE.ER.ZI-ša₂ ma-aq-tu₄ ina KUR GIS[KIM-MEŠ GAR-MEŠ-ma DINGIR-MEŠ šab-su SU.KU₂ ina KUR GAL₂ :? BAD?-MEŠ? ina? KUR? GAL₂?]\n#tr.en: If the normal solar disk's luminosity is diminished: ominous signs occur in the country and the gods are angry, there will be famine in the land, variant?:? there? will? be? an? epidemic? in? the? land?.\n15'. DIŠ KI.MIN-ma IM.U₁₈.LU rak-bat ina KUR ŠUB-ti₃ G[IG-MEŠ KI?.MIN? RI?.RI?.GA? si?-im?-me?]\n#tr.en: If ditto, and it rides the south wind: (there will be) death among the sick in the land, variant: (there will be) an attack of the simmu-disease.\n16'. DIŠ KI.MIN-ma IM.U₁₈.LU DU-ma da-x-[... IM? SU?.KU₂? GAL₂?]\n#tr.en: If ditto, and the south wind blows, and [...: there will be famine ...]\n17'. DIŠ KI.MIN-[ma ...]\n#tr.en: If ditto [...].\n$ several lines missing\n18'. [...] x SAG? [...]\n#tr.en: [...]\n19'. [... BAL]-at SU.KU₂ [...]\n#tr.en: [If ... will r]ebel, famine [...] \n20'. [...] li#? [...] i-šal-šu₂-nu-t[i]\n#tr.en: [...]\n21'. [...] x [x x] ŠU₂ x [...] x LUGAL GAZ-ME#\n#tr.en: [...] the king kills them?\n22'. [DIŠ AŠ.ME i]na KUR-ša₂# ina Š[A₃-š]a₂ {mul}dil-bat GUB# LUGAL x [x x x? ina S]A₂.SA₂-ni i-šal-lu-šu₂-nu-ti\n#tr.en: If Venus stands within a disk when it rises: the king will call [his subjects] to account in a struggle.\n23'. [DIŠ AŠ.ME ina] KUR#-ša₂ KI-ša₂ {mul}dil-bat GUB ŠU.BI.AŠ.AM₃\n#tr.en: If Venus stands with a disk when it rises: the same.\n24'. [DIŠ AŠ.ME ina KUR?-š]a₂ ina A₂-ša₂ {mul}dil-bat GUB KUR BAL-at SU.KU₂ i-mad\n#tr.en: If Venus stands next to a disk when it rises: the country will rebel, famine will be severe, \n25'. ($___$) [LUGAL I]R₃-MEŠ-šu₂ ina SA₂.SA₂-ni GA[Z.M]E-šu₂ KI.MIN LUGAL IR₃.ME-šu₂ ina SA₂.SA₂-ni GAZ\n#tr.en: [the king's] subjects will kill him in a struggle, variant: the king will kill his subjects in a struggle.\n26'. [DIŠ AŠ.ME ina KUR?-š]a₂ ina A₂ 30 GUB u ana IGI-ša₂ ina AN.N[E {mul}]dil-bat IGI IDIM SIG-u₂ EN-šu₂ HI.GAR-š[u₂?]\n#tr.en: [If a disk when it ris]es stands next to the moon and Venus is visible in front of it at noon: a well-known important person will rebel against his lord.\n27'. [DIŠ AŠ.ME ina] NU# [UD.B]A-šu₂ E₃-a KI.MIN AŠ.ME ina E₃ {mul#}dil-bat ana IGI-ša₂ GUB LUGAL IR₃-MEŠ-[šu₂]\n#tr.en: [If a disk] comes up at an unexpected time, variant: (if) when a disk comes up (and) Venus stands in front of it: the king's subjects\n28'. [ina SA₂.SA₂-ni] GAZ-ME-šu₂ KI.MIN LUGAL IR₃.M[EŠ?]-šu₂ ina SA₂.SA₂-ni GAZ-ME-šu₂-nu-ti#\n#tr.en: will kill him in a struggle, variant: the king will kill his subjects in a struggle.\n29'. [DIŠ AŠ.ME x x x] ina A₂ 30 GUB u ana IGI-šu₂ {d}kab-ta# GUB ina qi₂-bit EN-šu₂ DUMU šip-ri UG₇ KI.MIN ka-bit EN-šu₂ DUMU šip-ri UG₇\n#tr.en: If a disk [...] stands next to the moon, and Kabta stands in front of it: a messenger will die at his master's orders, variant: (one who is) an influential person at his master('s court), a messenger, will die.\n30'. [DIŠ AŠ.ME ina ŠA₃-š]a₂ KI.MIN ana IGI-ša₂ {d}kab-ta KI.MIN {d}dil-bat GUB NAM.KUR₂ SILIM-mi GAR\n#tr.en: If Kabta, variant: Venus stands within, variant: in front of a disk: enmity will turn (to) peace.\n31'. [DIŠ AŠ.ME ana] I[GI-š]a₂ MUL-MEŠ GUB-MEŠ LUGAL ana LUGAL u₂-ṣa-am-mar\n#tr.en: If stars stand in front of a disk: one king will plot against the other.\n32'. [DIŠ AŠ.ME ina ŠA₃]-ša₂ MUL-MEŠ GUB-MEŠ IR₃-MEŠ ana EN-šu₂-nu HI.GAR DU₃-MEŠ\n#tr.en: If stars stand within a disk: the subjects will rebel against their lord.\n33'. [DIŠ AŠ.ME ina] AN#.UR₂ KI.MIN ina AN.NE KUR-ma 2 KI.MIN 3 MUL-MEŠ GUB-MEŠ LUGAL SIG-MEŠ-šu₂ KI.MIN UR.SAG-MEŠ-šu₂ LA₂-mu KUR-ad₂\n#tr.en: If a disk rises on the horizon, variant: at noon, and two, variant: three stars are present: the king will capture, variant: arrest his notables, variant: his warriors.\n34'. [DIŠ AŠ.ME ina KUR]-ša₂ MUL GUB HUL-ti₃ KUR TEŠ₂.BI GAR\n#tr.en: If a star is present when a disk rises: misfortune will occur everywhere in the land.\n35'. [DIŠ AŠ.ME ina KUR-ša₂ MU]L-MEŠ GUB-MEŠ NAM.GILIM.MA KUR BAD.DU KI.MIN TIL BALA KI.MIN NIG₂.HA.LAM.MA# KUR# da-ma-ma ul i-kal-la KI.4 ŠUB-ti₃ ERIN₂ A₂.ZAG₃ GAR-an\n#tr.en: If stars are present when a disk rises: a catastrophe in a faraway country, variant: end of the reign, variant: a catastrophe, the country will not stop moaning, fourth variant: defeat of an army, an epidemic will occur.\n36'. [DIŠ AŠ.ME KI-ša₂ K]I.MIN ana IGI-ša₂ MUL-MEŠ GUB-MEŠ KI.MIN it-ta-n[a-l]a-ku ina KUR BAD.DU TAR-ta-ba-nu ŠUB-ut KI.MIN GAZ-ak\n#tr.en: If stars are standing, variant: move with, variant: in front of a disk: in a faraway country a high official will fall, variant: will be killed.\n37'. [DIŠ AŠ.ME ina] KUR-ša₂ MUL-MEŠ ka-a-a-ma-nu-tu E₃-ME KUR BIR-ah\n#tr.en:If the regular stars come forth when a disk rises: the country will be broken up,\n38'. [($___$) KI.MIN ZAH₂] KUR ur-ru-uh KUR da-ma-ma NU i-k[al-la] KI.MIN ŠUB-ti₃ ERIN₂ GAZ NU KUD\n#tr.en: variant: the destruction of the country will be hastened, the country will not stop moaning, variant: defeat of the army, the defeats will not take an end.\n39'. [DIŠ AŠ.ME] ina# GI₆# KUR-ma GUB SAG.DU LUGAL i-qal-lil KI.MIN KUR i-had-du KI.MIN KUR i-KI-du\n#tr.en: If a disk rises at night and stays: the king will become despised, variant: the land will rejoice, variant: the land will be fearful,\n40'. [... i]-ta-dar KI.4 i-{d}UTU KUR ana LUGAL TE-hi K[I.MIN K]AN₅ LUGAL i-had-du KI.MIN bi-šit LUGAL iʾ-a-dar\n#tr.en: [variant: be] nervous, fourth variant: grievance of the land will reach the king, variant: misfortune, (but) the king will rejoice6, variant: the property of the king will be (a matter of) concern.\n41'. DIŠ# AŠ#.ME# [ina E]N.NUN AN.USAN KUR-ha KI.MIN IGI KUR u₂-x#-x#-x# [x] a-bu-ub KUR.KUR KI.MIN UG₇-MEŠ ina KUR GAR-MEŠ\n#tr.en: If a disk rises, variant : becomes visible during the evening watch : the land will [...], a flood in the lands, variant: an epidemic will occur in the land.\n42'. DIŠ# AŠ#.ME# ina# EN#.NUN AN.USAN KUR-ma ana IGI-ša₂ {d}nin-urta GUB U₂-HI.A HAD₂-MEŠ KUR ŠA₃.HUL IGI-mar\n#tr.en: If a disk rises during the evening watch, and Ninurta stands in front of it: the vegetation will dry up, the country will experience grief.\n43'. DIŠ# AŠ.ME ina EN.NUN AN.USAN KI.MIN ina EN.NUN MURUB₄.BA KUR-ma ana IGI-ša₂ MUL-ME KI.MIN x [x x?] x GUB-MEŠ KI KUR i-na-ʾ-up ŠE iq-qir : TUR-ir\n#tr.en: If a disk rises during the evening watch, variant: during the middle watch of the night, and there are stars, variant: [...] standing in front of it : the soil of the land will dry up, barley will become expensive, variant: will diminish.\n44'. DIŠ# AŠ.ME ina EN.NUN MURUB₄.BA KUR-ma ana IGI-ša₂ MUL GUB U₂#-HI.A HAD₂-ME KUR SU.KU₂ IGI\n#tr.en: If a disk rises during the middle watch of the night, and a star stands in front of it: the vegetation will dry up, the country will experience famine.\n45'. DIŠ# AŠ.ME ina EN.NUN MURUB₄.BA KUR-ma GUB LUGAL ana KUR-šu₂ ZUKUM-su KUR₂-[ar₂ KI.MIN] LUGAL ana KUR ZUKUM-su NU KUR₂-ar₂\n#tr.en: If a disk rises during the middle watch of the night and stays: the king will change his path for his own country, variant: the king will not change his path for (his own) country,\n46'. KI.MIN ME₃ ina KUR GAL₂ KI.4 LUGAL x-ti ŠUB-ut DINGIR-MEŠ KUR SUD-[MEŠ KI.MIN LU₃]-ME LUGAL ana NUMUN-šu₂ BAL-at KI.5 LUGAL x x x [BA]L GAZ\n#tr.en: variant: a battle will take place in the country, fourth variant: the king of ... will fall, the gods will distance themselves from the country, variant: will throw (the country) to confusion, the king will rebel against his own offspring, fifth variant: the king [...],the dynasty will be defeated.\n47'. DIŠ AŠ.ME ina EN.NUN MURUB₄ ina? M[URUB₄-t]i? gi-ra KUR-ha TA KUR I₃.GAL₂ x [URU URU E₂ E₂ ŠE]Š ŠEŠ-šu₂ KUR₂-ir AMA UGU DUMU.MUNUS-ša₂ KA₂#-ša₂# [TAB : ] ZAH₂ URU.URU\n#tr.en: If a disk (rises) during the middle watch of the night and a flame lights up in the middle: there will be ... for the country, city will become hostile to city, family to family (and) brother to brother, a mother will lock her door against her daughter, variant destruction of all cities.\n48'. DIŠ AŠ.ME ina EN.NUN U₄.ZAL.LE KUR-ma GUB? KI.MIN IGI BALA UR NU[N? ...] x KI.MIN LUGAL KUR DU₃-uš#\n#tr.en: If a disk rises during the morning watch and stays, variant : remains visible : ... [...], variant : the king will build the country.\n49'. DIŠ# AŠ#.ME# ina# AN#.UR₂# KI.MIN ina EN x# x# x# [x x] x {d}nin-urta : {d}SAG.[ME.GAR ana IGI-ša₂ GUB-iz] x RI NAG KI.MIN mi-kir AN-e DIRI#? ID₂ ib-bal\n#tr.en: If a disk rises on the horizon, variant : during the morning watch, and Ninurta, variant: Jupiter stands in front of it : [...] will drink ... , variant: ...  of heaven ... , the river will dry up.\n50'. DIŠ AŠ.ME ina IM KI.MIN AŠ.ME 2-t[u₄ ... KUR-h]a LUGAL [ana KUR-šu₂ ZUKUM-s]u KUR₂-ir\n#tr.en: If a disk rises during wind, variant: two disks (rise)[...]: the king will change his path for his own country.\n51'. DIŠ AŠ.ME SAG.UŠ GUB-ma 1 AŠ.ME ina# ZAG# 1 AŠ.M[E ina GUB₃ GUB BE-ma ana SILIM LUGAL URU u UN-MEŠ-šu₂ DU₃-ma SILIM-mu URU-MEŠ S]A₂.SA₂ BAD₃-MEŠ GUL-ME UN-ME BIR-ME\n#tr.en: If a normal disk is present and one disk stands to the right (and) one to the left: if the king treats the city and his people kindly for reconciliation and they become reconciled, the cities will start vying with each other, city walls will be destroyed, the people will be dispersed.\n52'. DIŠ AŠ.ME SAG#.UŠ# GUB#-ma 1 AŠ.M[E ... ina] {giš#}GU.ZA ILLAT-MEŠ-ka AŠ.TE DIB-bat\n#tr.en: If a normal disk is present and one disk stands [...] one from among your relief troops) will take the throne.\n@reverse\n1'. DIŠ AŠ.ME SAG.UŠ GUB-ma 1 AŠ.ME ina A₂ GUB ina {giš}GU.ZA ILLAT-MEŠ-ka LUGAL MAR{ki} ZI-bi KI.MIN AŠ.TE DIB-bat\n#tr.en: If a normal disk is present and one disk stands on the side: from the throne of your relief troops the king of Amurru will rebel, variant: he will take the throne.\n2'. DIŠ AŠ.ME KUR-ma a-šam-šu₂-a-tu₄ ina A₂#-ša₂ KI.MIN KI-ša₂ DU KUR ana EN MAN-ma NIGIN\n#tr.en: If a disk rises and dust storms are blowing alongside it, variant: with it: the country will turn to another lord.\n3'. DIŠ AŠ.ME 2-tu₄ KUR-ha LUGAL ana KUR-šu₂ ZUKUM-su KUR₂-ir\n#tr.en: If a second disk rises: the king will change his path for his own country.\n4'. DIŠ 2 AŠ.ME KUR-MEŠ-ni UMUŠ KUR MAN-ni KI.MIN bi-šit KUR.KUR {d}UTU IGI-mar KI.MIN ša-ga-ša₂-a-tu₄ GAL₂-MEŠ KI.4 ŠUB-tu₄ ina KUR GAL₂ KUR DINGIR-MEŠ-ša₂ TAK₄-ME-ši\n#tr.en: If two disks rise: the country will become disloyal, variant: Šamaš will reveal the possessions of the lands, variant: there will be carnage, (fourth) variant: there will be misfortune in the country, the country's gods will forsake it.\n5'. DIŠ 2 AŠ.ME ina la mi-na-ti-ši-na KUR-MEŠ-ni LUGAL ME.TE-MEŠ-šu₂ u₂-ṣa-am-mar\n#tr.en: If two disks rise at an unexpected moment: the king will strive for things which befit him.\n6'. DIŠ 2 AŠ.ME KUR-MEŠ-nim-ma {d}dil-bat ina ŠA₃ GUB IR₃-MEŠ LUGAL ina SA₂#.SA₂-ni x GAZ#-MEŠ#-šu₂ KI.MIN LUGAL GAZ\n#tr.en: If two disks rise and Venus stands in the middle: the subjects will kill the king in a struggle, variant: the king will be killed\n7'. DIŠ 2 AŠ.ME KUR-MEŠ-nim-ma uš-tab-ra-a u GUB-MEŠ-za BAD₃-MEŠ ŠUB-MEŠ ana KI-šu₂-nu GUR-MEŠ UN-MEŠ BIR-MEŠ NIGIN-MEŠ\n#tr.en: If two disks rise and remain present for some time: abandoned city walls will be restored, the scattered people will come together.\n8'. DIŠ 2 AŠ.ME KUR-MEŠ-nim-ma ša gi-na-a ana ZAG GUB LUGAL ana KUR-šu₂ ŠU-su LA₂-aṣ KI.MIN dan-na KI na-me-e la šu-a-tu₄ ŠU-su KUR-ad₂\n#tr.en: If two disks rise and the normal one stands to the right: the king will stretch out his hand to his country, variant: a mighty one will take possession of pasture lands which are not his.\n9'. DIŠ 3 AŠ.ME KUR-MEŠ-ni ZAH₂ URU.URU u na-me-e-šu₂-nu KI.MIN LUGAL AMA.AR.GI GAR KI.MIN BIR-ah KUR u na#-me-e-ša₂\n#tr.en: If three disks rise: destruction of the cities and their pasture lands, variant: the king will proclaim remission (of debts), variant: dissolution of the land and its pasture lands.\n10'. DIŠ 4 AŠ.ME KUR-MEŠ-ni LUGAL ana LUGAL MUNUS.KUR₂ KIN KI.MIN LUGAL ina E₂.GAL-šu₂ in-neš-ši KI.MIN LA₂-mu KI.MIN KUR# ZAH₂\n#tr.en: If four disks rise: one king will send a declaration of war to another king, variant: the king will become confused in his palace, variant: will be captured, variant: the country will be destroyed.\n11'. DIŠ 4 KI.MIN 5 AŠ.ME KUR-MEŠ-nim-ma ka-a-a-ma-nu a-dir NAM.GILIM.MA DINGIR-MEŠ KUR HUL-MEŠ KI.MIN ZAH₂ bu-lim# KUR# GUL#?\n#tr.en: If four, variant: five disks rise and the normal one is dark: catastrophe, the gods will turn the country to ruin, variant: destruction of the cattle, the country will be ruined.\n12'. DIŠ 4 KI.MIN 5 AŠ.ME KUR-MEŠ-nim-ma nen-mu-da URU BI GUL KI.MIN URU-MEŠ MU.3.KAM₂ ITI.3.KAM₂ KI.MIN ITI.6#.KAM₂# ŠUB-MEŠ\n#tr.en: If four, variant: five disks rise and are standing close together: that city will be destroyed, variant: the cities will lie abandoned for three years and three months, variant: six months.\n13'. DIŠ 6 AŠ.ME KUR-MEŠ-nim-ma nen-mu-da MUNUS.KUR₂ KI.MIN KI.BAL ina KUR GAR-ma ŠEŠ ŠEŠ GAZ KI.MIN HI.GAR ina E₂.GAL GA[L₂ KI].BAL KUR₂-ir\n#tr.en: If six disks rise and are standing close together: hostilities, variant: a revolt will take place in the country and brother will kill brother, variant: there will be a rebellion in the palace, an enemy country will become hostile.\n14'. DIŠ 7 AŠ.ME KUR-MEŠ-ni a-šib kap-ri AŠ.TE DAB LUGAL KUR-su BAL-su-ma NIGIN-ma GAZ\n#tr.en: If seven disks rise: a village dweller will take the throne, the king's country will rebel against him and he will be besieged and killed.\n$ single ruling\n15'. DIŠ ina {iti}BARA₂ U₄.1.KAM₂ 2 AŠ.ME-tu₄ E₃-MEŠ-ni LUGAL URI{ki} UG₇\n#tr.en: If on the first of Nisannu two disks come up, the king of Akkad will die.\n16'. DIŠ ina {iti}BARA₂ U₄.11.KAM₂ 3 AŠ.ME-tu₄ E₃-MEŠ-ni ERIN₂ mat-tu₄ ZAH₂\n#tr.en: If on the eleventh of Nisannu three disks come up: a large army will perish.\n17'. DIŠ ina {iti}BARA₂ U₄.12.KAM₂ 4 AŠ.ME-tu₄ E₃-MEŠ-ni LUGAL ṭa-ri-du-tam DU\n#tr.en: If on the twelfth of Nisannu fourl disks come up, the king will go into exile.\n18'. DIŠ ina {iti}BARA₂ U₄.15.KAM₂ KI.MIN U₄.14.KAM₂ 5 AŠ.ME-tu₄ E₃-MEŠ-ni KI.LAM TUR-ir\n#tr.en: If on the fifteenth, variant on the fourteenth of Nisannu five disks come up: business will be reduced.\n19'. DIŠ ina {iti}BARA₂ U₄.14.KAM₂ KI.MIN U₄.15.KAM₂ 6 AŠ.ME-tu₄ E₃-MEŠ-ni HUL ZAH₂\n#tr.en: If on the fourteenth, variant: on the fifteenth of Nisannu six disks come up: an enemy will perish.\n20'. DIŠ ina {iti}BARA₂ U₄.20.KAM₂ KI.MIN U₄.30.KAM₂ 7 AŠ.ME-tu₄ E₃.ME-ni ne₂-ru-bat na-me-e\n#tr.en: If on the twentieth, variant: thirtieth of Nisannu seven disks come up: flight of the steppe dwellers.\n$ single ruling\n21'. DIŠ ina {iti}GUD U₄.1.KAM₂ 2 AŠ.ME-tu₄ E₃-ME-ni ZI.GA {he₂-pi₂}\n#tr.en: If on the first of Ajaru two disks come up: loss of [...].\n22'. DIŠ ina {iti}GUD U₄.1.KAM₂ KI.MIN U₄.9.KAM₂ KI.MIN U₄.19.KAM 3 AŠ.ME-tu₄ E₃-MEŠ-ni ar₂-bu-tu ina KUR GAR-MEŠ\n#tr.en: If on the first, variant: on the ninth, variant: on the nineteenth of Ajaru three disks come up: there will be devastation in the land.\n23'. DIŠ ina {iti}GUD U₄.1.KAM₂ 4 AŠ.ME-tu₄ E₃-MEŠ-ni mu-nu u a-ki-lu ina KUR GAL₂\n#tr.en: If on the first of Ajaru four disks come up: the caterpillar and the 'devourer' will be in the land.\n24'. DIŠ ina {iti}GUD U₄.12.KAM₂ 5 AŠ.ME-tu₄ E₃-MEŠ-ni SU.KU₂ ina KUR GAL₂\n#tr.en: If on the twelfth day of Ajaru five disks come up: there will be famine in the land.\n25'. DIŠ ina {iti}GUD U₄.14.KAM₂ 6 AŠ.ME-tu₄ E₃-MEŠ-ni IM u ŠEG₃ ina KUR GAL₂\n#tr.en: If on the fourteenth of Ajaru six disks come up: there will be wind and rain in the land.\n26'. DIŠ ina {iti}GUD U₄.15#.KAM₂ 6 KI.MIN 7 AŠ.ME-tu₄ E₃-MEŠ-ni LUGAL ana LUGAL MUNUS.KUR₂ KIN\n#tr.en: If on the fifteenth of Ajaru six, variant: seven disks come up: one king will send a declaration of war to another king.\n27'. DIŠ ina {iti}GUD U₄.30.KAM₂ 7 KI.MIN 8 AŠ.ME-tu₄ E₃-MEŠ-ni LUGAL ana LUGAL MUNUS.KUR₂ KIN\n#tr.en: If on the thirtieth of Ajāru seven, variant: eight disks come up: one king will send a declaration of war to another king.\n$ single ruling\n28'. DIŠ# ina {iti}SIG₄ U₄.1.KAM₂ 2 AŠ.ME-tu₄ E₃-MEŠ-ni LUGAL URI{ki} UG₇\n#tr.en: If on the first of Simānu two disks come up: the king of Akkad will die.\n29'. [DIŠ] ina {iti}SIG₄ U₄.2.KAM₂ KI.MIN U₄.3.KAM₂ 3 AŠ.ME-tu₄ E₃-MEŠ-ni LUGAL ina {giš}TUKUL ŠUB-ut\n#tr.en: If on the second, variant: on the third of Simānu three disks come up: the king will fall in battle.\n30'. [DIŠ] ina {iti}SIG₄ U₄.4.KAM₂ 4 AŠ.ME-tu₄ E₃-MEŠ-ni ZI-ut ERIN₂ ana MUNUS.H[UL]\n#tr.en: If on the fourth of Simānu four disks come up: severe army attack.\n31'. [DIŠ] ina {iti}SIG₄ U₄.5.KAM₂ 5 AŠ.ME-tu₄ E₃-MEŠ-ni LUGAL ana LUGAL MUNUS.KUR₂ [KIN]\n#tr.en: If on the fifth of Simānu five disks come up: one king will send a declaration of war to another king.\n32'. [DIŠ ina {it]i}S[IG₄ U₄.6.KAM₂] 6# AŠ.ME-tu₄ E₃-MEŠ-ni ŠEG₃-ME ina AN-e A.KAL-MEŠ ina IDIM GAL₂-[MEŠ]\n#tr.en: If on [the sixth] of Simānu six disks come up: there will be rains from heaven and floods from the depths.\n33'. [DIŠ ina {iti}SIG₄ U₄.x.KAM x AŠ.ME-t]u₄ E₃-MEŠ-ni ZI TUR KI.MIN MAŠ₂.ANŠE x [x x]\n#tr.en: [If on the ... th of Simānu ...] disks come up: minor uprising/rebellion of a son?, variant: the cattle [...] will die.\n34'. [DIŠ 20? ina EŠ.BAR {d}A.NUN.N]A A#.IGI AN-e IG[I].B[AR-m]a DARA₄-MEŠ GAL₂-MEŠ {d}zi-ba-ni-tu₄ TUR₃ SIG₇ NIGIN-at₂ {d}en-lil₂ [...] x x AZ\n#tr.en: If the sun weeps because of the decision of the Anunnaki, (and when) you observe the sky there is darkness, (and) Libra is surrounded by a green halo: Enlil will ...  \n35'. [...] LUGAL# KUR# SUD#-ti# sa#-kil#-ti KUR₂ ša₂ KUR NU ZU ZI-ma KUR.KUR u x [x] x x x x [x?]\n#tr.en: [...], the king of a faraway barbarous country, an enemy who does not know the country, will rise and [...] the lands [...].\n36'. [...]-ti DIGIR-MEŠ man-za-zi-<šu₂?>-nu# i-te-eṣ-ru-ni {d}UTU MAN TAR LAL₂-da\n#tr.en: ... the gods, their(?) positions ... the sun ...\n37'. [... D]IRI GE₆ : SA₅ {d}UTU E₂ BAR DIŠ U[D].DA?# HU.LUH.HA AN.GI₆\n#tr.en: [...] black clouds : red, the sun .. a frightful light, an eclipse.\n38'. [... {tu]m₉}KUR.RA TUR₃ li-la-a-[ti AN.GI₆ a]n?-[q]u₂?-ul li-la-a-ti AN.GI₆\n#tr.en: [...] the east, a halo in the evening: an eclipse; a glow in the evening: an eclipse.\n39'. [... uš?]-te-te-ši-ra IGI x [(... {d}UTU) ŠE.ER.ZI.SIG₇ u₂-ka]l?-li-ma-am-ma\n#tr.en: [... and if the sun s]hows [a yellow radiance] and\n40'. [...]-am#-ma A₂ [...] KUR TUR-ir KI.MIN KUR₂-ir\n#tr.en: [...] ... [...] the country will become smaller, variant: will rebel.\n41'. [...] KI.MIN KUR₂-ir\n#tr.en: ... variant: will rebel.\n42'. [...] SUR\n#tr.en: ... it will rain.\n43'. [...] SUR\n#tr.en: ...  ... it will rain.\n$ several lines missing\n44'. DIŠ IM.SI.SA₂ [...]\n#tr.en: If the east wind [...]\n45'. DIŠ 20 ina NU U₄.BA-šu₂ KUR-ha K[I.MIN IGI? MUNUS?.KUR₂? GAL₂? ...]\n#tr.en: the sun rises, variant: becomes visible at an unexpected time\n46'. DIŠ 20 ina NU U₄.BA-šu₂ KUR-m[a ga?-lit? NUN? BE? ...]\n#tr.en: If the sun rises at an unexpected time and quivers: a ruler will die [...]\n47'. DIŠ 20 ina NU U₄.BA-šu₂ KUR-ma MUL a-lit N[UN SIG? LA₂?-mu? ...]\n#tr.en: If the sun rises at an unexpected time and swallows a star: a well-known ruler will be captured [...]\n48'. DIŠ 20 a-na U₄.BA-šu₂ uh-hi-ram-ma [IGI?.LA₂? ...]\n#tr.en: If the sun is late for his usual time and becomes visible: [...]\n49'. DIŠ 20 ina la AN.NI-šu₂ KUR-ma MUL.MUL E₃#-[MEŠ-ni NUN? ...]\n#tr.en: If the sun rises at an unexpected time and stars comes out: a ruler [...]\n@colophon\n50'. DUB 25.KAM₂ DIŠ# [U₄ AN {d}EN.LIL₂ ...]\n#tr.en: Tablet 25 of 'Enūma Anu Enlil' ...\n51'. DIŠ 20 ina GI₆ E₃-ma KUR TEŠ₂-BI UD.DA-su [IGI ina KUR DU₃.A.BI a-ša₂-tu₄ GAR-MEŠ u₂-ru-ba-tu₄ GAL₂-MEŠ]\n#tr.en: If the sun comes out at night and the country sees its light everywhere: there will be disorders in the entire country, [there will be] wailings.\n52'. ($___$) GI[M S]UMUN-šu₂ SAR-ma E₃ [...]\n#tr.en: Written according to its original and checked [...].",
+  "checked_at": "2027-01-02T00:50:18Z"
+ },
+ "K.2278": {
+  "ok": true,
+  "joins": [],
+  "notes": "",
+  "introduction": "",
+  "genres": [
+   "CANONICAL > Divination > Celestial"
+  ],
+  "atf": "@obverse\n1'. [...] {d#}UTU#.E₃ ŠU₂.ŠU₂?# [...]\n$ single ruling\n2'. DIŠ# 30 ina {iti}BARA₂ la i[t-bal ...]\n3'. ($___$) ina ITI BI U₄ 10 ša₂ bi-x [...]\n4'. DIŠ ina {iti}GU₄ MIN ina {iti}SIG₄ [...]\n5'. ($___$) AN.GI₆ EN.NUN AN.USAN GAR [...]\n6'. DIŠ ina {iti}SIG₄ MIN ina {iti}ŠU U₄.1.K[AM@v? ...]\n7'. DIŠ# [ina] {iti#}ŠU MIN ina {iti}NE?# U₄?# [...]\n8'. ($___$) [ina IT]I BI U₄ [...]\n@reverse\n1'. [DIŠ] ina {iti#}APIN# MIN U₄.[...]\n2'. [DIŠ] ina {iti}GAN [MIN ...]\n3'. DIŠ ina {iti}AB MIN x [...]\n4'. DIŠ ina {iti}UD₅ MIN [...]\n5'. DIŠ ina {iti}ŠE MIN [...]\n6'. DIŠ ina {iti}°ŠE\\DIRI° ŠE MIN [...]\n$ single ruling\n7'. DIŠ# 30# ina#{iti}DU₆?# U₄#.2?#.KAM@v AN x [...]",
+  "checked_at": "2027-01-02T00:50:24Z"
+ },
+ "K.2907": {
+  "ok": true,
+  "joins": [
+   [
+    "K.2907",
+    "K.12248"
+   ]
+  ],
+  "notes": "commentary to EAE 59 and 60\n\n%(portrait)% \n\n%(complete)%",
+  "introduction": "",
+  "genres": [
+   "CANONICAL > Divination > Celestial"
+  ],
+  "atf": "@obverse\n1. DIŠ {mul}DIL.BAD ina {iti}BARA₂ IGI-ir & ina {d}UTU.ŠU₂.A [...]\n2. DIŠ {mul}DIL.BAD ina {iti}BARA₂ KUR-ha & ina {d}UTU.E₃ [...]\n3. MUL GAL & {d}SAG.ME.[GAR]\n4. {d}U₄.AL.TAR & {d}ŠUL.PA.E₃.[A]\n5. {mul}ni-ri & {d}SAG.ME.[GAR]\n6. SA₅ {d}ṣal-bat-a-nu & SI E {d}ṣal-bat-a-[nu]\n7. DIŠ {mul}DIL.BAD ina {iti}BARA₂ za-qin# & x x MUL : MUL-MEŠ ina ŠU? [...]\n8. DIŠ {mul}DIL.BAD TA {iti}BARA₂# EN {iti}ŠE# x x GAR u ŠE.ER.ZI MAN-ma [...]\n9. ($___$) ina {d}UTU.E₃# u# {d#}UTU.ŠU₂#.A & u₂-tan-na-[at]\n10. ($___$) KUR GAL# ša₂ & ma-at GA[L ...]\n11. ($___$) KUR & ma-a-[tu/tu₂/tu₄]\n12. [DIŠ {m]ul}MAŠ.TAB.BA aš₂-ša₂ {d}UDU.TIL-MEŠ & {mul}GIR₂.TAB x [...]\n13. [(...)] x mu-u₂ & MUL TUR [...]\n14. [...] x {d}ṣal-bat-a-nu & TIR.TIR ŠUB-u₂ [...]\n15. [...] & su-u₂ [...]\n16. ($___$) [ina {d}UTU.E₃ Z]A₃-ša₂# KUR URI{ki} GUB₃-ša₂ KUR elam.ma{k[i} ...]\n17. ($___$) ina# {d#}UTU#.ŠU₂#.A ZA₃-ša₂# KUR# elam#.ma#{ki#} GUB₃-ša₂ KUR URI{ki} NIG₂ SI? [...]\n18. 15-ša₂ u 150-ša₂ SA₅ tuk-kup {mul#}GU₄#.UD u {d}ṣal-bat-a-[nu ...]\n19. {mul}MAŠ.TAB.BA GAL.GAL u {mul}MAŠ.TAB.BA TUR.TUR aš₂?-šu₂?# {d}SAG#.ME#.GAR# {d#}SAG.UŠ {d#}GU₄#.UD# u {d}ṣal-bat-a-nu\n20. ina MURU₂ AN-e KUR-ha & ana KI.GUB-ša₂ SA₅-at KU₅-ma NIM-ma\n21. DIŠ {mul}DIL.BAD ina {iti}GU₄ KUR-ma ad-riš GAR ša₂ TA KUR-ša₂ EN GAR-ša₂ en-nu-ta-tu₄\n22. KI.GUB-sa₃ KUR₂.KUR₂-ir & ma-ʾ-diš i-šaq-qa-am-ma\n23. SAG.UŠ ṣir-ha SA₅ TUKU & kun-nu ṣal-lum-mu-u₂ SA₅ ina UGU-ša₂ GILIM-ma : LAL₂ GAR-ma\n24. ka-lu ŠU₂-ma SA₅ a-dir & {d}ṣal-bat-a-nu : {d}GU₄.UD TE-ši-ma\n25. {giš}MA₂-MEŠ i-sa-am-ma/ba-a & ši-ši-ta hi-il-lu\n26. SI GI IRIGAL & pe-te-e qab-rim aš₂-šu₂ NAM.UŠ₂\n27. iṣ-ru-ur aš₂-ša₂ na-ma-ru & EN LUGAL\n28. ša₂ lib₃-bi AN BAD & ṣu-um-mu-ru\n29. ($___$) ša₂ aš₂-ša₂ AN BA.AD\n30. 2 AGA-MEŠ ap-rat & 2 {d}UDU.TIL-MEŠ ina pa-ni-ša₂ GUB-MEŠ-zu-ma\n31. ina IGI-ša₂ & ina IGI.LA₂-ša₂\n32. KIMIN AN-e i-bi-ir aš₂-šu₂ ša₂ kal MU.AN.NA un-nu-ta-tu₄\n33. UD.DA.GID₂.DA & šal-pu-ut-tu₄\n34. LUGAL ŠU₂ & LUGAL a-hu-u₂\n$ single ruling\n35. NIG₂.PAD₃.DA?# DUB.59.KAM@v DIŠ U₄ AN {d}+en.lil₂\n36. ad-riš uš-tak-ti-it-ma ir-bi : 9 ITI-MEŠ u₂-tan-na-at-ma\n$ end of obverse\n@reverse\n1. zi-im-ru aš₂-šu₂ a-la-lu & aš₂-šu₂ a-ma-ru\n2. AGA-MEŠ ap-rat & a-na {d}30 TE-ma\n3. DIŠ {mul}DIL.BAD ina {iti}KIN {d}U₄.AL.TAR DIB-iq-ma GUB bi-ib-lu KUR TUM₃\n4. ($___$) {d}DIL.BAD ma-la EGIR? {d}SAG.ME.GAR KU₄?-ma u GUB-ma {d}SAG.ME.GAR A₂-MEŠ x-MEŠ DIRI-MEŠ\n5. KUR-ša₂ ne-eh & ša₂ a-lak-ša₂ la ha-an-ṭu\n6. DIŠ {mul}DIL.BAD ina {iti}DU₆ TA a-dan 30 ša₂ U₄.27.KAM@v U₄.28.KAM@v 1 ITI uh-hu-ru ana ŠA₃ 30 KU₄ LUGAL UŠ₂\n7. ($___$) ina {iti}DU₆ ina U₄.NU₂.A ana ŠA₃ 30 KU₄-ma\n8. {iti}la-lu-be₂-e {iti}DU₆ {iti}še-bu-ti {iti}APIN\n9. {d}U₄.AL.TAR & {d}30\n10. {mul}MAŠ.TAB.BA GAL.GAL & {d}SAG.ME.GAR u {d}SAG.US₂\n11. DIŠ {mul}DIL.BAD ina {iti}APIN KUR-ha & ina ŠA₃ {mul}GIR₂.TAB KUR-ma NU SIG₅\n12. {d}U₄.AL.TAR & {d}SAG.ME.GAR\n13. MAS.SU₃ & {lu₂}KUR₂\n14. {d}lugal.er₉.ra & {d#}UDU#.TIL.GU₄.UD\n15. {d}mes.lam.ta.e₃.a# & [{d}ṣ]al-bat-a-nu\n16. MUL x [...] x {d}UTU.TIL-MEŠ\n17. x [... G]U₂.ŠUB.BA sa-ba-su\n18. [...] x x x {d}ṣal-bat-nu\n19. [...] x x-bu#-ub\n20. [...] AN# x x : ina AN# [...]\n21. [...] SAG.DU {mul}x [...]\n22. [... ta]k?-pat# & {mul}ŠUDUN x [...]\n23. [... t]ak-pat & {d}ṣal-bat-a-nu ina [ZA₃/15-ša₃ GUB-az-ma]\n24. SA₅ x x-pat & {d}marduk u {d}ṣal-b[at-a-nu]\n25. ($___$) {ba-a}ba₃ & a-mu-tu₄\n26. {d}nin-urta & {d}UDU.TIL.[...]\n27. {d}ŠU.PA & {d}SA[G.UŠ]\n28. DIGIR-MEŠ & {d}[...]\n29. SA₅-ša₂ E₃-MEŠ & a#-[...]\n30. DIŠ MUL SA₅-at a-[...]\n31. ($___$) DIRI & a-[ta-ru?]\n32. ina U₄ °\\° {sa}SA₅-at & x [...]\n33. šu-up-pu-lat & [...]\n34. ($___$) AN & [...]\n$ single ruling\n$ end of reverse\n@top\n1. na-baṭ RI na-ba-ṭu{qe₂-e} [...]\n2. ($___$) i-na x [...]\n3. ($___$) na-ʾ-a-ru & x-pa?#-[...]\n$ single ruling\n4. NIG₂.PA₃.DA DUB.60.KAM@v# DIŠ U₄ AN {d}+e[n.lil₂]",
+  "checked_at": "2027-01-02T00:50:35Z"
+ },
+ "K.2920": {
+  "ok": true,
+  "joins": [
+   [
+    "K.2920",
+    "K.3604",
+    "K.5778",
+    "K.8876",
+    "K.9527",
+    "K.12117",
+    "K.12136",
+    "K.12242",
+    "K.15582",
+    "1881,0727.208"
+   ],
+   [
+    "1880,0719.100"
+   ]
+  ],
+  "notes": "+K.5778 [ZsF], included here\n\n%(portrait)%",
+  "introduction": "",
+  "genres": [
+   "CANONICAL"
+  ],
+  "atf": "@obverse\n1'. DIŠ# ina# {iti#}NE {mul}BAN {d}eš₄-dar# [ELAM.MA{ki} ...]\n2'. ($___$) SILIM-mu ina KUR GAR BE-ma in[a? ...]\n3'. DIŠ ina {iti}KIN {mul}BIR {d}e₂-a# [...]\n4'. ($___$) BE-ma ina la₃ DUG₄.GA-šu₂ la₃ [...]\n5'. DIŠ ina {iti}DU₆! {mul}EN.TE.NA.BAR.HUM {mul#}a#-[nu-ni-tu₄ BE-ma ina] U₄#.DU[G₄.GA-šu₂ KUR-ha]\n6'. ($___$) KI.HAL GUN-sa₃ IL₂ BE-ma ina la₃ U[D.DUG₄.GA-šu₂ KI.HAL] GUN#-sa₃ [la₃? IL₂]\n7'. DIŠ ina {iti}APIN {mul}GIR₂#.TAB {d}iš-ha-ra B[E-ma ina U₄# DUG₄.GA-šu₂ KUR-h]a GAN₂.BA SIKI-HI.A u I₃.G[IŠ ...]\n8'. ($___$) BE-ma ina la₃# U₄#.DUG₄.GA-ša₂ KUR-ha GAN₂.B[A ...] ina KUR [...]\n9'. DIŠ ina {iti}GAN zi-qit-su KUR#-ha BE-ma ina U₄.[DUG₄.GA-šu₂ KUR-ha ... me?]-reš#-tu₄ ina KUR [...]\n10'. ($___$) BE-ma ina la₃ U₄.DU[G₄.GA-š]a₂ KUR#-ha EN te-n[e₂?-še?-e?-tu₄? ...]\n11'. DIŠ ina {iti}AB {mul}T[E₈?{mušen} ...] x [...] BE-ma ina U₄.DUG₄.GA-šu₂ KUR-[ha]\n12'. ($___$) {munus}KUR₂ ina KUR ina-pu-[uš ... {munus}K]UR₂ ina KUR GAR-a[n]\n13'. DIŠ ina {iti#}ZIZ₂ {mul}SIM#.M[AH ...] x [... BE-m]a ina U₄.DUG₄.GA-ša₂ KUR-h[a]\n14'. ($___$) taš-mu-u₂ ina KUR G[AL₂-ši BE-m]a ina la₃ U₄.D[UG₄.GA ... ina K]UR GAL₂-š[i]\n15'. DIŠ ina {iti}ŠE {mul}KU₆ {d}e₂#-[a EN te]-ne₂-še-e-tu₄ BE-m[a ina U₄.DUG₄.GA-šu₂ KUR-ha ŠEG₃ u] ILLU#-ME ina# IDIM#\n16'. ($___$) DU-MEŠ-ni BE-ma ina l[a₃ U₄.DUG₄].GA-šu₂ KUR-ha ŠEG₃-M[E! u ILLU-ME ina IDIM L]A₂-MEŠ#\n$ single ruling\n17'. %sux DIŠ {iti}bara₂.za₃.gar bara₂ i[l₂-l]a iti {d}+nanna dumu [sag {d}+en-li]l₂-la₂-ke₄\n#note: SAG read as present: did a flake fall off?\n18'. ($___$) ina {iti}BARA₂ LUGAL in-na#-[aš]-ši LUGAL iš-šak-ka[n ITI {d}+EN.ZU DUMU reš-t]u-u₂ ša₂ {d}+en.lil₂\n19'. %sux DIŠ {iti}gu₄-si-sa₂ ga[l₂ ta]k₄-tak₄ igi ens[i₂ gal {d}+en-li]l₂-la₂-ke₄\n20'. ($___$) ina {iti}GU₄ GU₄-MEŠ [uš-te-š]e-ru-ma ba-ma-a-tu₄ up-t[a-at-ta ITI ENS]I₂ GAL-i ša₂ {d}+en.lil₂\n21'. %sux DIŠ {iti}sig₄-ga kur-k[ur e₂-ne-ne] mu-un-gibil-eš-a[m₃ iti {d}kulla] kalam-ma-ke₄\n22'. ($___$) ina {iti}SIG₄ KU[R-MEŠ E₂-MEŠ-ši-na] x x x-MEŠ I[TI {d}ku]l-le# ša₂ ma-a-ti\n23'. %sux [DIŠ {i]ti}šu-numun-n[a ... iti sipa {d}dumu-zi ...-d]ab-ba\n24'. ($___$) [ina {it]i}ŠU x [... ITI SIPA {d}dumu.zi ik-k]a-mu-u\n25'. %sux [DIŠ {iti}NE-NE-gar ...] x x [... iti ... {d}GIŠ.BIL.G]A.MES U₄.8.KAM@v\n26'. %sux [... ŠU.DIM₄ li]rum [...]-ne\n27'. ($___$) [ina {iti}NE ... i]n-nap-pah GI.IZI.LA₂# {d#}[... in]-na#-aš-ši\n28'. ($___$) [...] x SAG-MES/UM eṭ-lu-tu₄ KA₂-šu₂-nu ina u₂-m[a?-ši] u# a-ba#-ri uš-te-eṣ-ṣu-°\\u°\n29'. %sux [DIŠ {iti}kin-{d}+i]nana# amalug-ke₄-e-ne# {d}i₇-lu₂-ru-gu₂ sik[il-le?]-da?#-a-ni-še₃ im-mi-in-dadag\n30'. ($___$) [ina {iti}]KIN ši-pir {d}INANA-MEŠ {d}i₇.lu₂.ru.g[u₂ ana ul-lu-l]i?-ši-na u₂-tab-ba-ba\n$ end of side\n@reverse\n1. %sux [DIŠ {iti}du₆-ku₃ ne-sag ku₃ kur-ku]r-ra {d}a-nun-na ba-da-gal₂-le-eš k[i-si₃-ga {d}lugal-du₆-ku₃]-ga\n2. ($___$) %sux [{d}+en-ki {d}nin-ki-e-n]e iti# pa₄-bil₂-ga °\\° [{d}en-li]l₂-la₂-ke₄\n3. ($___$) [ina {iti}DU₆ ni-q]u-u₂ el-lu ša₂ KUR-MEŠ ana {d}a-nun-n[a-ki in-na]q?-qi₂\n4. ($___$) [kis-pu ana] {d#}a-nun-na-ki ik-kas-sip ITI# [a-bi a]-bi ša₂ {d}+en.lil₂\n5. %sux [DIŠ {iti}apin-du₈ ... {giš}al] {giš#}apin-na a-da-min₃ di-e-de₃ [it]i {d}iškur gu₂-gal an-ki-a\n6. ($___$) [ina {iti}APIN x x x] x {giš}AL u {giš}APIN uš-te-eṣ-ṣu#-u {d}IŠKUR GU₂.GAL AN-e u KI-ti₃\n// F BM.47152 o 1'\n7. %sux [{iti}GAN-GAN-e₃ ... ur-sag aš-š]a₄ {d}GIR₃.UNUG.GAL kalam-ma#-ta ba-ra-e₃\n// F BM.47152 o 2'\n8. ($___$) [ina {iti}GAN nu-uh-šu₂ u ṭuh-du u]k-ta-mar ITI qar-ra-du# git₂-ma-lu {d}U.GUR ša₂ ana KUR uṣ-ṣa-a\n9. %sux DIŠ {i[ti}ab-e₃ iti ab-ba ukkin-na-ta e₃-d]e₃ ezen mah an-na-ke₄ iti ni₂ gal {d}+inana-ke₄\n// F BM.47152 r 1\n10. ($___$) i[na {iti}AB ši-bu-tu₂ up-ta]h-ha-ru ana pu-uh-ri-šu₂-nu [u]ṣ-ṣu-ni i-sin-nu ṣi-ru ša₂ {d}a-nim ITI nam-ri-ir-ri ša₂ {d}iš-tar\n11. %sux DIŠ {iti}ud₂#-duru₅# [...] x {d}+en-lil₂-la₂-ke₄\n#note: a line ruling, not a section ruling, runs through most of this line\n12. ($___$) ($___$) ina {iti}UD₂ hur-ba-ši bi-bil lib₃#-bi ša₂ {d}+en.lil₂\n13. %sux DIŠ {iti}še-gur₁₀-ku₅# [x ed]in-na ki-duru₅ a-gar₃ gal-gal-la {d}nin-gir₂-su-ke₄ {urudu}šu-gur₁₀ ki nu tak₄-tak₄\n14. ($___$) ina {iti}ŠE še-um in-ni-iṣ-ṣi-id maš-ka-na-a-tu₄ EDIN u₂-ma-al-la-a u₂-ga-ru GAL-MEŠ ša₂ {d#}nin-gir₂-su ni-gal₂-lu ul i-ŠID\n#note: sit, variant e-si-it\n$ single ruling\n15. 12 ki-iṣ-ru GABA.RI LI[BIR.RA.K]E₄\n$ single ruling\n16. %sux DIŠ {iti#}bara₂-za₃-gar {mul}AŠ-GAN₂ bara₂ il₂-la# iti# {d#}+[nann]a dumu sag {d}+en-[lil₂-la₂-ke₄]\n17. ($___$) %sux gu-za %akk {d}a-nim KI.MIN %sux mul an-na MU₂ [... a]n {d}+en-lil₂ x [...] x\n18. ($___$) {iti}BARA₂ ša₂#/ana# ni-šit LUGAL ITI {d}30# [DUMU reš-ti]-i# ša₃ {d}a-nim u [{d}+en.lil₂ ...]\n$ single ruling\n19. %sux DIŠ {iti}gu₄#-si#-sa₂ mul-mul ki-duru₅ gal₂ t[ak₄ ...] x x [...]\n20. ($___$) %sux {giš}a[pin dur₂]-dur₂# [...]\n21. ($___$) x [...] x KI ITI {d}nin-gir₂-su# [...]\n22. ($___$) [ir-r]a-[h]a-ṣu {giš}APIN [...]\n$ single ruling\n23. %sux [DIŠ {iti}si]g₄-ga {mul}sipa-zi#-a[n-na ...]\n24. ($___$) [...] x GI ŠA₃ NI IN ITI [...]\n$ single ruling\n25. %sux [DIŠ {iti}šu]-numun-na {mul}kak-s[i-sa₂ ...]\n26. ($___$) [... ha]r-bi-iš NUMUN x [...]\n$ single ruling\n27. %sux [DIŠ {iti}NE-N]E-gar {m[ul}...]\n28. ($___$) [...] x [...]",
+  "checked_at": "2027-01-02T00:50:45Z"
+ },
+ "K.2346": {
+  "ok": true,
+  "joins": [
+   [
+    "K.2346",
+    "K.3904.A",
+    "K.3904.B",
+    "K.8725"
+   ]
+  ],
+  "notes": "(+) K.8611 (see CAD Š I 406)\n\n%(portrait)%",
+  "introduction": "",
+  "genres": [
+   "CANONICAL > Divination > Celestial > Enūma Anu Enlil > Ištar (EAE 50–68)",
+   "CANONICAL > Technical > Commentary"
+  ],
+  "atf": "@obverse\n1. [... SI]G₅ a-na KUR-šu₂ HUL\n2. [... SI]G₅ ša₂ KUR URI{ki}\n3. [...] {d#}UTU#.E₃# [... U₄].x#.KAM@v IGI-ma\n4. [DIŠ {d}DIL.BA]D KI.GUB-ša₂ x x [... N]U ŠEG₃\n5. [DIŠ {d}DI]L.BAD ina ŠA₃ {mul}AŠ.GAN₂ IGI# [...] x-ma SIG₅ KUR MAR{ki}\n6. DIŠ {d}DIL.BAD ina {d}UTU.E₃ 15-ša₂ KUR# [URI{ki} 150-ša₂] KUR elam.ma{ki}\n7. DIŠ {d}DIL.BAD ina še-re-e-ti i-ku[n ...] x-ma a-na pi-i KASKAL-MEŠ EŠ.BAR ŠUM₂-in\n8. DIŠ {d}DIL.BAD ina MU₂-ša₂ SAG.DU GAR-at₂ ina {d}UTU#.E₃# ina šu#-[ut {d}... KUR-ma] šu-ut {d}+en.lil₂ NIM-MEŠ-ma\n9. DIŠ {d}DIL.BAD ina IGI.LA₂-ša₂ SAG.DU GAR-at₂ šu-ut# [{d}... KUR-ma a]na šu-ut {d}+en.lil₂ NIM-MEŠ-ma\n10. DIŠ {d}DIL.BAD ina MU₂-ša₂ EGIR GAR-at₂ ina {d}UTU.E₃# ina šu-ut {d#}5[0 KUR-ma an]a šu-ut {d}IDIM ut-tah-has\n11. DIŠ {d}DIL.BAD ina IGI.LA₂-ša₂ EGIR GAR-at₂ ina {d}UTU.ŠU₂.A ina šu-ut {d}50 [KUR-ma] ana# šu-ut {d}IDIM ut-tah-has\n12. DIŠ {d}DIL.BAD ina IGI.LA₂-ša₂ iš-ta-na-qa-a & ŠEG₃-M[EŠ u I]LLU-MEŠ DU-MEŠ-ni\n13. ($___$) ina {d}UTU.E₃# [ina] šu#-ut {d}IDIM KUR-ma & ana šu-u[t {d}+en.l]il₂ ne-hi-iš NIM-MEŠ-ma\n14. DIŠ {d}DIL#.BAD# [ana ziq-pi i]š-ta-na-qa-a & ŠEG₃-M[EŠ KU₅-ME]Š ar-hiš la KI.GUB-ša₂ NIM-ma\n15. DIŠ {d}DIL.B[AD ... ziq-na z]aq-na-at ina {d}UTU.ŠU₂.A & x x [(x) š]a₂? MUL-MEŠ KI-ša₂ GUB-MEŠ-zu-ma\n16. DIŠ {d}DIL.B[AD nap-hat] u ziq-na zaq-na-at₂ & ina {d#}[UTU].E₃# GABA.RI\n17. DIŠ {d}DIL.B[AD AG]A? GI₆?# ap-rat & {d}UDU#.IDIM.SAG.UŠ ina IGI-ša₂ GUB-ma\n18. DIŠ {d}DIL.[BAD x MU]L-MEŠ ru-up-pu-šat & taš-mu-u₂ u SILIM.MU ina KUR GAL₂ i-ba-il₃-ma\n19. DIŠ {d}DIL.[BAD MU]L NU ŠID TE-ši {d}GU₄.UD & ina šu-ut {d}e₂-a TE-ši HUL KUR URI{ki}\n20. DIŠ {d}DIL.B[AD ina Z]A₃-ša₂ ad-rat & {d}UDU.IDIM.SAG.UŠ ina 15-ša₂ GUB-ma\n21. DIŠ {d}DIL.B[AD ina {it]i}BARA₂ ina {tum₉}SI.SA₂ IGI-ir & u₄-um IGI {tum₉}SI.SA₂ GUB-ma SIG₅ KUR URI{ki}\n22. DIŠ {d}DIL.BA[D KI] ni#-ṣir-tu₂ NU KUR-ma TUM₃ & ša₂ 9# ITI#-MEŠ la u₂-šal-la-mu\n23. DIŠ {d}DIL.BAD in[a {tu]m₉}SI.SA₂ IGI-ma a-šar ni-ṣir-tu₂ & KUR-ma# u TUM₃ ina šu-ut {d}50 IGI-ma 9 ITI-MEŠ u₂-mal₂-la-ma\n24. ($___$) ut-tah-has [L]A₂ na-ha-su# & LA₂ ma-ṭu-u₂\n25. DIŠ {d}DIL.BAD a-dir# u {tum₉}U₁₈.LU rak-bat U₄ GIŠ.HUR NIGIN₂-u₂ {tum₉}U₁₈.LU DU#-ma KIMIN u₂-tan-na-at₂-ma {tum₉}U₁₈ °LU?\\i°-sad-dir-ma\n26. DIŠ {d}DIL.BAD ana ŠA₃# [{mu]l}GIR₂.TAB KU₄ SU.GU₇ ina KUR GAL₂ šum₄-ma ina {d}UTU.E₃ HUL elam.ma{ki} šum₄-ma ina {d}UTU.ŠU₂.A HUL [UR]I{ki}\n27. ($___$) i[š?-pa]l?-lu#-ur-tu₄ qu-ru-un-na-tu₄ & MUL.MUL MUL# x x x\n28. [...] i?#-te-NI ru-bu-us-sa MU i-te-rik & ana MAŠ.EN.KAK {d}DIL.BAD ina U₄-BA-šu₂ T[UM₃ ...]\n29. [...] EN.TE.NA ina {d}UTU.E₃ KUR-ma NU ŠU₂ & U₄#-MEŠ-ša₂ u₂-ma[l₂-la-ma]\n30. [...] ina KUR-ša₂ UD.DA-sa GIN₇ MURU₉ GAL₂ [x]-ma AN [...]\n31. [... A]GA {d}30 ap-rat & [x] x BAD?# x x x [...]\n32. ($___$) [ILLU] ku-li-li [GAL₂ ...]\n33. [...] KIMIN 20 ap-rat [...]\n34. [...] KU₄?#-ma ki-ma mah-ri-im-m[a? ...]\n35. [...] x NU# SIG₅ ar₂-hiš a-n[a ...]\n36. [... {d}en].me#.šar₂.ra G[UB BAD₅.BAD₅ KUR URI{ki} GAR-an]\n37. [...] A₂?# [...]\n@reverse\n1'. [...] x [...]\n2'. [...] x x [...]\n3'. [... meš]-hu?# im#-šuh?# ša₂ ina DU# [...]\n4'. [...] x na AN ina [...]\n5'. [...] SAL#-pat# ZI-ut elam.ma#{ki} [...]\n6'. [...] x SI aš₂-šu₂ {d}GU₄.UD [...]\n7'. [... i-nu?]-uš HI.GAR GAL₂ {d}ṣal-bat-a-nu lu {d}GU₄.UD ina x [...]\n8'. [... {mu]l}ni-ru ina li-la-a-ti {mul}ELLAG₂? x [...]\n9'. [DIŠ {mul}GIR₂.TAB IGI-MEŠ]-šu₂ ana UR₂-šu₂ GUR I₃ ina KUR LA₂-ṭi °\\° [...]\n10'. DIŠ# {mul#}GIR₂#.TAB# {d#}[l]i₉.GUN₃ ub-bu-ur₂ LUGAL URI{ki} KUR-su [ip-pir]\n11'. ($___$) KIMIN °{mul}\\{d}°[ṣa]l-bat-a-nu KI °{mul}\\{d}°li₉.GUN₃ GUB [...]\n12'. DIŠ {mul}GIR₂.TAB S[I-M]EŠ-ša₂ zu-ʾ-u₂-ra KUR₂ ZI-ma ina {g[iš}TUKUL ŠUB-ut]\n13'. DIŠ {mul}GIR₂.TAB S[I-M]EŠ-ša₂ ša₂-ru-ru na-ša-a LUGAL a-a-bi-šu₂ Š[U-su KUR-ad₂]\n14'. ($___$) ka-r[a-r]u-u₂ AN.BIR₉ aš₂-šu₂ MUL NU IGI [...]-tu₄#\n15'. DIŠ {mul}ŠU.GI TUR₃# MUL-ME NIGIN-ME 30 ina ŠA₃ {mul}ŠU.G[I TUR₃ NIGIN-ma] {d#}UDU.IDIM-ME KI-šu₂ GUB-ME-zu#-ma?#\n16'. DIŠ {mul}ŠU.GI MUL-ME-šu₂ nen-mu-du BURU₁₄ KUR# BUR₂-tu₂# G[AL₂!? ...] {d}DIL.BAD KI-šu₂ GUB-ma\n17'. DIŠ {mul}KAK.SI.SA₂ SA₅ {mul#}GU₄.UD ŠE.ER.ZI I[L₂-ši?] ŠE.GIŠ#.I₃ SI.SA₂\n#note: Possibly a half-hearted erasure of the NAB component of the MUL sign as with above and below.\n18'. DIŠ {mul}ŠU {mul}KAK.SI.SA₂ {mul}TE₈{mušen} KUR-ud ŠE#.G[IŠ.I₃ S]I.SA₂ {d}GU₄.UD ina {iti}ŠU °{mul}\\{d}°ṣal-bat-a-nu KUR-ma\n19'. DIŠ {mul}ŠUDUN ana {d}UTU.E₃ IGI-ME-šu₂ GAR-nu u₄-um x x x [x (x)] IGI-ru {tum₉}KUR.RA šum₄-ma {tum₉}U₁₈.LU GUB-ma\n20'. DIŠ {mul}KU₆ ina tap-pe-e-šu i-be₂-eš {d}DIL.BAD KIMIN {d}GU₄.UD ina ŠA₃ K[UN-ME]Š GUB-ME-zu#-ma\n21'. DIŠ {mul}KU₆ qu₂-lip₂-tu um-taš-šir₃ {d}GU₄.UD ina ŠA₃ {mu[l} ...] ZU/LU ina KUN-MEŠ GUB-ma\n22'. ($___$) i₃-ba-il₃-ma ša₂ iq-bu-u₂ x {d#}[UDU/DIL?.BA]D? ina ŠA₃-šu₂ GUB-ma\n23'. DIŠ U₄ IGI.BAR-ma# ma-gal SA₅ nu-huš UN-MEŠ °{mul}\\{d}°GU₄.UD ina ŠA₃ {mul}is le-e GUB-ma\n24'. DIŠ {mul}ŠU.PA e#-kil °{mul}\\{d}°SAG.ME.GAR u₂-tan-na-at-ma\n25'. DIŠ {mul}GU.LA ŠUB-ut {d#}[DIL].BAD {mul}SAG.ME.GAR u₂-tan-na-at₂-ma KIMIN ina AN-e uh-har-ma NU IGI\n26'. DIŠ MUL-MEŠ ina AN-e NU GAL₂#-MEŠ °{mul}\\{d}°UDU.IDIM-MEŠ u₂-tan-na-tu-ma : ina AN-e uh-ha-ru-ma NU IGI-ME\n27'. °DIŠ\\° MUL BABBAR °{mul}\\{d}°SAG.ME.GAR# MUL SA₅ {d}ṣal-bat-a-nu MUL# SIG₇ {d}DIL.BAD MUL GI₆ {d}SAG.UŠ : {d}GU₄.UD\n28'. DIŠ {mul}UDU.IDIM ana A.ŠA₃ TE {d}GU₄.UD ana {d}UDU.IDIM ina šu-ut {d}50 x šu#-ut {d}a-nim TE-ma SIG₅ KUR URI{ki}\n29'. DIŠ {mul}UDU.IDIM ina MAŠ.SILA₃ {d}30 GUB TA {d}30 AGA la ap-ru {d}SAG.UŠ# ina DAL AGA °\\30° GUB-ma\n30'. DIŠ ina GIŠ.NIM {mul₄}DIL.BAD {mul₄}BAN {mul₄}BAN mermer₄ ina AN-e u KI-ti₃ MUL# SA₅ {d}ma-ak-ru-u₂ {d}GU₄.UD NITA MUNUS\n#note: IMitguru.IMitguru. Or read dalhamunₓ: for the sign see Borger AOAT 305, 172.\n31'. ($___$) ina {d}UTU.E₃ {d}DIL.BAD lu {d}GU₄.UD lu °{mul#}\\{d#}°[SAG].ME#.GAR i-ba-il₃-ma\n32'. [DIŠ ina ŠA₃] {mul#}KU₆ 1 MUL ma-diš SA₅# x x x : MIN# AN# x [...] ina KUN# {mul#}SUHUR.MAŠ₂ GUB-ma\n#note: Variant of SUHUR with an inscribed SA.\n33'. [...] MUL#.MUL ša₂ ina? ... [...] x NIM-ma SIG₅\n34'. [... {mul}EN.TE.N]A.BAR.HUM ina U[D ... D]U-kam {d}GU₄.UD\n35'. [... N]E IGI?# [...] um-mul\n36'. [...] x M[E/ME[Š ... ina Š]A₃ {mul}ŠU.GI KU₄-ma\n37'. [...] KUR URI{ki}\n$ single ruling\n38'. [DUB.x.KAM ... mu-kal]-lim-tu₄\n$ end of side\n@left\n1. [...] U AŠ\n2. [...] TIR ana SAG PA x",
+  "checked_at": "2027-01-02T00:50:57Z"
+ },
+ "K.8900": {
+  "ok": true,
+  "joins": [
+   [
+    "K.8900",
+    "K.8914"
+   ]
+  ],
+  "notes": "EAE 68?, parallel 1881,0204.234 (EAE 56)\n%(portrait)%",
+  "introduction": "",
+  "genres": [
+   "CANONICAL > Divination > Celestial"
+  ],
+  "atf": "@obverse\n1'. ($___$) [x]-MEŠ# x [...]\n2'. DIŠ {mul}U₄.KA.DU₈.A KAN₅# x x x x x GU₄ x [...]\n3'. DIŠ {mul}UDU.IDIM KAN₅ ANŠE.KUR.RA-MEŠ [...]\n$ single ruling\n4'. DIŠ {mul}LUGAL KAN₅ NUN ina E₂.GAL-šu₂ x x IDIM-ME ana GAZ E₃-ma x x [...]\n$ single ruling\n5'. DIŠ {mul}en-me-šar₂-ra KAN₅ U₃.TU MAŠ₂.ANŠE ina KUR TUR BIR-ah KUR SAG x [...]\n$ single ruling\n6'. DIŠ {mul}AL.LUL KAN₅? SU.GU₇ bu-li₃ GAL₂ ŠUB-ti₃ [x x]\n$ single ruling\n7'. DIŠ# {mul#}EN#.TE.NA.BAR.HUM KAN₅ {d}IŠKUR ina IGI MU u₂-ša₂-za-az-ma BURU₁₄ KUR RA ka-mar a-[pa-a-ti?]\n8'. ($___$) DIGIR BI?# KUR ag-giš ir-ra-ru-ma ta-lit-ti UN-MEŠ# TUR-ir#\n$ single ruling\n9'. DIŠ {mul#}KA₅# KAN₅ NIG₂.HA.LAM.MA KUR DIŠ-niš GAR-an DIRI ha-ra-si šu-ut-bu-uk TI GAR BIR# na-me-e\n$ single ruling\n10'. DIŠ# {mul#}SIM#.MAH# KAN₅# DIN[GIR?-ME]Š? SAG# KUR# i#-na#-šu₂#-u₂# EŠ#.BAR# KUR# KU₅#-MEŠ# GALGA?# KUR# ana# {munus?#}SIG₅?# x\n$ end of side\n@bottom\n1. E₂?#-MEŠ?# BURU₁₄?# SI#.SA₂# DIGIR#-MEŠ# KU₅#-MEŠ# ŠEG₃#-MEŠ# ILLU#-MEŠ# KU₅#-MEŠ# DU#-MEŠ?# IM?# [...]\n@reverse\n1. DIŠ# {mul#}ṣal-bat-a-nu KAN₅ UN-MEŠ ša₂?# SU?#.GU₇?# IGI#-MEŠ# NINDA nap#-ša₂ GU₇#-MEŠ ŠA₃ KUR DUG₃-ma\n2. ($___$) BURU₁₄ KUR SI.SA₂ MAŠ₂.ANŠE {d}GIR₃ SI.SA₂ ta#-lit#-ti# GU₄ DAGAL GU₄-MEŠ ina EDIN a-bur-riš\n3. ($___$) NU₂#-ME di-iš EN.TE.NA ana BURU₁₄ di-iš BURU₁₄ ana EN#.TE#.NA# uš-ta-bar-ra\n4. ($___$) UN-MEŠ SU.GU₇ IGI-MEŠ pa-ša₂-ha IGI-MEŠ\n$ single ruling\n5. DIŠ {mul}ŠUDUN KAN₅ GU₄#-ME ina {giš?#}AL# ŠUB-MEŠ me-neš-t[u₄] GAL₂#-ši# DIGIR-MEŠ KUR ana KUR₂ NIGIN-ME#\n6. TIL BALA na-zaq KUR ŠA₃ KUR NU DU₁₀-ab A.ZI.GA DIRI# A#.MAH# u₂-bat-ta-q[u]\n$ single ruling\n7. DIŠ {mul}{d}marduk KAN₅ {giš}GIŠIMMAR GUN#-sa₃# LA₂-ṭi ZU₂.LUM#.MA# u ŠE#.GIŠ#.I₃ NU S[I.SA₂]\n$ single ruling\n8. [DIŠ {mu]l}x x x {d}U.GUR ka-šu-ša₂ šib-ṭa GAR-ma {d}+en-lil₂ sag-gal-tu₂ URU₄ x [...]\n9. ($___$) [...] x AŠ RI IH x [...]\n$ single ruling\n10. [... LUGAL ELAM.MA{ki} k]i?-ma# MUŠ# ina qu-bi-ra-ti-šu₂# GAZ#-MEŠ [...]\n#note: CAD Q 293\n11'. [...] x DI#\n$ single ruling\n12'. [...] x RU-ma LU₂?# x [...]",
+  "checked_at": "2027-01-02T00:51:04Z"
+ },
+ "K.2236": {
+  "ok": true,
+  "joins": [
+   [
+    "K.2236",
+    "K.2891"
+   ]
+  ],
+  "notes": "EAE 33/35\n\n+K.6195, included here\n\n%(portrait)%",
+  "introduction": "",
+  "genres": [
+   "CANONICAL > Divination > Celestial > Enūma Anu Enlil > Šamaš (EAE 23–35)"
+  ],
+  "atf": "@obverse\n1. DIŠ ina {iti}BARA₂ U₄.1.KAM@v 20 KAN₅ LUGAL URI{ki} UŠ₂\n2. DIŠ# U₄#.1.KAM@v KAN₅# UD.DA SA₅ u U₄ ŠU₂ ina ITI BI AN.GI₆ 30 GAR-ma ina MU BI LUGAL UŠ₂\n3. [DIŠ U₄.1].KAM@v KAN₅ u UD.DA ka-ṣa-at₂ KUR TUR KI.HUL ina KUR GAR UG₇-ME GAL₂-MEŠ sip-da-a-tu₄ GAL₂-MEŠ\n4. ($___$) ṣi-bit-tu₄ NU E₃\n5. [DIŠ# ina {iti}SI]G₄ U₄.3.KAM@v GANBA TUR UZU NAM.LU₂.U₁₈.LU GU₇ sip-da-a-tu₄ u UŠ₂-MEŠ ina KUR GAL₂-ME\n6. [DIŠ U₄.4.K]AM@v ŠU.BI.AŠ.AM₃\n7. [DIŠ U₄.5.KAM@v : ] U₄#.3#.KAM@v EN U₄.SA₉.AM₃ KAN₅ KUR ana {d}UTU.E₃ u {d}UTU.ŠU₂.A TUR LUGAL IR₃-MEŠ-šu₂ ana KUR₂ ŠUM₂-MEŠ-šu₂\n8. DIŠ# U₄#.6#.KAM@v# U₄.7#.[KAM@v] U₄#.9#.KAM@v U₄.10.KAM U₄.15.KAM@v KAN₅ {d}dili-bat u {d}UD.AL.TAR ina A₂-šu₂ GUB-MEŠ\n9. ($___$) : MUL-MEŠ [ina] A₂#-šu₂ GUB-MEŠ BAD₃-ME GUL-ME ša₂ lal u EN.NUN KUR BAL\n10. ($___$) ina U₃.TU-ša₂# [IB₂.T]AK₄-MEŠ KUR ša₂ HUL IGI SIG₅ IGI UŠ₂-MEŠ GAL₂-MEŠ\n11. DIŠ U₄.7.KAM@v LUGAL KUR [BI UŠ₂-ma KU]R ša₂ HUL IGI SIG₅ IGI UŠ₂-MEŠ GAL₂-MEŠ\n12. DIŠ U₄.9.KAM@v HI.GAR E₂.GAL GAL₂-ši\n13. DIŠ U₄.11.KAM@v ERIN₂ mat#-t[u₄ TUR KUR ZAH₂] DE₅#.DE₅#.GA ina KUR GAL₂ UZU NAM.LU₂.U₁₈.LU GU₇\n14. DIŠ# U₄#.[12].KAM@v# KA[N₅-ma MUD₂ SU₃ {d}nisaba] ina# KUR# ZAH₂ ŠUB-tu₄ ina KUR GAL₂ UZU NAM.LU₂.U₁₈.LU GU₇\n15. [DIŠ U₄.13.KAM@v] LUGAL ṭa-ri-du-ta₅ DU-ak\n16. [DIŠ U₄.14.KAM@v UZU NAM.LU₂.U₁₈.LU GU₇ sip-da-a-tu₄] NU# KU₅#-MEŠ# GANBA TUR-ir GU₇-ti DIGIR GAL₂\n17. [DIŠ U₄.15.KAM@v KUR EN U₄ ŠU₂.UŠ.RU TUR LUGAL LUGAL-MEŠ GAM]-MEŠ-šu₂ la ha-as#-su AŠ.TE DAB : LUGAL IR₃-MEŠ-šu₂ ana KUR₂ ŠUM₂-MEŠ-šu₂\n18. ($___$) LUGAL# URI#{ki} UŠ₂\n19. [DIŠ U₄.16.KAM@v LUGAL ina MU BI UŠ₂-ma KUR ša₂ HUL IGI SIG₅ IGI bu]-lu₄ ZAH₂# : GANBA TUR UZU NAM.LU₂.U₁₈.LU GU₇\n20. ($___$) {d}IŠKUR# L[UGAL-ME ana LUGAL GAM-aš LUGAL URI{ki} UŠ₂] LUGAL MAR.TU{ki} AŠ.TE SUMUN-bar\n21. DIŠ U₄.17.KAM@v AŠ.TE LUGAL MAR.TU{ki} SUMUN-bar\n22. DIŠ U₄.18.KAM@v U₄.19#.KAM@v# [KAN₅-ma {d}dili-bat ina ZA₃-šu₂ GUB BA]D₃-ME GUL-ME ša₂-lal KUR BAL ina U₃.TU-ša₂ IB₂.TAK₄-ME\n23. DIŠ U₄.19#.KAM@v LUGAL ina MU B[I UŠ₂ KUR ša₂ HUL IGI SIG₅ IGI] GIR₃# KUR₂ ina KUR GAL₂#\n24. DIŠ U₄.20.KAM@v LUGAL# SU.BIR₄{ki} ina {giš}TUKUL ŠUB-u[t]\n25. DIŠ U₄.21.KAM@v [n]e-ru-bat na-me-[e]\n26. DIŠ U₄.28?#.KAM@v LUGAL ŠU₂ G[IG-ma TI ki-mu-šu₂ DUMU.MUNUS LUGAL NIN.DINGIR.RA] UŠ₂# ina MU# BI# Z[I KUR₂ GAL₂-ma]\n27. ($___$) KUR ir-ru#-ur-m[a ana BAD₄ NIGIN-har ŠUB-ti₃ ERIN₂-ni GAL₂-ši]\n28. DIŠ U₄.29.KAM@v BAL LUGAL U[RI{ki} TIL {d}IŠKUR ŠE I₃.DUB RA-iṣ BURU₁₄ US₂-di]\n29. DIŠ U₄.30.KAM@v BAL LUGAL [GID₂-ME/MEŠ KUR SU.GU₇ IGI ip-pi-ra US₂-di]\n30. DIŠ TA U₄.1.KAM@v EN# [U₄.30.KAM@v KAN₅ AŠ.TE ina KUR KUR₂-ir]\n31. DIŠ x x [...]\n@reverse\n1'. [...] x KUR# LU# x [...]\n2'. [DIŠ TA U₄.1.KAM@v EN U₄.30.KAM@v GAR] KUR GAR# [...]\n3'. [DIŠ u₄-um KAN₅ {d}dili-bat u {d}UD].AL#.TAR KI-šu₂ IGI-MEŠ ana LUGAL SILIM SU.GU₇# [ina KUR GAL₂ ...]\n4'. [DIŠ ina la ŠID-MEŠ-šu KA]N₅ u a-šam-ša₂-a-tu₄ NIGIN-MEŠ-da ŠUB-ti₃ ERIN₂-ni ina KUR GAL₂ [KIMIN ŠUB-ti₃ ELAM.MA{k]i?}\n5'. [DIŠ ina la ŠID-MEŠ-šu] KAN₅# u a-šam-ša₂-a-tu₄ NIGIN-ME-šu₂ u MUL MU₂-ah H[U? ...] ZAH₂#\n6'. [DIŠ ina {iti}NE] KAN₅# LUGAL# KUR-su SIG-aš-ma KUR BI NU SI.SA₂ : LUGAL K[UR BI] BIR-[ah]\n$ single ruling\n7'. DIŠ# ina {iti#}KIN# U₄.1.KAM@v 20 KAN₅# NIG₂.HA.LAM.MA E₂.GAL : u₂-ma-mi : ERIN₂# GAL# ŠUB#-ti₃# ELAM.MA{ki#}\n8'. DIŠ U₄.9.KAM@v {d#}IŠKUR GIG-iš# GU₃-šu₂ Š[UB-m]a\n9'. DIŠ U₄.11.KAM@v ger-ra-a-tu₄ ina KUR GAL₂-MEŠ : DIŠ U₄.13.KAM@v ne-r[u]-ba#-a-tu₄ ina KUR GAL₂#-MEŠ#\n10'. DIŠ U₄.14.KAM@v AN.GI₆ GAR-ma ub-bu-ṭu₂ GAL₂-ma GAN₂.BA ŠUB-ut : DIŠ [U₄].15#.KAM@v LUGAL ELAM.MA{ki#} UŠ₂\n11'. DIŠ U₄.16.KAM@v LUGAL gu-ti-i UŠ₂-ma GAN₂.BA i-dan-nin KIMIN# MAN-ni\n12'. DIŠ U₄.18.KAM@v LUGAL U₄ TI.LA# ur-rak li-iʾ-bu ina KUR GAL₂-ma# ŠUB#-ti₃ ERIN₂ GAL LUGAL in-nam-dar KIMIN LUGAL U₄ TI-šu₂ KI DIGIR-MEŠ TIL-MEŠ KUR-su BAL-su\n13'. DIŠ U₄.20.KAM@v LUGAL MAR#.TU{ki} AŠ.TE SUMUN-bar : DIŠ U₄.21.KAM@v KA u a-ki-lu₄ ina KUR GAL₂ hi-ṣib A.AB.BA ZAH₂\n14'. DIŠ U₄.28#.KAM@v LUGAL U₄ TI ur-rak li-iʾ#-bu ina KUR GAL₂ LUGAL ŠU₂ DIN GID₂#.DA\n15'. DIŠ [U₄.29].KAM@v LUGAL ina HI.GAR KUR#-ad₂ GIG AN.TI.LA ina KUR GAL₂#-ME#\n16'. DIŠ U₄#.30#.KAM@v IRI LUGAL u UN-MEŠ-šu₂ SILIM-MEŠ UR.MAH IDIM-ME-ma A.RA₂ KU₅-ME\n17'. DIŠ# TA# U₄.1.KAM@v EN U₄.30.KAM@v KAN₅ LUGAL URI{ki} KIMIN KUR URI{ki} ZAH₂\n18'. DIŠ u₄-um KAN₅ {d}dili-bat u {d}UD.AL.TAR KI-šu₂ IGI-MEŠ IRI LUGAL u UN-MEŠ SILIM-MEŠ UR.A-MEŠ IDIM-MEŠ-ma A.RA₂ KU₅-MEŠ\n19'. DIŠ ina la ŠID-MEŠ-šu₂ KAN₅ UŠ₂-MEŠ ina KUR GAL₂-MEŠ LUGAL KI LUGAL KUR₂-ir ŠUB-ti₃ UN-MEŠ KIMIN ŠUB-ti₃ ERIN₂-ni KIMIN LUGAL KUR₂\n20'. DIŠ ina {iti}KIN KAN₅ LUGAL UŠ₂-ma KUR ŠA₃.HUL KIMIN ŠA₃.HUL₂.LA IGI\n$ single ruling\n@catchline\n21'. DIŠ ina {iti}DU₆ U₄.1.KAM@v 20 KAN₅ LUGAL ana LUGAL {munus}KUR₂ KIN-ar₂\n@colophon\n22'. DUB 34.KAM@v DIŠ U₄ AN {d}+en-lil₂# LIBIR#.RA#.BI#-GIM#? SAR# BA#.AN.E₃",
+  "checked_at": "2027-01-02T00:51:17Z"
+ },
+ "K.2342": {
+  "ok": true,
+  "joins": [
+   [
+    "K.2342",
+    "K.2990",
+    "K.12422",
+    "K.14489",
+    "K.19019",
+    "K.21626"
+   ]
+  ],
+  "notes": "EAE 55; partly restored from handcopy of K.2990 as ACh. Ištar 21 [HS].\n\n+K.14489, +K.21626 [ZsF], included here\n\no 21'-40' // K.9489+, restored accordingly\n\no 24'-32' // K.11346, there with an additional line [ZsF]\n\no 1'-2' // K.17189 [EJ]\n\n%(portrait)% %(holes)%",
+  "introduction": "",
+  "genres": [
+   "CANONICAL > Divination > Celestial > Enūma Anu Enlil > Ištar (EAE 50–68)",
+   "CANONICAL > Technical > Commentary"
+  ],
+  "atf": "@obverse\n1'. [DIŠ] {mul#}ŠUDUN# ina E₃-šu₂ ša-[qu-um-ma it-tan-mar BURU₁₄ KUR SI.SA₂]\n2'. [DIŠ] {mul}ŠUDUN# ina E₃-šu₂ šup-p[u-ul-ma it-tan-mar ...]\n3'. [DIŠ] {mul}ŠUDUN ina E₃-šu₂ i[t-ta-na-an-pah ...]\n4'. [DIŠ] {mul}ŠUDUN ina E₃-šu₂ [da-ʾi-im ...]\n5'. [DIŠ] {mul}ŠUDUN ina E₃-š[u₂ GE₆ ...]\n6'. [DIŠ] {mul}ŠUDUN ina E₃-[šu₂ ana {d}UTU.E₃ IGI-šu₂ GAR-nu u₄ ...] x [...]\n7'. ($___$) ina {iti}KIN# [...]\n8'. [DIŠ] {mul}ŠUDUN ina E₃-[šu₂ ana {d}UTU.ŠU₂.A IGI-šu₂ GAR-nu AN-e x x x TU₁₅ mim-ma la i-zi-qa]\n9'. ($___$) SU.GU₇ GAR-an B[ALA NIG₂.GILIM.MA BA₃-ut i-bi₂-{d}sin]\n10'. ($___$) LA₂-su ana#? a[n?-ša₂-an{ki} ...]\n11'. DIŠ {mul}ŠUD[UN ina E₃-šu₂ LU₂ IGI-šu₂ ...]\n12'. DIŠ {mul}ŠUD[UN ina E₃-šu₂ ki-lal-la-an {mul}...]\n13'. DIŠ ina IGI {mul}[ŠUDUN MUL GE₆ IGI GI.NA ... GA]L₂?\n14'. DIŠ {mul}Š[UDUN ina ŠA₃ {d}sin GUB] LUGAL [... GA]L₂?\n15'. DIŠ {mul}Š[UDUN ... {d}UTU].ŠU₂ GUB [...]-ma#?\n16'. DIŠ {mul}Š[UDUN ...] HE₂?# GAL₂?# [... GA]L₂\n17'. DIŠ {mul}Š[UDUN ...] x x x [... G]AL₂?\n18'. DIŠ {mul}Š[UDUN ...] e x [...] KUR\n19'. DIŠ {mul}Š[UDUN ...] e# AN#.[GE₆? ... GA]R-an\n20'. DIŠ {mul}ŠU[DUN ...] x a-dir x [...] an ti\n21'. ($___$) un-nu-ta-at?# NU.ME#.A BAD KUR? [e-mut]-ba-lu₄\n22'. DIŠ {mul}ŠU.PA a-dir LUGAL U[RI{ki} ZI-ma ERIN₂ ELAM{ki} ina {giš}TUKUL] SIG₃#-aṣ#\n23'. DIŠ {mul}ŠU.PA meš-ha im-šuh [ina KUR DU₃.A-BI ...] x# x#\n$ single ruling\n24'. DIŠ {mul}ELLAG₂ MUL BI ma-diš SA₅ {d}e₂-a IDIM#-MEŠ#-šu₂# [{d}IŠKUR ŠEG₃-MEŠ-šu₂ ...] x [x]\n25'. DIŠ {mul}ELLAG₂ ma-diš SIG₇ [AN.GE₆ ...] x [x]\n26'. DIŠ {mul}ELLAG₂ ma-diš GE₆ S[U.GU₇ ŠE u IN.NU]\n27'. DIŠ {mul}ELLAG₂ GIŠ.HUR! SIG₇ NIGIN AN.G[I₆] LUGAL# [x x]\n28'. DIŠ {mul}ELLAG₂ ana {mul}UDU.IDIM TE ŠE.GIŠ.I₃ S[I.SA₂]\n29'. DIŠ {mul}ELLAG₂ ana MUL.MUL TE {d}IŠKUR R[A-iṣ]\n30'. DIŠ {mul}ELLAG₂ ana {mul}UGA{mušen} i-mid ŠE.GIŠ.I₃ S[IG₅-iq]\n$ single ruling\n31'. DIŠ {mul}ŠUDUN A.AB.BA a-dir {d}e₂-a a-dir {d}+en-lil₂ ana KUR# [ana HUL]\n32'. ($___$) u₂-šar ZI-ut ERIN₂-man-da KUR NU HUL [u]š-t[al₂]-pat\n$ single ruling\n33'. DIŠ {mul}e₂-a a-dir# GAN₂#.ZI NU SI.SA₂ MU.3.KAM ŠEŠ [ŠE]Š-šu₂ [G]U₇\n34'. DIŠ {mul}NUN.KI m[eš-hu i]m-šuh BURU₁₄ GAN₂.ZI# KUR SI.[S]A₂\n$ single ruling\n35'. DIŠ {mul}EN.TE.NA.BAR.H[UM ina] E₃#-šu₂ mu#-lu#-uh# ina SAG {iti}ŠU IGI NIG₂.SI.[S]A₂ KIMIN BURU₁₄ SI.SA₂ KI.LAM# GI#.NA\n#note: K.9489+ has SI.SA₂ BURU₁₄\n36'. DIŠ {mul}EN.TE.NA.BAR.HUM ina E₃-šu₂ a-bi-il ina SAG {iti}NE I[GI] BURU₁₄ NU SI.SA₂ KI.[LA]M TUR\n37'. DIŠ {mul}EN.TE.NA.BAR.HUM SAG-šu₂ AN-e i-na-ṭa-la ina MU B[I ...] x# MAN#?-ni#?\n#note: K.9489+ omits\n38'. DIŠ {mul}EN.TE.NA.BAR.HUM ana ABZU šu-ur₂ ina MU B[I ILLU] ana# KUR.[KUR ŠUB]\n39'. DIŠ {mul}EN#.TE#.NA.BAR.HUM ma-diš SA₅ GAN₂#.ZI# [SI.S]A₂\n40'. DIŠ {mul#}EN#.TE#.NA#.BAR.HUM MUL-ME-šu₂ hi-i-bu 1-niš it-ta-na-ba-ṭu₂ ne#-[eh-tu₄ ina KUR] GAL₂\n#note: for hi-i-bu see AHw 306 s.v. hâb/pu\n41'. DIŠ {mul#}EN#.TE#.NA#.BAR.HUM MUL-ME-šu₂ da-aʾ-mu IGI-šu₂-nu ana {d}UTU.ŠU₂.A GAR-nu [{lu₂}SA.GA]Z?-ME# GAL₂#-ME\n42'. DIŠ {mul}E[N.TE].NA.BAR.HUM MUL-BI G[I₆] Š[A₃ ...] GAL₂\n43'. DIŠ {mul}EN.TE#.NA.BAR.HUM ana# ZAG?# [... AN.G]I₆ GAR\n44'. DIŠ {mul}EN.TE.NA#.BAR.HUM ina SI ZA[G ({d})30 ... ina MU B]I BURU₁₄ KUR NU SI.SA₂\n45'. DIŠ [{mul}]EN#.TE#.[NA].BAR.HUM ina SI GU[B₃ ({d})30 ... ina M]U BI BURU₁₄ KUR SI.SA₂\n46'. DIŠ {mul#}EN#.[TE.NA.BA]R.HUM ina MAŠ.[SILA₃ ({d})30 ...] ina MU BI {d}IŠKUR RA-iṣ\n47'. DIŠ {mul#}[EN.TE.NA.BAR].HUM# {m[ul?} ...] KUR NIG₂.GIG-šu₂ GU₇\n48'. DIŠ {mu[l}...] LU₂ KIMIN ŠU.SI LU₂ ina KUR GAL₂\n49'. [DIŠ {mul}....KA]M UD.10.KAM MAŠ₂.ANŠE GU₇ ana NAM.LU₂.U₁₈.LU NU TE\n50'. [DIŠ {mul}...] BURU₁₄ SI.SA₂ UŠ₂.MEŠ GAL₂.MEŠ\n$ single ruling\n51'. DIŠ# [{mul}GIR₂.TAB ...] LUGAL KUR DU₃.A.BI UŠ₂.MEŠ#\n52'. DIŠ {m[ul}GIR₂.TAB ...] A#.RA₂# ina K[UR T]EŠ₂.BI :.# x [x?]\n53'. DIŠ {mul#}[GIR₂.TAB ...] x [...] x x [...]\n54'. DIŠ {mul}GI[R₂.TAB ...]\n55'. DIŠ {mul}GIR₂.T[AB ...]\n56'. DIŠ {mul}GIR₂.TAB [...]\n57'. DIŠ zi-qit {mu[l}GIR₂.TAB ...]\n58'. DIŠ# {mul#}GIR₂#.[TAB ...]\n@reverse\n1'. DIŠ# {mul#}[zi-ba-ni-tu ...]\n2'. DIŠ {mul#}zi#-ba#-ni#-tu₄# [...]-mu?# [x (x)]\n3'. DIŠ {mul}zi#-ba#-ni#-tu₄# [...] u₂-šar-m[a?]\n4'. DIŠ {mu[l}zi-ba]-ni#-tu₄# [KI.GUB ...] x ga ki iq-q[ir]\n5'. DIŠ {mul}zi-[ba-ni-tu₄ ana {mul}MIR.AN.NA TE A.AB.BA hi-ṣib]-ša₂# ZAH₂ A.MAH ib-bat-taq-ma\n6'. ($___$) UG₅-MEŠ Š[UB? ...] x ina IGI MU BURU₅-HI.A ZI-ma KUR GU₇\n#note: // 1879,0708.35, 4'\n7'. DIŠ {mul#}zi-ba-ni-[tu₄ ... l]a kit-ti DAB-ma KI.LAM MAN-ma\n8'. ($___$) x ŠEG₃ x kur x [x x KI.LAM 2 GIN₂]-TA.AM₃ a-na 1/2 GIN₂-TA.AM₃ GAR-an\n#note: restored from BPO 2, 26\n9'. ($___$) ZAH₂ KI.LAM x [... i]m-ṭi-i KUR GU₇ MU.3.KAM# is-si-ka\n#note: // 1879,0708.35, 5'\n$ single ruling\n10'. DIŠ {mul}UZ₃ {mul} [...] x {lu₂}U[Š.KI.UŠ x x] x\n11'. DIŠ {mul}UZ₃ ina ŠA₃ {m[ul}AŠ.GAN₂ ...] IGI x [...] x\n12'. DIŠ {mul}UZ₃ {mul}AŠ.GAN₂?# K[UR ...] x [...]\n13'. DIŠ {mul}UZ₃ {mul}UR.BAR.R[A ...]\n14'. DIŠ {mul}UZ₃ {mul}GAN₂.UR₃ KUR-ud x [...]\n15'. DIŠ {mul}UZ₃ {mul}GAN₂.UR₃ A₂ {im}[...]\n16'. DIŠ {mul}UZ₃ {mul}eridu{ki} KUR-ma GUB# [...]\n17'. DIŠ {mul}UZ₃ MUL KASKAL {d}UTU KUR SU.G[U₇ bu-li₃ U₂.GUG GAL₂-ši ...]\n18'. DIŠ {mul}UZ₃ ina ŠA₃ {d}30 GUB [...]\n19'. DIŠ {mul}UZ₃ ina SI 15 {d}30 GUB [...]\n20'. DIŠ {mul}UZ₃ ina SI 150 {d}30 GUB [...]\n21'. DIŠ {mul}UZ₃ ana {mul}AŠ.IKU TE [...]\n22'. DIŠ {mul}UZ₃ ana {mul}UR.BAR#.RA# x [...]\n23'. DIŠ {mul}UZ₃ A₂ {im}U₁₈#.LU [...]\n24'. DIŠ {mul}UZ₃ IGI-šu₂ ma-diš S[A₅ ...]\n25'. DIŠ {mul}UZ₃ a-dir [...]\n26'. DIŠ {mul}UZ₃ meš-ha im#-[šuh ...]\n$ single ruling\n27'. DIŠ {mul}MAR.GID₂.DA [...]\n28'. [DIŠ] {mul#}MAR#.GID₂#.DA# [...]\n29'. [DIŠ {m]u[l}...]",
+  "checked_at": "2027-01-02T00:51:25Z"
+ },
+ "K.24": {
+  "ok": true,
+  "joins": [
+   [
+    "K.24"
+   ],
+   [
+    "K.9560"
+   ],
+   [
+    "1880,0719.125"
+   ]
+  ],
+  "notes": "%(portrait)%",
+  "introduction": "",
+  "genres": [
+   "CANONICAL > Literature > Lamentations > Balaĝ"
+  ],
+  "atf": "@obverse\n@column 1\n1. %sux balaĝ-di ib₂-be₂ u₃-na-nam & u₃-ma in-ga-na-nam\n2. ($___$) i-na ṣer-hi nu-ug-ga-tum-ma & er-nit-tum-ma\n3. %sux e#-ne#-eĝ₃# an gu-la & ib₂-ba u₃-na-nam <(u₃-ma in-ga-na-nam)>\n4. %sux e-ne#-eĝ₃ {d}mu-ul-lil₂-la₂ & ib₂-<(ba u₃-na-nam u₃-ma in-ga-na-nam)>\n5. %sux e-ne#-eĝ₃# ur-sag gal & ib₂-<(ba u₃-na-nam u₃-ma in-ga-na-nam)>\n6. %sux e#-ne#-eĝ₃# mah {d}iškur-ra & ib₂-<(ba u₃-na-nam u₃-ma in-ga-na-nam)>\n7. %sux e#-ne#-eĝ₃# {d}u₄-gu₃-de₂ & ib₂-<(ba u₃-na-nam u₃-ma in-ga-na-nam)>\n8. %sux e-ne-eĝ₃ {d}u₄-gu₃-ra-ra & ib₂-<(ba u₃-na-nam u₃-ma in-ga-na-nam)>\n9. %sux na-aĝ₂-bi-še₃ & an ba-dub₂ ki ba-sig₃\n10. %sux an ba-dub₂-dub₂ & ki ba-sig₃-sig₃\n11. %sux {d}utu an-ur₂-ra & ba-da-nu₂\n12. %sux {d}nanna an-pa-še₃ & muš₃ ba-an-da-ni-ib₂#-ga\n13. %sux u₄ gal an-ta & u-gu₃ ba-an-de₂-e#\n14. %sux u₄ hulu-ma-al-la-e & ka-naĝ-ĝa₂ su ba-ab-dar#\n15. %sux kuš₇-su kur-kur-ra-aš & ba-ni-ib₂-dab\n16. %sux {ge}en₃-bar pu₂-bi-ta & ba-da-an-ša#-ra\n17. %sux buru₁₄ isina-bi-ta & ba-da-an-su\n18. %sux e₂ gi-dim-bi-ta & ba-da-an-ug₅#\n19. %sux uru₂ ki-ur₃-bi-ta & ba-da-an-nu₂#\n20. %sux ka-naĝ ki mar-ra-bi-ta & ba-da#-ha-lam#\n21. %sux e₂-tur₃ ab₂-bi-ta & sag₂# ba-ab-du₁₁\n22. %sux amaš-a e-ze₂-bi-ta & ba-da-an-bu\n23. %sux e₂-a gud₃-bi-ta & ba-da-an-ir\n24. %sux u₃-ma du₁₁ & a#-ma#-ru ba-an-ur₃#\n25. %sux du₆ tul₂-la₂ ba-an-da-gi-eš-a & a-ĝe₆-a mu-un-na-du₇-du₇\n26. ($___$) mu-lu-u₂ u muš#-pa#-lu# x x [x x x (x)] x x [x x (x)]\n27. %sux uru₂ e₂-a-bi-ta [x ...]\n28. ($___$) [UR]U? u E₂ [...]\n@column 2\n1. %sux na-ag₂-erim₃-ma-ni-še₃ & kur-kur-ra na-an-du₉-du₉\n2. ($___$) aš-šum i-šit-ti-ša₂# & ina ma-ta-a-ti i-ša₂-ba\n3. %sux egi₂-re na-ag₂-erim₃-ma-ni-še₃ & kur-kur-ra <(na-an-du₉-du₉)>\n4. %sux {d}me-dim₂-ša₄ & dam {d}iškur-ra ga-men₃\n5. ($___$) {d}ša-la & al-ti {d}IŠKUR ana-ku\n6. %sux gašan gu-la & {d}mu-hur-an-ki-ke₄\n7. ($___$) be-el-tu₄ ra-bi#-tu₄ & {d}MIN ana-ku\n8. %sux {d}šu-zabar-ku₃# & gašan agrun-na-ke₄\n9. ($___$) {d}ša-la & be-let ag-ru-un-ni ana-ku\n10. %sux dumu e₂-a & {d}šuba-nun-na-ke₄\n11. ($___$) mar-ti bi-ti & {d}šu-ba-nu-na ana-ku\n12. %sux nu-nus si-sa₂ & {d}me-nun-e-si-ke₄\n13. ($___$) i#-šar-tu₄ & {d}MIN ana#-ku#\n14. %sux {d#}na#-maš!?#-maš ad gi₄-gi₄ [(x x) x]\n15. ($___$) {d}MIN & ma-lik qar#/ra#-[x x x ana?-ku?]\n16. %sux na?#/an?# ur?# HUR#-re ni₂?# mu-un#-na?# x x na-ag₂?#-x [x x x x (x)]\n17. %sux x x x x x x x [...]\n18. ($___$) x he?# e?# x x [...]\n19. %sux ad?# x x x [...]\n20. %sux x [...]\n21. [(x) x x] x [...]\n@reverse\n@column 3\n1'. %sux e₂#-[...]\n2'. %sux e₂#-[...]\n3'. %sux e₂#-[...]\n4'. ($___$) E₂#-[...]\n5'. %sux x-x [...]\n6'. ($___$) ina? x [...]\n7'. %sux e₂-x [x x x (x x x)] & sa₂?# x [...]\n8'. ($___$) E₂ x [...] x x muš#-te-šir DI?#/ši?#-ta a?# x [x x (x)]\n9'. %sux e₂-di#-[ku₅ (x x)] & ka-aš bar x x [x x x]\n10'. ($___$) E₂ da-a#-a?#-[n]i & ša₂ pu-ru-us-se?# e?# x x [(x)]\n11'. %sux e₂-{mu-uš-tug₂}muštug-[šu]-du₇ & e₂ šu-nir x [x x x]\n12'. ($___$) E₂ uz-ni šuk!?#-lu#-lu & E₂ kak-ki [x x x x]\n13'. %sux e₂-KU-x-x & dim₃-me-er ša₃?# [x x (x)] x\n14'. %sux e₂-KU-x-da?# & nun er₉ an ki#-x\n15'. ($___$) ru-b[e]-e# gaš-ri ša₂ AN-e u KI#-ti₃#\n16'. %sux e₂-KU-li?#-li?# [(x)] & umun še-er-ma-al-la-x\n17'. ($___$) be-li₂ e-tel-li#\n18'. %sux e₂?# x x x [p]a?-ag₂ & si-ig-ga-bi ba-du₃\n19'. %sux me-bi ba#-da#-ha?#-lam#-meš mu-hur-bi ba-da-kur₂-re-eš\n20'. ($___$) par-ṣu-šu i[t?]-tam-šu₂-u₂ & u₂-ṣu-ra-tu-šu₂ it-tak-kir#\n21'. %sux ezen gal-gal-la#-bi & šu nu-ra-du₇-du₇ : <(nu)>-ta-<(du₇-du₇)>\n22'. ($___$) i-sin-nu-šu# rab-bu-tu₄ ul uš-tak-li-lu : <(uš-tak)>-la-<(lu)>\n23'. %sux garza# kal-kal#-la-bi si & nu-si-sa₂-eš\n24'. ($___$) pil-lu-du?#-šu₂ šu-qu-ru-tu₄ ul uš-te-šir\n$ end of side\n@column 4\n1'. ($___$) [...]\n2'. %sux gašan e-ne-e[g₃ ...]\n3'. ($___$) [...]\n4'. %sux mur?# sa₆-ga ša₃? s[a₆?-ga? ...]\n5'. ($___$) ina ṭu₂?-ub?# ka-b[at?-ti? ...]\n6'. %sux še-eb e₂-babbar-ru₃ x [...]\n7'. ($___$) i-na li-bit-t[i E₂ MIN? ...]\n8'. %sux na-ag₂ ze₂-eb ba-[an?-tar?-re? (...)]\n9'. ($___$) šim-ta ṭa?#-ab?-ta?# [...]\n10'. %sux uru₂ du₃-du₃-a & [uru₂ ...]\n11'. ($___$) URU e-pu-ša₂ & [URU? ...]\n12'. %sux nibru{ki} du₃-du₃-a & uru₂ <( ... )>\n13'. %sux e₂-kur du₃-du₃-a & uru₂ <( ... )>\n14'. %sux ki#-ur₃# du₃-du₃-a & uru₂ <( ... )>\n15'. %sux e₂-nam-ti-la du₃-du₃-a & uru₂ <( ... )>\n16'. %sux zimbir{ki} du₃-du₃-a & uru₂ <( ... )>\n17'. %sux e₂-babbar-ru₃# du₃#-du₃-a & uru₂ <( ... )>\n18'. %sux tin-tir{ki} du₃-du₃-a & uru₂ <( ... )>\n19'. %sux e₂-sag-il₂ du₃-du₃-a & uru₂ <( ... )>\n20'. %sux bad₃-si-ab-ba{ki} du₃-du₃-a & uru₂ <( ... )>\n21'. %sux e₂-zid-da du₃-du₃-a & uru₂ <( ... )>\n22'. %sux e₂-mah-ti-la du₃-du₃-a & uru₂ <( ... )>\n23'. %sux e₂-te-me-an-ki# du₃-du₃-a & uru₂ <( ... )>\n24'. %sux e₂-dara₃-an-na du₃-du₃-a & uru₂ <( ... )>\n25'. %sux še-eb e₂-u₄-gal-gal-la du₃-du₃-a & uru₂ <( ... )>\n26'. %sux eš₃ e₂-nam-he₂# du₃-du₃-a & uru₂ <( ... )>\n27'. %sux eš₃ e₂-pad₃-da du₃-du₃-a & uru₂ <( ... )>\n28'. %sux eš₃ e₂-u₄-ta-aš du₃-du₃-a & uru₂ <( ... )>\n29'. %sux eš₃!?# e₂-he₂-nun-na du₃-du₃-a & uru₂ <( ... )>\n$ single ruling\n@catchline\n30'. %sux nu-nus si sa₂ & dumu {d}iškur-ra-ke₄\n@colophon\n31'. MIN-u₂ niš-hu %sux u₄-dam gu₃ de₂-de₂-aš %akk NU!#-AL!#-TIL\n32'. ki-ma la-bi-ri-šu₂ & ša₃-ṭir₂-ma ba#-a-ri#\n33'. KUR {m}AN.ŠAR₂-DU₃#-A# MAN ŠU₂ MAN KUR AN.ŠAR₂{ki}\n$ end of side",
+  "checked_at": "2027-01-02T00:51:36Z"
+ },
+ "K.58": {
+  "ok": true,
+  "joins": [],
+  "notes": "%(portrait)%",
+  "introduction": "",
+  "genres": [
+   "CANONICAL > Literature > Lamentations > Balaĝ"
+  ],
+  "atf": "@obverse\n1'. %es [...]-gi₄?#\n$ single ruling\n2'. %es [ma-a a-ba] u₄#-me#-na#-gin₇# m[a-a-a di-di-i]n\n$ single ruling\n3'-4'. %es [x x x x (x)] x bi-ke₄ zi-da šeš gul#-[la-bi er₂-ra]-gin₇ | ($___$) u₄ mu-ni-ib₂-zal#-e#\n5'. %es [še-eb e₂-kur-ra]-gu₁₀ e₂ zi-gu₁₀ & še-eb e₂-kur-ra-gu₁₀\n6'. %es [še-eb ki-ur₃ ki]-gal-gu₁₀ & eš₃ e₂-nam-ti-la\n7'. %es [še-eb zimbi]r{ki}-gu₁₀ e₂ zi-gu₁₀ še-eb zimbir{ki}-gu₁₀\n8'. %es [eš₃ e₂-babb]ar-ra & e₂-di-ku₅-kalam-ma\n9'. %es [še-eb tin-t]ir{ki}-gu₁₀ e₂ zi-gu₁₀ še-eb tin-tir{ki}-gu₁₀\n10'. %es [še-eb e₂-s]ag-il₂-la & eš₃ e₂-tur₃-kalam-ma\n11'. %es [še-eb bad₃]-si#-ab-ba{ki}-gu₁₀ & e₂ zi-gu₁₀ še-eb bad₃-si-ab-ba{ki}-gu₁₀\n12'. %es [še-eb e₂-z]i-da-ta & eš₃ e₂-mah-ti-la\n13'. %es [še-eb e₂]-te#-me-an-ki & eš₃ e₂-dara₃-an-na\n14'. %es [še-eb unu]g{ki}-gu₁₀ e₂ zi-gu₁₀ & še-eb unug{ki}-gu₁₀#\n15'. %es [še-eb] e₂#-an-na-ta & e₂-gi₆-par₃-imin-gu₁₀#\n16'. %es [ma-l]a-ga-me & nu-me-a-gu₁₀\n17'. %es [ma]-la-ga-me & nu-me-a-gu₁₀#\n18'. %es [du₅]-mu gal-gu₁₀ & e₂-gi₄ gal-gu₁₀\n19'. %es unu₂# du₃-a-gu₁₀ & {na₄}šuba-gu₁₀\n20'. %es e₂ umun bur-ra & ba-e-gub-gu₁₀\n21'. %es e₂ gašan za₃-bi & ba-e-tuš-a-gu₁₀\n22'. %es e₂ ši ka-nag-ga₂ & mu-un-ma-al-la-gu₁₀\n23'. %es ši kur-kur-ra & mu-un-<(ma-al-la-gu₁₀)>\n24'. %es ši-bi kur-kur-ra & im-mi-in-il₂-il₂-gu₁₀\n25'. %es ši {d}a-nun-na-ke₄-e-ne & an-da-ma-al-la-gu₁₀\n26'. %es e₂# tur₃#-amaš-gin₇ & lu-lu#-a-gu₁₀\n27'. %es [e]-ze₂#-gin₇ amaš-gin₇ & lu-lu-a-gu₁₀\n28'. %es [bur]-gul-e & bur [gu]l-l[a]-gu₁₀\n29'. %es [z]a₂ dim₂-ma [& na₄ ba-an-dim₂]-m[a]-gu₁₀\n30'. %es a#-ka₂-bi-ta [& ki u₆-di-gu₁₀]\n31'. %es e-ze₂ ki šu peš₆# [& na-ag₂-mu-lu-a-gu₁₀]\n32'. %es ma? nig[in₃-mar-ra & kur-kur-ra-gu₁₀]\n33'. %es e₂-ma-[mu₂-da & ma-du₃-a-gu₁₀]\n34'. %es [uru₂] ma#-[mu₂-da & ma-du₃-a-gu₁₀]\n@reverse\n1'. %es me kal!-k[al ...-bi & e₂-a am₃-gi₄]\n2'. %es me-bi a[l-ur₄-ur₄-ra & ub-be₂/ba ba-da-gub]\n3'. %es garza-[bi ...]\n4'. %es e₂ z[i-gu₁₀? ...]\n5'. %es e₂ z[i-gu₁₀? ...]\n6'. %es u₅# [...]\n7'. %es e₂-a x [...]\n8'. %es u₅# [...]\n9'. %es e₂-šar₂?#-[ra? ...]\n10'. %es {giš}du₃?# x [...]\n11'. %es {giš}du₃?# [...]\n12'. %es i#/ad?#/ze₂?# [...]\n13'. %es x [...]\n14'. %es x [...]",
+  "checked_at": "2027-01-02T00:51:44Z"
+ },
+ "1881,0204.201": {
+  "ok": true,
+  "joins": [
+   [
+    "1881,0204.201",
+    "1881,0727.91"
+   ]
+  ],
+  "notes": "Text restored from duplicates and parallels K.3946+ (CT 30, Pl. 41), K.182+ (CT 28, Pl. 48), Rm.480; see also Jeyes, BLO nr. 83:47-48. [HS]",
+  "introduction": "",
+  "genres": [
+   "CANONICAL > Divination > Extispicy"
+  ],
+  "atf": "@obverse\n1. [BE ZE₂ SUHUŠ-MEŠ-ša₂ x x x x] ZI#-MEŠ-ha#\n2. ($___$) SUHUŠ#-[(MEŠ) ERIN₂-MU GI.NA-MEŠ SUHUŠ-(MEŠ) ERIN₂ KUR₂] ZI-MEŠ-ha\n3. BE# MIN₃-u₂ [ZE₂ 150-ša₂] KAR#-ma# GUR#-ma# DINGIR E₂ GAR-ma GUB-iz\n4. ($___$) KUR# [KUR₂ ana] kar#-ši-ka# GUR-ri-šu₂\n$ single ruling\n5. BE šal-šu MU-NI ZE₂ [15]-at SUHUŠ-MEŠ ERIN₂-MU GIN-MEŠ SUHUŠ ERIN₂ KUR₂ ZI-MEŠ\n$ single ruling\n6. BE-ma ZE₂# 15#-[at ana IG]I-ka NA GIR₂ KA DU₁₀.GA KAL! u₃\n7. ($___$) G[IR₂ 15 ZE₂] GAR-MEŠ-ma ZE₂ 15-at ta-qab-bi\n$ single ruling\n8. BE [ZE₂] GIM SAG#.DU# {giš}NIG₂.GUL ERIN₂ NUN GABA.RI NU TUKU-ši\n9. ($___$) [SAG]-sa₃ GIM ta-ar-pa-ṣi ša₂-niš GIM SAG#.DU GU₄.UD{ku₆}\n$ single ruling\n10. BE MIN₃-u₂ MU-NI ZE₂ GIM SAG.DU <NIG₂>.BUN₂-NA{ku₆} NUN GABA.RI NU TUKU-ši#\n$ single ruling\n11. BE ZE₂ ana 15 GIM ši-bir-ri ana NUN ina ni-šu₂-tu₂ ma-am-man-šu₂\n12. ($___$) ana MUNUS.HUL-ti₃ ZI-šu₂ ši-bir-ru {d}GIR₃\n13. ($___$) GIM SAG.DU UDU.NITA₂ gam-rat\n$ single ruling\n14. BE ZE₂ GIM bi-nu-ut tam-tim DINGIR u LUGAL uš-te-lem-mi-nu-ma iz-zir-ru\n#note: copy of K.8100:12 has @akk{[...]-ma iz!(AB)-ze-ru}.\n15. ($___$) GIM u₄-gal#-li ša₂ IGI {d}+EN\n$ single ruling\n16. [B]E ZE₂ GIM il-lu-ri-ma A-MEŠ-ša₂ NU E₃-MEŠ\n17. KUR₂# ina ME₃ EDIN# i#-ger#-ra-an-ni\n#note: copy of K.8100:15 has @akk{MURUB₄} instead of @akk{EDIN}.\n18. [i]l-lu-ur-giš-di-lu ad-du ina ṣa-a#-ti# MU-N[I qa-b]i\n19. [a]d-di ša₂ {giš}GIGIR ad-du maš-g[a-šu₂]\n@reverse\n1'. ($___$) ši#-kin# ZE₂ SAG.UŠ GIM [{na₄}.SIG₇.SIG₇ 15-ša₂ ana IGI ŠU.SI]\n2'. ($___$) [1]50-ša₂ ana IGI SIG ni-ri# G[AR-MEŠ]\n3'. [...] za [...]\n4'. BE ZE₂# GIM NA₄ ZU₂.LUM.MA#-ma# ze#-rat B[A.AN.ZA iʾ-al-lad]\n5'. ($___$) GIM ZU₂.LUM.MA-ma [ina MURUB₄-ša₂] ana# ma#-ra-ki-ša₂ AN#.[TA u KI.TA]\n6'. ($___$) e-ṣir#-ma ul az?# x x ana EGIR#-šu₂ ul E₃#-[ma]\n7'. ($___$) ul ip-par-ra-as MIN a? x x x mah? x x x\n8'. BE# ZE₂# GIM# lul#-mi-i BURU₁₄# KUR NU SI.SA₂\n9'. ($___$) [GIM] an-ṣa#-ab#-ti\n$ single ruling\n10'. BE# [x x] x x EME di-hu GIM A.GAR.GAR ŠUB-ma SA₅\n11'. ($___$) x in?#/bu?# uš ul x x x x hu x\n$ single ruling\n@colophon\n12'. BE#? šu#-ma#-tu#? ši-i-bi u mu-kal-lim-ti ša₂ ŠU#.SI# ana# IGI#-ka#\n13'. AD?#.HAL?# NAM#.AZU# ZU#-u ZU-a IGI-im NU ZU-u NU# IGI#-mar#\n14'. NIG₂#.GIG# {d}ŠULLAT₂ [u] {d}HANIŠ₂ DUB {m}{d}+EN-a#-hu#-ŠUM₂#?-A\n15'. DUMU# {m}{d}UTU#-ba-a-ri#? {lu₂}MAŠ₂.ŠU.GID₂.GID₂\n$ 3 lines blank\n$ end of reverse",
+  "checked_at": "2027-01-02T00:47:35Z"
+ },
+ "BM.99101": {
+  "ok": true,
+  "joins": [
+   [
+    "BM.99101",
+    "1880,0719.295"
+   ]
+  ],
+  "notes": "",
+  "introduction": "",
+  "genres": [],
+  "atf": "@obverse\n1'. [BE MIN-ma] ina SILIM-ti 150 ŠU.SI [x x x x x x x x x x]\n2'. [BE MIN-m]a ina SILIM-ti 15 ŠU.SI [x x x x x x x x x x x x x]\n3'. [BE MIN-m]a ina SILIM-ti SAG 15 [x x x x x x] NU SILIM [KIMIN]\n4'. [BE MIN-m]a ina SILIM-ti SAG 150 ŠU.SI [x x x x x] SILIM-at₂ [KIMIN]\n5'. [BE MIN-m]a ina SILIM-ti SAG ŠU.SI BAR-[ma x x] NU SILIM-at₂ [KIMIN]\n6'. [BE MIN-m]a ina SILIM-ti EDEN ša₂ ŠU.SI [x 3]-TA.AM₃ DU₈-MEŠ NU SILIM-at₂ [KIMIN]\n7'. [BE MIN-m]a ina SILIM-ti ina SAG ŠU.SI [x x x] BUR₃ ŠUB-di NU SILIM-at₂\n8'. [BE MIN-m]a ina SILIM-ti [x x x x] BUR₃ ŠUB-di NU SILIM-at₂\n9'. [x x x x x x x x x] x 150 ŠU.SI KAR [x x x]\n10'. [x x x x x x x x x] GAR-ma KI.TA IGI [x x x x x x x x]\n11'. [x x x x x x x x kam]-tu₄ ŠUB-at₂ [x x x x x x x x]\n12'. [x x x x x x x x k]am-tu₄ [x x x x x x x x]\n@reverse\n1'. [BE ZE₂ SUHUŠ-MEŠ]-ša₂ 15 u 150 ZI-MEŠ-ha NU SILIM-at₂ [ina NU SILIM-ti SILIM-at]\n2'. [BE ina SILIM-ti ZE₂ IGI].IGI-at NU SILIM-[at ina NU SILIM-ti SILIM-at]\n3'. [BE ina SILIM]-ti ZE₂ šal-hat NU SILIM-at [ina NU SILIM-ti SILIM-at]\n4'. [BE ina SILIM]-ti ZE₂ [A]-MEŠ-ša₂ DUG₃.GA NU SILIM-at [x x x x x x]\n5'. [BE ina SILIM]-ti ZE₂ hal-qat NU SILIM-at [x x x x x x x x x]\n6'. [BE ina SILIM]-ti ZE₂ 15 u 150 it-ku-mat-ma di-ik-šu₂-ša₂ SIG-ša₂ IGI-MEŠ NU SILIM-[at ina SILIM-ti SILIM-at]\n7'. [BE ina SILIM-ti] ZE₂ UGU ŠID-[M]EŠ-šu₂ GAL-bi NU SILIM-at ina NU [SILIM-at]\n8'. [BE ina SILIM-ti] ina 15 ZE₂ BUR₃-MEŠ 3 ŠUB.[meš SILIM]-at NU SILIM-at ina NU [SILIM-ti SILIM-at]\n9'. [BE ina SILIM-ti] ZE₂ raq-[qat] NU SILIM-at ina NU [x x x x x x x x x]\n10'. [BE ina SILIM-ti] ina 150 ZE₂ BUR₃-MEŠ 3 ŠUB-[MEŠ] NU SILIM-at [x x x x x x x x x]\n11'. [BE ina SILIM-ti] GUB₃ ZE₂ 3-ma [x x x x x x x x x x x x]\n12'. [BE ina SILIM-ti] GUB₃ ZE₂ DU₈ du [x x x x x x x x x x x]\n13'. [BE ina SILIM-ti] GUB₃ ZE₂ DU₈ [x x x x x x x x x x x x x]",
+  "checked_at": "2027-01-02T00:47:44Z"
+ },
+ "K.11957": {
+  "ok": true,
+  "joins": [
+   [
+    "K.11568",
+    "K.11957",
+    "K.13500",
+    "K.16457"
+   ]
+  ],
+  "notes": "BabMed Team, 2013–2018.\n4'-8' // BAM 268 iii 3'-5'(AB)",
+  "introduction": "",
+  "genres": [
+   "CANONICAL > Technical > Medicine > Therapeutic"
+  ],
+  "atf": "1'. [... GAG?-M]EŠ DIRI# GIM IZI TAB-š[u ...]\n2'. [... ana IGI G]IG MAR LA₂-su-m[a ...]\n3'. [...] MUD₂ {giš}ERIN EŠ-MEŠ [...]\n$ single ruling\n4'. [... GI]G MIN ni-ip-še DIRI.DIRI-m[a? ...]\n5'. [...] x um-me-di it-ta-šu₂ x [...]\n6'. [... x-l]i-ne₂-ʾi-šu-nu-ti GAZI{sar} [...]\n7'. [... {g]iš!}BAN-ti A.BAR₂ ina I₃ [...]\n$ single ruling\n8'. [...] x ni#-ip#-še# GIG-m[a ...]",
+  "checked_at": "2027-01-02T00:48:53Z"
+ },
+ "K.16457": {
+  "ok": true,
+  "joins": [
+   [
+    "K.11568",
+    "K.11957",
+    "K.13500",
+    "K.16457"
+   ]
+  ],
+  "notes": "",
+  "introduction": "",
+  "genres": [
+   "CANONICAL > Technical > Medicine"
+  ],
+  "atf": "@column 1'\n1'. [...] BAR#? ZU₂.LUM.MA 2 GIN₂ ILLU {šim}BULUH\n2'. [... SAHAR] a-sur-re-e 1-niš ina I₃.GIŠ tara-bak LAL\n$ single ruling\n3'. [...] x a KI.DURU₅ it-ta-ši-na\n4'. [... K]I.DURU₅ ana ZI.MEŠ-ši-na {šim}GUR₂.GUR₂\n5'. [...] U₅ ARGAB{mušen} 4 U₂-HI.A ŠEŠ mal-ma-liš\n6'. [... ina I₃.GIŠ] EREN EŠ.MEŠ ana IGI GIG MAR LAL-ma TI\n$ single ruling\n7'. [...] x-ma BAD-MEŠ 1 KISAL SAHAR# a-sur-re-e\n8'. [...] x\n@column 2'\n1'. a-na i-ši-it [...]\n#note: Or @akk{i-ši-id}\n2'. ina I₃.GIŠ EREN [...]\n$ single ruling\n3'. a-na i-ši-it x [...]\n#note: Or @akk{i-ši-id}\n4'. 3 U₂-HI.A ŠEŠ TEŠ₂.BI S[UD₂ ...]\n$ single ruling\n5'. a-na si-hi-ip-ti {d}iš₈-tar₂ [...]\n6'. ana IGI GIG I₃.NUN.NA ŠE[Š₂ ...]\n$ single ruling\n7'. a-na si-hi-ip-ti {d}iš₈-tar₂ dim-[tu₂? ...]\n$ single ruling\n8'. a-na e-ri-mu ma-gal na-gul x [...]\n9'. 3 U₂-HI.A ŠEŠ TEŠ₂.BI SUD₂ x [...]\n$ single ruling\n10'. [a-na] e-ri-mu ma-g[al na-gul ...]\n11'. [...] x HI.HI [...] x",
+  "checked_at": "2027-01-02T00:49:04Z"
+ }
+}

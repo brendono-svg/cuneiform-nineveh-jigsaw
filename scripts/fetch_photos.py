@@ -1,66 +1,30 @@
 #!/usr/bin/env python3
 """
-Fetch fragment photographs into the photo cache ($JIGSAW_IMAGES, default data/images).
+Fetch fragment photographs from eBL into the photo cache ($JIGSAW_IMAGES, default data/images).
 
-Naming convention used by every engine:
-    <CDLI P-number>.jpg        from https://cdli.earth/dl/photo/<P>.jpg   (fallback: eBL photo)
-    FID_<museum no.>.jpg       from https://www.ebl.lmu.de/api/fragments/<id>/photo
-                               (fragments with no CDLI number; non [A-Za-z0-9._-] -> '_')
+File names: <CDLI P-number>.jpg, or FID_<museum no.>.jpg for fragments with no CDLI number.
 
-The full Kuyunjik cache is ~15k photos / ~3.6 GB in the research runs. Most
-scripts also download missing photos on demand, so you can start small:
+    python scripts/fetch_photos.py --ids K.17448 K.20240
+    python scripts/fetch_photos.py --from-results
+    python scripts/fetch_photos.py --manifest seed/photo_manifest.txt
+    python scripts/fetch_photos.py --all --min-lines 4
 
-    python scripts/fetch_photos.py --ids K.17448 K.20240          # specific fragments
-    python scripts/fetch_photos.py --from-results                  # all fragments named in results/v9_indirect
-    python scripts/fetch_photos.py --manifest seed/photo_manifest.txt   # EXACT v9 photo set (2,883 files, ~3.6 GB)
-    python scripts/fetch_photos.py --all --min-lines 4             # whole corpus (slow, be polite)
-
-NOTE: the v9.1 expansion only considers fragments that have a cached photo, so
-use --manifest to reproduce the published v9.1 numbers exactly.
-
-Re-runs skip files already present. Use --workers to control concurrency (default 4).
+Speed: one request every 10 s, the Crawl-delay in eBL's robots.txt. The 2,883-photo manifest
+therefore takes about 8 hours and the full corpus about 2 days; runs resume where they stopped.
+All photos come from one source on purpose: mixing CDLI and eBL scans lets a model learn the
+scanner instead of the clay. The photographs are not covered by this repository's code licence.
 """
-import argparse, glob, json, os, re, sqlite3, sys, time, urllib.parse, urllib.request
-from concurrent.futures import ThreadPoolExecutor
+import argparse
+import glob
+import os
+import re
+import sqlite3
+import sys
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'engine'))
 from jigsaw_paths import DATA_DIR, IMG_DIR, V9_RESULTS  # noqa: E402
-
-UA = {'User-Agent': 'cuneiform-nineveh-jigsaw/1.0 (research; photo cache)'}
-
-
-def img_path(fid, cdli):
-    key = cdli if cdli else 'FID_' + re.sub(r'[^A-Za-z0-9._-]', '_', fid)
-    return os.path.join(IMG_DIR, f'{key}.jpg')
-
-
-def _get(url):
-    try:
-        with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=30) as r:
-            data = r.read()
-        return data if len(data) > 4000 and data[:2] == b'\xff\xd8' else None
-    except Exception:
-        return None
-
-
-def fetch_one(item):
-    fid, cdli = item
-    out = img_path(fid, cdli)
-    if os.path.exists(out) and os.path.getsize(out) > 4000:
-        return 'skip'
-    urls = []
-    if cdli:
-        urls.append(f'https://cdli.earth/dl/photo/{cdli}.jpg')
-    urls.append(f'https://www.ebl.lmu.de/api/fragments/{urllib.parse.quote(fid)}/photo')
-    for u in urls:
-        data = _get(u)
-        if data:
-            tmp = out + '.part'
-            open(tmp, 'wb').write(data)
-            os.replace(tmp, out)
-            return 'ok'
-        time.sleep(0.2)
-    return 'miss'
+from common import img_path_for  # noqa: E402
+import ebl_client  # noqa: E402
 
 
 def ids_from_results():
@@ -79,7 +43,6 @@ def main():
     g.add_argument('--all', action='store_true')
     g.add_argument('--manifest', help='text file of image file names (e.g. seed/photo_manifest.txt)')
     ap.add_argument('--min-lines', type=int, default=0)
-    ap.add_argument('--workers', type=int, default=4)
     ap.add_argument('--db', default=os.path.join(DATA_DIR, 'kuyunjik.sqlite'))
     a = ap.parse_args()
 
@@ -89,7 +52,7 @@ def main():
         want = [f for f, (_, n) in rows.items() if n >= a.min_lines]
     elif a.manifest:
         names = {l.strip() for l in open(a.manifest) if l.strip()}
-        want = [f for f, (c, _) in rows.items() if os.path.basename(img_path(f, c)) in names]
+        want = [f for f, (c, _) in rows.items() if os.path.basename(img_path_for(f, c)) in names]
     else:
         raw = a.ids if a.ids else ids_from_results()
         want = []
@@ -99,13 +62,15 @@ def main():
                 want.append(f2)
     items = sorted({(f, rows[f][0]) for f in want})
     print(f'{len(items):,} fragments -> {IMG_DIR}')
-    stats = {'ok': 0, 'skip': 0, 'miss': 0}
-    with ThreadPoolExecutor(a.workers) as ex:
-        for i, s in enumerate(ex.map(fetch_one, items), 1):
-            stats[s] += 1
-            if i % 100 == 0 or i == len(items):
-                print(f'\r  {i:,}/{len(items):,}  {stats}', end='', flush=True)
-    print()
+    misses = []
+    for i, (fid, cdli) in enumerate(items, 1):
+        err = ebl_client.fetch_photo(fid, img_path_for(fid, cdli))
+        if err:
+            misses.append((fid, err))
+        if i % 20 == 0 or i == len(items):
+            print(f'  {i:,}/{len(items):,}  missing: {len(misses)}', flush=True)
+    for fid, err in misses:
+        print(f'  no photo: {fid} ({err})')
 
 
 if __name__ == '__main__':

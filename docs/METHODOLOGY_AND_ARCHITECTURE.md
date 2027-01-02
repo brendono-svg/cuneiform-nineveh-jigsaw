@@ -1,5 +1,7 @@
 # Methodology & System Architecture (v1.0 → Precision v8.2)
 
+> **Corrected January 2027.** This document describes how the v8.2 and v9 engines were designed. The accuracy figures and the "verified" and "novel" labels below are superseded. Current figures are in the [README](../README.md) and `results/`; the current status of every pair is in the [catalogue](DISCOVERIES_CATALOG.md).
+
 ## 1. High-Level Pipeline Overview
 
 ```mermaid

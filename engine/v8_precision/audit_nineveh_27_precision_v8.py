@@ -16,6 +16,7 @@ Fixes ALL 5 code bugs caught during the 27-for-27 visual audit:
 import os as _os, sys as _sys  # --- jigsaw bootstrap: repo-relative paths ---
 _sys.path.insert(0, _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))
 from jigsaw_paths import *  # noqa: E402,F401,F403
+from common import is_multi_piece  # noqa: E402
 import os, sys, json, re, math, time, sqlite3
 import numpy as np
 import cv2
@@ -86,7 +87,7 @@ def segment_bm_1to1_v81(fid, cdli, bm_dims, atf_info, prefer_bottom=False):
     bw, bl, bth = bm_dims.get(fid.rstrip('+'), (None, None, None))
     if mm_per_px is None:
         mm_per_px = 10.0 / 118.11
-    if bw and bl and bw > 5 and bl > 5 and not fid.endswith('+'):
+    if bw and bl and bw > 5 and bl > 5 and not is_multi_piece(fid):
         bm_max = max(bw, bl); cur_max = max(ow, oh) * mm_per_px; ratio = cur_max / bm_max
         # BUG #7 FIX: Trust exact BM physical caliper whenever noisy scale-bar drifts >14% on single unjoined shards!
         if not has_bar or ratio < 0.88 or ratio > 1.14:

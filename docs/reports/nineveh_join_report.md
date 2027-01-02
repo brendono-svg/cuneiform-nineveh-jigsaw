@@ -1,5 +1,7 @@
 # Nineveh (Library of Ashurbanipal) Computational Join Hunt
 
+> **Historical report, kept as written.** Its accuracy figures and discovery claims are superseded. See the [catalogue](../DISCOVERIES_CATALOG.md) for the current status of each pair.
+
 We built and ran an end-to-end multimodal join-hunting pipeline on the **Kuyunjik (Nineveh)** collection of the British Museum, combining:
 - **15,537 Kuyunjik fragments** from the open [eBL Zenodo corpus](https://zenodo.org/records/10018951) (including **8,105 unclassified fragments** with CDLI numbers)
 - **Live Dec 2026 eBL API verification** (`ebl.lmu.de/api/fragments/<id>`) to filter out any join already discovered by scholars

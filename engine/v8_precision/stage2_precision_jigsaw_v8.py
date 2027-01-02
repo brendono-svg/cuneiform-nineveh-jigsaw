@@ -25,6 +25,8 @@ import os, sys, json, math, time, re, sqlite3, pickle, urllib.request
 from concurrent.futures import ThreadPoolExecutor, ProcessPoolExecutor
 import numpy as np
 import cv2
+
+import ebl_client
 from scipy.signal import find_peaks
 from PIL import Image as _PILImage
 _PILImage.MAX_IMAGE_PIXELS = None
@@ -118,19 +120,7 @@ def compute_inscribed_height_mm(gy_abs, msk_s, eff_px, h_mm):
 
 
 def download_cdli_photo(pid):
-    out_p = os.path.join(IMG_DIR, f"{pid}.jpg")
-    if os.path.exists(out_p) and os.path.getsize(out_p) > 4000:
-        return True
-    try:
-        req = urllib.request.Request(f"https://cdli.earth/dl/photo/{pid}.jpg", headers={'User-Agent': 'CuneiformV8'})
-        data = urllib.request.urlopen(req, timeout=12).read()
-        if len(data) > 4000 and data[:2] == b'\xff\xd8':
-            with open(out_p, 'wb') as f:
-                f.write(data)
-            return True
-    except Exception:
-        pass
-    return False
+    return ebl_client.fetch_cdli_photo(pid, os.path.join(IMG_DIR, f"{pid}.jpg")) is None
 
 
 def segment_cdli_fatcross_1to1(pid, dims_mm, obv_lines):

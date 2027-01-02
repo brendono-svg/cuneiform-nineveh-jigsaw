@@ -1,5 +1,7 @@
 # Handoff Blueprint for Claude: Scaling Indirect Same-Tablet (`(+)`) & Same-Scribe (`(~)`) Matching (v9.1 → v10)
 
+> **Corrected January 2027.** This document is the original plan for a v10. Its baseline figures are superseded, and its "new discoveries" have been reclassified. Current figures are in the [README](../README.md) and `results/`; the current status of every pair is in the [catalogue](DISCOVERIES_CATALOG.md).
+
 > **Origin:** *"Is there any way we can analyze better for shards that are not joined [touching] but look like they are from the same tablet? We seem to have found four or five with high confidence. Can we do better with a different analytical approach—without too many false positives?"*
 
 ---
