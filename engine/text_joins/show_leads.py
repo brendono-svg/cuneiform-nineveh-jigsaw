@@ -5,6 +5,8 @@ Keeps pairs whose broken lines run on in at least three different lines and whos
 then checks each against eBL's current joins and notes. Pairs eBL already joins or mentions are listed apart: they
 were not used to train the re-ranker, so they show how often the list is right.
 Run rank_joins.py first.   --offline uses only records already saved.
+--photos also saves photographs of the strongest pairs without a link in eBL, and of the known joins shown for
+comparison, to viewer/lead_media.json.
 """
 import json
 import os
@@ -199,6 +201,30 @@ def document(leads, metrics, checked):
     return '\n'.join(L).rstrip() + '\n'
 
 
+def save_photos(leads, n=12, size=640):
+    """Small copies for the viewer. A missing photo is left out, and the viewer says so."""
+    import base64
+    import sqlite3
+    import cv2
+    import ebl_client
+    from jigsaw_paths import DATA_DIR, VIEWER_DIR
+    cdli = dict(sqlite3.connect(os.path.join(DATA_DIR, 'kuyunjik.sqlite')).execute('SELECT id, cdli FROM fragments'))
+    chosen = [x for x in leads if x['ebl_status'] == 'unjoined'][:n] + [x for x in leads if 'score' not in x]
+    out = {}
+    for f in dict.fromkeys(x[k] for x in chosen for k in ('a', 'b')):
+        path = common.img_path_for(f, cdli.get(f) or '')
+        err = ebl_client.fetch_photo(f, path)
+        im = None if err else cv2.imread(path)
+        if im is None:
+            print('no photo', f, err)
+            continue
+        k = size / max(im.shape[:2])
+        im = cv2.resize(im, None, fx=k, fy=k, interpolation=cv2.INTER_AREA) if k < 1 else im
+        out[f] = 'data:image/jpeg;base64,' + base64.b64encode(cv2.imencode('.jpg', im, [cv2.IMWRITE_JPEG_QUALITY, 72])[1]).decode()
+    json.dump(out, open(os.path.join(VIEWER_DIR, 'lead_media.json'), 'w'), indent=0)
+    print(len(out), 'photos saved')
+
+
 def main():
     short = [x for x in json.load(open(os.path.join(OUT, 'join_shortlist.json'))) if wanted(x)]
     groups, _ = common.split_by_status(short, offline='--offline' in sys.argv)
@@ -211,6 +237,8 @@ def main():
     json.dump({'checked': checked, 'leads': short, 'known_joins': examples}, open(os.path.join(OUT, 'leads.json'), 'w'), ensure_ascii=False, indent=1)
     open(DOC, 'w').write(document(short, json.load(open(os.path.join(OUT, 'join_metrics.json'))), checked))
     print(len(short), 'leads ->', DOC)
+    if '--photos' in sys.argv:
+        save_photos(short + examples)
 
 
 if __name__ == '__main__':

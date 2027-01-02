@@ -12,7 +12,7 @@ Searches the British Museum's Kuyunjik (Nineveh) tablets for fragments that may 
 
 ## See the results
 
-Open `viewer/nineveh_workbench.html` in a browser. It is one file and works offline. Each pair shows the evidence for and against it, earlier scholarship, and measurements next to what unrelated fragments score.
+Open `viewer/nineveh_workbench.html` in a browser. It is one file and works offline. The **Joined text** tab lets you read two pieces as one, line by line across the break, with the missing words filled in only where another tablet preserves them. In the Inspector, each pair shows the evidence for and against it, earlier scholarship, and measurements next to what unrelated fragments score.
 
 The same list as text: [docs/DISCOVERIES_CATALOG.md](docs/DISCOVERIES_CATALOG.md).
 
@@ -24,14 +24,14 @@ Of the 22 pairs, 9 are open leads with no link in eBL. Six were already proposed
 
 - **First search step (text):** AUC 0.85 (95% range 0.78–0.92) on 57 known joins among 132,099 pairs. 38 of the 57 rank in the top 3,000.
 - **Fit of touching edges: no better than chance.** On 49 known joins against 300 mismatched pairs, every measure (edge length, gap, line spacing, clay colour) had a range that includes 0.5. Real joins and mismatched pairs passed the full set of limits equally often, 14%. Treat the 3D fits as illustrations, not evidence. The test has limits: in joins of three or more pieces, the two fragments may not touch.
-- **Same-tablet matching:** being re-measured. The earlier figure should not be relied on.
+- **Same-tablet matching: weak, and the photographs add nothing measurable.** Telling 104 same-tablet pairs from 105 pairs of separate copies, the model scores AUC 0.61 (95% range 0.52–0.72) when both groups share a museum-number prefix. Photo features alone score 0.52, which is chance; text alone scores 0.62. An earlier figure of 0.79 came partly from a shortcut in the test.
 
 ## Text-only tools
 
 These need no photographs, so they cover the whole collection in minutes.
 
 - **Identify unlabelled fragments.** 7,933 fragments have no text type in the 2023 eBL snapshot. The tool gives 1,805 of them a type at 0.9 confidence or more. On hidden labels it is right 96% of the time at that level. Where eBL has since added its own label, 135 of 145 agree. About two in five of the suggestions looked up had since been labelled, so check eBL before calling one new. List: `results/text_joins/identified.json`.
-- **Find joins from broken lines.** It looks for words and phrases that run from one fragment to another. For 969 fragments with a known partner, it put that partner in the top 10 for 185, out of 15,537 fragments. As a list of best pairs overall it is weak: 9 of its top 100 were real. The best pairs, side by side: [docs/TEXT_LEADS.md](docs/TEXT_LEADS.md).
+- **Find joins from broken lines.** It looks for words and phrases that run from one fragment to another. For 969 fragments with a known partner, it put that partner in the top 10 for 187, out of 15,537 fragments. As a list of best pairs overall it is weak: 11 of its top 100 were real. The best pairs, side by side: [docs/TEXT_LEADS.md](docs/TEXT_LEADS.md).
 
 ## What has not been done
 

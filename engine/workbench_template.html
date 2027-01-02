@@ -1453,7 +1453,7 @@ function renderBenchmarks() {
     <section class="bench-card"><div><h2>Touching joins: does the edge fit mean anything?</h2>
       <p>${g.n_joins} known joins were compared with ${g.n_mismatched} pairs made by mixing up the same fragments. ${geometryWorks() ? '' : '<strong>No measure reliably told them apart, so a good-looking fit is not evidence of a join.</strong> '}The test has limits: only ${g.n_two_piece} of the joins have exactly two pieces, and in larger joins the two fragments may not touch each other.</p></div>
       <div class="tbl-wrap"><table class="abl-table"><thead><tr><th>Passes the program’s limits</th><th class="num">Known joins</th><th class="num">Mismatched pairs</th></tr></thead><tbody>
-        ${Object.entries(g.pass_rate).map(([k, v]) => `<tr><td>${esc(k[0].toUpperCase() + k.slice(1))}</td><td class="num">${pct(v.joins)}</td><td class="num">${pct(v.mismatched)}</td></tr>`).join('')}</tbody></table></div>
+        ${Object.entries(g.pass_rate).map(([k, v]) => `<tr><td>${esc((k[0].toUpperCase() + k.slice(1)).replace('All gates', 'All limits, including clay and line spacing'))}</td><td class="num">${pct(v.joins)}</td><td class="num">${pct(v.mismatched)}</td></tr>`).join('')}</tbody></table></div>
       <div class="tbl-wrap"><table class="abl-table"><thead><tr><th>Each measure alone</th><th class="num">AUC</th></tr></thead><tbody>
         ${order.map(k => `<tr><td>${MEASURE_LABEL[k][0]}</td><td class="num">${ci(g.measures[k])}</td></tr>`).join('')}</tbody></table></div></section>
 

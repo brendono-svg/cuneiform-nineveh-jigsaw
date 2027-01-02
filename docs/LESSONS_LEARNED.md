@@ -117,6 +117,7 @@ Even after passing ALL 6 visual & geometric gates (`ΔE < 4`, `RMS < 0.65 mm`, `
 - **Count tablets, not pairs.** One tablet supplied a quarter of the v9 positives. It is now capped at three pairs per tablet, and intervals resample whole tablets.
 - **Compare with mismatched pairs.** The fitting program always returns its best fit. A good-looking gap means nothing until you know how often unrelated fragments do as well. Run `engine/measure_pairs.py calibrate`.
 
+- **After those fixes, the v9 photo features scored at chance.** On same-prefix pairs: colour 0.49, surface patches 0.48, all photo features 0.52, text alone 0.62, the full model 0.61 (95% range 0.52–0.72). The old headline was 0.79. Six pairs selected for the test have no usable photo.
 - **Look at the control.** `BENCH-01` was used to set the fitting limits, but its K.16457 photo already shows both pieces glued together. Nobody had opened the two photos side by side.
 
 **Text**
@@ -128,10 +129,11 @@ Even after passing ALL 6 visual & geometric gates (`ΔE < 4`, `RMS < 0.65 mm`, `
 
 - **The old test set was ten times too small.** eBL's live join lists give 642 touching pairs in 178 tablets. Earlier versions tuned on 60. The records were fetched because earlier models had flagged those fragments, so the set may favour joins that are easy to spot.
 - **Words that run across a break carry real signal, but not enough alone.** Scoring every broken line against every other put the true partner in the top 10 of 15,537 fragments for 44 of 642 pairs; chance would give about one. Yet a high score is usually wrong: above 20 there were 6 true pairs and 63 false ones.
-- **Adding text similarity helps.** Of 969 fragments with a known partner, the partner came first for 56 and in the top 10 for 185. Text similarity alone gave 49 and 168, broken lines alone 27 and 128.
+- **Adding text similarity helps.** Of 969 fragments with a known partner, the partner came first for 60 and in the top 10 for 187. Text similarity alone gave 49 and 168, broken lines alone 27 and 128.
 - **Finding a partner for one fragment is much easier than making a list of the best pairs overall.** The first corpus-wide list had none right in its top 10. Near-identical scraps of stock formulas, such as *ina NU SILIM-ti₃ SILIM-at₂*, filled it.
 - **Three changes helped:** how highly each fragment ranks the other, counting only *different* lines that run on, and checking whether the right piece repeats the left. They raised the top 10 from 0 to 2 correct and the top 100 from 5 to 9. That is still poor.
 - **Look at the leads by eye before trusting a filter.** Reading them side by side showed the remaining traps: litanies where every line ends alike (*...-ni-a*), lists with a fixed first column (*DIŠ ina iti-...*), and lists of stones or stars. Any two such texts seem to run on.
+- **A third tablet that bridges the break is a good reading aid and poor evidence.** It seemed convincing by eye: in the known join K.18831 + K.2133, one duplicate preserves two lines straight across. But adding it to the re-ranker left the top-10 count at 187 of 969. Stock phrases are bridged by many tablets, whether or not the two pieces join.
 - **Use rivals as a warning.** When several fragments fit the same edge nearly as well, at most one is right. `show_leads.py` names them.
 - **Text type is the easiest win.** The identifier was tested three ways: hidden labels (96% right at 0.9 confidence), museum descriptions (93% agree), and types eBL has added since the 2023 snapshot (135 of 145 agree). The third test came free from records already downloaded.
 - **Old snapshots make old news look new.** Of 355 confident suggestions looked up, 145 had since been labelled by eBL. Check live before calling a label new.
