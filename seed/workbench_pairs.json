@@ -56,7 +56,8 @@
      "en": "Month IV (Duʾūzu) Day 14 lunar eclipses (4 winds, shooting star, angry gods return to the land) ..."
     }
    ],
-   "measure_fit": true
+   "measure_fit": true,
+   "placement_from_text": "V_AB"
   },
   {
    "id": "NJ-V8-02",
@@ -224,7 +225,8 @@
     "An eBL editor reached the same conclusion independently."
    ],
    "evidence_against": [
-    "Still only marked \"probably\". The tablets have to be tried together."
+    "Still only marked \"probably\". The tablets have to be tried together.",
+    "The computer fitted K.15968 on the left. The text needs it on the right, so its edge fit does not support this join."
    ],
    "prior_work": [
     "eBL notes on K.4497 and K.15968 [EJ], [TM]"
@@ -282,7 +284,9 @@
      "en": "When into Ekur the defiled one wearing sandals entered ..."
     }
    ],
-   "measure_fit": true
+   "measure_fit": true,
+   "placement_from_text": "H_AB",
+   "model_note": "The 3D position is wrong: the text needs K.4497 on the left."
   },
   {
    "id": "NJ-15K-030",
@@ -339,7 +343,8 @@
      "en": "[Month IX (Kislīmu) Day 15 — Winter Solstice]: 4 minas watch of night!"
     }
    ],
-   "measure_fit": true
+   "measure_fit": true,
+   "model_note": "The 3D position is doubtful: eBL puts five missing lines between the pieces."
   },
   {
    "id": "NJ-V7-03",
@@ -545,7 +550,8 @@
    ],
    "evidence_against": [
     "The word gal survives on both pieces in several lines. If they really join, those signs must line up exactly.",
-    "eBL compares K.18736 with a different fragment, K.17989."
+    "eBL compares K.18736 with a different fragment, K.17989.",
+    "The computer fitted K.18736 above K.18679. The text needs them side by side, so its edge fit does not support this join."
    ],
    "prior_work": [
     "eBL note on K.18736: \"cf. K.17989\""
@@ -588,7 +594,9 @@
      "en": "(Right Akkadian half) Great warrior, dwelling in ..."
     }
    ],
-   "measure_fit": true
+   "measure_fit": true,
+   "placement_from_text": "H_AB",
+   "model_note": "The 3D position is wrong: the text needs K.18736 on the left, not above."
   },
   {
    "id": "IND-V9-01",

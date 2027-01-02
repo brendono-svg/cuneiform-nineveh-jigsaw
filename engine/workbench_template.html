@@ -1136,7 +1136,7 @@ function availableViews(it) {
     views.push({ id: 'loupe', label: 'Close-up', tip: 'A 16 mm square from each fragment, same scale.' });
   }
   if (it.media.thumb_a) views.push({ id: 'split', label: 'Photos', tip: 'Select a photo to enlarge it.' });
-  if (it.has_3d) views.push({ id: '3d', label: '3D', tip: it.media.mesh.seam_pts?.length ? 'Position chosen by the computer. Thickness is approximate.' : 'Shown with a gap: no contact is claimed.' });
+  if (it.has_3d) views.push({ id: '3d', label: '3D', tip: it.model_note || (it.media.mesh.seam_pts?.length ? 'Position chosen by the computer. Thickness is approximate.' : 'Shown with a gap: no contact is claimed.') });
   return views;
 }
 
@@ -1257,6 +1257,12 @@ const MEASURE_LABEL = {
   L_d: ['Difference in brightness', v => v.toFixed(0)],
   grain_r: ['Surface texture, larger ÷ smaller', v => v.toFixed(2) + '×'],
 };
+const FAIL_LABEL = { NO_BRK_FLAG: 'no broken edge recorded', SHORT: 'edge length', GAP: 'gap', LOCK: 'edge direction', PITCH: 'line spacing', ROW: 'line continuity',
+  HUE: 'clay hue', LIGHT: 'brightness', GRAIN: 'surface texture', THICK: 'thickness', REV_HUE: 'hue of the back' };
+function placement(it, mode) {
+  const [first, second] = mode.endsWith('AB') ? [it.a, it.b] : [it.b, it.a];
+  return `${esc(first)} ${mode[0] === 'H' ? 'left of' : 'above'} ${esc(second)}`;
+}
 const pct = v => Math.round(v * 100) + '%';
 function evidenceCard(title, rows, none) {
   return `<div class="plain-card"><h3>${title}</h3>${rows.length
@@ -1271,7 +1277,7 @@ function measurementCard(it) {
       ${Object.entries(MEASURE_LABEL).map(([k, [label, fmt]]) => `<tr><td>${label}</td>
         <td class="num">${g[k] == null ? 'not measurable' : fmt(g[k])}</td><td class="num">${g.chance[k] == null ? '–' : pct(g.chance[k])}</td></tr>`).join('')}
       </tbody></table></div>
-      <p class="sub">${g.fails.length ? 'Fails the program’s own limits: ' + esc(g.fails.join(', ')) : 'Within all of the program’s own limits.'}</p></div>`);
+      <p class="sub">Fitted position: ${placement(it, g.mode)}.${it.placement_from_text && it.placement_from_text !== g.mode ? ' <strong>The text needs ' + placement(it, it.placement_from_text) + ', so this fit is not evidence for the join.</strong>' : ''} ${g.fails.length ? 'Outside the program’s own limits for: ' + [...new Set(g.fails.map(f => FAIL_LABEL[f.split('(')[0]]))].join(', ') + '.' : 'Within all of the program’s own limits.'}</p></div>`);
   }
   if (f) {
     out.push(`<div class="plain-card"><h3>Photo and text comparison</h3>
