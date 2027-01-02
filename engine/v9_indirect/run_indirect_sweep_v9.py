@@ -186,10 +186,8 @@ def main():
     print(f"Loaded v9.0 Indirect Model (OOF AUC={mdl['metrics']['full_blend']['auc']}, P@20={100*mdl['metrics']['full_blend']['p20']:.1f}%) | Excluding {len(known_ind)} known (+) pairs", flush=True)
 
     # Also exclude our 14 Master Desk pairs so every candidate is 100% FRESH!
-    desk_html = open(f'{REPO_ROOT}/archive/viewer/nineveh_master_desk.html').read()
-    B_desk = json.loads(re.search(r'const BUNDLE = (\{.*?\});\n', desk_html, re.S).group(1))
-    desk_pairs = set(tuple(sorted((v['a'].rstrip('+'), v['b'].rstrip('+')))) for v in B_desk['deep_3d'].values())
-    desk_pairs |= set(tuple(sorted((v['a'], v['b']))) for v in B_desk['deep_3d'].values())
+    seen = json.load(open(f'{SEED_DIR}/v9_sweep_excluded_pairs.json'))
+    desk_pairs = {tuple(sorted((a.rstrip('+'), b.rstrip('+')))) for a, b in seen} | {tuple(sorted(p)) for p in seen}
 
     # 1. Load ALL 15,371 Nineveh fragments & build ATF indirect profiles
     conn = sqlite3.connect(KUY_DB)

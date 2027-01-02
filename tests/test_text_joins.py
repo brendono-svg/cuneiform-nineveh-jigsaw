@@ -67,7 +67,7 @@ def test_lead_filter_drops_copies_and_thin_evidence(monkeypatch):
 
 def test_leads_page_states_its_success_rate_and_keeps_unknown_apart():
     import show_leads
-    lead = {'a': 'K.1', 'b': 'K.2', 'left': 'K.2', 'rivals': [], 'rows': [{'l': 'x', 'r': 'y', 'l_open': True}], 'evidence': {'distinct_strong': 3}}
+    lead = {'a': 'K.1', 'b': 'K.2', 'left': 'K.2', 'rivals': [], 'rows': [{'l': 'x', 'r': 'y', 'l_open': True}], 'why': '3 different lines run on.'}
     page = show_leads.document([{**lead, 'ebl_status': 'unknown'}], {'lead_standard': {'known_tablets_real': 2, 'known_tablets_pairs': 24}}, '2027-01-02')
     assert '2 of the 24' in page and '1 could not be checked' in page and '## No link in eBL' not in page
     assert page.index('[K.2]') < page.index('[K.1]')      # the left piece comes first

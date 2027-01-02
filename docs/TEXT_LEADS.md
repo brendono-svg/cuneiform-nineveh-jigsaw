@@ -376,6 +376,8 @@ Of 166 pairs, eBL already joins 8 and mentions 18 in its notes; 140 have no link
 
 2 different lines run on. In a better preserved copy, 4 lines place them side by side. 3 other fragments fit nearly as well: K.14024, K.16892, K.9.
 
+**Review:** Stock text: a list or refrain that any two such pieces would share.
+
 ```
                                    DIŠ a₇ [… | …] ku₆°-tu₄°
                                              ^ ku₆ (1881,0727.258 and 4 more)
@@ -813,6 +815,8 @@ DINGIR-šu₂ d-15-šu₂ ina di-ni-šu₂ GUB-zu° [… | …] tab x
 
 3 different lines run on. In a better preserved copy, 3 lines place them side by side. 3 other fragments fit nearly as well: K.14994, K.17950, K.2759.
 
+**Review:** A litany. Both pieces preserve the same names.
+
 ```
                   kur gul-gul gašan e₂-an [… | …] ke₄
          an al-dub₂-ba gašan e₂-gi₆-par₃° [… | …] par₃°-ke₄
@@ -988,6 +992,8 @@ DINGIR-šu₂ d-15-šu₂ ina di-ni-šu₂ GUB-zu° [… | …] tab x
 ### [K.9305](https://www.ebl.lmu.de/library/K.9305) + [K.5653](https://www.ebl.lmu.de/library/K.5653)
 
 2 different lines run on. In a better preserved copy, 3 lines place them side by side. 6 other fragments fit nearly as well: K.10070, K.10155, K.13972, K.21787, K.3414.
+
+**Review:** A litany. Both pieces preserve the same names.
 
 ```
                          x-an-na e₂-za me [… | …] ri° kit-ti ša₂ pu-had-sa šu-ud-da-at
@@ -1668,6 +1674,8 @@ DINGIR-šu₂ d-15-šu₂ ina di-ni-šu₂ GUB-zu° [… | …] tab x
 ### [K.8211](https://www.ebl.lmu.de/library/K.8211) + [K.15239](https://www.ebl.lmu.de/library/K.15239)
 
 2 different lines run on. In a better preserved copy, 4 lines place them side by side.
+
+**Review:** Two copies: both preserve the same words.
 
 ```
                          ga₂° ellag₂ šed₇ [… | …] ne°
@@ -2588,6 +2596,8 @@ DINGIR-šu₂ d-15-šu₂ ina di-ni-šu₂ GUB-zu° [… | …] tab x
 
 5 different lines run on. In a better preserved copy, 5 lines place them side by side.
 
+**Review:** An eBL editor has ruled it out: “no join to K.8227 either [TM]”.
+
 > eBL note on K.8227: EAE 6 [ZsF] / %(portrait)%
 
 > eBL note on K.9966: +K.12654 [ZsF], included here /  / EAE 6 §§6-23; mss. q + h in Verderame's edition /  / no join to K.6982 or Sm. 1148 [ER] /  / no join to K.8227 either [TM]
@@ -2614,6 +2624,8 @@ DINGIR-šu₂ d-15-šu₂ ina di-ni-šu₂ GUB-zu° [… | …] tab x
 ### [K.7053](https://www.ebl.lmu.de/library/K.7053) + [K.18865](https://www.ebl.lmu.de/library/K.18865)
 
 3 different lines run on. 40 other fragments fit nearly as well: 1881,0204.289, 1881,0727.272, 1882,0323.122, BM.134544, DT.201.
+
+**Review:** Two copies. eBL lists lines 1–4 of K.7053 as parallel to K.18865 [ZsF].
 
 > eBL note on K.18865: 3'-6' // K.7053 1-4 [ZsF] /  / probably no join with K.14858
 
@@ -2810,6 +2822,8 @@ DINGIR-šu₂ d-15-šu₂ ina di-ni-šu₂ GUB-zu° [… | …] tab x
 ### [K.3413](https://www.ebl.lmu.de/library/K.3413) + [Rm.253](https://www.ebl.lmu.de/library/Rm.253)
 
 1 different line runs on. In a better preserved copy, 2 lines place them side by side. 58 other fragments fit nearly as well: 1879,0708.142, 1883,0118.213, 1891,0509.25, BM.121037, BM.128027.
+
+**Review:** Two copies. eBL lists the lines as parallel [Moren].
 
 > eBL note on K.3413: 7'-11' // Rm.253 1'-5' [Moren] /  / OB forerunner: BM 113915 i 12–17
 

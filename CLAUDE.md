@@ -12,7 +12,7 @@ Nineveh Joins: an app and search tools for finding cuneiform fragments in the Ni
 6. **Split train and test by tablet on both sides of a pair**, and report same-prefix pairs, so the museum number cannot give the answer away.
 7. **Only `engine/ebl_client.py` contacts eBL or CDLI.** Keep its delays and never run two downloaders at once.
 8. **Credit earlier proposals** in `credit`. `build_app.py` fails if a pair's group contradicts eBL, if credit is missing, or if an unconfirmed pair lists no doubts.
-9. **The app does not mention earlier versions.** History belongs in `docs/` and `archive/`.
+9. **The app does not mention earlier versions.** History belongs in `docs/`.
 
 ## 2. Common commands
 
@@ -64,5 +64,3 @@ Lessons from debugging on real tablets:
 4. Re-run the v9 benchmark at the corrected scale.
 5. Fetch the rest of the Kuyunjik photos (about 12,000 more, roughly 35 hours at the polite rate).
 6. Collect tablets with known scribes, so same-scribe matching can be tested.
-
-Background on the photo-based engines: [`archive/docs/`](archive/docs/).

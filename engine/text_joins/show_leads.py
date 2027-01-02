@@ -193,7 +193,7 @@ def document(leads, metrics, checked, reviewed=None):
             a = x['left']
             b = x['b'] if a == x['a'] else x['a']
             L += [f'### [{a}]({library_url(a)}) + [{b}]({library_url(b)})', '',
-                  evidence(x['evidence']) + (f" {len(x['rivals'])} other fragment{'s fit' if len(x['rivals']) > 1 else ' fits'} nearly as well: {', '.join(x['rivals'][:5])}." if x['rivals'] else ''), '',
+                  x['why'] + (f" {len(x['rivals'])} other fragment{'s fit' if len(x['rivals']) > 1 else ' fits'} nearly as well: {', '.join(x['rivals'][:5])}." if x['rivals'] else ''), '',
                   *([f"**Review:** {reviewed[frozenset((a, b))]}", ''] if frozenset((a, b)) in reviewed else []),
                   *[f'> eBL note on {f}: ' + ' / '.join(t.split('\n')) + '\n' for f, t in (x.get('notes') or {}).items()],
                   '```', *plain(x['rows']), '```', '']
@@ -215,6 +215,7 @@ def main():
     R.S['ends'] = {f: R.ends(f) for f in {x[k] for x in short for k in ('a', 'b')}}
     for x in short:
         x['rows'] = read_across(x['left'], x['b'] if x['left'] == x['a'] else x['a'], parallels)
+        x['why'] = evidence(x['evidence'])
     checked = min((records[x[k]].get('checked_at') or 'date unknown')[:10] for x in short for k in 'ab' if records.get(x[k]))
     json.dump({'checked': checked, 'leads': short}, open(path, 'w'), ensure_ascii=False, indent=1)
     metrics = json.load(open(os.path.join(OUT, 'join_metrics.json')))

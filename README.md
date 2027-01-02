@@ -8,6 +8,7 @@ Finds broken tablets from King Ashurbanipal's library at Nineveh that may fit ba
 - read the text across the break
 - see why they may belong together, and what could prove it wrong
 - see who suggested the join first
+- browse every other lead the search found, with the reason for each one turned down
 - record your verdict, and export your notes for a curator
 
 ## What it shows
@@ -76,7 +77,6 @@ Photos come from eBL one at a time, 10 seconds apart. Please keep that delay.
 | `engine/ebl_client.py` | The only code that talks to eBL or CDLI |
 | `engine/measure_pairs.py` | Tests edge matching against known joins |
 | `engine/v7_nineveh/`, `engine/v8_precision/`, `engine/v9_indirect/` | Photo-based engines (experimental; they do not beat chance) |
-| `archive/`, `engine/archive/`, `engine/early_prototypes/` | Superseded work. Do not quote numbers from it. |
 
 More: [lessons learned](docs/LESSONS_LEARNED.md), [playbook for similar datasets](docs/PLAYBOOK.md), [rules for assistants](CLAUDE.md).
 

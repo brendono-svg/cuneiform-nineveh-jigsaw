@@ -9,7 +9,7 @@ import numpy as np
 from PIL import Image
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-sys.path[:0] = [os.path.join(HERE, '..'), os.path.join(HERE, '..', 'v7_nineveh'), os.path.join(HERE, '..', 'early_prototypes')]
+sys.path[:0] = [os.path.join(HERE, '..'), os.path.join(HERE, '..', 'v7_nineveh')]
 import common  # noqa: E402
 
 PX_PER_MM, MAX_SIDE = 14.0, 1150

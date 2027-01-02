@@ -51,6 +51,13 @@ h4{margin:0 0 6px;font-size:15px}.text{list-style:none;padding:0;margin:0 0 8px}
 ul{margin:0;padding-left:20px}li{margin-bottom:8px}
 textarea{width:100%;min-height:76px;background:var(--page);border:1px solid var(--line);border-radius:8px;padding:10px;margin-top:12px}
 #about{max-width:760px;margin:0 auto;padding:32px 28px 70px}#about h2{margin-bottom:16px}#about h3{margin:28px 0 8px}
+#leads{max-width:920px;margin:0 auto;padding:32px 28px 70px}#leads h2{margin-bottom:14px}
+#find{width:100%;font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:9px 12px;margin:14px 0 4px;min-height:44px}
+details{background:var(--card);border:1px solid var(--line);border-radius:10px;margin-top:10px}
+summary{cursor:pointer;padding:12px 16px}summary b{margin-right:8px}summary em{float:right;font-style:normal;font-size:14px;color:var(--good)}
+summary span{display:block;color:var(--soft);font-size:15px;margin-top:2px}
+.inside{padding:4px 16px 16px;border-top:1px solid var(--line)}.inside h3{font-size:16px;margin:18px 0 8px}
+table{width:100%;border-collapse:collapse;margin:6px 0 14px}td{padding:9px 6px;border-top:1px solid var(--line);vertical-align:top}td:last-child{text-align:right;font-weight:600}
 [hidden]{display:none!important}
 @media (max-width:820px){
  header{padding:14px 16px}main{display:block}
@@ -58,7 +65,7 @@ textarea{width:100%;min-height:76px;background:var(--page);border:1px solid var(
  #list .group{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}#list h3{margin:10px 0 6px}
  .pick{flex:0 0 205px;margin:0}
  #pair{padding:18px 16px 50px}h2{font-size:25px}.card{padding:15px 13px}.two{grid-template-columns:1fr;gap:0}
- #table{height:56vh}.lines{font-size:15px}.lines>div{padding:6px 5px}.gap{min-width:44px;font-size:13px}#about{padding:24px 16px 60px}
+ #table{height:56vh}.lines{font-size:15px}.lines>div{padding:6px 5px}.gap{min-width:44px;font-size:13px}#about,#leads{padding:24px 16px 60px}nav{flex-wrap:wrap}
 }
 @media print{header nav,#list,.tools,.hint{display:none}main{display:block}}
 </style>
@@ -66,9 +73,10 @@ textarea{width:100%;min-height:76px;background:var(--page);border:1px solid var(
 <body>
 <header>
  <div><h1>Nineveh Joins</h1><p>Broken tablets from King Ashurbanipal's library that may fit back together</p></div>
- <nav><button id="go-pairs" aria-current="page">Pairs</button><button id="go-about">How it works</button><button id="export">Export my notes</button></nav>
+ <nav><button id="go-pairs" aria-current="page">Pairs</button><button id="go-leads">More leads</button><button id="go-about">How it works</button><button id="export">Export my notes</button></nav>
 </header>
 <main id="pairs"><div id="list"></div><article id="pair"></article></main>
+<section id="leads" hidden></section>
 <section id="about" hidden></section>
 <script id="data" type="application/json">/*DATA*/</script>
 <script>
@@ -95,9 +103,10 @@ function separate(p){
  return `<div class="${p.claim==='spaced'?'':'two'}">`+p.texts.map(([f,ls],i)=>`<div>${i&&p.between?`<p class="between">${esc(p.between)}</p>`:''}<h4>${esc(f)}</h4><ol class="text">${ls.map(([n,t])=>`<li><span>${esc(n)}</span><div>${mark(t)}</div></li>`).join('')}</ol></div>`).join('')+`</div><p class="hint">${esc(p.text_hint)} [Brackets] mark lost signs, restored by editors where they give words.</p>`;
 }
 function lines(p){
- if(p.texts.length)return separate(p);
+ if(p.texts&&p.texts.length)return separate(p);
  const right=p.left===p.a?p.b:p.a;
  let first=p.rows.findIndex(r=>r.l&&r.r), last=p.rows.findLastIndex(r=>r.l&&r.r);
+ if(first<0){first=0;last=p.rows.length-1}
  const shown=p.rows.filter((r,i)=>i>=first&&i<=last||r.english);
  let h=`<div class="head l">${esc(p.left)}</div><div class="head gap">break</div><div class="head">${esc(right)}</div>`;
  for(const r of shown){
@@ -112,12 +121,20 @@ function lines(p){
  const cut=p.rows.length-shown.length;
  return `<div class="lines">${h}</div>${cut?`<p class="hint">${cut} more line${cut>1?'s survive':' survives'} on one piece only.</p>`:''}`;
 }
+const clean=t=>t.replace(/%\([^)]*\)%\??/g,'').trim();
+const ebl=p=>Object.entries(p.notes).filter(([,t])=>clean(t)).map(([f,t])=>`<p class="hint"><b>eBL on ${esc(f)}:</b> ${esc(clean(t))}</p>`).join('');
+const verdict=p=>{const m=mine[key(p)]||{};return `<h3>Your verdict</h3><div class="tools" style="margin:0">${VERDICTS.map(([v,t])=>`<button data-v="${v}" aria-pressed="${m.verdict===v}">${t}</button>`).join('')}</div>
+  <textarea aria-label="Notes on this pair" placeholder="Notes">${esc(m.note||'')}</textarea><p class="hint">Saved in this browser only. Use “Export my notes” to send them to someone.</p>`};
+function listen(root,p,changed){
+ const all=root.querySelectorAll('[data-v]');
+ all.forEach(b=>b.onclick=()=>{const o=mine[key(p)]=mine[key(p)]||{};o.verdict=o.verdict===b.dataset.v?'':b.dataset.v;save();all.forEach(x=>x.setAttribute('aria-pressed',x.dataset.v===o.verdict));changed()});
+ root.querySelector('textarea').oninput=e=>{(mine[key(p)]=mine[key(p)]||{}).note=e.target.value;save()};
+}
 const ul=a=>`<ul>${a.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`;
 
 function show(){
- const p=cur, m=mine[key(p)]||{};
+ const p=cur, notes=ebl(p);
  const status={joined:'Joined in eBL',noted:'Mentioned in an eBL note, not joined',unjoined:'Not linked in eBL',unknown:'eBL status unknown'}[p.status];
- const notes=Object.entries(p.notes).filter(([,t])=>t.replace(/%\([^)]*\)%\??/g,'').trim());
  $('pair').innerHTML=`<h2>${esc(p.title)}</h2>
  <p class="numbers">${link(p.left)} ${p.claim==='touching'?'+':'(+)'} ${link(p.left===p.a?p.b:p.a)} <span>· ${esc(p.kind)} · ${status} (checked ${p.checked})</span></p>
  <p class="summary">${esc(p.summary)}</p>
@@ -127,11 +144,9 @@ function show(){
  <div class="card"><h3>${p.texts.length?'What the two texts say':'What the text says across the break'}</h3>${lines(p)}
   ${p.texts.length?'':`<p class="hint">Shaded lines run on in words known from other tablets. Words in the middle are missing and filled in from another copy; “…” means we cannot say what is missing. ° marks a damaged sign, and [brackets] mark words restored by editors.${p.english.length?' The English is a working translation.':''}</p>`}</div>
  <div class="card two"><div><h3>Why they may belong together</h3>${ul(p.why)}</div><div>${p.doubts.length?`<h3>What could prove it wrong</h3>${ul(p.doubts)}`:''}</div></div>
- ${p.credit||notes.length?`<div class="card"><h3>What scholars have said</h3>${p.credit?`<p>${esc(p.credit)}</p>`:''}${notes.map(([f,t])=>`<p class="hint"><b>eBL on ${esc(f)}:</b> ${esc(t.replace(/%\([^)]*\)%\??/g,'').trim())}</p>`).join('')}</div>`:''}
- <div class="card"><h3>Your verdict</h3><div class="tools" style="margin:0">${VERDICTS.map(([v,t])=>`<button data-v="${v}" aria-pressed="${m.verdict===v}">${t}</button>`).join('')}</div>
-  <textarea aria-label="Notes on this pair" placeholder="Notes">${esc(m.note||'')}</textarea><p class="hint">Saved in this browser only. Use “Export my notes” to send them to someone.</p></div>`;
- document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{const o=mine[key(p)]=mine[key(p)]||{};o.verdict=o.verdict===b.dataset.v?'':b.dataset.v;save();document.querySelectorAll('[data-v]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.v===o.verdict));list()});
- document.querySelector('textarea').oninput=e=>{(mine[key(p)]=mine[key(p)]||{}).note=e.target.value;save()};
+ ${p.credit||notes?`<div class="card"><h3>What scholars have said</h3>${p.credit?`<p>${esc(p.credit)}</p>`:''}${notes}</div>`:''}
+ <div class="card">${verdict(p)}</div>`;
+ listen($('pair'),p,list);
  table(p);
 }
 
@@ -157,6 +172,37 @@ function table(p){
  view={frame,pos};frame();
 }
 
+const KINDS=[['open','Still open'],['down','Turned down'],['joined','Already joined in eBL']];
+const INTRO={open:'Read through once, but not checked closely. Most will turn out to be wrong. If you read cuneiform, this is where a second look helps.',down:'Checked and rejected, with the reason. Many looked convincing at first.',joined:'The program was not told about these joins and found them from the text.'};
+let kind='open', words='';
+function leads(){
+ const n=k=>D.leads.filter(x=>x.kind===k).length;
+ $('leads').innerHTML=`<h2>More leads</h2><p>The search also found these ${D.leads.length} pairs. Each has lines that seem to run on, or fits beside the other piece in a better preserved copy. Checked against eBL on ${D.checked}.</p>
+ <div class="tools">${KINDS.map(([k,t])=>`<button data-kind="${k}">${t} (${n(k)})</button>`).join('')}</div>
+ <input id="find" type="search" placeholder="Find a museum number, such as K.7048" aria-label="Find a museum number"><p class="hint" id="intro"></p><div id="found"></div>`;
+ document.querySelectorAll('[data-kind]').forEach(b=>b.onclick=()=>{kind=b.dataset.kind;found()});
+ $('find').oninput=e=>{words=e.target.value;found()};
+ found();
+}
+function found(){
+ const q=words.trim().toLowerCase().replace(/\s+/g,''), hits=D.leads.filter(x=>q?(x.a+' '+x.b).toLowerCase().includes(q):x.kind===kind);
+ document.querySelectorAll('[data-kind]').forEach(b=>b.setAttribute('aria-pressed',!q&&b.dataset.kind===kind));
+ const also=q?D.pairs.filter(p=>(p.a+' '+p.b).toLowerCase().includes(q)):[];
+ $('intro').innerHTML=q?`${hits.length} found among all the leads.${also.map(p=>` Also on the Pairs page: <a href="#${encodeURIComponent(key(p))}">${esc(name(p))}</a>.`).join('')}`:INTRO[kind];
+ $('found').replaceChildren(...hits.map(x=>{
+  const d=document.createElement('details'), head=document.createElement('summary'), body=document.createElement('div');
+  const top=()=>{const v=VERDICTS.find(v=>v[0]===(mine[key(x)]||{}).verdict);head.innerHTML=`${v?`<em>${v[1]}</em>`:''}<b>${esc(name(x))}</b><span>${q?KINDS.find(k=>k[0]===x.kind)[1]+'. ':''}${esc(x.reason||x.why)}</span>`};
+  top();body.className='inside';d.append(head,body);
+  d.ontoggle=()=>{if(!d.open||body.innerHTML)return;
+   const notes=ebl(x);
+   body.innerHTML=`<p class="hint">See the photos in eBL: ${link(x.left)} and ${link(x.left===x.a?x.b:x.a)}.</p>${x.reason?`<p class="hint">Why the search picked it: ${esc(x.why)}</p>`:''}
+   ${x.rivals.length?`<p class="hint">${x.rivals.length} other fragment${x.rivals.length>1?'s fit':' fits'} nearly as well${x.rivals.length>5?', including':':'} ${esc(x.rivals.slice(0,5).join(', '))}. At most one can be right.</p>`:''}
+   <h3>What the text says across the break</h3>${lines(x)}<p class="hint">“…” means we cannot say what is missing. ° marks a damaged sign.</p>
+   ${notes?`<h3>What scholars have said</h3>${notes}`:''}${verdict(x)}`;
+   listen(body,x,top)};
+  return d}));
+}
+
 function about(){
  const m=D.method;
  $('about').innerHTML=`<h2>How it works</h2>
@@ -166,28 +212,42 @@ function about(){
  <h3>2. The best suggestions are checked by hand</h3>
  <p>The search alone is usually wrong. On ${m.tested} fragments whose partner is already known, it put the right partner first ${m.first} times and in its top ten ${m.top10} times. So the strongest suggestions were read through, and the most promising checked line by line. Where the text still looked convincing, the photographs were compared: line spacing, ruled lines and edges.</p>
  <p>${m.leads} pairs reached that stage. eBL had already joined ${m.joined} of them, which the program had not been told. Of the ${m.open} that eBL does not link, ${m.new} passed every check and are listed here as new.</p>
- <p>The other ${m.other} pairs here came from comparing photographs or from scholars' notes. They went through the same checks by hand.</p>
+ <p>You can read the rest under “More leads”, with the reason for each one turned down.</p>
+ <p>The other ${m.other} pairs on the Pairs page came from comparing photographs or from scholars' notes. They went through the same checks by hand.</p>
  <h3>3. The pieces are shown at their true size</h3>
- <p>Each photo carries its own scale, so the two pieces on the light table are the right size for each other. Their position was set by hand. Automatic edge matching was tested and did no better than chance, so it is not used.</p>
+ <p>Each photo carries its own scale, so the two pieces on the light table are the right size for each other. Their position was set by hand.</p>
+ <h3>How well it works</h3>
+ <p>Tested on joins that scholars have already made, without telling the program:</p>
+ <table><tr><td>Right partner first, out of ${m.fragments.toLocaleString('en')} fragments</td><td>${m.first} of ${m.tested}</td></tr>
+ <tr><td>Right partner in the top ten</td><td>${m.top10} of ${m.tested}</td></tr>
+ <tr><td>Real joins among its 100 strongest pairs</td><td>${m.top100}</td></tr>
+ <tr><td>Real joins among pairs that meet the standard used for the leads</td><td>${m.standard_real} of ${m.standard_pairs}</td></tr>
+ <tr><td>Real joins the script and text-type checks would wrongly reject</td><td>${m.dropped} of ${m.known}</td></tr></table>
+ <p>Two other ideas were tested and are not used. Matching the broken edges by computer did no better on ${m.edge_joins} real joins than on ${m.edge_others} mismatched pairs. A neural network trained on artificial breaks added little: in its test, the right partner was in the top ten ${m.neural[1]} times with it and ${m.neural[0]} times without.</p>
  <h3>What this cannot tell you</h3>
  <p>These are suggestions, not confirmed joins. A join is only certain when someone tries the two pieces together in the museum. Library notes and omen lists repeat the same words on many tablets, so matching text can mislead.</p>
  <h3>Sources</h3>
  <p>Transliterations, notes and photographs come from the <a href="https://www.ebl.lmu.de/" target="_blank" rel="noopener">electronic Babylonian Library</a>. Initials in square brackets, such as [EJ], are the eBL editors who made each remark. Photographs © The Trustees of the British Museum.</p>`;
 }
-function page(a){$('pairs').hidden=a;$('about').hidden=!a;$('go-about').toggleAttribute('aria-current',a);$('go-pairs').toggleAttribute('aria-current',!a);(a?$('go-about'):$('go-pairs')).setAttribute('aria-current','page');scrollTo(0,0);if(!a&&view)view.frame()}
+function page(which){
+ for(const k of ['pairs','leads','about']){$(k).hidden=k!==which;k===which?$('go-'+k).setAttribute('aria-current','page'):$('go-'+k).removeAttribute('aria-current')}
+ scrollTo(0,0);if(which==='pairs'&&view)view.frame()}
 function route(){
  const h=decodeURIComponent(location.hash.slice(1));
- if(h==='how')return page(true);
- cur=D.pairs.find(p=>key(p)===h||p.b+'+'+p.a===h)||D.pairs[0];list();page(false);show();
+ if(h==='how')return page('about');
+ if(h==='leads')return page('leads');
+ cur=D.pairs.find(p=>key(p)===h||p.b+'+'+p.a===h)||D.pairs[0];list();page('pairs');show();
 }
 $('go-pairs').onclick=()=>location.hash=encodeURIComponent(key(cur));
 $('go-about').onclick=()=>location.hash='how';
+$('go-leads').onclick=()=>location.hash='leads';
 $('export').onclick=()=>{
  const t='Nineveh Joins: my notes\n'+GROUPS.map(([g,n])=>'\n'+n.toUpperCase()+'\n'+D.pairs.filter(p=>p.group===g).map(p=>{const m=mine[key(p)]||{},v=VERDICTS.find(v=>v[0]===m.verdict);
-  return `\n${name(p)}  ${p.title}\n  My verdict: ${v?v[1]:'none yet'}\n${m.note?'  My notes: '+m.note+'\n':''}  ${p.summary}\n${p.why.map(w=>'  + '+w).join('\n')}${p.doubts.length?'\n'+p.doubts.map(w=>'  ? '+w).join('\n'):''}${p.credit?'\n  '+p.credit:''}\n  https://www.ebl.lmu.de/library/${p.a}  https://www.ebl.lmu.de/library/${p.b}\n`}).join('')).join('');
+  return `\n${name(p)}  ${p.title}\n  My verdict: ${v?v[1]:'none yet'}\n${m.note?'  My notes: '+m.note+'\n':''}  ${p.summary}\n${p.why.map(w=>'  + '+w).join('\n')}${p.doubts.length?'\n'+p.doubts.map(w=>'  ? '+w).join('\n'):''}${p.credit?'\n  '+p.credit:''}\n  https://www.ebl.lmu.de/library/${p.a}  https://www.ebl.lmu.de/library/${p.b}\n`}).join('')).join('')+D.leads.filter(x=>{const m=mine[key(x)]||{};return m.verdict||m.note}).map((x,i)=>{const m=mine[key(x)],v=VERDICTS.find(v=>v[0]===m.verdict);
+  return `${i?'':'\nOTHER LEADS I LOOKED AT\n'}\n${name(x)}\n  My verdict: ${v?v[1]:'none yet'}\n${m.note?'  My notes: '+m.note+'\n':''}  ${x.reason||x.why}\n`}).join('');
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/plain'}));a.download='nineveh-joins-notes.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
 addEventListener('hashchange',route);addEventListener('resize',()=>view&&!$('pairs').hidden&&view.frame());
-about();route();
+about();leads();route();
 </script>
 </body>
 </html>

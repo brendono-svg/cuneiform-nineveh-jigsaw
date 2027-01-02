@@ -1,6 +1,6 @@
 # Lessons Learned — Engineering Post-Mortem (v1.0 → Precision v8.2)
 
-> **Corrected January 2027.** This document is the original post-mortem. Its engineering lessons still hold, but its accuracy figures and discovery claims are superseded. Section 6 adds what the January 2027 review found. Current figures are in the [README](../README.md) and `results/`; the current status of every pair is in the [catalogue](../archive/docs/DISCOVERIES_CATALOG.md).
+> **Corrected January 2027.** This document is the original post-mortem. Its engineering lessons still hold, but its accuracy figures and discovery claims are superseded. Section 6 adds what the January 2027 review found. Current figures are in the [README](../README.md) and `results/`; the pairs still standing are in `seed/joins.json`.
 
 > **Purpose:** This document is a brutally honest log of every failure mode, silent bug, false-positive trap, and process mistake we uncovered while building and auditing this cuneiform join engine. Read this before writing a single line of v9 / Indirect-Join code.
 
@@ -76,7 +76,7 @@ Even after passing ALL 6 visual & geometric gates (`ΔE < 4`, `RMS < 0.65 mm`, `
 
 ---
 
-## 4. 3D WebGL Viewer & Mobile UX Lessons (`viewer/nineveh_master_desk.html`, now in `archive/`)
+## 4. 3D WebGL Viewer & Mobile UX Lessons (`viewer/nineveh_master_desk.html`, since deleted; see the git history)
 
 1. **BM Fatcross Reverse Orientation (`flipV`, NOT `flipH`!):** Mesopotamian tablets are turned **top-over-bottom** around the horizontal X-axis. Therefore, on a BM fatcross photo, the reverse's Left is still the obverse's Left, while Top and Bottom are inverted! Mapping the reverse onto a 3D mesh with horizontal flip (`1 - u`) caused diagonal cracks on the front and back to run in *opposite* directions (`NJ-NB-0183` user catch!). Always apply **vertical flip (`flipV`)** and verify obverse-vs-`flipV`-reverse mask IoU (`≥ 0.52`)!
 2. **Mobile Touch Controls:** NEVER attach global `window.addEventListener('touchmove', e => e.preventDefault(), {passive:false})` — it freezes page scrolling on phones! Keep `touch-action: none` strictly scoped to `#gl-canvas` (using Pointer Events with `setPointerCapture`), and provide dedicated on-screen **Tilt Up/Down** and **Spin Left/Right** range sliders below the canvas so single-thumb phone exploration always works smoothly.

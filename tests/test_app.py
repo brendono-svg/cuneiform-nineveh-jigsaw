@@ -93,3 +93,12 @@ def test_chosen_lines_are_found_and_missing_ones_stop_the_build():
     assert app_data.plain_lines(atf, ["1'"]) == [["1'", '{u₂}a [b]']]
     with pytest.raises(SystemExit):
         app_data.plain_lines(atf, ["9'"])
+
+
+def test_every_lead_is_shown_once_with_its_verdict():
+    lead = {'left': 'K.1', 'ebl_status': 'unjoined', 'why': 'w', 'rivals': [], 'rows': []}
+    leads = [{**lead, 'a': 'K.1', 'b': b} for b in ('K.2', 'K.3', 'K.4')] + [{**lead, 'a': 'K.1', 'b': 'K.5', 'ebl_status': 'joined'}]
+    out = build_app.other_leads(leads, [pair()], {'K.3 + K.1': 'Two copies.'})
+    assert [(x['b'], x['kind'], x['reason']) for x in out] == [('K.3', 'down', 'Two copies.'), ('K.4', 'open', ''), ('K.5', 'joined', '')]
+    with pytest.raises(ValueError):
+        build_app.other_leads(leads, [pair()], {'K.1 + K.2': 'turned down, yet in the app'})

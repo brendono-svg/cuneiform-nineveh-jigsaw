@@ -38,6 +38,6 @@ def test_no_undefined_names(path):
 def test_ebl_is_only_called_through_the_client():
     for p in FILES:
         rel = os.path.relpath(p, ROOT)
-        if rel.startswith(('engine/archive', 'engine/early_prototypes')) or rel == 'engine/ebl_client.py':
+        if rel == 'engine/ebl_client.py':
             continue
         assert 'ebl.lmu.de/api' not in open(p, encoding='utf-8').read(), rel
