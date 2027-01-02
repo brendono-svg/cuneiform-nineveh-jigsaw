@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
-Join search from text alone: candidates from broken_lines.py plus similar-text neighbours, re-ranked by a
-small model. No photographs, no edge fitting, no museum numbers.
+Join search from text alone: candidates from broken_lines.py, neural.py and similar-text neighbours, re-ranked
+by a small model. No photographs, no edge fitting, no museum numbers.
 
   python engine/text_joins/rank_joins.py    -> results/text_joins/join_metrics.json, join_shortlist.json
 
@@ -33,7 +33,9 @@ LINE_F = ['raw', 'margin', 'distinct', 'strong', 'against', 'best_line', 'split_
 TEXT_F = ['cos1', 'cos3', 'len_min', 'len_max', 'run', 'common3']
 RANK_F = ['line_rank_best', 'line_rank_worst', 'text_rank_best', 'text_rank_worst']
 THIRD_F = ['third_lines', 'third_weight', 'third_any']      # does one other tablet preserve these lines straight across the break?
-FEATS = LINE_F + TEXT_F + RANK_F + THIRD_F
+NEURAL_F = ['n_line', 'n_line_back', 'n_same', 'n_margin', 'n_rank_best', 'n_rank_worst', 'n_same_rank_best', 'n_same_rank_worst']
+FEATS = LINE_F + TEXT_F + RANK_F + THIRD_F + NEURAL_F
+K_NEURAL = 30
 MAX_GAP = 12
 S = {}
 
@@ -164,6 +166,49 @@ def third_tablet(a, b, d, sa, sb):
     return len(top), sum(top), len({k for k in done if tablets_reading(*k) - own})
 
 
+class Neural:
+    """Scores from neural.py for any pair: do the lines run on, and do the pieces read like one tablet?"""
+
+    def __init__(self, ids):
+        info = json.load(open(os.path.join(WORK_DIR, 'neural_ids.json')))
+        assert info['ids'] == ids, 'run neural.py search again'
+        self.M = np.load(os.path.join(WORK_DIR, 'neural_lines.npy'))
+        self.Z = np.load(os.path.join(WORK_DIR, 'neural_topic.npy')).astype(np.float32)
+        n, k, w = len(ids), 200, info['topic_scale']
+        self.row, self.col, self.top = {}, {}, {}
+        self.floor = np.zeros(n, np.float32)
+        col_v, col_i = np.full((k, n), -1e9, np.float32), np.zeros((k, n), np.int32)
+        for lo in range(0, n, 1000):
+            C = self.Z[lo:lo + 1000] @ self.Z.T
+            at = np.arange(len(C))
+            C[at, at + lo] = -9
+            F = self.M[lo:lo + 1000].astype(np.float32) + w * C
+            for D, out in ((F, self.row), (C, self.top)):
+                j = np.argpartition(-D, k, axis=1)[:, :k]
+                j = np.take_along_axis(j, np.argsort(-np.take_along_axis(D, j, 1), 1), 1)
+                out.update({(lo + i, int(x)): r for i in at for r, x in enumerate(j[i])})
+                if out is self.row:
+                    self.floor[lo:lo + 1000] = D[at, j[:, 50]]
+            V, I = np.vstack([col_v, F]), np.vstack([col_i, np.repeat((at + lo)[:, None], n, 1).astype(np.int32)])
+            j = np.argpartition(-V, k, axis=0)[:k]
+            col_v, col_i = np.take_along_axis(V, j, 0), np.take_along_axis(I, j, 0)
+        o = np.argsort(-col_v, 0)
+        col_i = np.take_along_axis(col_i, o, 0)
+        self.col = {(int(col_i[r, c]), c): r for r in range(k) for c in range(n)}
+        self.w = w
+
+    def candidates(self):
+        return {(min(p), max(p)) for d, k in ((self.row, K_NEURAL), (self.col, K_NEURAL), (self.top, K_TEXT)) for p, r in d.items() if r < k and p[0] != p[1]}
+
+    def features(self, a, b):
+        c = float(self.Z[a] @ self.Z[b])
+        u, v = float(self.M[a, b]), float(self.M[b, a])
+        x, y = (a, b) if u >= v else (b, a)
+        f = lambda d, p: math.log1p(d.get(p, 400))                                            # noqa: E731
+        return (max(u, v, -12), max(min(u, v), -12), c, max(-15, max(u, v) + self.w * c - float(self.floor[x])), *sorted((f(self.row, (x, y)), f(self.col, (x, y)))),
+                *sorted((f(self.top, (a, b)), f(self.top, (b, a)))))
+
+
 def longest_run(x, y):
     """Longest run of signs preserved on both: copies of one text share long runs, joining pieces do not."""
     best, prev = 0, {}
@@ -259,6 +304,9 @@ def main():
             js = [j for j in js[np.argsort(-D[i, js])] if D[i, j] > .05]
             text_rank.update({(ids[lo + i], ids[j]): k for k, j in enumerate(js)})
             cand |= {tuple(sorted((ids[lo + i], ids[j]))) for j in js[:K_TEXT]}
+    print(f'{len(cand)} candidate pairs before the neural search', flush=True)
+    N = Neural(ids)
+    cand |= {tuple(sorted((ids[a], ids[b]))) for a, b in N.candidates()}
     # different members of one joined tablet that are not listed as touching are neither right nor wrong
     P = sorted(p for p in cand if p in pairs or group.get(p[0], p[0]) != group.get(p[1], p[1]))
     at = {f: i for i, f in enumerate(ids)}
@@ -271,14 +319,16 @@ def main():
         R = list(ex.map(features, P, chunksize=2000))
     ranks = np.array([[*sorted((math.log1p(line_rank.get((a, b), 200)), math.log1p(line_rank.get((b, a), 200)))),
                        *sorted((math.log1p(text_rank.get((a, b), 200)), math.log1p(text_rank.get((b, a), 200))))] for a, b in P])
-    X, left = np.hstack([np.array([r[0] for r in R]), ranks, np.array([r[2] for r in R])]).astype(np.float32), [r[1] for r in R]
+    neural = np.array([N.features(i, j) for i, j in zip(ia, ib)])
+    X, left = np.hstack([np.array([r[0] for r in R]), ranks, np.array([r[2] for r in R]), neural]).astype(np.float32), [r[1] for r in R]
     y = np.array([p in pairs for p in P], int)
     test = np.array([p[0] in group or p[1] in group for p in P])
     print(f'{int(test.sum())} involve a known joined tablet, {y.sum()} of them real', flush=True)
     Pt, Xt, yt = [p for p, t in zip(P, test) if t], X[test], y[test]
     g = np.array([group.get(a) or group.get(b) for a, b in Pt])
     at_f = {f: k for k, f in enumerate(FEATS)}
-    sets = {'similar text only': TEXT_F + RANK_F[2:], 'broken lines only': LINE_F + ['len_min', 'len_max'] + RANK_F[:2], 'both, no third tablet': LINE_F + TEXT_F + RANK_F, 'third tablet only': THIRD_F, 'both (the model)': FEATS}
+    sets = {'similar text only': TEXT_F + RANK_F[2:], 'broken lines only': LINE_F + ['len_min', 'len_max'] + RANK_F[:2], 'without the neural scores': LINE_F + TEXT_F + RANK_F + THIRD_F, 'neural scores only': NEURAL_F + ['len_min', 'len_max'],
+            'everything (the model)': FEATS}
     out, oof = {}, {}
     for name, cols in sets.items():
         cols = [at_f[c] for c in cols]
@@ -286,7 +336,7 @@ def main():
         for tr, te in GroupKFold(5).split(Xt, groups=g):
             s[te] = predict(fit(Xt[tr][:, cols], yt[tr]), Xt[te][:, cols])
         oof[name], out[name] = s, evaluate(name, Pt, yt, s, pairs, group)
-    s = oof['both (the model)']
+    s = oof['everything (the model)']
     final = predict(fit(Xt, yt), X[~test])
     Pn = [p for p, t in zip(P, test) if not t]
     Ln = [v for v, t in zip(left, test) if not t]

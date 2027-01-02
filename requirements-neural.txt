@@ -1,0 +1,2 @@
+-r requirements.txt
+torch>=2.6   # only for engine/text_joins/neural.py; CPU is enough
