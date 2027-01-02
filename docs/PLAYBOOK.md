@@ -40,6 +40,7 @@ For future work on datasets like this one: papyrus scraps, ostraca, manuscript l
 ## Working with sources
 
 - One client module, one request at a time, at the delay the site asks for. Save every response with its date.
+- **Check the leads even if you expect to lose some.** Leads that turn out to be already known are a blind test of the method. Here 4 of 81 were.
 - **Use later updates as a free test.** Train on an old snapshot, then see whether the source's newer entries agree. Nobody could have leaked them into your training data.
 - Start slow downloads first, in an order that makes partial data useful, and do the text work meanwhile.
 - Wait on the files themselves, not on a line in a log. A loose log match here started a test with 8 of 60 pairs.

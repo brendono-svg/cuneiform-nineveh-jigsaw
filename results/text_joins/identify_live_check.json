@@ -1,19 +1,19 @@
 {
  "summary": {
   "min_confidence_0.5": {
-   "looked_up": 684,
-   "labelled_since": 218,
-   "agree": 180
+   "looked_up": 735,
+   "labelled_since": 235,
+   "agree": 196
   },
   "min_confidence_0.7": {
-   "looked_up": 501,
-   "labelled_since": 184,
-   "agree": 159
+   "looked_up": 537,
+   "labelled_since": 198,
+   "agree": 172
   },
   "min_confidence_0.9": {
-   "looked_up": 355,
-   "labelled_since": 145,
-   "agree": 135
+   "looked_up": 384,
+   "labelled_since": 156,
+   "agree": 146
   }
  },
  "rows": [
@@ -446,6 +446,15 @@
    "agrees": true
   },
   {
+   "id": "K.5063",
+   "suggested": "CANONICAL > Literature > Lamentations",
+   "confidence": 0.967,
+   "ebl_now": [
+    "CANONICAL > Literature > Lamentations"
+   ],
+   "agrees": true
+  },
+  {
    "id": "K.8900",
    "suggested": "CANONICAL > Divination > Celestial",
    "confidence": 0.967,
@@ -667,6 +676,24 @@
    "agrees": true
   },
   {
+   "id": "K.11802",
+   "suggested": "CANONICAL > Literature > Lamentations",
+   "confidence": 0.959,
+   "ebl_now": [
+    "CANONICAL > Literature > Lamentations"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "K.6276",
+   "suggested": "CANONICAL > Divination > Celestial",
+   "confidence": 0.959,
+   "ebl_now": [
+    "CANONICAL > Divination > Celestial"
+   ],
+   "agrees": true
+  },
+  {
    "id": "K.5946",
    "suggested": "CANONICAL > Literature > Monologue and dialogue",
    "confidence": 0.959,
@@ -695,6 +722,15 @@
    "agrees": true
   },
   {
+   "id": "K.6995",
+   "suggested": "CANONICAL > Divination > Extispicy",
+   "confidence": 0.959,
+   "ebl_now": [
+    "CANONICAL > Divination > Extispicy"
+   ],
+   "agrees": true
+  },
+  {
    "id": "K.15242",
    "suggested": "CANONICAL > Literature > Lamentations",
    "confidence": 0.959,
@@ -714,6 +750,15 @@
   },
   {
    "id": "K.12128",
+   "suggested": "CANONICAL > Divination > Celestial",
+   "confidence": 0.959,
+   "ebl_now": [
+    "CANONICAL > Divination > Celestial"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "K.12425",
    "suggested": "CANONICAL > Divination > Celestial",
    "confidence": 0.959,
    "ebl_now": [
@@ -830,6 +875,15 @@
    "agrees": true
   },
   {
+   "id": "Sm.993",
+   "suggested": "CANONICAL > Divination > Celestial",
+   "confidence": 0.959,
+   "ebl_now": [
+    "CANONICAL > Divination > Celestial"
+   ],
+   "agrees": true
+  },
+  {
    "id": "K.4899",
    "suggested": "CANONICAL > Literature > Lamentations",
    "confidence": 0.954,
@@ -889,6 +943,15 @@
    "confidence": 0.954,
    "ebl_now": [
     "CANONICAL > Literature > Lamentations"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "K.8227",
+   "suggested": "CANONICAL > Divination > Celestial",
+   "confidence": 0.954,
+   "ebl_now": [
+    "CANONICAL > Divination > Celestial"
    ],
    "agrees": true
   },
@@ -1066,6 +1129,15 @@
    "agrees": true
   },
   {
+   "id": "K.16730",
+   "suggested": "CANONICAL > Literature > Lamentations",
+   "confidence": 0.947,
+   "ebl_now": [
+    "CANONICAL > Literature > Lamentations"
+   ],
+   "agrees": true
+  },
+  {
    "id": "K.8482",
    "suggested": "CANONICAL > Literature > Lamentations",
    "confidence": 0.94,
@@ -1082,6 +1154,15 @@
     "CANONICAL > Magic",
     "CANONICAL > Magic > Exorcistic",
     "CANONICAL > Magic > Exorcistic"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "1881,0204.345",
+   "suggested": "CANONICAL > Divination > Terrestrial",
+   "confidence": 0.919,
+   "ebl_now": [
+    "CANONICAL > Divination > Terrestrial"
    ],
    "agrees": true
   },
@@ -1241,6 +1322,15 @@
    "agrees": true
   },
   {
+   "id": "K.5896",
+   "suggested": "CANONICAL > Magic > Purification",
+   "confidence": 0.916,
+   "ebl_now": [
+    "CANONICAL > Magic > Purification"
+   ],
+   "agrees": true
+  },
+  {
    "id": "K.10425",
    "suggested": "CANONICAL > Divination > Extispicy",
    "confidence": 0.916,
@@ -1279,6 +1369,15 @@
   },
   {
    "id": "K.4057",
+   "suggested": "CANONICAL > Divination > Terrestrial",
+   "confidence": 0.916,
+   "ebl_now": [
+    "CANONICAL > Divination > Terrestrial"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "K.5758",
    "suggested": "CANONICAL > Divination > Terrestrial",
    "confidence": 0.916,
    "ebl_now": [
@@ -1540,6 +1639,15 @@
    "agrees": false
   },
   {
+   "id": "K.19629",
+   "suggested": "CANONICAL > Literature > Lamentations",
+   "confidence": 0.766,
+   "ebl_now": [
+    "CANONICAL > Literature > Lamentations"
+   ],
+   "agrees": true
+  },
+  {
    "id": "K.14240",
    "suggested": "ARCHIVAL > Administrative",
    "confidence": 0.766,
@@ -1631,6 +1739,15 @@
    "agrees": false
   },
   {
+   "id": "K.11284",
+   "suggested": "ARCHIVAL > Letter",
+   "confidence": 0.766,
+   "ebl_now": [
+    "CANONICAL > Magic > Anti-witchcraft"
+   ],
+   "agrees": false
+  },
+  {
    "id": "K.15362",
    "suggested": "CANONICAL > Divination > Celestial",
    "confidence": 0.766,
@@ -1666,6 +1783,15 @@
     "CANONICAL > Magic > Purification"
    ],
    "agrees": false
+  },
+  {
+   "id": "K.16377",
+   "suggested": "CANONICAL > Literature > Lamentations",
+   "confidence": 0.766,
+   "ebl_now": [
+    "CANONICAL > Literature > Lamentations"
+   ],
+   "agrees": true
   },
   {
    "id": "K.19277",
@@ -1849,11 +1975,29 @@
    "agrees": true
   },
   {
+   "id": "K.11381",
+   "suggested": "CANONICAL > Literature > Lamentations",
+   "confidence": 0.651,
+   "ebl_now": [
+    "CANONICAL > Literature > Lamentations"
+   ],
+   "agrees": true
+  },
+  {
    "id": "K.15220",
    "suggested": "CANONICAL > Divination > Extispicy",
    "confidence": 0.641,
    "ebl_now": [
     "CANONICAL > Divination > Extispicy"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "Sm.504",
+   "suggested": "CANONICAL > Magic",
+   "confidence": 0.641,
+   "ebl_now": [
+    "CANONICAL > Magic"
    ],
    "agrees": true
   },
@@ -1999,6 +2143,15 @@
    "confidence": 0.505,
    "ebl_now": [
     "CANONICAL > Divination > Celestial"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "K.5930",
+   "suggested": "CANONICAL > Magic > Exorcistic",
+   "confidence": 0.505,
+   "ebl_now": [
+    "CANONICAL > Magic > Exorcistic"
    ],
    "agrees": true
   }

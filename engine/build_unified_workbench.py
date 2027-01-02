@@ -52,7 +52,7 @@ def text_leads():
         for x in rows:
             pics = {f: photos[f] for f in (x['a'], x['b']) if f in photos}
             leads.append({**{k: x[k] for k in keep}, 'group': group, 'evidence': {'distinct_strong': int(x['evidence']['distinct_strong'])},
-                          **({'photos': pics} if pics else {})})
+                          **({'photos': pics} if pics else {}), **({'notes': x['notes']} if x.get('notes') else {})})
     return {'checked': d['checked'], 'lead_standard': std, 'leads': leads}
 
 

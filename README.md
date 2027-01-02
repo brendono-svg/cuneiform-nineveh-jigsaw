@@ -30,8 +30,8 @@ Of the 22 pairs, 9 are open leads with no link in eBL. Six were already proposed
 
 These need no photographs, so they cover the whole collection in minutes.
 
-- **Identify unlabelled fragments.** 7,933 fragments have no text type in the 2023 eBL snapshot. The tool gives 1,805 of them a type at 0.9 confidence or more. On hidden labels it is right 96% of the time at that level. Where eBL has since added its own label, 135 of 145 agree. About two in five of the suggestions looked up had since been labelled, so check eBL before calling one new. List: `results/text_joins/identified.json`.
-- **Find joins from broken lines.** It looks for words and phrases that run from one fragment to another. For 969 fragments with a known partner, it put that partner in the top 10 for 187, out of 15,537 fragments. As a list of best pairs overall it is weak: 11 of its top 100 were real. The best pairs, side by side: [docs/TEXT_LEADS.md](docs/TEXT_LEADS.md).
+- **Identify unlabelled fragments.** 7,933 fragments have no text type in the 2023 eBL snapshot. The tool gives 1,805 of them a type at 0.9 confidence or more. On hidden labels it is right 96% of the time at that level. Where eBL has since added its own label, 146 of 156 agree. About two in five of the suggestions looked up had since been labelled, so check eBL before calling one new. List: `results/text_joins/identified.json`.
+- **Find joins from broken lines.** It looks for words and phrases that run from one fragment to another. For 969 fragments with a known partner, it put that partner in the top 10 for 187, out of 15,537 fragments. As a list of best pairs overall it is weak: 11 of its top 100 were real. Of its 81 best leads, 4 proved to be joins that eBL already lists and the program had not been told about, and an eBL note calls a fifth a direct join. That is a fair blind test. 73 have no link in eBL; most of those will be wrong. Side by side: [docs/TEXT_LEADS.md](docs/TEXT_LEADS.md).
 
 ## What has not been done
 

@@ -188,6 +188,8 @@ def document(leads, metrics, checked):
          + (f", and {n['unknown']} could not be checked" if n['unknown'] else '') + f'. Checked {checked}.', '',
          '`°` marks a sign cut by the break, `[…` a broken edge, `‖` a preserved end of line. '
          'A line starting `^` gives the words between the two pieces as another tablet preserves them, with that tablet’s number. The viewer shows the same pairs under "Joined text".', '']
+    if n['joined']:
+        L[6:6] = [f"**A blind check:** {n['joined']} of these pairs are joins eBL already lists, and the program was not told about them. The other leads have not been confirmed.", '']
     for key, title in (('unjoined', 'No link in eBL'), ('noted', 'Already mentioned in an eBL note'), ('joined', 'Already joined in eBL'), ('unknown', 'Not checked')):
         if not groups.get(key):
             continue
@@ -197,6 +199,7 @@ def document(leads, metrics, checked):
             b = x['b'] if a == x['a'] else x['a']
             L += [f'### [{a}]({library_url(a)}) + [{b}]({library_url(b)})', '',
                   f"{int(x['evidence']['distinct_strong'])} different lines run on." + (f" {len(x['rivals'])} other fragment{'s fit' if len(x['rivals']) > 1 else ' fits'} nearly as well: {', '.join(x['rivals'][:5])}." if x['rivals'] else ''), '',
+                  *[f'> eBL note on {f}: ' + ' / '.join(t.split('\n')) + '\n' for f, t in (x.get('notes') or {}).items()],
                   '```', *plain(x['rows']), '```', '']
     return '\n'.join(L).rstrip() + '\n'
 
@@ -227,7 +230,10 @@ def save_photos(leads, n=12, size=640):
 
 def main():
     short = [x for x in json.load(open(os.path.join(OUT, 'join_shortlist.json'))) if wanted(x)]
-    groups, _ = common.split_by_status(short, offline='--offline' in sys.argv)
+    _, records = common.split_by_status(short, offline='--offline' in sys.argv)
+    for x in short:
+        if x['ebl_status'] in ('noted', 'joined'):       # an eBL note can also say that two pieces do NOT join, so show its words
+            x['notes'] = {x[k]: records[x[k]]['notes'].strip() for k in ('a', 'b') if (records.get(x[k]) or {}).get('notes')}
     R, C, parallels = load_segments()
     examples = known_examples(R, C)
     R.S['ends'] = {f: R.ends(f) for f in {x[k] for x in short + examples for k in ('a', 'b')}}
