@@ -1,0 +1,232 @@
+#!/usr/bin/env python3
+"""
+Join search from text alone: candidates from broken_lines.py plus similar-text neighbours, re-ranked by a
+small model. No photographs, no edge fitting, no museum numbers.
+
+  python engine/text_joins/rank_joins.py    -> results/text_joins/join_metrics.json, join_shortlist.json
+
+Test: eBL's known touching joins, five folds split by whole tablet. A candidate counts as wrong if eBL does not
+list it, so a real but undiscovered join would be scored as an error.
+"""
+import functools
+import json
+import math
+import os
+import sys
+from concurrent.futures import ProcessPoolExecutor
+
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from jigsaw_paths import RESULTS_DIR, WORK_DIR  # noqa: E402
+import numpy as np  # noqa: E402
+from sklearn.ensemble import HistGradientBoostingClassifier  # noqa: E402
+from sklearn.feature_extraction.text import TfidfVectorizer  # noqa: E402
+from sklearn.linear_model import LogisticRegression  # noqa: E402
+from sklearn.model_selection import GroupKFold  # noqa: E402
+from sklearn.pipeline import make_pipeline  # noqa: E402
+from sklearn.preprocessing import StandardScaler  # noqa: E402
+import broken_lines as B  # noqa: E402
+
+OUT = os.path.join(RESULTS_DIR, 'text_joins')
+K_LINES, K_TEXT = 30, 20
+LINE_F = ['raw', 'margin', 'distinct', 'strong', 'against', 'best_line', 'split_sign', 'rule_yes', 'rule_no', 'conflict', 'n_aligned']
+TEXT_F = ['cos1', 'cos3', 'len_min', 'len_max', 'run', 'common3']
+S = {}
+
+
+@functools.lru_cache(maxsize=400000)
+def llr(t2, t1, h):
+    G = B.G
+    lo, hi = G['C2'].indptr[t1], G['C2'].indptr[t1 + 1]
+    row, val = G['C2'].indices[lo:hi], G['C2'].data[lo:hi]
+    c = float(val[row == h].sum())
+    p = (c + B.K2 * G['P1'][h]) / (float(val.sum()) + B.K2)
+    tri = G['T'].get((t2, t1))
+    if tri:
+        p = (sum(m for k, m in tri if k == h) + B.K3 * p) / (sum(m for _, m in tri) + B.K3)
+    return min(B.CLIP[1], max(B.CLIP[0], math.log(p / G['P1'][h])))
+
+
+def ends(f):
+    """Per segment: (tail, head, ruling) of every line, as vocabulary numbers."""
+    v, out = B.G['vocab'], []
+    for k in S['seg_of'].get(f, ()):
+        seg = []
+        for ln in B.G['segs'][k]:
+            s = ln['signs']
+            if not s:
+                seg.append((None, None, ln['rule']))
+                continue
+            t = (v.get(s[-2][0], -1) if len(s) > 1 and s[-2][1] != 'x' else -1, v.get(s[-1][0], -1) if s[-1][1] != 'x' else -1,
+                 ln['right'], ln['cut_right'], s[-1][1] == 'part')
+            h = (v.get(s[0][0], -1) if s[0][1] != 'x' else -1, ln['left'], ln['cut_left'], s[0][1] == 'part')
+            seg.append((t, h, ln['rule']))
+        out.append(seg)
+    return out
+
+
+def align(a, b):
+    """Evidence at the best offset with a on the left. None if no two lines can be compared."""
+    best = None
+    for sa in S['ends'][a]:
+        for sb in S['ends'][b]:
+            for d in range(-len(sa) + 2, len(sb) - 1):
+                tot, seen = 0.0, {}
+                strong = against = split = ry = rn = conflict = n = 0
+                for i, (t, _, ra) in enumerate(sa):
+                    if not 0 <= i + d < len(sb):
+                        continue
+                    _, h, rb = sb[i + d]
+                    if ra or rb:
+                        ry, rn = ry + (ra and rb), rn + (ra != rb)
+                    if not t or not h or h[0] < 0:
+                        continue
+                    if not t[2] or not h[1]:
+                        conflict += 1
+                        continue
+                    if t[1] < 0:
+                        continue
+                    n += 1
+                    if t[4] and h[3] and t[1] == h[0]:
+                        x, split = min(B.CLIP[1], math.log(.5 / B.G['P1'][h[0]])), split + 1
+                    else:
+                        x = llr(t[0], t[1], h[0]) + (.4 if t[3] == h[2] else -.8)
+                    tot += x
+                    strong, against = strong + (x > 1.5), against + (x < -.5)
+                    seen[(t[1], h[0])] = max(x, seen.get((t[1], h[0]), -9))
+                score = tot + 1.2 * ry - rn - 2 * conflict
+                if n >= 2 and (best is None or score > best[0]):
+                    best = (score, sum(seen.values()), strong, against, max(seen.values()), split, ry, rn, conflict, n, d)
+    return best
+
+
+def longest_run(x, y):
+    """Longest run of signs preserved on both: copies of one text share long runs, joining pieces do not."""
+    best, prev = 0, {}
+    pos = {}
+    for j, t in enumerate(y):
+        pos.setdefault(t, []).append(j)
+    for t in x:
+        cur = {}
+        for j in pos.get(t, ()):
+            cur[j] = prev.get(j - 1, 0) + 1
+            best = max(best, cur[j])
+        prev = cur
+    return best
+
+
+def features(pair):
+    a, b = pair
+    row = []
+    opts = []
+    for x, y in ((a, b), (b, a)):
+        e = align(x, y)
+        if e:
+            opts.append((e[0], x, e))
+    if opts:
+        _, left, e = max(opts, key=lambda o: o[0])
+        raw = S['raw'].get((left, b if left == a else a), 0.0)
+        row = [raw, raw - S['floor'][left], *e[1:10]]
+    else:
+        left, row = None, [0.0] * len(LINE_F)
+    sa, sb = S['signs'][a], S['signs'][b]
+    ta, tb = set(zip(sa, sa[1:], sa[2:])), set(zip(sb, sb[1:], sb[2:]))
+    row += [S['cos'][pair][0], S['cos'][pair][1], math.log1p(min(len(sa), len(sb))), math.log1p(max(len(sa), len(sb))),
+            longest_run(sa[:400], sb[:400]), len(ta & tb) / (1 + min(len(ta), len(tb)))]
+    return row, left
+
+
+def fit(X, y):
+    w = np.where(y == 1, 0.5 * len(y) / max(1, y.sum()), 1.0)
+    lr = make_pipeline(StandardScaler(), LogisticRegression(max_iter=500))
+    lr.fit(X, y, logisticregression__sample_weight=np.sqrt(w))
+    hg = HistGradientBoostingClassifier(max_depth=4, max_iter=150, learning_rate=.05, min_samples_leaf=30, l2_regularization=5, random_state=0)
+    return lr, hg.fit(X, y, sample_weight=np.sqrt(w))
+
+
+def predict(m, X):
+    return sum(np.log(p / (1 - p)) for p in (np.clip(k.predict_proba(X)[:, 1], 1e-7, 1 - 1e-7) for k in m)) / 2
+
+
+def evaluate(name, P, y, s, pairs, group):
+    """Two questions: how pure is the top of the list, and where does each fragment's true partner rank?"""
+    o = np.argsort(-s)
+    hit = y[o] == 1
+    per = {}
+    for (a, b), v, t in zip(P, s, y):
+        for f in (a, b):
+            if f in group:
+                per.setdefault(f, []).append((v, t))
+    first = sum(max(v)[1] for v in per.values())
+    top10 = sum(any(t for _, t in sorted(v, reverse=True)[:10]) for v in per.values())
+    r = {'joins_among_candidates': int(y.sum()), 'joins_known': len(pairs), 'correct_in_top': {str(k): int(hit[:k].sum()) for k in (10, 20, 50, 100, 200)},
+         'fragments_tested': len(per), 'fragments_with_partner_first': int(first), 'fragments_with_partner_in_top10': int(top10)}
+    print(f'  {name:22s}', json.dumps(r), flush=True)
+    return r
+
+
+def main():
+    docs = B.load_corpus()
+    C = json.load(open(os.path.join(WORK_DIR, 'broken_lines_candidates.json')))
+    pairs, group = {tuple(p) for p in C['pairs']}, C['group']
+    B.build(docs, exclude=set(group))
+    ids = list(docs)
+    S['signs'] = {f: [t[0] for ln in d if ln for t in ln['signs'] if t[1] != 'x'] for f, d in docs.items()}
+    S['seg_of'] = {}
+    for k, f in enumerate(B.G['owner']):
+        S['seg_of'].setdefault(str(f), []).append(k)
+    S['ends'] = {f: ends(f) for f in ids}
+    S['raw'] = {(a, b): s for a, c in C['candidates'].items() for b, s in c}
+    S['floor'] = {a: (c[-1][1] if c else 0.0) for a, c in C['candidates'].items()}
+    texts = [' '.join(S['signs'][f]) for f in ids]
+    X1, X3 = (TfidfVectorizer(token_pattern=r'\S+', ngram_range=r, min_df=2, max_df=.2, sublinear_tf=True, lowercase=False, dtype=np.float32)
+              .fit_transform(texts) for r in ((1, 2), (3, 3)))
+    cand = {tuple(sorted((a, b))) for a, c in C['candidates'].items() for b, _ in c[:K_LINES]}
+    for lo in range(0, len(ids), 1000):
+        D = np.asarray((X1[lo:lo + 1000] @ X1.T).todense())
+        D[np.arange(len(D)), np.arange(lo, lo + len(D))] = 0
+        for i, js in enumerate(np.argpartition(-D, K_TEXT, axis=1)[:, :K_TEXT]):
+            cand |= {tuple(sorted((ids[lo + i], ids[j]))) for j in js if D[i, j] > .05}
+    # different members of one joined tablet that are not listed as touching are neither right nor wrong
+    P = sorted(p for p in cand if p in pairs or group.get(p[0], p[0]) != group.get(p[1], p[1]))
+    at = {f: i for i, f in enumerate(ids)}
+    ia, ib = np.array([at[a] for a, _ in P]), np.array([at[b] for _, b in P])
+    cos = np.stack([np.concatenate([np.asarray(X[ia[k:k + 50000]].multiply(X[ib[k:k + 50000]]).sum(1)).ravel() for k in range(0, len(P), 50000)])
+                    for X in (X1, X3)], 1)
+    S['cos'] = {p: c for p, c in zip(P, cos)}
+    print(f'{len(P)} candidate pairs', flush=True)
+    with ProcessPoolExecutor(4) as ex:
+        R = list(ex.map(features, P, chunksize=2000))
+    X, left = np.array([r[0] for r in R], np.float32), [r[1] for r in R]
+    y = np.array([p in pairs for p in P], int)
+    test = np.array([p[0] in group or p[1] in group for p in P])
+    print(f'{int(test.sum())} involve a known joined tablet, {y.sum()} of them real', flush=True)
+    Pt, Xt, yt = [p for p, t in zip(P, test) if t], X[test], y[test]
+    g = np.array([group.get(a) or group.get(b) for a, b in Pt])
+    nL = len(LINE_F)
+    out, oof = {}, {}
+    for name, cols in {'similar text only': range(nL, nL + len(TEXT_F)), 'broken lines only': range(nL), 'both (the model)': range(nL + len(TEXT_F))}.items():
+        cols, s = list(cols), np.zeros(len(yt))
+        for tr, te in GroupKFold(5).split(Xt, groups=g):
+            s[te] = predict(fit(Xt[tr][:, cols], yt[tr]), Xt[te][:, cols])
+        oof[name], out[name] = s, evaluate(name, Pt, yt, s, pairs, group)
+    s = oof['both (the model)']
+    final = predict(fit(Xt, yt), X[~test])
+    Pn = [p for p, t in zip(P, test) if not t]
+    Ln = [v for v, t in zip(left, test) if not t]
+    Xn = X[~test]
+    o = np.argsort(-final)[:300]
+    short = []
+    for i in o:
+        above = s >= final[i]
+        e = dict(zip(LINE_F + TEXT_F, (round(float(v), 2) for v in Xn[i])))
+        short.append({'a': Pn[i][0], 'b': Pn[i][1], 'left': Ln[i], 'score': round(float(final[i]), 2),
+                      'known_joins_scoring_higher': int(yt[above].sum()), 'wrong_pairs_scoring_higher': int((1 - yt[above]).sum()), 'evidence': e})
+    os.makedirs(OUT, exist_ok=True)
+    json.dump({'n_fragments': len(ids), 'n_candidates': len(P), 'n_tablets_tested': len(set(g)), 'models': out}, open(os.path.join(OUT, 'join_metrics.json'), 'w'), indent=1)
+    json.dump(short, open(os.path.join(OUT, 'join_shortlist.json'), 'w'), ensure_ascii=False, indent=0)
+    for r in short[:15]:
+        print(r['a'], r['b'], r['score'], r['known_joins_scoring_higher'], r['wrong_pairs_scoring_higher'], r['evidence'])
+
+
+if __name__ == '__main__':
+    main()
