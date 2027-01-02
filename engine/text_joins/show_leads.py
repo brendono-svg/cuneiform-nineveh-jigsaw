@@ -5,16 +5,15 @@ Keeps pairs whose broken lines run on in at least three different lines and whos
 then checks each against eBL's current joins and notes. Pairs eBL already joins or mentions are listed apart: they
 were not used to train the re-ranker, so they show how often the list is right.
 Run rank_joins.py first.   --offline uses only records already saved.
---photos also saves photographs of the strongest pairs without a link in eBL, and of the known joins shown for
-comparison, to viewer/lead_media.json.
+Verdicts from reading the pairs by hand are kept in seed/reviewed_leads.json; pairs that passed are in seed/joins.json.
 """
 import json
 import os
 import sys
-import time
 
 sys.path[:0] = [os.path.dirname(os.path.abspath(__file__)), os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')]
 import broken_lines as B  # noqa: E402
+import checks  # noqa: E402
 import common  # noqa: E402
 from ebl_client import library_url  # noqa: E402
 from jigsaw_paths import REPO_ROOT, RESULTS_DIR  # noqa: E402
@@ -25,7 +24,7 @@ DOC = os.path.join(REPO_ROOT, 'docs', 'TEXT_LEADS.md')
 
 def wanted(x):
     e = x['evidence']
-    return bool(x['left']) and e['distinct_strong'] >= 3 and e['overlap'] < 2
+    return bool(x['left']) and e['distinct_strong'] >= 3 and e['overlap'] < 2 and checks.problem(x['a'], x['b']) is None
 
 
 def spell(signs):
@@ -150,44 +149,30 @@ def load_segments():
     return R, C, Parallels(docs, C['group'])
 
 
-def known_examples(R, C, n=6):
-    """Real joins that run on in several different lines, one per tablet, so a reader can see what a true match looks like."""
-    pairs = [tuple(sorted(p)) for p in C['pairs']]
-    R.S['ends'] = {f: R.ends(f) for p in pairs for f in p if f in R.S['seg_of']}
-    found = []
-    for a, b in pairs:
-        if a not in R.S['ends'] or b not in R.S['ends']:
-            continue
-        for l, r in ((a, b), (b, a)):
-            e = R.align(l, r)
-            if e:
-                ev = dict(zip(R.LINE_F, e[:1] + (None,) + e[1:]))
-                found.append({'a': a, 'b': b, 'left': l, 'rivals': [], 'ebl_status': 'joined',
-                              'evidence': {'distinct_strong': ev['distinct_strong'], 'overlap': ev['overlap'], 'distinct': ev['distinct']}})
-    found = sorted((x for x in found if wanted(x)), key=lambda x: (-x['evidence']['distinct_strong'], -x['evidence']['distinct'], x['a']))
-    out, seen = [], set()
-    for x in found:
-        g = C['group'][x['a']]
-        if g not in seen:
-            seen.add(g)
-            out.append(x)
-    return out[:n]
+def verdicts():
+    """What reading each pair by hand concluded, by pair."""
+    seed = os.path.join(REPO_ROOT, 'seed')
+    out = {frozenset(k.split(' + ')): v for k, v in json.load(open(os.path.join(seed, 'reviewed_leads.json'))).items()}
+    for p in json.load(open(os.path.join(seed, 'joins.json')))['pairs']:
+        out[frozenset((p['a'], p['b']))] = 'In the app.'
+    return out
 
 
-def document(leads, metrics, checked):
+def document(leads, metrics, checked, reviewed=None):
+    reviewed = reviewed or {}
     std, groups = metrics['lead_standard'], {}
     for x in leads:
         groups.setdefault(x['ebl_status'], []).append(x)
     n = {k: len(groups.get(k, [])) for k in ('unjoined', 'noted', 'joined', 'unknown')}
     L = ['# Leads from broken lines', '',
          'Made by `engine/text_joins/show_leads.py`. Do not edit by hand.', '',
-         'Each pair below has at least three different lines that seem to run from one piece to the other. Nobody has checked them against the tablets or their photographs.', '',
+         'Each pair below has at least three different lines that seem to run from one piece to the other. Nobody has checked them against the tablets. Where a pair was reviewed by hand, the verdict is given.', '',
          f"**Expect most to be wrong.** Among fragments whose joins are known, {std['known_tablets_real']} of the {std['known_tablets_pairs']} pairs that met the same standard were real joins. "
          'Some of the rest may be undiscovered joins, but most will be two copies of the same text, or stock phrases.', '',
          f"Of {len(leads)} pairs, eBL already joins {n['joined']} and mentions {n['noted']} in its notes; {n['unjoined']} have no link there"
          + (f", and {n['unknown']} could not be checked" if n['unknown'] else '') + f'. Checked {checked}.', '',
          '`°` marks a sign cut by the break, `[…` a broken edge, `‖` a preserved end of line. '
-         'A line starting `^` gives the words between the two pieces as another tablet preserves them, with that tablet’s number. The viewer shows the same pairs under "Joined text".', '']
+         'A line starting `^` gives the words between the two pieces as another tablet preserves them, with that tablet’s number.', '']
     if n['joined']:
         L[6:6] = [f"**A blind check:** {n['joined']} of these pairs are joins eBL already lists, and the program was not told about them. The other leads have not been confirmed.", '']
     for key, title in (('unjoined', 'No link in eBL'), ('noted', 'Already mentioned in an eBL note'), ('joined', 'Already joined in eBL'), ('unknown', 'Not checked')):
@@ -199,33 +184,10 @@ def document(leads, metrics, checked):
             b = x['b'] if a == x['a'] else x['a']
             L += [f'### [{a}]({library_url(a)}) + [{b}]({library_url(b)})', '',
                   f"{int(x['evidence']['distinct_strong'])} different lines run on." + (f" {len(x['rivals'])} other fragment{'s fit' if len(x['rivals']) > 1 else ' fits'} nearly as well: {', '.join(x['rivals'][:5])}." if x['rivals'] else ''), '',
+                  *([f"**Review:** {reviewed[frozenset((a, b))]}", ''] if frozenset((a, b)) in reviewed else []),
                   *[f'> eBL note on {f}: ' + ' / '.join(t.split('\n')) + '\n' for f, t in (x.get('notes') or {}).items()],
                   '```', *plain(x['rows']), '```', '']
     return '\n'.join(L).rstrip() + '\n'
-
-
-def save_photos(leads, n=12, size=640):
-    """Small copies for the viewer. A missing photo is left out, and the viewer says so."""
-    import base64
-    import sqlite3
-    import cv2
-    import ebl_client
-    from jigsaw_paths import DATA_DIR, VIEWER_DIR
-    cdli = dict(sqlite3.connect(os.path.join(DATA_DIR, 'kuyunjik.sqlite')).execute('SELECT id, cdli FROM fragments'))
-    chosen = [x for x in leads if x['ebl_status'] == 'unjoined'][:n] + [x for x in leads if 'score' not in x]
-    out = {}
-    for f in dict.fromkeys(x[k] for x in chosen for k in ('a', 'b')):
-        path = common.img_path_for(f, cdli.get(f) or '')
-        err = ebl_client.fetch_photo(f, path)
-        im = None if err else cv2.imread(path)
-        if im is None:
-            print('no photo', f, err)
-            continue
-        k = size / max(im.shape[:2])
-        im = cv2.resize(im, None, fx=k, fy=k, interpolation=cv2.INTER_AREA) if k < 1 else im
-        out[f] = 'data:image/jpeg;base64,' + base64.b64encode(cv2.imencode('.jpg', im, [cv2.IMWRITE_JPEG_QUALITY, 72])[1]).decode()
-    json.dump(out, open(os.path.join(VIEWER_DIR, 'lead_media.json'), 'w'), indent=0)
-    print(len(out), 'photos saved')
 
 
 def main():
@@ -235,16 +197,14 @@ def main():
         if x['ebl_status'] in ('noted', 'joined'):       # an eBL note can also say that two pieces do NOT join, so show its words
             x['notes'] = {x[k]: records[x[k]]['notes'].strip() for k in ('a', 'b') if (records.get(x[k]) or {}).get('notes')}
     R, C, parallels = load_segments()
-    examples = known_examples(R, C)
-    R.S['ends'] = {f: R.ends(f) for f in {x[k] for x in short + examples for k in ('a', 'b')}}
-    for x in short + examples:
+    R.S['ends'] = {f: R.ends(f) for f in {x[k] for x in short for k in ('a', 'b')}}
+    for x in short:
         x['rows'] = read_across(x['left'], x['b'] if x['left'] == x['a'] else x['a'], parallels)
-    checked = time.strftime('%Y-%m-%d', time.gmtime())
-    json.dump({'checked': checked, 'leads': short, 'known_joins': examples}, open(os.path.join(OUT, 'leads.json'), 'w'), ensure_ascii=False, indent=1)
-    open(DOC, 'w').write(document(short, json.load(open(os.path.join(OUT, 'join_metrics.json'))), checked))
+    checked = min((records[x[k]].get('checked_at') or 'date unknown')[:10] for x in short for k in 'ab' if records.get(x[k]))
+    json.dump({'checked': checked, 'leads': short}, open(os.path.join(OUT, 'leads.json'), 'w'), ensure_ascii=False, indent=1)
+    metrics = json.load(open(os.path.join(OUT, 'join_metrics.json')))
+    open(DOC, 'w').write(document(short, metrics, checked, verdicts()))
     print(len(short), 'leads ->', DOC)
-    if '--photos' in sys.argv:
-        save_photos(short + examples)
 
 
 if __name__ == '__main__':

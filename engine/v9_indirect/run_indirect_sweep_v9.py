@@ -25,7 +25,7 @@ import numpy as np
 import cv2
 
 import ebl_client
-from common import load_bm_dims, split_by_status, calibrated_mm_per_px, img_path_for, parse_lot
+from common import load_bm_dims, split_by_status, calibrated_mm_per_px, photo_mm_per_px, without_bar, img_path_for, parse_lot
 from test_hypotheses_v45 import detect_bm_bar_and_calibrate
 from stage2_precision_jigsaw_v8 import parse_atf_col_and_breaks
 from scribe_fingerprint_v9 import (
@@ -59,9 +59,10 @@ def render_indirect_proof_plate(it, db_map, bm_dims, out_path, ebl_cache=None):
         h, w = img.shape[:2]
         mpp, bmsk, _, has_b, _ = detect_bm_bar_and_calibrate(img)
         g = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
-        m = ((g > 18) & (bmsk == 0)).astype(np.uint8) * 255
+        m = (g > 18).astype(np.uint8) * 255
         m = cv2.morphologyEx(m, cv2.MORPH_OPEN, np.ones((5, 5), np.uint8))
         m = cv2.morphologyEx(m, cv2.MORPH_CLOSE, np.ones((7, 7), np.uint8))
+        m = without_bar(m, bmsk)
         n, lab, st, _ = cv2.connectedComponentsWithStats(m)
         comps = sorted([(st[i][4], st[i][0], st[i][1], st[i][2], st[i][3], i)
                         for i in range(1, n) if st[i][4] > h * w * 0.004], reverse=True)
@@ -83,7 +84,7 @@ def render_indirect_proof_plate(it, db_map, bm_dims, out_path, ebl_cache=None):
                 br = br0
         bw, bl, _ = bm_dims.get(fid.rstrip('+'), (None, None, None))
         multi = ebl_client.is_multi_piece(fid, (ebl_cache or {}).get(ebl_client.bare(fid)))
-        mpp = calibrated_mm_per_px(mpp, has_b, (bw, bl), max(ow, oh), multi)
+        mpp = photo_mm_per_px(img_path_for(fid, cdli)) or calibrated_mm_per_px(mpp, has_b, (bw, bl), max(ow, oh), multi)
         px_mm = 6.0
         nw, nh = max(24, int(round(ow * mpp * px_mm))), max(24, int(round(oh * mpp * px_mm)))
         if max(nw, nh) > 680:
@@ -185,7 +186,7 @@ def main():
     print(f"Loaded v9.0 Indirect Model (OOF AUC={mdl['metrics']['full_blend']['auc']}, P@20={100*mdl['metrics']['full_blend']['p20']:.1f}%) | Excluding {len(known_ind)} known (+) pairs", flush=True)
 
     # Also exclude our 14 Master Desk pairs so every candidate is 100% FRESH!
-    desk_html = open(f'{VIEWER_DIR}/nineveh_master_desk.html').read()
+    desk_html = open(f'{REPO_ROOT}/archive/viewer/nineveh_master_desk.html').read()
     B_desk = json.loads(re.search(r'const BUNDLE = (\{.*?\});\n', desk_html, re.S).group(1))
     desk_pairs = set(tuple(sorted((v['a'].rstrip('+'), v['b'].rstrip('+')))) for v in B_desk['deep_3d'].values())
     desk_pairs |= set(tuple(sorted((v['a'], v['b']))) for v in B_desk['deep_3d'].values())

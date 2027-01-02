@@ -1,25 +1,26 @@
 # CLAUDE.md
 
-A workbench for finding cuneiform fragments in the Nineveh / Kuyunjik collection (British Museum) that belong together. Read [`README.md`](README.md) for current results and [`docs/LESSONS_LEARNED.md`](docs/LESSONS_LEARNED.md), above all section 6, before changing an engine or the viewer.
+Nineveh Joins: an app and search tools for finding cuneiform fragments in the Nineveh / Kuyunjik collection (British Museum) that belong together. Read [`README.md`](README.md) for current results and [`docs/LESSONS_LEARNED.md`](docs/LESSONS_LEARNED.md), above all section 6, before changing an engine or the viewer.
 
 ## 1. Rules that keep the evidence honest
 
 1. **Check eBL joins and notes before calling anything new.** Use `ebl_client.join_status`. `unknown` (a failed lookup) is never "unjoined".
-2. **Viewer numbers come from `results/`, never typed in.** If something was not measured, say so.
+2. **Success rates in the app come from `results/`, never typed in.** If something was not measured, say so.
 3. **The touching-edge fit does not work yet.** It scores at chance on known joins (`results/geometry_calibration.json`). Never use it to promote a pair.
 4. **Quote a measurement with its comparison.** `engine/measure_pairs.py calibrate` shows how often unrelated fragments score as well.
 5. **The v9 score is a ranking, not a probability.** It has not been tested for recognising scribes.
 6. **Split train and test by tablet on both sides of a pair**, and report same-prefix pairs, so the museum number cannot give the answer away.
 7. **Only `engine/ebl_client.py` contacts eBL or CDLI.** Keep its delays and never run two downloaders at once.
-8. **Credit earlier proposals** in `prior_work`. The build fails for `published` or `proposed` pairs without it, and for any status that contradicts the eBL snapshot.
+8. **Credit earlier proposals** in `credit`. `build_app.py` fails if a pair's group contradicts eBL, if credit is missing, or if an unconfirmed pair lists no doubts.
+9. **The app does not mention earlier versions.** History belongs in `docs/` and `archive/`.
 
 ## 2. Common commands
 
 ```bash
 python -m pytest -q tests                        # fast, no data needed
-python engine/build_unified_workbench.py         # seed + results + media -> viewer and catalogue
+python engine/build_app.py                       # committed data -> viewer/index.html
+python engine/text_joins/app_data.py             # refresh eBL status, text and cut-outs for the app (~5 min)
 python engine/measure_pairs.py calibrate         # known joins vs mismatched pairs (needs photos)
-python engine/measure_pairs.py workbench         # measure the pairs in the viewer
 python engine/v9_indirect/train_benchmark_indirect_v9.py
 python engine/text_joins/identify.py             # suggest text types (~3 min); check_identified.py compares with eBL now
 python engine/text_joins/broken_lines.py         # text-only join search (~5 min), then:
@@ -28,9 +29,11 @@ python engine/text_joins/show_leads.py           #   check eBL, write docs/TEXT_
 FROM=train scripts/regenerate_v9.sh              # data|photos|harvest|train|sweep|expand|desk
 ```
 
-**To change or add a pair:** edit `seed/workbench_pairs.json`, add its fragments to `seed/ebl_live_workbench.json` and its images to `viewer/workbench_media.json`, run `measure_pairs.py workbench`, rebuild, and commit the rebuilt viewer and catalogue (CI checks they match).
+**To change or add a pair:** edit `seed/joins.json`, run `app_data.py`, then `build_app.py`, and commit the results (CI checks they match). Record pairs you turn down in `seed/reviewed_leads.json` with the reason.
 
-**Out of date:** `results/nineveh_v82_unified_resweep.json` and the other search outputs predate the January 2027 bug fixes. Re-run a search before quoting its shortlist.
+**Out of date:** `results/nineveh_v82_unified_resweep.json`, the v9 benchmark and the other photo-search outputs were made before the photo scale was fixed. Re-run a search before quoting it.
+
+**Photo scale:** use `common.photo_mm_per_px` (the dpi in the file header). The scale-bar reader is more than 10% out on about one photo in five.
 
 ## 3. Domain Context & Known Pitfalls to Watch Out For
 
@@ -47,18 +50,18 @@ Lessons from debugging on real tablets:
 8. **Visual + full-ATF audit:** Automated filters previously missed parallel copies and threw out pairs later judged plausible (`NJ-NB-0186`, `NJ-15K-030`, `NJ-V7-03`), so inspecting zoomed proof plates (3× seam / 4× loupe) alongside full ATF before promoting or purging candidates has been essential.
 9. **Leak-free evaluation & repo hygiene:** Evaluating under **5-fold `GroupKFold`** grouped by tablet/join-group (fitting scalers/PCA/LDA/whiteners inside each fold) keeps benchmarks honest. Large binaries/caches (`.pkl`, `.jpg`, `.sqlite`, `data/`, `work/`) are gitignored.
 
-### Viewer
-- `viewer/nineveh_workbench.html` is one self-contained file: no CDNs, no external requests. Edit `engine/workbench_template.html`, not the output.
-- Keep touch handling scoped to the 3D canvas and the zoomed plate, so phones can still scroll the page.
+### App
+- `viewer/index.html` is one self-contained file with no external requests. Edit `engine/app_template.html`, not the output.
+- Keep touch handling on the pieces in the light table, so phones can still scroll the page.
 - Check 390 px and desktop widths in a real browser after changing the layout.
 
 ## 4. What to do next
 
-1. Make edge fitting beat chance on known joins, starting with two-piece joins whose photos show the break. Until then the v8 shortlist means little.
-2. Raise the precision of the text-only join search (`results/text_joins/join_metrics.json`): refrains, fixed first columns and star or stone lists cause most false leads. Then re-run the v8.2 and v9 searches with the fixed code.
-3. Collect tablets with known scribes, so same-scribe matching can be tested.
-4. Try a learned image encoder at a fixed 6 px/mm on photos only, against the same-prefix benchmark.
+1. Show the three new pairs to a curator or an eBL editor.
+2. Review more leads by hand. Relax the three-line rule to two lines, and use line spacing and ruled lines from the photos to reject quickly.
+3. Measure line spacing automatically at the corrected scale, and test it on known joins before using it as a filter.
+4. Re-run the v9 benchmark at the corrected scale.
 5. Fetch the rest of the Kuyunjik photos (about 12,000 more, roughly 35 hours at the polite rate).
-6. Classify intact rims and reverse surfaces from photos instead of transliteration flags.
+6. Collect tablets with known scribes, so same-scribe matching can be tested.
 
-Background for 4 to 6: [`docs/INDIRECT_JOINS_OPUS_HANDOFF.md`](docs/INDIRECT_JOINS_OPUS_HANDOFF.md).
+Background on the photo-based engines: [`archive/docs/`](archive/docs/).

@@ -1,0 +1,341 @@
+{
+ "note": "The pairs shown in the app. Text lines, eBL status and photos are added by engine/text_joins/app_data.py. 'place' puts piece b relative to piece a on the light table: view numbers (largest view in the photo = 0), millimetres right and down, and degrees.",
+ "pairs": [
+  {
+   "a": "K.2466",
+   "b": "K.7907",
+   "left": "K.2466",
+   "group": "new",
+   "claim": "touching",
+   "title": "King Ashurbanipal's library stamp",
+   "kind": "Incantations, with the royal library colophon on the back",
+   "summary": "The left and right halves of the same library note. Line after line breaks off on one piece and carries on, mid-sentence, on the other.",
+   "why": [
+    "Seven lines in a row run on with nothing missing between the pieces.",
+    "At least three signs are split by the break, with part on each piece: k|i, re|b and t|i.",
+    "A ruled line sits above the same line of text on both pieces.",
+    "The broken edges follow each other, and the lower corner of K.7907 sits in the notch of K.2466.",
+    "Lines are about 4.4 mm apart on both pieces."
+   ],
+   "doubts": [
+    "This library note was copied onto many tablets in nearly the same words, so the wording alone proves little. The case rests on where the lines break and on the shape of the edges.",
+    "K.9165 breaks off at similar points in the same note, but its edge bulges where K.7907 needs a straight one.",
+    "The clay is a different colour in the two photos."
+   ],
+   "credit": "",
+   "place": {
+    "views": [
+     1,
+     0
+    ],
+    "x": 53.5,
+    "y": 7,
+    "turn": 0
+   },
+   "missing_line": {
+    "fragment": "K.7907",
+    "before": "tup-šar-ru-ti",
+    "note": "The photo of K.7907 shows a line here that eBL's transliteration leaves out. Its own line numbers jump from 5′ to 7′."
+   },
+   "english": [
+    [
+     "A LUGAL",
+     "Palace of Ashurbanipal, king of the world, king of Assyria,"
+    ],
+    [
+     "u₃ d-nin-lil₂°",
+     "who trusts in Aššur and Mullissu,"
+    ],
+    [
+     "taš°-me-tu₄",
+     "to whom Nabû and Tašmetu gave wide understanding,"
+    ],
+    [
+     "ni-siq ṭup°",
+     "who gained a sharp eye for the best of the scribe's art,"
+    ],
+    [
+     "ni° a-lik",
+     "such as none of the kings who went before me"
+    ],
+    [
+     "a-tu la",
+     "had learned."
+    ],
+    [
+     "sa-an-tak-ki°",
+     "The wisdom of Nabû, every wedge there is,"
+    ],
+    [
+     "aš₂-ṭur",
+     "I wrote on tablets, checked and collated,"
+    ],
+    [
+     "ta-mar-ti°",
+     "and placed in my palace for me to read."
+    ],
+    [
+     "NIR-GAL₂-ZU",
+     "Who trusts in you is not put to shame, O king of the gods, Aššur."
+    ],
+    [
+     "man-nu ša",
+     "Whoever takes this away, or writes his name beside mine,"
+    ],
+    [
+     "ag-giš",
+     "may Aššur and Mullissu angrily cast him down"
+    ],
+    [
+     "NUMUN-šu₂",
+     "and wipe out his name and his seed from the land."
+    ]
+   ]
+  },
+  {
+   "a": "K.6215",
+   "b": "K.12202",
+   "left": "K.6215",
+   "group": "new",
+   "claim": "touching",
+   "title": "Omens from a sacrificed sheep",
+   "kind": "Divination from the liver and entrails",
+   "summary": "K.12202 fits against the right edge of K.6215, and two lines that stop halfway through a phrase are finished by it.",
+   "why": [
+    "Two lines on K.6215 stop at “za-mar li-it”. The matching two lines on K.12202 begin with “kal”. A third tablet, Rm-II.134, has the whole phrase: “za-mar li-it kal”.",
+    "In the next line, “URU ZAG-” is completed by “-MU”, a phrase found on 15 other tablets.",
+    "The two edges run parallel, and the ledge of bare clay at the foot of K.6215 fits under K.12202.",
+    "Same colour, same line spacing (just under 3 mm), and firing holes on both."
+   ],
+   "doubts": [
+    "The signs in the upper lines of K.12202 are damaged, so those joins cannot be read with certainty.",
+    "“URU ZAG-MU” is common in omens. “za-mar li-it kal” is the strong evidence."
+   ],
+   "credit": "eBL editors already compare both pieces with the same tablet, K.6169, but do not link them to each other.",
+   "place": {
+    "views": [
+     1,
+     0
+    ],
+    "x": 53.5,
+    "y": 3.5,
+    "turn": 0
+   },
+   "english": [],
+   "known_phrase": {
+    "words": "GAR-at₂ suh-hur",
+    "text": "za-mar li-it kal",
+    "tablet": "Rm-II.134"
+   }
+  },
+  {
+   "a": "K.10834",
+   "b": "K.6520",
+   "left": "K.10834",
+   "group": "new",
+   "claim": "touching",
+   "title": "Remedies for toothache",
+   "kind": "Medical recipes",
+   "summary": "The left edge and the middle of one column of recipes. The ruled lines between the recipes meet across the gap.",
+   "why": [
+    "The rulings divide both pieces the same way: recipes of 3, 2 and 3 lines, at the same spacing in millimetres.",
+    "“If a man's teeth …” on the left runs on to “… keep hurting him, in his mouth …” on the right.",
+    "“Juniper” on the left is followed by “kukru” on the right. These two ingredients stand together on 18 other tablets.",
+    "The tongue of bare clay on K.10834 reaches the broken edge of K.6520 when the rulings are level."
+   ],
+   "doubts": [
+    "Two or three signs are missing in each line, so the pieces can only touch below the surface.",
+    "Recipes reuse the same phrases. The matching rulings are the strong evidence."
+   ],
+   "credit": "",
+   "place": {
+    "views": [
+     0,
+     0
+    ],
+    "x": 21,
+    "y": -26.3,
+    "turn": 0
+   },
+   "english": [
+    [
+     "DIŠ NA ši-in-na°",
+     "If a man's teeth keep hurting him, in his mouth …"
+    ],
+    [
+     "DIŠ-niš GAZ x",
+     "… crush together … mix in fat, spread on leather, bandage: he will recover."
+    ]
+   ]
+  },
+  {
+   "a": "K.4497",
+   "b": "K.15968",
+   "left": "K.4497",
+   "group": "proposed",
+   "claim": "touching",
+   "title": "Lament over the temple of Enlil",
+   "kind": "Lament in Sumerian with an Akkadian translation",
+   "summary": "An eBL editor has already suggested this join. The text and the line spacing both support it.",
+   "why": [
+    "The last two lines of K.4497 run straight on into the first two of K.15968.",
+    "The Sumerian word nu-bar-re-da is broken between them, nu-bar-r|e-da. The Akkadian translation below breaks at the matching place, in nap-lu-si.",
+    "The line spacing matches."
+   ],
+   "doubts": [
+    "The pieces meet only at a corner, so there are just two lines to check."
+   ],
+   "credit": "Proposed by [EJ] in eBL: “probably + K.15968” on one record and “probably + K.4497” on the other.",
+   "place": {
+    "views": [
+     0,
+     0
+    ],
+    "x": 35,
+    "y": 29.5,
+    "turn": 0
+   },
+   "english": [
+    [
+     "gun₄°-na",
+     "Into the sanctuary that must not be looked upon, he looked."
+    ],
+    [
+     "šar la nap°",
+     "(the same line, in Akkadian)"
+    ]
+   ]
+  },
+  {
+   "a": "K.14469",
+   "b": "K.15555",
+   "left": "K.14469",
+   "group": "proposed",
+   "claim": "touching",
+   "title": "What birthmarks foretell",
+   "kind": "Omens from the human body",
+   "summary": "An eBL editor says these join directly. The search found the pair without knowing that.",
+   "why": [
+    "Two lines on K.14469 stop one sign short, at “TUKU”, and K.15555 has the missing “-ši” (“he will have …”).",
+    "In the next two lines the same signs are broken in half, with part on each piece: “UKU₂” and “-in” (“he will become poor”)."
+   ],
+   "doubts": [
+    "K.15555 is the rounded edge of the tablet, so its signs curve away and the photo shows them at an angle."
+   ],
+   "credit": "Proposed by [ES] in eBL: “joins directly K.14469+”. Text identified by [ZsF].",
+   "place": {
+    "views": [
+     0,
+     3
+    ],
+    "x": 20,
+    "y": -8,
+    "turn": 0
+   },
+   "english": []
+  },
+  {
+   "a": "K.6474",
+   "b": "K.17130",
+   "left": "K.17130",
+   "group": "known",
+   "claim": "touching",
+   "title": "Lucky and unlucky days",
+   "kind": "Calendar of good and bad days",
+   "summary": "Already joined in eBL. The small piece drops into the scar on the big one.",
+   "why": [
+    "Five lines run on, in sentences known from other copies.",
+    "The slanting right edge of K.17130 follows the edge of the surviving text on K.6474."
+   ],
+   "doubts": [],
+   "credit": "Joined in eBL.",
+   "place": {
+    "views": [
+     0,
+     0
+    ],
+    "x": 18.6,
+    "y": 22,
+    "turn": 0
+   },
+   "english": []
+  },
+  {
+   "a": "K.11284",
+   "b": "K.7137",
+   "left": "K.11284",
+   "group": "known",
+   "claim": "touching",
+   "title": "Library stamp, second example",
+   "kind": "Royal library colophon",
+   "summary": "Already joined in eBL. It is the same library note as on K.2466 + K.7907, so it makes a good comparison.",
+   "why": [
+    "Five lines run on with few or no signs missing.",
+    "The sloping edge of K.7137 follows the edge of K.11284."
+   ],
+   "doubts": [],
+   "credit": "Joined in eBL.",
+   "place": {
+    "views": [
+     2,
+     0
+    ],
+    "x": 8,
+    "y": 1.4,
+    "turn": 0
+   },
+   "english": []
+  },
+  {
+   "a": "K.16940",
+   "b": "K.12121",
+   "left": "K.16940",
+   "group": "known",
+   "claim": "touching",
+   "title": "Omens and the watches of the night",
+   "kind": "Omens, perhaps from dreams",
+   "summary": "Already joined in eBL.",
+   "why": [
+    "“EN-NUN-MURUB₄-BA” (the middle watch) is broken between the two pieces. The phrase is on 27 other tablets.",
+    "The lines above and below it run on too, with a number of years in each."
+   ],
+   "doubts": [],
+   "credit": "Joined in eBL.",
+   "place": {
+    "views": [
+     0,
+     0
+    ],
+    "x": 21,
+    "y": 4,
+    "turn": 0
+   },
+   "english": []
+  },
+  {
+   "a": "K.10774",
+   "b": "K.10886",
+   "left": "K.10774",
+   "group": "known",
+   "claim": "touching",
+   "title": "Omens of war and harvest",
+   "kind": "Omens from unusual births",
+   "summary": "Already joined in eBL.",
+   "why": [
+    "Seven lines run on, in sentences known from K.53 and other tablets."
+   ],
+   "doubts": [],
+   "credit": "Joined in eBL.",
+   "place": {
+    "views": [
+     0,
+     0
+    ],
+    "x": 21,
+    "y": -6,
+    "turn": 0
+   },
+   "english": []
+  }
+ ]
+}

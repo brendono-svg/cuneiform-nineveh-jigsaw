@@ -8,6 +8,8 @@ import json
 import os
 import re
 
+import numpy as np
+
 import ebl_client
 from jigsaw_paths import DATA_DIR, IMG_DIR, SEED_DIR
 
@@ -101,6 +103,27 @@ def load_bm_dims(ebl_json=None):
         v = v.get('value') if isinstance(v, dict) else v
         return float(v) * 10.0 if v and v > 0 else None
     return {f['_id']: (mm(f.get('width')), mm(f.get('length')), mm(f.get('thickness'))) for f in raw}
+
+
+def photo_mm_per_px(path):
+    """The scale recorded in the photo file. British Museum scans are made at a true 600 or 1500 dpi, which beats reading the
+    scale bar: over 160 photos the bar reader was more than 10% out on 19% (it confuses 2 cm and 5 cm bars)."""
+    from PIL import Image
+    Image.MAX_IMAGE_PIXELS = None
+    dpi = (Image.open(path).info.get('dpi') or (0,))[0]
+    return 25.4 / float(dpi) if 590 <= dpi <= 1600 else None
+
+
+def without_bar(mask, bar_mask, share=0.6):
+    """Blank the connected parts of `mask` that lie mostly in the scale bar's box, and keep fragments that only reach into it whole."""
+    import cv2
+    if (bar_mask > 0).mean() > .45:                      # no scale bar is that big: the detector caught the clay
+        return mask
+    n, lab = cv2.connectedComponents(mask)
+    size, inside = np.bincount(lab.ravel(), minlength=n), np.bincount(lab[bar_mask > 0], minlength=n)
+    drop = inside > share * size
+    drop[0] = True
+    return np.where(drop[lab], 0, mask).astype(np.uint8)
 
 
 def calibrated_mm_per_px(mm_per_px, has_bar, dims, size_px, multi_piece):

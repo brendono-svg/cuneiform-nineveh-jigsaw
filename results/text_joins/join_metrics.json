@@ -75,10 +75,15 @@
   }
  },
  "lead_standard": {
-  "rule": "3+ different line breaks run on, fewer than 2 lines repeat the same words",
+  "rule": "3+ different line breaks run on, fewer than 2 lines repeat the same words, same script, same kind of text",
   "min_score": 0.43,
-  "known_tablets_pairs": 22,
-  "known_tablets_real": 1,
-  "shortlist_pairs": 81
+  "known_tablets_pairs": 19,
+  "known_tablets_real": 0,
+  "shortlist_pairs": 54,
+  "known_joins_checked": 642,
+  "known_joins_wrongly_dropped": {
+   "different script": 2,
+   "different kind of text": 15
+  }
  }
 }

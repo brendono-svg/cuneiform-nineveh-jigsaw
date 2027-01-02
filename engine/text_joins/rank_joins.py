@@ -25,6 +25,7 @@ from sklearn.model_selection import GroupKFold  # noqa: E402
 from sklearn.pipeline import make_pipeline  # noqa: E402
 from sklearn.preprocessing import StandardScaler  # noqa: E402
 import broken_lines as B  # noqa: E402
+import checks  # noqa: E402
 
 OUT = os.path.join(RESULTS_DIR, 'text_joins')
 K_LINES, K_TEXT = 30, 20
@@ -312,9 +313,14 @@ def main():
                       'known_joins_scoring_higher': int(yt[above].sum()), 'wrong_pairs_scoring_higher': int((1 - yt[above]).sum()), 'evidence': e})
     # How often is a pair like the ones we would publish a real join? Same score floor, same filter, on tablets with known joins.
     ok = lambda M: (M[:, at_f['distinct_strong']] >= 3) & (M[:, at_f['overlap']] < 2)      # noqa: E731
-    like = ok(Xt) & (s >= final[o[-1]])
-    standard = {'rule': '3+ different line breaks run on, fewer than 2 lines repeat the same words', 'min_score': round(float(final[o[-1]]), 2),
-                'known_tablets_pairs': int(like.sum()), 'known_tablets_real': int(yt[like].sum()), 'shortlist_pairs': int(ok(Xn[o]).sum())}
+    sound = np.array([bool(g) and checks.problem(*p) is None for p, g in zip(Pt, ok(Xt) & (s >= final[o[-1]]))])
+    like = ok(Xt) & (s >= final[o[-1]]) & sound
+    short_ok = [bool(k) and checks.problem(*Pn[i]) is None for i, k in zip(o, ok(Xn[o]))]
+    known = [p for p in pairs if p[0] in docs and p[1] in docs]
+    failed = [checks.problem(*p) for p in known]
+    standard = {'rule': '3+ different line breaks run on, fewer than 2 lines repeat the same words, same script, same kind of text', 'min_score': round(float(final[o[-1]]), 2),
+                'known_tablets_pairs': int(like.sum()), 'known_tablets_real': int(yt[like].sum()), 'shortlist_pairs': sum(short_ok),
+                'known_joins_checked': len(known), 'known_joins_wrongly_dropped': {r: failed.count(r) for r in ('different script', 'different kind of text')}}
     print('  lead standard', standard)
     os.makedirs(OUT, exist_ok=True)
     json.dump({'n_fragments': len(ids), 'n_candidates': len(P), 'n_tablets_tested': len(set(g)), 'models': out, 'lead_standard': standard}, open(os.path.join(OUT, 'join_metrics.json'), 'w'), indent=1)

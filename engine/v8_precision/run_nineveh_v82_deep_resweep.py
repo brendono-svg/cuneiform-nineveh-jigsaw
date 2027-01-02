@@ -35,7 +35,7 @@ from run_v7_deep_nineveh_sweep import compute_csls_dense_blocked, is_parallel_du
 import ebl_client
 from scribe_fingerprint_v9 import is_parallel_copy
 from common import (
-    img_path_for, parse_lot, load_bm_dims, split_by_status, calibrated_mm_per_px, pitch_ratio
+    img_path_for, parse_lot, load_bm_dims, split_by_status, calibrated_mm_per_px, photo_mm_per_px, without_bar, pitch_ratio
 )
 from test_hypotheses_v45 import detect_bm_bar_and_calibrate
 from stage2_precision_jigsaw_v8 import (
@@ -113,9 +113,10 @@ def _w_seg_bm_v82(item, keep_rgb=False):
     h, w = img.shape[:2]
     mm_per_px, bar_mask, wb_gains, has_bar, _ = detect_bm_bar_and_calibrate(img)
     gray = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
-    msk = ((gray > 18) & (bar_mask == 0)).astype(np.uint8) * 255
+    msk = (gray > 18).astype(np.uint8) * 255
     msk = cv2.morphologyEx(msk, cv2.MORPH_OPEN, np.ones((5, 5), np.uint8))
     msk = cv2.morphologyEx(msk, cv2.MORPH_CLOSE, np.ones((7, 7), np.uint8))
+    msk = without_bar(msk, bar_mask)
     n, lab, stats, _ = cv2.connectedComponentsWithStats(msk)
     comps = [(stats[i][4], stats[i][0], stats[i][1], stats[i][2], stats[i][3], i)
              for i in range(1, n) if stats[i][4] > h * w * 0.004]
@@ -142,7 +143,7 @@ def _w_seg_bm_v82(item, keep_rgb=False):
             b_rev = br
 
     bw, bl, bth = _BM_DIMS.get(fid.rstrip('+'), (None, None, None))
-    mm_per_px = calibrated_mm_per_px(mm_per_px, has_bar, (bw, bl), max(ow, oh), multi)
+    mm_per_px = photo_mm_per_px(img_p) or calibrated_mm_per_px(mm_per_px, has_bar, (bw, bl), max(ow, oh), multi)
 
     w_mm, h_mm = ow * mm_per_px, oh * mm_per_px
     if w_mm < 7.0 or h_mm < 7.0 or w_mm > 260.0 or h_mm > 260.0:

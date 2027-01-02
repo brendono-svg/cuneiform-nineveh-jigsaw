@@ -12,6 +12,8 @@ For future work on datasets like this one: papyrus scraps, ostraca, manuscript l
 6. **Search everything, then check the best few against current scholarship**, including free-text notes.
 7. **Report evidence against each candidate**, and keep the ones you reject.
 
+8. **Judge the best few by hand, at true scale.** Use facts that do not depend on the matching words: line spacing, ruled lines, edge shape, script. Write down why each pair was turned down.
+
 ## How tests mislead
 
 | Trap | What happened here | Guard |

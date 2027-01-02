@@ -1,6 +1,6 @@
 # Lessons Learned — Engineering Post-Mortem (v1.0 → Precision v8.2)
 
-> **Corrected January 2027.** This document is the original post-mortem. Its engineering lessons still hold, but its accuracy figures and discovery claims are superseded. Section 6 adds what the January 2027 review found. Current figures are in the [README](../README.md) and `results/`; the current status of every pair is in the [catalogue](DISCOVERIES_CATALOG.md).
+> **Corrected January 2027.** This document is the original post-mortem. Its engineering lessons still hold, but its accuracy figures and discovery claims are superseded. Section 6 adds what the January 2027 review found. Current figures are in the [README](../README.md) and `results/`; the current status of every pair is in the [catalogue](../archive/docs/DISCOVERIES_CATALOG.md).
 
 > **Purpose:** This document is a brutally honest log of every failure mode, silent bug, false-positive trap, and process mistake we uncovered while building and auditing this cuneiform join engine. Read this before writing a single line of v9 / Indirect-Join code.
 
@@ -76,7 +76,7 @@ Even after passing ALL 6 visual & geometric gates (`ΔE < 4`, `RMS < 0.65 mm`, `
 
 ---
 
-## 4. 3D WebGL Viewer & Mobile UX Lessons (`viewer/nineveh_master_desk.html`)
+## 4. 3D WebGL Viewer & Mobile UX Lessons (`viewer/nineveh_master_desk.html`, now in `archive/`)
 
 1. **BM Fatcross Reverse Orientation (`flipV`, NOT `flipH`!):** Mesopotamian tablets are turned **top-over-bottom** around the horizontal X-axis. Therefore, on a BM fatcross photo, the reverse's Left is still the obverse's Left, while Top and Bottom are inverted! Mapping the reverse onto a 3D mesh with horizontal flip (`1 - u`) caused diagonal cracks on the front and back to run in *opposite* directions (`NJ-NB-0183` user catch!). Always apply **vertical flip (`flipV`)** and verify obverse-vs-`flipV`-reverse mask IoU (`≥ 0.52`)!
 2. **Mobile Touch Controls:** NEVER attach global `window.addEventListener('touchmove', e => e.preventDefault(), {passive:false})` — it freezes page scrolling on phones! Keep `touch-action: none` strictly scoped to `#gl-canvas` (using Pointer Events with `setPointerCapture`), and provide dedicated on-screen **Tilt Up/Down** and **Spin Left/Right** range sliders below the canvas so single-thumb phone exploration always works smoothly.
@@ -139,3 +139,16 @@ Even after passing ALL 6 visual & geometric gates (`ΔE < 4`, `RMS < 0.65 mm`, `
 - **Use rivals as a warning.** When several fragments fit the same edge nearly as well, at most one is right. `show_leads.py` names them.
 - **Text type is the easiest win.** The identifier was tested three ways: hidden labels (96% right at 0.9 confidence), museum descriptions (93% agree), and types eBL has added since the 2023 snapshot (146 of 156 agree). The third test came free from records already downloaded.
 - **Old snapshots make old news look new.** Of 384 confident suggestions looked up, 156 had since been labelled by eBL. Check live before calling a label new.
+
+## 7. Hand review and the light table (January 2027)
+
+- **Read the scale from the file, not the picture.** The photos record a true 600 or 1500 dpi. The scale-bar reader was more than 10% out on 19% of 160 photos, because it confuses 2 cm and 5 cm bars. Every photo measurement before this fix inherited that error.
+- **Correcting the scale did not rescue edge matching.** On 56 known joins against 300 mismatched pairs, 10.7% of each group passes all the limits.
+- **Do not cut the scale bar out as a box.** The box sometimes clipped the fragment and left a false straight edge, or covered the clay entirely. Remove whole connected parts instead.
+- **Simple facts removed a third of the leads.** Requiring the same script and the same kind of text cut 81 leads to 54, at a cost of 17 of 642 known joins.
+- **Line spacing at true scale is a quick way to say no.** It ruled out nine leads whose text looked plausible. Allow about 20%: real joins vary that much. This was judged by eye and has not been tested as an automatic filter.
+- **Ruled lines are evidence that does not depend on the words.** K.10834 + K.6520 is convincing because sections of 3, 2 and 3 lines meet at the same heights.
+- **Look for a third tablet that has the whole phrase, when the phrase is rare.** A common phrase bridged by many tablets proves little. "za-mar li-it kal", found on one other tablet, is what makes K.6215 + K.12202 stand out.
+- **Check the transliteration against the photo.** eBL skips a line on K.7907. Counting lines on the photo removed the one mismatch with K.2466.
+- **Put the pieces side by side at true scale before anything else.** It took minutes, and told us more than any score.
+- **Show only what is worth someone's time.** The app went from 22 pairs with long evidence tables to 9 with a sentence each.

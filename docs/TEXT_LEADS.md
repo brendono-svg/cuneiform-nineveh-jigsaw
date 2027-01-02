@@ -2,21 +2,23 @@
 
 Made by `engine/text_joins/show_leads.py`. Do not edit by hand.
 
-Each pair below has at least three different lines that seem to run from one piece to the other. Nobody has checked them against the tablets or their photographs.
+Each pair below has at least three different lines that seem to run from one piece to the other. Nobody has checked them against the tablets. Where a pair was reviewed by hand, the verdict is given.
 
 **A blind check:** 4 of these pairs are joins eBL already lists, and the program was not told about them. The other leads have not been confirmed.
 
-**Expect most to be wrong.** Among fragments whose joins are known, 1 of the 22 pairs that met the same standard were real joins. Some of the rest may be undiscovered joins, but most will be two copies of the same text, or stock phrases.
+**Expect most to be wrong.** Among fragments whose joins are known, 0 of the 19 pairs that met the same standard were real joins. Some of the rest may be undiscovered joins, but most will be two copies of the same text, or stock phrases.
 
-Of 81 pairs, eBL already joins 4 and mentions 4 in its notes; 73 have no link there. Checked 2027-01-02.
+Of 54 pairs, eBL already joins 4 and mentions 4 in its notes; 46 have no link there. Checked 2027-01-02.
 
-`°` marks a sign cut by the break, `[…` a broken edge, `‖` a preserved end of line. A line starting `^` gives the words between the two pieces as another tablet preserves them, with that tablet’s number. The viewer shows the same pairs under "Joined text".
+`°` marks a sign cut by the break, `[…` a broken edge, `‖` a preserved end of line. A line starting `^` gives the words between the two pieces as another tablet preserves them, with that tablet’s number.
 
 ## No link in eBL
 
 ### [K.21952](https://www.ebl.lmu.de/library/K.21952) + [K.11749](https://www.ebl.lmu.de/library/K.11749)
 
 3 different lines run on. 1 other fragment fits nearly as well: K.5961.
+
+**Review:** Stock text: a list or refrain that any two such pieces would share.
 
 ```
                                         x [… | …] NAG°
@@ -35,6 +37,8 @@ Of 81 pairs, eBL already joins 4 and mentions 4 in its notes; 73 have no link th
 ### [K.17657](https://www.ebl.lmu.de/library/K.17657) + [K.19830](https://www.ebl.lmu.de/library/K.19830)
 
 7 different lines run on. 1 other fragment fits nearly as well: K.5273.
+
+**Review:** Different works.
 
 ```
                                      gu₄° [… | …] ti° lu-uq
@@ -55,6 +59,8 @@ Of 81 pairs, eBL already joins 4 and mentions 4 in its notes; 73 have no link th
 ### [K.17657](https://www.ebl.lmu.de/library/K.17657) + [K.5273](https://www.ebl.lmu.de/library/K.5273)
 
 7 different lines run on. 1 other fragment fits nearly as well: K.19830.
+
+**Review:** Different works.
 
 ```
                                      gu₄° [… | …] dilmun-ki nigin₂-u₃ uru₂-zu u₆ ga-e-de₃
@@ -79,6 +85,8 @@ Of 81 pairs, eBL already joins 4 and mentions 4 in its notes; 73 have no link th
 
 3 different lines run on. 1 other fragment fits nearly as well: K.131.
 
+**Review:** eBL places each of them with a different tablet.
+
 ```
                                       LU₂ [… | …] x KUM₂-im u SED
                                     i-hu° [… | …] KUM₂-im u SED
@@ -90,21 +98,11 @@ Of 81 pairs, eBL already joins 4 and mentions 4 in its notes; 73 have no link th
                                              ^ nothing missing (K.3962)
 ```
 
-### [K.16143](https://www.ebl.lmu.de/library/K.16143) + [K.5780.B](https://www.ebl.lmu.de/library/K.5780.B)
-
-3 different lines run on. 5 other fragments fit nearly as well: K.11147, K.13195, K.16929, K.2035.A, Sm.368.
-
-```
-                              LUGAL° NIM° [… | …] MA°-ki GIG-ma NU
-                                             ^ nothing missing (K.14492 and 16 more)
-                               LUGAL° URI [… | …] ki° GIG-ma NU°
-                            LUGAL° SU-ki° [… | …] ki° LUGAL GU°
-                           LUGAL° MAR-ki° [… | …] x
-```
-
 ### [K.2466](https://www.ebl.lmu.de/library/K.2466) + [K.7907](https://www.ebl.lmu.de/library/K.7907)
 
 7 different lines run on.
+
+**Review:** In the app.
 
 ```
                                         x [… | …] x
@@ -193,6 +191,8 @@ Of 81 pairs, eBL already joins 4 and mentions 4 in its notes; 73 have no link th
 
 8 different lines run on.
 
+**Review:** The refrain differs (u₃ on one, na- on the other).
+
 ```
                                       eš₃ [… | …] ti°-la
                                    še-eb° [… | …] zimbir°-ki
@@ -233,6 +233,8 @@ Of 81 pairs, eBL already joins 4 and mentions 4 in its notes; 73 have no link th
 
 4 different lines run on. 2 other fragments fit nearly as well: K.15728, Rm-II.156.
 
+**Review:** Line spacing differs (7 and 4 mm).
+
 ```
                                         x [… | …] x
                                na-mir-tu₄ [… | …] ni-siq ṭup-šar-ru-ti°
@@ -248,45 +250,11 @@ Of 81 pairs, eBL already joins 4 and mentions 4 in its notes; 73 have no link th
                                   as°-si° [… | …] ia°
 ```
 
-### [K.3915](https://www.ebl.lmu.de/library/K.3915) + [K.2325](https://www.ebl.lmu.de/library/K.2325)
-
-8 different lines run on. 1 other fragment fits nearly as well: 1881,0204.317.
-
-```
-                              DIŠ ina iti [… | …] SIG₄
-                              DIŠ ina iti [… | …] ŠU
-                              DIŠ ina iti [… | …] iti°-NE
-                                             ^ ŠU (K.68 and 1 more)
-                              DIŠ ina iti [… | …] iti°-KIN
-                                             ^ ŠU iti-NE u (K.68 and 1 more)
-                             DIŠ ina iti° [… | …] iti°-KIN MIN-KAM₂-MA
-                                             ^ nothing missing (1879,0708.246 and 100 more)
-                             DIŠ ina iti° [… | …] DU₆
-                             DIŠ ina iti° [… | …] APIN
-                              DIŠ ina iti [… | …] GAN°
-                          DIŠ ina iti-AB° [… | …] AB°
-                        DIŠ ina iti-ZIZ₂° [… | …] ZIZ₂°
-                         DIŠ ina iti-ŠE x [… | …] ŠE
-```
-
-### [K.15931](https://www.ebl.lmu.de/library/K.15931) + [K.12115](https://www.ebl.lmu.de/library/K.12115)
-
-3 different lines run on. 2 other fragments fit nearly as well: K.17577, K.9679.
-
-```
-                          DIŠ mul-SAG-ME° [… | …] ME°-GAR
-                                             ^ nothing missing (1880,0719.103 and 117 more)
-                          DIŠ mul-SAG-ME° [… | …] ME°-GAR ana EGIR mul°
-                                             ^ nothing missing (1880,0719.103 and 117 more)
-                             DIŠ mul-SAG° [… | …] ME-GAR ana ZA₃ mul°
-                                             ^ nothing missing (1880,0719.103 and 51 more)
-                                 DIŠ mul° [… | …] SAG°-ME-GAR ana GUB₃ mul°
-                                             ^ nothing missing (1889,0426.3 and 15 more)
-```
-
 ### [K.14215](https://www.ebl.lmu.de/library/K.14215) + [K.6658](https://www.ebl.lmu.de/library/K.6658)
 
 5 different lines run on. 9 other fragments fit nearly as well: K.12003, K.12509, K.12842, K.22142, K.3925.
+
+**Review:** Stock text: a list or refrain that any two such pieces would share.
 
 ```
                                        BE [… | …] iz-bu GEŠTUG-MIN-šu₂ KIMIN-ma …-šu₂ ik-t…
@@ -304,34 +272,6 @@ Of 81 pairs, eBL already joins 4 and mentions 4 in its notes; 73 have no link th
                                              ^ nothing missing (1882,0323.138 and 42 more)
 ```
 
-### [K.5806](https://www.ebl.lmu.de/library/K.5806) + [K.13811](https://www.ebl.lmu.de/library/K.13811)
-
-4 different lines run on. 8 other fragments fit nearly as well: K.10272, K.11721, K.14362, K.2123, K.2178.
-
-```
-                                 UGU d-30 [… | …] GUB° ana ŠA₃
-                                             ^ nothing missing (K.3558)
-                      ana° UGU d-30 GUN₃° [… | …] NU° UŠ₂-MEŠ
-                         ana° IGI d-30 TE [… | …] GUB° UR-A-MEŠ IDIM-MEŠ°
-                                             ^ ma (K.3033)
-                       ana° UGU d-30 GUN₃ [… | …] GUB°
-                     UGU d-30 GUN₃-ma GUB [… | …] GUB° ana ŠA₃ d-30 KU₄°
-                         d-30 GUN₃-ma GUB [… | …] GUB° d-MAŠ-TAB-BA šip-ṭa ina kur°
-                                GUN₃°-ma° [… | …] GUB° x d-30 šip-ṭa GAR x
-```
-
-### [1881,0204.341](https://www.ebl.lmu.de/library/1881%2C0204.341) + [K.10185](https://www.ebl.lmu.de/library/K.10185)
-
-3 different lines run on. 10 other fragments fit nearly as well: 1880,0719.148, 1881,0204.246, K.13028, K.19832, K.20249.
-
-```
-                            iš u₂-ma-i-ru [… | …] ra°
-            hul° gal₅-la₂ hul dingir hul° [… | …] eme hul°
-                          x x hul lu₂ hul [… | …] uš₁₁-ri-a
-                    x uš₁₁-ri-a nig₂-ak-a [… | …] nig₂-hul-dim₂-ma
-                                             ^ nothing missing (K.5210 and 2 more)
-```
-
 ### [K.8994](https://www.ebl.lmu.de/library/K.8994) + [K.5896](https://www.ebl.lmu.de/library/K.5896)
 
 3 different lines run on. 49 other fragments fit nearly as well: 1879,0708.250, 1881,0204.300, K.12785, K.13738, K.14010.
@@ -346,39 +286,11 @@ Of 81 pairs, eBL already joins 4 and mentions 4 in its notes; 73 have no link th
                                              ^ nothing missing (K.2451 and 1 more)
 ```
 
-### [K.11291](https://www.ebl.lmu.de/library/K.11291) + [K.15201](https://www.ebl.lmu.de/library/K.15201)
-
-3 different lines run on. 18 other fragments fit nearly as well: 1880,0719.96, 1891,0509.97, BM.98896, K.10963, K.11020.
-
-```
-                               DIŠ DUNGU° [… | …] DUNGU° GE₆ AN-u₂ i-kil°
-                                             ^ nothing missing (K.2154 and 5 more)
-                               DIŠ DUNGU° [… | …] SU₃ AN-u₂ i-kil°
-                                             ^ nothing missing (K.5689 and 1 more)
-                               DIŠ DUNGU° [… | …] SIG₇° AN-u₂ i-kil°
-                                             ^ nothing missing (K.7966)
-                               DIŠ DUNGU° [… | …] x x x
-```
-
-### [K.8203](https://www.ebl.lmu.de/library/K.8203) + [K.21019](https://www.ebl.lmu.de/library/K.21019)
-
-3 different lines run on.
-
-```
-                                      UGA [… | …] mušen x
-                             TU-KIL-mušen [… | …] mušen x
-                           SUR₂-DU₃-mušen [… | …] UGA-mušen EGIR ŠE
-                                             ^ nothing missing (1891,0509.203 and 2 more)
-                             HU-HUL-mušen [… | …] uš uš ši LUGAL x x
-                    mušen u-bar-ru₃-mušen [… | …] UGA-mušen EGIR UGA-mušen°
-                          URU-HUL-A-mušen [… | …] US₂-US₂-šu₂ LUGAL-šu₂-tam DU₃-uš x
-              ŠEN-ŠEN-BAL-MAŠ₂-GIR₃-mušen [… | …] UGA°-mušen EGIR u₂
-                          x-lu-bu-u-mušen [… | …] uš° ši
-```
-
 ### [K.12425](https://www.ebl.lmu.de/library/K.12425) + [K.5277](https://www.ebl.lmu.de/library/K.5277)
 
 4 different lines run on. 1 other fragment fits nearly as well: K.6876.
+
+**Review:** Line spacing differs (3.9 and 2.8 mm).
 
 ```
                          d-ṣal-bat-a-nu x [… | …] ṣal°-bat-a-nu KUR-ma
@@ -414,6 +326,8 @@ Of 81 pairs, eBL already joins 4 and mentions 4 in its notes; 73 have no link th
 
 3 different lines run on.
 
+**Review:** In the app.
+
 ```
                                         x [… | …] x PA giš-bi-ni PA u₂-SIKIL DIŠ-niš GAZ S…
                                 u₂-KUR-RA [… | …] KA-šu₂ ta-ka-par₂ PA giš-šu-še PA giš-GE…
@@ -434,6 +348,8 @@ Of 81 pairs, eBL already joins 4 and mentions 4 in its notes; 73 have no link th
 
 4 different lines run on. 1 other fragment fits nearly as well: K.15863.
 
+**Review:** Line spacing differs (4 and 5.5 mm).
+
 ```
                                ne₂-me-eq° [… | …] kip° sa-an-tak-ki ma-la
                                              ^ d-AG ti (1880,0719.273 and 41 more)
@@ -452,6 +368,8 @@ Of 81 pairs, eBL already joins 4 and mentions 4 in its notes; 73 have no link th
 ### [K.9165](https://www.ebl.lmu.de/library/K.9165) + [K.7907](https://www.ebl.lmu.de/library/K.7907)
 
 6 different lines run on. 1 other fragment fits nearly as well: K.2466.
+
+**Review:** The text would run on, but the edge of K.9165 bulges where K.7907 needs a straight one. K.2466 fits better.
 
 ```
                               x x LUGAL x [… | …] x
@@ -474,20 +392,11 @@ Of 81 pairs, eBL already joins 4 and mentions 4 in its notes; 73 have no link th
                                              ^ nothing missing (1881,0727.89 and 36 more)
 ```
 
-### [K.11811](https://www.ebl.lmu.de/library/K.11811) + [Sm.865](https://www.ebl.lmu.de/library/Sm.865)
-
-3 different lines run on. 5 other fragments fit nearly as well: K.10748, K.11635, K.19508, K.6647, K.9256.
-
-```
-                                     GIG° [… | …] GIG° BI UŠ₂
-                                     GIG° [… | …] GIG° BI UŠ₂
-                                  GIG BI° [… | …] GIG° BI UŠ₂
-                                   GIG BI [… | …] UŠ₂°
-```
-
 ### [K.20458](https://www.ebl.lmu.de/library/K.20458) + [K.5930](https://www.ebl.lmu.de/library/K.5930)
 
 5 different lines run on. 1 other fragment fits nearly as well: Sm.806.
+
+**Review:** Line spacing differs (4 and 7.5 mm).
 
 ```
                                   x x x x [… | …] AN°-ŠAR₂-ki
@@ -508,6 +417,8 @@ Of 81 pairs, eBL already joins 4 and mentions 4 in its notes; 73 have no link th
 
 3 different lines run on.
 
+**Review:** In the app.
+
 ```
   BE-ma URU KUR₂ NIGIN-ta a-šib URU x x x [… | …] x x
 …GAG DAGAL-aš₂ E₂ LU₂ BE-ma ana giš-TUKUL [… | …] gur du x
@@ -527,6 +438,8 @@ Of 81 pairs, eBL already joins 4 and mentions 4 in its notes; 73 have no link th
 
 4 different lines run on. 3 other fragments fit nearly as well: K.5930, Rm-II.172, Sm.806.
 
+**Review:** Undecided. Line spacing is close (4.6 and 4.1 mm), but the text is stock phrases.
+
 ```
                                   x x x x [… | …] KUR° aš°
                             u₃ d-nin-lil₂ [… | …] tak-lu
@@ -540,24 +453,6 @@ Of 81 pairs, eBL already joins 4 and mentions 4 in its notes; 73 have no link th
                                tak°-ki ma [… | …] la° ba-aš-mu
                                              ^ nothing missing (1880,0719.152 and 88 more)
                                       niq [… | …] niq° ab-re-e-ma
-```
-
-### [1881,0204.299](https://www.ebl.lmu.de/library/1881%2C0204.299) + [K.6618](https://www.ebl.lmu.de/library/K.6618)
-
-5 different lines run on. 9 other fragments fit nearly as well: 1879,0708.321, 1881,0727.281, K.12277, K.13573, K.14239.
-
-```
-                                   na₄-ZA [… | …] me°-luh-ha hu x
-                             na₄-šu-u na₄ [… | …] BABBAR-DIL na₄
-                         na₄-zib-tum na₄° [… | …] NIR₂° e-lal-lu₄ x
-                              na₄-GUG na₄ [… | …] AMAŠ°-PA-E₃ na₄°
-                    na₄-šu-u NITA u MUNUS [… | …] x su na₄-GUG na₄
-                       na₄-BABBAR-DIL na₄ [… | …] GUG°-GAZI-SAR na₄-x
-                        na₄-hu-luh-hu na₄ [… | …] li-ba
-                            na₄-mu-ṣa na₄ [… | …] x na₄-MIN na₄°
-                         na₄-NIR₂ na₄-GUG [… | …] x na₄-DUR₂-MI°
-                         na₄-PA na₄-ni-ba [… | …] na₄°-ša₂ x
-                  na₄-MUŠ-GIR₂ na₄-ZALAG₂ [… | …] na₄°-x
 ```
 
 ### [Rm.509](https://www.ebl.lmu.de/library/Rm.509) + [K.10005](https://www.ebl.lmu.de/library/K.10005)
@@ -605,6 +500,8 @@ Of 81 pairs, eBL already joins 4 and mentions 4 in its notes; 73 have no link th
 
 3 different lines run on. 8 other fragments fit nearly as well: K.10735, K.14991, K.17909, K.19027, K.19387.
 
+**Review:** Stock text: a list or refrain that any two such pieces would share.
+
 ```
                                         x [… | …] DUMU LUGAL ša MU TUKU UŠ₂
                                 giš-TUKUL [… | …] ŠUB°-ti MAŠ₂-ANŠE GAL₂
@@ -619,6 +516,8 @@ Of 81 pairs, eBL already joins 4 and mentions 4 in its notes; 73 have no link th
 
 3 different lines run on.
 
+**Review:** Stock text: a list or refrain that any two such pieces would share.
+
 ```
                                      a-na [… | …] LUGAL be°
                                              ^ nothing missing (1883,0118.782 and 11 more)
@@ -627,22 +526,6 @@ Of 81 pairs, eBL already joins 4 and mentions 4 in its notes; 73 have no link th
                               lu-u SILIM° [… | …] SILIM°-mu a
                                              ^ nothing missing (1881,0204.204 and 24 more)
                                  SILIM-mu [… | …] x ši x
-```
-
-### [K.20990](https://www.ebl.lmu.de/library/K.20990) + [K.11569](https://www.ebl.lmu.de/library/K.11569)
-
-3 different lines run on.
-
-```
-                            num u an-tu₄° [… | …] tu₄° u₂
-                        en°-lil₂ u d-nin° [… | …] nin°-lil₂ u₂
-                                             ^ nothing missing (1879,0708.41 and 142 more)
-                            e₂-a u d-dam° [… | …] dam°-ki-na u₂
-                                             ^ nothing missing (1879,0708.46 and 19 more)
-                              30 u d-nin° [… | …] nin°-gal u₂
-                                             ^ nothing missing (1881,0727.66 and 22 more)
-                                 UTU° u d [… | …] d-a-a u₂
-                                             ^ IM 1-en ana (K.2812 and 1 more)
 ```
 
 ### [K.19504](https://www.ebl.lmu.de/library/K.19504) + [K.7137](https://www.ebl.lmu.de/library/K.7137)
@@ -671,29 +554,11 @@ Of 81 pairs, eBL already joins 4 and mentions 4 in its notes; 73 have no link th
                                              ^ d-nin-lil₂ ag-giš ez-zi (K.3221 and 5 more)
 ```
 
-### [Sm.993](https://www.ebl.lmu.de/library/Sm.993) + [K.12304](https://www.ebl.lmu.de/library/K.12304)
-
-5 different lines run on. 14 other fragments fit nearly as well: BM.121036, K.10859, K.12314, K.12842, K.15144.
-
-```
-                                    x x x [… | …] GUN giš
-                            iz° ina MU BI [… | …] ina MU BI x
-                                             ^ BURU₁₄ KUR SI-SA₂ KIMIN (K.8350)
-                    LUM-MA GU₇ A-RA₂ ina° [… | …] ME° u ILLU-MEŠ DU-MEŠ°
-                    šu₂° GUB-iz ina MU BI [… | …] MAŠ₂-ANŠE x
-                                             ^ nothing missing (K.12761 and 2 more)
-                     NIM°-MA-ki ina MU BI [… | …] IM ZI
-                                             ^ SI-SA₂ (Rm.304)
-                    šu₂° GUB-iz ina MU BI [… | …] UŠ₂-MEŠ GAL₂-MEŠ x
-                                             ^ nothing missing (K.2246)
-            u LUGAL mar-tu-ki munus-KUR₂° [… | …] ina° KUR URI-ki UŠ₂°
-                                             ^ nothing missing (K.15566 and 11 more)
-                              iz° KUR in° [… | …] KUR° MAR-TU
-```
-
 ### [1891,0509.92](https://www.ebl.lmu.de/library/1891%2C0509.92) + [Rm-II.396](https://www.ebl.lmu.de/library/Rm-II.396)
 
 4 different lines run on.
+
+**Review:** Line spacing differs (5 and 10.5 mm).
 
 ```
                                    ša ina [… | …] a-lik mah-ri°
@@ -708,30 +573,11 @@ Of 81 pairs, eBL already joins 4 and mentions 4 in its notes; 73 have no link th
                                              ^ nothing missing (1879,0708.49 and 124 more)
 ```
 
-### [K.4902](https://www.ebl.lmu.de/library/K.4902) + [K.3088](https://www.ebl.lmu.de/library/K.3088)
-
-4 different lines run on. 4 other fragments fit nearly as well: 1881,0727.89, K.15747, K.2361, Rm.290.
-
-```
-     DINGIR-MEŠ d-na-bi-um suk-kal-lu₄ ṣi [… | …] LUGAL° kur-AN-ŠAR₂-ki
-              E₂-GAL m-AN-ŠAR₂-DU₃-IBILA° [… | …] tak
-                         ša d-AG u₃ d-taš [… | …] MIN DAGAL-tu₄ iš-ru-ku°
-                                             ^ me-tu₄ GEŠTU (1880,0719.152 and 28 more)
-                   i-hu-uz-zu IGI-MIN na° [… | …] mir-tu₄ ni-siq tup-šar°
-                                             ^ nothing missing (1880,0719.152 and 65 more)
-               ša ina LUGAL-MEŠ a-lik mah [… | …] ri°-ia mam-ma šip-ru šu₂-a-tu₂ la i-hu°
-                                             ^ nothing missing (1879,0708.72 and 113 more)
-                      ne₂-me-qi₂ d-AG ti° [… | …] kip° sa°-an-tak-ki ma-la ba-aš₂°
-                                             ^ nothing missing (1879,0708.61 and 82 more)
-                     ina DUB-MEŠ aš₂-ṭur° [… | …] ṭur° as-niq ab-re
-                                             ^ nothing missing (1879,0708.49 and 141 more)
-                    a-na ta-mar-ti ši-ta° [… | …] ia° qe₂-reb E₂-GAL-ia u₂
-                                             ^ as-si (1879,0708.49 and 67 more)
-```
-
 ### [K.15556](https://www.ebl.lmu.de/library/K.15556) + [Sm.395](https://www.ebl.lmu.de/library/Sm.395)
 
 5 different lines run on. 6 other fragments fit nearly as well: 1881,0204.317, 1889,0426.56, K.12501, K.2049, K.8598.
+
+**Review:** Stock text: a list or refrain that any two such pieces would share.
 
 ```
                              ina iti-ZIZ₂ [… | …] x x
@@ -758,6 +604,8 @@ Of 81 pairs, eBL already joins 4 and mentions 4 in its notes; 73 have no link th
 
 4 different lines run on. 1 other fragment fits nearly as well: K.7112.
 
+**Review:** Line spacing differs (5.8 and 7.4 mm).
+
 ```
                         ne₂-me-eq d-AG ti [… | …] x
                     ina ṭup-pa-ni aš₂-ṭur [… | …] A LUGAL ŠU₂°
@@ -776,6 +624,8 @@ Of 81 pairs, eBL already joins 4 and mentions 4 in its notes; 73 have no link th
 
 3 different lines run on.
 
+**Review:** They belong to different passages.
+
 ```
                ina SIG ZE₂ IGI giš-TUKUL° [… | …] TUKUL° GAR-ma AN-TA-nu NIG₂-TAB UŠ°
                                              ^ nothing missing (1880,0719.361 and 105 more)
@@ -789,6 +639,8 @@ Of 81 pairs, eBL already joins 4 and mentions 4 in its notes; 73 have no link th
 ### [K.3231](https://www.ebl.lmu.de/library/K.3231) + [K.3088](https://www.ebl.lmu.de/library/K.3088)
 
 3 different lines run on. 4 other fragments fit nearly as well: 1881,0727.89, K.1284, K.15747, K.4902.
+
+**Review:** Line spacing matches, but successive lines would need gaps of different widths, which cannot all be right.
 
 ```
                                  zu° IGI° [… | …] mir-tu₄ ni-siq tup-šar°
@@ -854,57 +706,11 @@ Of 81 pairs, eBL already joins 4 and mentions 4 in its notes; 73 have no link th
             KUR₂° GAL₂-ma NU GID₂-DA-MEŠ° [… | …] x x
 ```
 
-### [K.16730](https://www.ebl.lmu.de/library/K.16730) + [K.14859](https://www.ebl.lmu.de/library/K.14859)
-
-4 different lines run on. 69 other fragments fit nearly as well: 1879,0708.45, 1881,0204.208, 1881,0204.414, BM.134578, DT.191.
-
-```
-                       du° i₃-gub-be₂-en° [… | …] mu-un-ši-x
-                                             ^ i-bi₂ zi bar (K.5271 and 1 more)
-                                   mu°-lu [… | …] x x
-                                   mu°-lu [… | …] er₂ im-ma-šeš₂-šeš₂°
-                            be₂°-en mu-lu [… | …] a-še-er
-                                   mu°-lu [… | …] a-še-er ba-an-ma-ma
-                                       ku [… | …] mu°-lu
-                            be₂°-en mu-lu [… | …] mu°-lu
-                                             ^ zi (K.4741)
-                                       ku [… | …] mu°-lu
-                                numun zi° [… | …] mu°-lu
-                               a-su₃-su₃° [… | …] x x il₂
-```
-
-### [K.13895](https://www.ebl.lmu.de/library/K.13895) + [K.12028](https://www.ebl.lmu.de/library/K.12028)
-
-3 different lines run on. 23 other fragments fit nearly as well: 1881,0204.445, 1882,0323.110, K.10908, K.11906, K.14169.
-
-```
-                                      du₈ [… | …] du₈-a
-                                      du₈ [… | …] an°-šum₂-mu
-                              giš šu₂ šu₂ [… | …] e₃-a
-                         digir-ra šu il₂° [… | …] a-ṣi-šu₂
-                       digir-ra an-ta zi° [… | …] dumu° digir-ra-na
-                       ama d-inana ina ka [… | …] li°-ku DUMU DINGIR-šu₂
-                               i-d-NANNA° [… | …] na°-an-te°
-                                      i-d [… | …] UTU° liṭ
-                                pi a an x [… | …] bi
-```
-
-### [K.12234](https://www.ebl.lmu.de/library/K.12234) + [K.3525](https://www.ebl.lmu.de/library/K.3525)
-
-3 different lines run on. 13 other fragments fit nearly as well: 1880,0719.158, 1902,0510.31, K.11069, K.13849, K.17405.
-
-```
-                                  DIŠ mul [… | …] dil°-bat ina iti-AB IGI-ir
-                                             ^ nothing missing (K.11073 and 5 more)
-                              DIŠ mul-dil [… | …] bat° ina iti-ZIZ₂ IGI
-                                             ^ nothing missing (K.11073 and 6 more)
-                          DIŠ mul-dil-bat [… | …] iti-ŠE
-                                             ^ ina (K.42)
-```
-
 ### [1881,0204.317](https://www.ebl.lmu.de/library/1881%2C0204.317) + [K.11146](https://www.ebl.lmu.de/library/K.11146)
 
 8 different lines run on. 7 other fragments fit nearly as well: K.10162, K.12199, K.2325, K.273, K.7992.
+
+**Review:** Stock text: a list or refrain that any two such pieces would share.
 
 ```
                                       DIŠ [… | …] U₄-19-KAM₂ MUL
@@ -925,19 +731,6 @@ Of 81 pairs, eBL already joins 4 and mentions 4 in its notes; 73 have no link th
                              DIŠ ina iti° [… | …] iti°-SIG₄ U₄-30
                                              ^ nothing missing (1880,0719.103 and 91 more)
                                       DIŠ [… | …] iti-ŠU U₄-x
-```
-
-### [1881,0204.421](https://www.ebl.lmu.de/library/1881%2C0204.421) + [K.9719](https://www.ebl.lmu.de/library/K.9719)
-
-3 different lines run on. 38 other fragments fit nearly as well: BM.121058, BM.123482, BM.134528, BM.99090, DT.254.
-
-```
-                       ta° kur-ta nam-ta° [… | …] ri-a-ta
-                       pat° KUR-i ana KUR [… | …] ri-a-ta
-                         gi₄°-a-ta nam-ta [… | …] ri-a-ta
-                         ga°-ri la ta-ri° [… | …] ši°-uš-a-ta°
-                      tur₃°-ta nam-ta-e₁₁ [… | …] ra°-bad-ra₂-a
-                   pa°-ri a-na tar-ba-ṣu° [… | …] dug₄°-ga-eš°
 ```
 
 ### [K.7117](https://www.ebl.lmu.de/library/K.7117) + [K.6636](https://www.ebl.lmu.de/library/K.6636)
@@ -961,6 +754,8 @@ Of 81 pairs, eBL already joins 4 and mentions 4 in its notes; 73 have no link th
 
 3 different lines run on. 6 other fragments fit nearly as well: K.15865, K.17136, K.3231, K.4902, K.5080.
 
+**Review:** Line spacing differs (10 and 5.3 mm).
+
 ```
                                  mam₂-ma° [… | …] la° i-hu-zu
                                              ^ šip-ru šu-a-tu (1880,0719.273 and 22 more)
@@ -977,26 +772,11 @@ Of 81 pairs, eBL already joins 4 and mentions 4 in its notes; 73 have no link th
                                       x x [… | …] gi-iš ez-zi-iš lis-ki-pu-šu₂-u₂-ma
 ```
 
-### [1881,0727.281](https://www.ebl.lmu.de/library/1881%2C0727.281) + [K.10046](https://www.ebl.lmu.de/library/K.10046)
-
-3 different lines run on. 3 other fragments fit nearly as well: K.21824, K.7845, K.9071.
-
-```
-                           na₄-KIŠIB na₄° [… | ‖ na₄-KIŠIB MU AD-A-NI°
-                                na₄-KIŠIB [… | …] na₄°-KIŠIB MU AMA-A
-                                             ^ GU₂-šu₂ DU₈ GAM DIŠ (K.3687)
-                               na₄-KIŠIB° [… | …] KIŠIB° MU ŠEŠ-A-NI°
-                                             ^ nothing missing (K.4212 and 2 more)
-                               na₄-KIŠIB° [… | …] KIŠIB° MU NIN-A
-                                             ^ nothing missing (K.4212 and 2 more)
-                               na₄-KIŠIB° [… | …] KIŠIB° MU x
-                                             ^ nothing missing (K.4212 and 2 more)
-                               na₄-KIŠIB° [… | …] MU ŠEŠ
-```
-
 ### [Sm.806](https://www.ebl.lmu.de/library/Sm.806) + [K.10853](https://www.ebl.lmu.de/library/K.10853)
 
 4 different lines run on. 3 other fragments fit nearly as well: K.15795, K.20458, K.5930.
+
+**Review:** Line spacing differs (7 and 4 mm).
 
 ```
                                nin°-lil₂° [… | …] tak-lu
@@ -1031,101 +811,11 @@ Of 81 pairs, eBL already joins 4 and mentions 4 in its notes; 73 have no link th
                                       la° [… | …] x
 ```
 
-### [K.90](https://www.ebl.lmu.de/library/K.90) + [K.18163](https://www.ebl.lmu.de/library/K.18163)
-
-3 different lines run on. 9 other fragments fit nearly as well: K.13811, K.2568, K.6554, K.6820, K.7066.
-
-```
-                          DIŠ UD-4-KAM 40 [… | …] GUB° 42-52 GI₆-ZAL°
-                          DIŠ UD-5-KAM 80 [… | …] GUB° 2-24 GI₆-ZAL°
-                          DIŠ UD-6-KAM 96 [… | …] GUB° 56 GI₆°
-```
-
-### [K.18726](https://www.ebl.lmu.de/library/K.18726) + [K.5222](https://www.ebl.lmu.de/library/K.5222)
-
-3 different lines run on. 37 other fragments fit nearly as well: 1879,0708.108, 1883,0118.468, K.10375, K.11052, K.11643.
-
-```
-                                        x [… | …] ina° E₂ ul aš₂-ba-ku ina nu-še-e ul aš₂-…
-                                    gu₁₀° [… | …] dam° nu-mu-un-ti-le-en dumu nu-mu-un-ti-…
-                           x a-dan-ni-ia° [… | …] aš₂-šat ul aš₂-ba-ku ina ma-ri ul aš₂-ba…
-                           bi nu-du₁₀-ga° [… | …] gu₁₀ e₂ i-si-iš nu-mu-un-nu₂-nu₂°
-                           la ṭu₂-ub lib₃ [… | …] x E₂ ni-is-sa-tim-ma ul a-ṣal-lal°
-                        u₄ mu-ni-ib₂-zal° [… | …] gu₁₀° tur₃-ga-am₃ nu-mu-ni-ib₂-gub°
-                               uš°-ta-bar [… | …] ti°-ia ina tar°-ba-ṣi-ši-na ul iz-za-az
-                       e ša₃-sig₃-ga-am₃° [… | …] am₃° nu-mu-ni-ib₂-gub
-                                x ku-uš x [… | …] de₂° uru₂-gu₁₀ gu₃ nu°
-```
-
-### [K.3139](https://www.ebl.lmu.de/library/K.3139) + [K.11120](https://www.ebl.lmu.de/library/K.11120)
-
-5 different lines run on.
-
-```
-                  u₄ an d-en-lil₂ d-en-ki [… | …] x ne-ne x
-             me gal-gal an-ki-a ma₂-gur₈° [… | …] na
-           u₄-sakar mu₂-mu₂-da iti u₃-tu° [… | …] giskim° an-ki-a
-              ma₂-gur₈ an-na im-pa-e₃ ak° [… | …] an-na igi-bar-ra
-                        ma° d-a-num d-en° [… | …] d-e₂-a u DINGIR°
-                                             ^ lil₂ u (K.11796 and 19 more)
-                        HUR°-MEŠ AN u KI° [… | …] tim° GAR-nu ana ŠU DINGIR-MEŠ GAL
-                          GAL₂°-ma ITI ud [… | …] ša° ta-mar-ti a
-                             šu₂ i-mu-ru° [… | …] e u KI-tim ki-niš uš°
-                         SIG₄ iti-ŠU iti° [… | …] APIN° iti-GAN iti-AB iti-ZIZ₂ iti-ŠE iti°
-                           GIM° U₄-1-KAM° [… | …] 27-KAM GIM IGI-LA₂-šu₂ IGI HUL-tim
-                                             ^ U₄ (K.2068)
-…-LA₂-šu₂ GIM U₄-1-KAM ina U₄-27-KAM IGI° [… | …] IGI° HUL-ti₃ NIM-MA
-                                             ^ nothing missing (K.11733 and 2 more)
-…₂-šu₂ GIM U₄-1-KAM ina U₄-27-KAM IGI-ma° [… | …] ma° TUR₃ NIGIN-mi
-                                             ^ nothing missing (K.21137 and 1 more)
-                  1-KAM ina U₄-27-KAM IGI [… | …] HUL-ti₃
-                                             ^ nothing missing (K.6496)
-  GIM° U₄-1-KAM ina U₄-28-KAM IGI-ma GIŠ° [… | …] ti₃° MAR-TU-ki x
-… ina IGI-LA₂-šu₂ GIM° U₄-1-KAM ina U₄-29 [… | …] ZI-ut x x
-                                             ^ KAM IGI (K.2068)
-              LUGAL° LU₂-MEŠ a-na qa₂-le° [… | …] x x
-```
-
-### [1881,0204.317](https://www.ebl.lmu.de/library/1881%2C0204.317) + [K.2325](https://www.ebl.lmu.de/library/K.2325)
-
-6 different lines run on. 7 other fragments fit nearly as well: K.10162, K.11146, K.273, K.3915, K.7992.
-
-```
-                                      DIŠ [… | …] ŠU
-                             DIŠ ina iti° [… | …] iti°-NE
-                                             ^ nothing missing (1882,0522.501 and 88 more)
-                             DIŠ ina iti° [… | …] iti°-KIN
-                                             ^ nothing missing (1879,0708.246 and 99 more)
-                             DIŠ ina iti° [… | …] iti°-KIN MIN-KAM₂-MA
-                                             ^ nothing missing (1879,0708.246 and 99 more)
-                             DIŠ ina iti° [… | …] DU₆
-                             DIŠ ina iti° [… | …] APIN
-                             DIŠ ina iti° [… | …] GAN°
-                             DIŠ ina iti° [… | …] AB°
-                             DIŠ ina iti° [… | …] ZIZ₂°
-                                      DIŠ [… | …] ŠE
-```
-
-### [K.3104](https://www.ebl.lmu.de/library/K.3104) + [K.17939](https://www.ebl.lmu.de/library/K.17939)
-
-3 different lines run on. 6 other fragments fit nearly as well: DT.223, K.10422, K.12122, K.12609, K.3914.
-
-```
-                                     GI₆° [… | …] EN°-NUN-AN-USAN₂°
-                               AN-GI₆ EN° [… | …] EN°-NUN-MURUB₄-BA°
-                                             ^ nothing missing (1880,0719.103 and 30 more)
-                           DIŠ AN-GI₆ EN° [… | …] EN°-NUN-U₄-ZAL-LE
-                                             ^ nothing missing (1880,0719.103 and 30 more)
-                        DIŠ AN-GI₆ EN-NUN [… | …] AN°-GI₆ GAR
-                                             ^ AN-USAN₂ (K.2193 and 1 more)
-                 DIŠ AN-GI₆ EN-NUN U₄-ZAL [… | …] GI₆° GAR ana LUGAL x
-                                             ^ LE AN (K.2193)
-                    na-dur-šu₂ u₂-qat-x x [… | …] x LUGAL KUR°
-```
-
 ### [K.11381](https://www.ebl.lmu.de/library/K.11381) + [K.5084.A](https://www.ebl.lmu.de/library/K.5084.A)
 
 3 different lines run on. 5 other fragments fit nearly as well: K.11883, K.20850, K.4660, K.4984, Sm.1486.
+
+**Review:** Stock text: a list or refrain that any two such pieces would share.
 
 ```
                                 li a₂ il° [… | …] ti-šu₂
@@ -1142,6 +832,8 @@ Of 81 pairs, eBL already joins 4 and mentions 4 in its notes; 73 have no link th
 
 4 different lines run on. 9 other fragments fit nearly as well: K.11146, K.12091, K.12837, K.12838, K.16665.
 
+**Review:** They belong to different sections.
+
 ```
                                DIŠ U₄-21° [… | …] 21°-KAM₂ LUGAL ana LUGAL
                                              ^ nothing missing (1879,0708.246 and 33 more)
@@ -1155,6 +847,8 @@ Of 81 pairs, eBL already joins 4 and mentions 4 in its notes; 73 have no link th
 ### [K.4273](https://www.ebl.lmu.de/library/K.4273) + [K.15775](https://www.ebl.lmu.de/library/K.15775)
 
 5 different lines run on.
+
+**Review:** The lines are divided at different places.
 
 ```
                     GIM SUMUN-šu₂ ša₃-ṭir [… | …] ma ba
@@ -1175,23 +869,11 @@ Of 81 pairs, eBL already joins 4 and mentions 4 in its notes; 73 have no link th
               as-niq ab-re-e-ma ana TI-LA [… | …] x
 ```
 
-### [Rm.381](https://www.ebl.lmu.de/library/Rm.381) + [K.16192](https://www.ebl.lmu.de/library/K.16192)
-
-3 different lines run on. 67 other fragments fit nearly as well: 1881,0204.249, 1889,0426.82, BM.123379, BM.123390, BM.134808.
-
-```
-                      x NIM-MA-ki i-ša₂ x [… | …] u₂
-                          KIMIN° a-na ŠA₃ [… | …] šu-u₂
-                                     x NU [… | …] šu-u₂
-                                  x ta ka [… | …] šu-u₂
-                                  x mu ra [… | …] šu-u₂
-                                             ^ bu-u₂ ša₂ e-mu-qu i (K.5124)
-                                    x x x [… | …] šu-u₂
-```
-
 ### [K.3716](https://www.ebl.lmu.de/library/K.3716) + [K.7190](https://www.ebl.lmu.de/library/K.7190)
 
 5 different lines run on.
+
+**Review:** One is a commentary, the other a medical text.
 
 ```
 …ma IGI-TAB E₂-GAL m-AN-ŠAR₂-DU₃-A LUGAL° [… | …] LUGAL° ŠU₂ LUGAL kur-AN-ŠAR₂-ki
@@ -1212,33 +894,11 @@ Of 81 pairs, eBL already joins 4 and mentions 4 in its notes; 73 have no link th
                                         x [… | …] u₃-lu MU-šu₂ KI MU-ia° i-šaṭ°-ṭa-ru AN-Š…
 ```
 
-### [K.3525](https://www.ebl.lmu.de/library/K.3525) + [K.12199](https://www.ebl.lmu.de/library/K.12199)
-
-3 different lines run on. 46 other fragments fit nearly as well: 1879,0708.319, 1881,0204.317, 1889,0426.36, 1889,0426.56, 1891,0509.21.
-
-```
-                  DIŠ mul-dil-bat ina iti [… | …] AB° IGI šu°
-                                             ^ nothing missing (K.2246 and 2 more)
-                  DIŠ mul-dil-bat ina iti [… | …] ZIZ₂° IGI x
-                                             ^ nothing missing (K.12788)
-            DIŠ mul-dil-bat ina iti-SIG₄° [… | …] IGI°
-```
-
-### [Rm.320](https://www.ebl.lmu.de/library/Rm.320) + [K.21824](https://www.ebl.lmu.de/library/K.21824)
-
-5 different lines run on. 4 other fragments fit nearly as well: 1881,0727.281, K.13573, K.14239, K.4149.
-
-```
-             na₄-KIŠIB MU-šu₂ na₄-ZA-GIN₃ [… | …] na₄°
-            na₄-KIŠIB MU-šu₂ na₄-DU₈-ŠI-A [… | …] na₄°
-    na₄-KIŠIB MU-šu₂ na₄-NIR₂-BABBAR-DILI [… | …] na₄°
-       na₄-KIŠIB MU-šu₂ na₄-NIR₂-MUŠ-GIR₂ [… | …] na₄°
-                 na₄-KIŠIB MU-šu₂ na₄-GUG [… | …] na₄°
-```
-
 ### [K.9679](https://www.ebl.lmu.de/library/K.9679) + [K.12115](https://www.ebl.lmu.de/library/K.12115)
 
 3 different lines run on. 2 other fragments fit nearly as well: K.6174, K.6512.
+
+**Review:** Stock text: a list or refrain that any two such pieces would share.
 
 ```
                                       SAG [… | …] ME°-GAR
@@ -1260,6 +920,8 @@ Of 81 pairs, eBL already joins 4 and mentions 4 in its notes; 73 have no link th
 
 5 different lines run on. 2 other fragments fit nearly as well: K.11147, K.8885.
 
+**Review:** Stock text: a list or refrain that any two such pieces would share.
+
 ```
                                    U₄-10° [… | …] KAM° NU-UN
                                              ^ nothing missing (K.3560 and 1 more)
@@ -1275,28 +937,11 @@ Of 81 pairs, eBL already joins 4 and mentions 4 in its notes; 73 have no link th
                                    U₄-18° [… | …] AB
 ```
 
-### [DT.223](https://www.ebl.lmu.de/library/DT.223) + [K.3104](https://www.ebl.lmu.de/library/K.3104)
-
-4 different lines run on. 2 other fragments fit nearly as well: K.11584, K.2256.
-
-```
-                 ŠANABI MA-NA EN-NUN GI₆° [… | …] AN°-GI₆ EN-NUN AN-USAN GAR-ma
-                                             ^ nothing missing (K.2204)
-                     2 SA₉ MA EN-NUN GI₆° [… | …] GI₆ EN-NUN AN-USAN GAR-ma
-                  2 ŠUŠANA-ma EN-NUN GI₆° [… | …] GI₆ EN-NUN AN-USAN GAR-ma
-                 2 MA 10 GIN₂ EN-NUN GI₆° [… | …] GI₆° EN-NUN AN-USAN GAR-ma EN°
-                         2 MA EN-NUN GI₆° [… | …] GI₆° EN-NUN AN-USAN GAR-ma EN°
-            ME° LUGUD₂-ME GI₆-ME GID₂-ME° [… | …] GI₆° EN-NUN MURUB₄-BA GAR-ma EN°
-                             GIN₂° EN-NUN [… | …] GI₆° EN-NUN MURUB₄-BA GAR-ma EN
-                                             ^ USAN KUR URI-ki AN (1883,0118.694)
-                                  EN-NUN° [… | …] MURUB₄°-BA GAR-ma
-                                             ^ nothing missing (1881,0204.409 and 23 more)
-                                       EN [… | …] BA° GAR-ma°
-```
-
 ### [K.15810](https://www.ebl.lmu.de/library/K.15810) + [K.7112](https://www.ebl.lmu.de/library/K.7112)
 
 4 different lines run on. 3 other fragments fit nearly as well: K.7203, K.7888, Rm.290.
+
+**Review:** Line spacing differs (3.7 and 4.7 mm).
 
 ```
                                         x [… | …] la° i-hu°
@@ -1329,17 +974,6 @@ Of 81 pairs, eBL already joins 4 and mentions 4 in its notes; 73 have no link th
                                       ama [… | …] ni-a
                                   na-am₂° [… | …] ni-a
                                        e₂ [… | …] uru₂°-ni-a
-```
-
-### [K.11058](https://www.ebl.lmu.de/library/K.11058) + [K.18613](https://www.ebl.lmu.de/library/K.18613)
-
-3 different lines run on. 47 other fragments fit nearly as well: 1880,0719.366, 1881,0204.345, 1881,0204.482, 1889,0426.118, BM.121034.
-
-```
-                 mes°-lam-ta-e₃-a DIB-iq° [… | …] LUGAL° URI-ki
-                ŠUB°-ma d-U-GUR MAŠ₂-ANŠE [… | …] i-ka-an x
-                     x KUR₂ x kur-ELAM-MA [… | …] ki KA-MEŠ ka an
-                            x x SU°-BIR₄° [… | …] aš₂°-tu₂ ina KUR GAR ta-nu-qa-tu₂ ina KU…
 ```
 
 ### [Rm.781](https://www.ebl.lmu.de/library/Rm.781) + [1882,0522.512](https://www.ebl.lmu.de/library/1882%2C0522.512)
@@ -1423,6 +1057,8 @@ Of 81 pairs, eBL already joins 4 and mentions 4 in its notes; 73 have no link th
 
 3 different lines run on.
 
+**Review:** In the app.
+
 > eBL note on K.14469: +K.6694+ [ZsF], hence Šumma pindû /  / // BM.41621 o 14'-19' +(?) BM.41961 o [ZsF]
 
 > eBL note on K.15555: o 1'-4' // BM.41621 r 15'-18' [ZsF] /  / pindû, joins directly K.14469+ [ES]
@@ -1441,6 +1077,8 @@ Of 81 pairs, eBL already joins 4 and mentions 4 in its notes; 73 have no link th
 
 3 different lines run on.
 
+**Review:** In the app.
+
 > eBL note on K.12121: +K.16940 [ZsF]
 
 > eBL note on K.16940: Dreams? /  / Šumma Ālu see T. 79 ll. 86+ [EL] /  / +K.12121 [ZsF]
@@ -1458,6 +1096,8 @@ Of 81 pairs, eBL already joins 4 and mentions 4 in its notes; 73 have no link th
 ### [K.11284](https://www.ebl.lmu.de/library/K.11284) + [K.7137](https://www.ebl.lmu.de/library/K.7137)
 
 5 different lines run on.
+
+**Review:** In the app.
 
 > eBL note on K.11284: Asb Typ c. Maqlu VIII, bridges MS GG [EJ]
 
@@ -1482,6 +1122,8 @@ Of 81 pairs, eBL already joins 4 and mentions 4 in its notes; 73 have no link th
 ### [K.10774](https://www.ebl.lmu.de/library/K.10774) + [K.10886](https://www.ebl.lmu.de/library/K.10886)
 
 5 different lines run on. 11 other fragments fit nearly as well: 1882,0522.556, K.10898, K.12094, K.15544.A, K.19088.
+
+**Review:** In the app.
 
 > eBL note on K.10774: see sub K.53
 
@@ -1513,6 +1155,8 @@ Of 81 pairs, eBL already joins 4 and mentions 4 in its notes; 73 have no link th
 ### [K.17130](https://www.ebl.lmu.de/library/K.17130) + [K.6474](https://www.ebl.lmu.de/library/K.6474)
 
 4 different lines run on. 3 other fragments fit nearly as well: 1880,0719.12, K.12683, K.18631.
+
+**Review:** In the app.
 
 > eBL note on K.17130: +K.2607+ [ZsF], add there
 

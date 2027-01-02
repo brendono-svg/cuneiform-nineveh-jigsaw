@@ -55,9 +55,10 @@ def test_labels():
     assert identify.label('CANONICAL') is None and identify.label('') is None
 
 
-def test_lead_filter_drops_copies_and_thin_evidence():
+def test_lead_filter_drops_copies_and_thin_evidence(monkeypatch):
     import show_leads
-    x = {'left': 'A', 'evidence': {'distinct_strong': 3, 'overlap': 1}}
+    monkeypatch.setattr(show_leads.checks, 'records', dict)          # the database is not needed here
+    x = {'a': 'A', 'b': 'B', 'left': 'A', 'evidence': {'distinct_strong': 3, 'overlap': 1}}
     assert show_leads.wanted(x)
     assert not show_leads.wanted({**x, 'evidence': {'distinct_strong': 3, 'overlap': 2}})
     assert not show_leads.wanted({**x, 'evidence': {'distinct_strong': 2, 'overlap': 0}})

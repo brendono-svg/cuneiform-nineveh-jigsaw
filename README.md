@@ -1,44 +1,47 @@
-# Cuneiform Nineveh Jigsaw
+# Nineveh Joins
 
-Searches the British Museum's Kuyunjik (Nineveh) tablets for fragments that may belong together, using eBL transliterations and museum photographs. It looks for three kinds of pair:
+Finds broken tablets from King Ashurbanipal's library at Nineveh that may fit back together, and shows each pair so a person can judge it.
 
-| Symbol | Meaning | Code |
-|---|---|---|
-| `+` | the pieces touch | `engine/v8_precision/` |
-| `(+)` | same tablet, not touching | `engine/v9_indirect/` |
-| `(~)` | same scribe, different tablets | `engine/v9_indirect/` |
+**Open [`viewer/index.html`](viewer/index.html) in a browser.** It is one file and works offline. For each pair you can:
 
-**Every pair here is a suggestion from photographs and text. None has been checked against the tablets.**
+- drag the two photographs together at true scale
+- read the text across the break
+- see why they may belong together, and what could prove it wrong
+- see who suggested the join first
+- record your verdict, and export your notes for a curator
 
-## See the results
+## What it shows
 
-Open `viewer/nineveh_workbench.html` in a browser. It is one file and works offline. The **Joined text** tab lets you read two pieces as one, line by line across the break, with the missing words filled in only where another tablet preserves them. In the Inspector, each pair shows the evidence for and against it, earlier scholarship, and measurements next to what unrelated fragments score.
+| Group | Pairs |
+|---|---|
+| New: no link in eBL | K.2466 + K.7907, K.6215 + K.12202, K.10834 + K.6520 |
+| Suggested by scholars, and supported here | K.4497 + K.15968, K.14469 + K.15555 |
+| Known joins the search found by itself | K.17130 + K.6474, K.11284 + K.7137, K.16940 + K.12121, K.10774 + K.10886 |
 
-The same list as text: [docs/DISCOVERIES_CATALOG.md](docs/DISCOVERIES_CATALOG.md).
+**The new pairs are suggestions.** None has been tried against the tablets in the museum, which is the only real test.
 
-## What was found
+## How it works
 
-Of the 22 pairs, 9 are open leads with no link in eBL. Six were already proposed by scholars or linked in eBL notes, one is already published, four are doubtful, one is ruled out, and one is a known join used as a control. Details and credits are in the [catalogue](docs/DISCOVERIES_CATALOG.md).
+1. **Search the text.** When a line breaks off, `engine/text_joins/` looks for a fragment whose line carries on, using phrases that survive complete on other tablets.
+2. **Filter.** At least three different lines must run on, and the pieces must share a script and a kind of text. 54 pairs passed.
+3. **Check eBL.** It already joined 4 of the 54, which the program had not been told, and mentions 4 more in its notes.
+4. **Review by hand.** The strongest pairs were read line by line. Where the text still looked convincing, the photographs were compared for line spacing, ruled lines and edges. The verdicts are in [docs/TEXT_LEADS.md](docs/TEXT_LEADS.md).
 
 ## How well it works
 
-- **First search step (text):** AUC 0.85 (95% range 0.78–0.92) on 57 known joins among 132,099 pairs. 38 of the 57 rank in the top 3,000.
-- **Fit of touching edges: no better than chance.** On 49 known joins against 300 mismatched pairs, every measure (edge length, gap, line spacing, clay colour) had a range that includes 0.5. Real joins and mismatched pairs passed the full set of limits equally often, 14%. Treat the 3D fits as illustrations, not evidence. The test has limits: in joins of three or more pieces, the two fragments may not touch.
-- **Same-tablet matching: weak, and the photographs add nothing measurable.** Telling 104 same-tablet pairs from 105 pairs of separate copies, the model scores AUC 0.61 (95% range 0.52–0.72) when both groups share a museum-number prefix. Photo features alone score 0.52, which is chance; text alone scores 0.62. An earlier figure of 0.79 came partly from a shortcut in the test.
+| Test | Result |
+|---|---|
+| Put the known partner first, out of 15,537 fragments | 60 of 969 |
+| Put the known partner in the top ten | 187 of 969 |
+| Top 100 pairs overall that are real joins | 11 |
+| Real joins among known tablets that pass the filter in step 2 | 0 of 19 |
+| Known joins that the script and text-type filter would wrongly drop | 17 of 642 |
+| Matching the broken edges by computer | no better than chance |
+| Matching tablets by photo features (colour, surface, line spacing) | no better than chance |
 
-## Text-only tools
+So the search finds candidates, and the hand review matters more than any score. The figures are in `results/text_joins/join_metrics.json`, `results/geometry_calibration.json` and `results/v9_indirect/`.
 
-These need no photographs, so they cover the whole collection in minutes.
-
-- **Identify unlabelled fragments.** 7,933 fragments have no text type in the 2023 eBL snapshot. The tool gives 1,805 of them a type at 0.9 confidence or more. On hidden labels it is right 96% of the time at that level. Where eBL has since added its own label, 146 of 156 agree. About two in five of the suggestions looked up had since been labelled, so check eBL before calling one new. List: `results/text_joins/identified.json`.
-- **Find joins from broken lines.** It looks for words and phrases that run from one fragment to another. For 969 fragments with a known partner, it put that partner in the top 10 for 187, out of 15,537 fragments. As a list of best pairs overall it is weak: 11 of its top 100 were real. Of its 81 best leads, 4 proved to be joins that eBL already lists and the program had not been told about, and an eBL note calls a fifth a direct join. That is a fair blind test. 73 have no link in eBL; most of those will be wrong. Side by side: [docs/TEXT_LEADS.md](docs/TEXT_LEADS.md).
-
-## What has not been done
-
-- **The large searches have not been re-run.** The 118-million-pair search and the v9 searches predate the January 2027 bug fixes. Their output in `results/` is kept as a record, and a new run would give a different shortlist.
-- **Same-scribe matching has never been tested.** That needs tablets whose scribes are known.
-- **A learned image model (such as DINOv2) and photos of the whole collection.** Both are in the [plan](docs/INDIRECT_JOINS_OPUS_HANDOFF.md).
-- **No licence has been chosen** for the code. Photographs belong to the Trustees of the British Museum; transliterations and notes come from eBL. Check their terms before republishing.
+A second tool suggests a text type for 1,805 unlabelled fragments. Where eBL has since added its own label, 146 of 156 agree. The list is `results/text_joins/identified.json`.
 
 ## Run it
 
@@ -46,33 +49,31 @@ These need no photographs, so they cover the whole collection in minutes.
 python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements-dev.txt
 
-python -m pytest -q tests                     # needs no downloads
-python engine/build_unified_workbench.py      # rebuild the viewer from the committed data
+python -m pytest -q tests                  # needs no downloads
+python engine/build_app.py                 # rebuild the app from the committed data
 
-scripts/regenerate_v9.sh                      # everything from public sources; FROM=<stage> resumes
+scripts/regenerate_v9.sh                   # fetch the data and photos, and rerun the photo tests
+python engine/text_joins/broken_lines.py   # the text search, then rank_joins.py and show_leads.py
+python engine/text_joins/app_data.py       # refresh eBL status, text and pictures for the pairs in the app
 ```
 
-Photos are fetched from eBL one at a time, 10 seconds apart, so the full set of 2,883 takes about nine hours. CDLI asks automated clients to wait 60 seconds, so it is only the fallback. Please keep these delays (`JIGSAW_EBL_DELAY`, `JIGSAW_CDLI_DELAY`).
-
-Folders can be moved with `JIGSAW_DATA`, `JIGSAW_IMAGES`, `JIGSAW_WORK` and `JIGSAW_ARTIFACTS`.
+Photos come from eBL one at a time, 10 seconds apart. Please keep that delay.
 
 ## Where things are
 
 | Path | What it holds |
 |---|---|
-| `seed/workbench_pairs.json` | The pairs: status, evidence, prior work. Edit this by hand. |
-| `seed/ebl_live_workbench.json` | eBL joins, notes and text for those fragments, with the date checked |
-| `engine/measure_pairs.py` | Measures the pairs, and measures unrelated pairs for comparison |
-| `engine/build_unified_workbench.py`, `engine/workbench_template.html` | Build the viewer |
+| `seed/joins.json` | The pairs in the app: title, reasons, doubts, credit, position. Edit by hand. |
+| `seed/reviewed_leads.json` | Pairs reviewed and turned down, with the reason |
+| `engine/app_template.html`, `engine/build_app.py` | The app and its build |
+| `engine/text_joins/` | Text search, filters, cut-out pictures, text-type tool |
 | `engine/ebl_client.py` | The only code that talks to eBL or CDLI |
-| `engine/common.py`, `engine/jigsaw_paths.py` | Shared helpers and folder locations |
-| `engine/v7_nineveh/` | First search step (text) |
-| `engine/v8_precision/`, `engine/v9_indirect/` | Touching and non-touching engines |
-| `engine/text_joins/` | Text-only tools: identify fragments, match broken lines |
-| `engine/archive/` | Old scripts nothing uses |
-| `results/` | Benchmark and search output |
-| `viewer/nineveh_master_desk.html`, `viewer/nineveh_indirect_desk.html` | Old viewers, out of date and marked as such |
+| `engine/measure_pairs.py` | Tests edge matching against known joins |
+| `engine/v7_nineveh/`, `engine/v8_precision/`, `engine/v9_indirect/` | Photo-based engines (experimental; they do not beat chance) |
+| `archive/`, `engine/archive/`, `engine/early_prototypes/` | Superseded work. Do not quote numbers from it. |
 
-Source data: eBL snapshot [10.5281/zenodo.10018951](https://doi.org/10.5281/zenodo.10018951).
+More: [lessons learned](docs/LESSONS_LEARNED.md), [playbook for similar datasets](docs/PLAYBOOK.md), [rules for assistants](CLAUDE.md).
 
-More: [lessons learned](docs/LESSONS_LEARNED.md), [playbook for similar datasets](docs/PLAYBOOK.md), [method](docs/METHODOLOGY_AND_ARCHITECTURE.md), [notes for Claude](CLAUDE.md).
+## Sources and rights
+
+Transliterations, notes and photographs come from the [electronic Babylonian Library](https://www.ebl.lmu.de/) (snapshot [10.5281/zenodo.10018951](https://doi.org/10.5281/zenodo.10018951), plus current records). Photographs © The Trustees of the British Museum. No licence has been chosen for the code. Check the terms before republishing.
