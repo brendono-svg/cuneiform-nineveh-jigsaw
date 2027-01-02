@@ -26,6 +26,13 @@ Of the 22 pairs, 9 are open leads with no link in eBL. Six were already proposed
 - **Fit of touching edges: no better than chance.** On 49 known joins against 300 mismatched pairs, every measure (edge length, gap, line spacing, clay colour) had a range that includes 0.5. Real joins and mismatched pairs passed the full set of limits equally often, 14%. Treat the 3D fits as illustrations, not evidence. The test has limits: in joins of three or more pieces, the two fragments may not touch.
 - **Same-tablet matching:** being re-measured. The earlier figure should not be relied on.
 
+## Text-only tools
+
+These need no photographs, so they cover the whole collection in minutes.
+
+- **Identify unlabelled fragments.** 7,933 fragments have no text type in the 2023 eBL snapshot. The tool gives 1,805 of them a type at 0.9 confidence or more. On hidden labels it is right 96% of the time at that level. Where eBL has since added its own label, 135 of 145 agree. About two in five of the suggestions looked up had since been labelled, so check eBL before calling one new. List: `results/text_joins/identified.json`.
+- **Find joins from broken lines.** It looks for words and phrases that run from one fragment to another. For 969 fragments with a known partner, it put that partner in the top 10 for 185, out of 15,537 fragments. As a list of best pairs overall it is weak: 9 of its top 100 were real. The best pairs, side by side: [docs/TEXT_LEADS.md](docs/TEXT_LEADS.md).
+
 ## What has not been done
 
 - **The large searches have not been re-run.** The 118-million-pair search and the v9 searches predate the January 2027 bug fixes. Their output in `results/` is kept as a record, and a new run would give a different shortlist.
@@ -61,10 +68,11 @@ Folders can be moved with `JIGSAW_DATA`, `JIGSAW_IMAGES`, `JIGSAW_WORK` and `JIG
 | `engine/common.py`, `engine/jigsaw_paths.py` | Shared helpers and folder locations |
 | `engine/v7_nineveh/` | First search step (text) |
 | `engine/v8_precision/`, `engine/v9_indirect/` | Touching and non-touching engines |
+| `engine/text_joins/` | Text-only tools: identify fragments, match broken lines |
 | `engine/archive/` | Old scripts nothing uses |
 | `results/` | Benchmark and search output |
 | `viewer/nineveh_master_desk.html`, `viewer/nineveh_indirect_desk.html` | Old viewers, out of date and marked as such |
 
 Source data: eBL snapshot [10.5281/zenodo.10018951](https://doi.org/10.5281/zenodo.10018951).
 
-More: [lessons learned](docs/LESSONS_LEARNED.md), [method](docs/METHODOLOGY_AND_ARCHITECTURE.md), [notes for Claude](CLAUDE.md).
+More: [lessons learned](docs/LESSONS_LEARNED.md), [playbook for similar datasets](docs/PLAYBOOK.md), [method](docs/METHODOLOGY_AND_ARCHITECTURE.md), [notes for Claude](CLAUDE.md).
