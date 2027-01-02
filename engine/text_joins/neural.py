@@ -11,6 +11,9 @@ so eBL's joins remain a fair test.
   python engine/text_joins/neural.py train [minutes] [seed]     -> work/neural_<seed>.pt
   python engine/text_joins/neural.py search [seed ...]          -> work/neural_lines.npy, neural_topic.npy
 
+It does well on artificial breaks and adds almost nothing on real joins (results/text_joins/neural_test.json), so the
+ranking leaves it out. `rank_joins.py --neural --test` repeats the test.
+
 Needs PyTorch (requirements-neural.txt). CPU is enough.
 """
 import json

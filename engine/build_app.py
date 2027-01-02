@@ -40,7 +40,7 @@ def merge(pair, text, pictures):
 
 def method(pairs):
     metrics, leads = load('results', 'text_joins', 'join_metrics.json'), load('results', 'text_joins', 'leads.json')['leads']
-    best = metrics['models']['both (the model)']
+    best = metrics['models']['everything (the model)']
     found = {frozenset((x['a'], x['b'])) for x in leads}
     searched = [p for p in pairs if frozenset((p['a'], p['b'])) in found]
     count = [x['ebl_status'] for x in leads].count

@@ -43,3 +43,17 @@ def problem(a, b):
     if sa and sb and sa != sb:
         return 'different script'
     return None if types_agree(ga, gb) else 'different kind of text'
+
+
+RULE = ('3+ different line breaks run on, or both pieces fit side by side or one above the other in a better preserved copy without overlapping; '
+        'fewer than 2 lines repeat the same words, same script, same kind of text')
+
+
+def worth_reading(e):
+    """Does a pair's evidence (see rank_joins.FEATS) make it worth reading by hand? -> 'lines', 'placed' or None"""
+    if e['overlap'] >= 2:
+        return None
+    if e['distinct_strong'] >= 3:
+        return 'lines'
+    placed = e.get('p_overlap') == 0 and e['p_sure'] >= 15 and (e['p_side'] >= 2 or e['p_stack_gap'] < 99)
+    return 'placed' if placed else None

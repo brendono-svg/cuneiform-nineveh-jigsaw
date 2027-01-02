@@ -140,6 +140,17 @@ Even after passing ALL 6 visual & geometric gates (`ΔE < 4`, `RMS < 0.65 mm`, `
 - **Text type is the easiest win.** The identifier was tested three ways: hidden labels (96% right at 0.9 confidence), museum descriptions (93% agree), and types eBL has added since the 2023 snapshot (146 of 156 agree). The third test came free from records already downloaded.
 - **Old snapshots make old news look new.** Of 384 confident suggestions looked up, 156 had since been labelled by eBL. Check live before calling a label new.
 
+**Second pass: placement and a neural model (January 2027)**
+
+- **Placing fragments in a better preserved copy helps.** Find where each fragment sits in a third, fuller copy, then ask whether two fragments cover neighbouring parts without overlapping. Known joins among the candidates rose from 187 to 230 of 642. With 5 averaged models, the partner was in the top 10 for 199 of 969 fragments, against 185 without placement in the same run.
+- **The gain is modest and mixed.** Against the previous published model, the top 10 rose from 187 to 199, but first place went from 60 to 57 and the correct pairs in the top 100 from 11 to 9. Repeated runs differ by a few fragments, so do not read much into small changes.
+- **A neural network that aced artificial breaks failed on real ones.** It put the missing half first about half the time among 15,500 pieces, yet found almost no real joins. Adding it moved first place from 57 to 58 and the top 10 from 193 to 200 in the same run (`results/text_joins/neural_test.json`), so it was left out.
+- **Artificial breaks must look like real ones.** One version learned a false rule, because a sign broken on one side only is common at real breaks (41% of lines) and was rare in the training data (5%). Compare such rates before training. Fixing them still did not make the model useful.
+- **Use a fixed test set.** Looking up new leads in eBL adds known joins that the old search had found. Testing on them flatters the old method. The test stays at the original 642.
+- **The blind check held again.** Of the first 100 new leads, eBL already joined 4: K.1748 + K.3710, K.2570 + BM.98942, K.8721 + Sm.971 and K.3240 + K.11067.
+- **A perfect text fit can still be two copies.** All 13 lines of K.7048 and 1880,0719.97 complete each other with nothing repeated. At true scale the lines are 3.6 and 4.35 mm apart, and the handwriting and firing holes differ. Always look at the photos.
+- **A small change in the ranking drops good leads.** Two pairs already in the app fell just below the cut, so `show_leads.py` now keeps leads from earlier runs.
+
 ## 7. Hand review and the light table (January 2027)
 
 - **Read the scale from the file, not the picture.** The photos record a true 600 or 1500 dpi. The scale-bar reader was more than 10% out on 19% of 160 photos, because it confuses 2 cm and 5 cm bars. Every photo measurement before this fix inherited that error.

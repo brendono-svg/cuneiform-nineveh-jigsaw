@@ -42,3 +42,13 @@ def test_own_tablet_is_never_the_copy():
     docs = {'copy': parse_atf(COPY), 'x': parse_atf(piece((2, 3, 4), 0, 6))}
     P.prepare(docs, {'copy': 't', 'x': 't'})
     assert P.place('x')[1] == []
+
+
+def test_a_pair_placed_in_a_fuller_copy_is_worth_reading():
+    import checks
+    e = {'distinct_strong': 0, 'overlap': 0, 'p_overlap': 0, 'p_sure': 20, 'p_side': 2, 'p_stack_gap': 99}
+    assert checks.worth_reading(e) == 'placed'
+    assert not checks.worth_reading({**e, 'p_overlap': 1})      # both preserve the same words
+    assert not checks.worth_reading({**e, 'p_sure': 10})        # uncertain place
+    assert not checks.worth_reading({**e, 'p_side': 1})         # one line is not enough
+    assert checks.worth_reading({'distinct_strong': 3, 'overlap': 0}) == 'lines'

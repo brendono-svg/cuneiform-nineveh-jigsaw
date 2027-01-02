@@ -1,8 +1,7 @@
 """
 Turn the join shortlist into a short list a person can read: results/text_joins/leads.json and docs/TEXT_LEADS.md.
 
-Keeps pairs whose broken lines run on in at least three different lines and whose texts do not repeat each other,
-then checks each against eBL's current joins and notes. Pairs eBL already joins or mentions are listed apart: they
+Keeps pairs that meet checks.RULE, then checks each against eBL's current joins and notes. Pairs eBL already joins or mentions are listed apart: they
 were not used to train the re-ranker, so they show how often the list is right.
 Run rank_joins.py first.   --offline uses only records already saved.
 Verdicts from reading the pairs by hand are kept in seed/reviewed_leads.json; pairs that passed are in seed/joins.json.
@@ -24,7 +23,7 @@ DOC = os.path.join(REPO_ROOT, 'docs', 'TEXT_LEADS.md')
 
 def wanted(x):
     e = x['evidence']
-    return bool(x['left']) and e['distinct_strong'] >= 3 and e['overlap'] < 2 and checks.problem(x['a'], x['b']) is None
+    return bool(x['left']) and bool(checks.worth_reading(e)) and checks.problem(x['a'], x['b']) is None
 
 
 def spell(signs):
@@ -158,15 +157,26 @@ def verdicts():
     return out
 
 
+def evidence(e):
+    n, side, gap = int(e['distinct_strong']), int(e.get('p_side', 0)), e.get('p_stack_gap', 99)
+    out = [f"{n} different line{'s run' if n != 1 else ' runs'} on."]
+    if e.get('p_overlap') == 0 and e['p_sure'] >= 15:
+        if side >= 2:
+            out.append(f'In a better preserved copy, {side} lines place them side by side.')
+        elif gap < 99:
+            out.append('In a better preserved copy, one sits just above the other.')
+    return ' '.join(out)
+
+
 def document(leads, metrics, checked, reviewed=None):
     reviewed = reviewed or {}
     std, groups = metrics['lead_standard'], {}
     for x in leads:
         groups.setdefault(x['ebl_status'], []).append(x)
     n = {k: len(groups.get(k, [])) for k in ('unjoined', 'noted', 'joined', 'unknown')}
-    L = ['# Leads from broken lines', '',
+    L = ['# Leads from the text search', '',
          'Made by `engine/text_joins/show_leads.py`. Do not edit by hand.', '',
-         'Each pair below has at least three different lines that seem to run from one piece to the other. Nobody has checked them against the tablets. Where a pair was reviewed by hand, the verdict is given.', '',
+         'Each pair below either has three different lines that seem to run from one piece to the other, or both pieces can be placed next to each other in a better preserved copy of the text. Nobody has checked them against the tablets. Leads from earlier runs are kept. Where a pair was reviewed by hand, the verdict is given.', '',
          f"**Expect most to be wrong.** Among fragments whose joins are known, {std['known_tablets_real']} of the {std['known_tablets_pairs']} pairs that met the same standard were real joins. "
          'Some of the rest may be undiscovered joins, but most will be two copies of the same text, or stock phrases.', '',
          f"Of {len(leads)} pairs, eBL already joins {n['joined']} and mentions {n['noted']} in its notes; {n['unjoined']} have no link there"
@@ -183,7 +193,7 @@ def document(leads, metrics, checked, reviewed=None):
             a = x['left']
             b = x['b'] if a == x['a'] else x['a']
             L += [f'### [{a}]({library_url(a)}) + [{b}]({library_url(b)})', '',
-                  f"{int(x['evidence']['distinct_strong'])} different lines run on." + (f" {len(x['rivals'])} other fragment{'s fit' if len(x['rivals']) > 1 else ' fits'} nearly as well: {', '.join(x['rivals'][:5])}." if x['rivals'] else ''), '',
+                  evidence(x['evidence']) + (f" {len(x['rivals'])} other fragment{'s fit' if len(x['rivals']) > 1 else ' fits'} nearly as well: {', '.join(x['rivals'][:5])}." if x['rivals'] else ''), '',
                   *([f"**Review:** {reviewed[frozenset((a, b))]}", ''] if frozenset((a, b)) in reviewed else []),
                   *[f'> eBL note on {f}: ' + ' / '.join(t.split('\n')) + '\n' for f, t in (x.get('notes') or {}).items()],
                   '```', *plain(x['rows']), '```', '']
@@ -192,6 +202,11 @@ def document(leads, metrics, checked, reviewed=None):
 
 def main():
     short = [x for x in json.load(open(os.path.join(OUT, 'join_shortlist.json'))) if wanted(x)]
+    # a small change in the ranking can push a good lead just under the cut, so leads from earlier runs are kept
+    path = os.path.join(OUT, 'leads.json')
+    have = {frozenset((x['a'], x['b'])) for x in short}
+    earlier = json.load(open(path))['leads'] if os.path.exists(path) else []
+    short += [x for x in earlier if frozenset((x['a'], x['b'])) not in have and checks.problem(x['a'], x['b']) is None]
     _, records = common.split_by_status(short, offline='--offline' in sys.argv)
     for x in short:
         if x['ebl_status'] in ('noted', 'joined'):       # an eBL note can also say that two pieces do NOT join, so show its words
@@ -201,7 +216,7 @@ def main():
     for x in short:
         x['rows'] = read_across(x['left'], x['b'] if x['left'] == x['a'] else x['a'], parallels)
     checked = min((records[x[k]].get('checked_at') or 'date unknown')[:10] for x in short for k in 'ab' if records.get(x[k]))
-    json.dump({'checked': checked, 'leads': short}, open(os.path.join(OUT, 'leads.json'), 'w'), ensure_ascii=False, indent=1)
+    json.dump({'checked': checked, 'leads': short}, open(path, 'w'), ensure_ascii=False, indent=1)
     metrics = json.load(open(os.path.join(OUT, 'join_metrics.json')))
     open(DOC, 'w').write(document(short, metrics, checked, verdicts()))
     print(len(short), 'leads ->', DOC)

@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """
-Join search from text alone: candidates from broken_lines.py, neural.py, placement.py and similar-text neighbours, re-ranked
+Join search from text alone: candidates from broken_lines.py, placement.py and similar-text neighbours, re-ranked
 by a small model. No photographs, no edge fitting, no museum numbers.
 
   python engine/text_joins/rank_joins.py --test    only the test, nothing saved (~2 min)
+  ... --test --neural                              also test the scores from neural.py (they have not helped so far)
   python engine/text_joins/rank_joins.py    -> results/text_joins/join_metrics.json, join_shortlist.json
 
 Test: eBL's known touching joins, five folds split by whole tablet. A candidate counts as wrong if eBL does not
@@ -36,7 +37,7 @@ TEXT_F = ['cos1', 'cos3', 'len_min', 'len_max', 'run', 'common3']
 RANK_F = ['line_rank_best', 'line_rank_worst', 'text_rank_best', 'text_rank_worst']
 THIRD_F = ['third_lines', 'third_weight', 'third_any']      # does one other tablet preserve these lines straight across the break?
 NEURAL_F = ['n_line', 'n_line_back', 'n_same', 'n_margin', 'n_rank_best', 'n_rank_worst', 'n_same_rank_best', 'n_same_rank_worst']
-FEATS = LINE_F + TEXT_F + RANK_F + THIRD_F + NEURAL_F + PLACE_F + ['p_rank']
+FEATS = LINE_F + TEXT_F + RANK_F + THIRD_F + PLACE_F + ['p_rank']
 K_NEURAL, K_PLACE, N_TREES = 15, 20, 5
 MAX_GAP = 12
 S = {}
@@ -326,9 +327,10 @@ def main():
             js = [j for j in js[np.argsort(-D[i, js])] if D[i, j] > .05]
             text_rank.update({(ids[lo + i], ids[j]): k for k, j in enumerate(js)})
             cand |= {tuple(sorted((ids[lo + i], ids[j]))) for j in js[:K_TEXT]}
-    print(f'{len(cand)} candidate pairs before the neural search', flush=True)
-    N = Neural(ids)
-    cand |= {tuple(sorted((ids[a], ids[b]))) for a, b in N.candidates()}
+    print(f'{len(cand)} candidate pairs from broken lines and similar text', flush=True)
+    use_neural = '--neural' in sys.argv
+    N = Neural(ids) if use_neural else None
+    cand |= {tuple(sorted((ids[a], ids[b]))) for a, b in (N.candidates() if N else ())}
     placed = placements()
     cand |= {p for p, v in placed.items() if v[-1] < math.log1p(K_PLACE)}
     # different members of one joined tablet that are not listed as touching are neither right nor wrong
@@ -345,20 +347,21 @@ def main():
         R = list(ex.map(features, P, chunksize=2000))
     ranks = np.array([[*sorted((math.log1p(line_rank.get((a, b), 200)), math.log1p(line_rank.get((b, a), 200)))),
                        *sorted((math.log1p(text_rank.get((a, b), 200)), math.log1p(text_rank.get((b, a), 200))))] for a, b in P])
-    neural = np.array([N.features(i, j) for i, j in zip(ia, ib)])
+    neural = [np.array([N.features(i, j) for i, j in zip(ia, ib)])] if N else []
     none = (0, 0, 0, 99, 0, math.log1p(999))
-    X, left = np.hstack([np.array([r[0] for r in R]), ranks, np.array([r[2] for r in R]), neural, np.array([placed.get(p, none) for p in P])]).astype(np.float32), [r[1] for r in R]
+    X, left = np.hstack([np.array([r[0] for r in R]), ranks, np.array([r[2] for r in R]), np.array([placed.get(p, none) for p in P]), *neural]).astype(np.float32), [r[1] for r in R]
     y = np.array([p in pairs for p in P], int)
     test = np.array([p[0] in group or p[1] in group for p in P])
     print(f'{int(test.sum())} involve a known joined tablet, {y.sum()} of them real', flush=True)
     Pt, Xt, yt = [p for p, t in zip(P, test) if t], X[test], y[test]
     g = np.array([group.get(a) or group.get(b) for a, b in Pt])
-    at_f = {f: k for k, f in enumerate(FEATS)}
-    sets = {'similar text only': TEXT_F + RANK_F[2:], 'broken lines only': LINE_F + ['len_min', 'len_max'] + RANK_F[:2], 'lines, text, third tablet': LINE_F + TEXT_F + RANK_F + THIRD_F, 'those + neural': LINE_F + TEXT_F + RANK_F + THIRD_F + NEURAL_F,
-            'those + placement': LINE_F + TEXT_F + RANK_F + THIRD_F + PLACE_F + ['p_rank'],
+    at_f = {f: k for k, f in enumerate(FEATS + (NEURAL_F if N else []))}
+    sets = {'similar text only': TEXT_F + RANK_F[2:], 'broken lines only': LINE_F + ['len_min', 'len_max'] + RANK_F[:2], 'lines, text, third tablet': LINE_F + TEXT_F + RANK_F + THIRD_F, 'placement only': PLACE_F + ['p_rank', 'len_min', 'len_max'],
             'everything (the model)': FEATS}
     if '--test' in sys.argv:
         np.savez(os.path.join(WORK_DIR, 'rank_test.npz'), X=Xt, y=yt, g=g, P=np.array(Pt), feats=FEATS)
+    if N:
+        sets['everything + neural'] = FEATS + NEURAL_F
     out, oof = {}, {}
     for name, cols in sets.items():
         cols = [at_f[c] for c in cols]
@@ -373,7 +376,11 @@ def main():
     Pn = [p for p, t in zip(P, test) if not t]
     Ln = [v for v, t in zip(left, test) if not t]
     Xn = X[~test]
-    o = np.argsort(-final)[:300]
+    # The two rankings find different joins, so the shortlist takes the best 300 of each.
+    plain = [at_f[c] for c in sets['lines, text, third tablet']]
+    s2, final2 = oof['lines, text, third tablet'], predict(fit(Xt[:, plain], yt), X[~test][:, plain])
+    floor, floor2 = np.sort(final)[-300], np.sort(final2)[-300]
+    o = [i for i in np.argsort(-final) if final[i] >= floor or final2[i] >= floor2]
     short = []
     by_left = {}
     for p, l, v in zip(P, left, X):
@@ -394,14 +401,14 @@ def main():
         short.append({'a': Pn[i][0], 'b': Pn[i][1], 'left': Ln[i], 'rivals': rivals(Ln[i], Pn[i][1] if Ln[i] == Pn[i][0] else Pn[i][0], float(Xn[i][0])) if Ln[i] else [], 'score': round(float(final[i]), 2),
                       'known_joins_scoring_higher': int(yt[above].sum()), 'wrong_pairs_scoring_higher': int((1 - yt[above]).sum()), 'evidence': e})
     # How often is a pair like the ones we would publish a real join? Same score floor, same filter, on tablets with known joins.
-    ok = lambda M: (M[:, at_f['distinct_strong']] >= 3) & (M[:, at_f['overlap']] < 2)      # noqa: E731
-    sound = np.array([bool(g) and checks.problem(*p) is None for p, g in zip(Pt, ok(Xt) & (s >= final[o[-1]]))])
-    like = ok(Xt) & (s >= final[o[-1]]) & sound
+    ok = lambda M: np.array([bool(checks.worth_reading(dict(zip(FEATS, r)))) for r in M])      # noqa: E731
+    high = np.where((s >= floor) | (s2 >= floor2))[0]
+    sound = [i for i, k in zip(high, ok(Xt[high])) if k and checks.problem(*Pt[i]) is None]
     short_ok = [bool(k) and checks.problem(*Pn[i]) is None for i, k in zip(o, ok(Xn[o]))]
     known = [p for p in pairs if p[0] in docs and p[1] in docs]
     failed = [checks.problem(*p) for p in known]
-    standard = {'rule': '3+ different line breaks run on, fewer than 2 lines repeat the same words, same script, same kind of text', 'min_score': round(float(final[o[-1]]), 2),
-                'known_tablets_pairs': int(like.sum()), 'known_tablets_real': int(yt[like].sum()), 'shortlist_pairs': sum(short_ok),
+    standard = {'rule': checks.RULE, 'min_score': round(float(floor), 2),
+                'known_tablets_pairs': len(sound), 'known_tablets_real': int(yt[sound].sum()), 'shortlist_pairs': sum(short_ok),
                 'known_joins_checked': len(known), 'known_joins_wrongly_dropped': {r: failed.count(r) for r in ('different script', 'different kind of text')}}
     print('  lead standard', standard)
     os.makedirs(OUT, exist_ok=True)

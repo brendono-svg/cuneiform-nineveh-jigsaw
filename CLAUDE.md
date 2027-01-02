@@ -24,12 +24,13 @@ python engine/measure_pairs.py calibrate         # known joins vs mismatched pai
 python engine/v9_indirect/train_benchmark_indirect_v9.py
 python engine/text_joins/identify.py             # suggest text types (~3 min); check_identified.py compares with eBL now
 python engine/text_joins/broken_lines.py         # text-only join search (~5 min), then:
+python engine/text_joins/placement.py            #   place fragments in better preserved copies (~1 min)
 python engine/text_joins/rank_joins.py           #   re-rank and test on known joins (~3 min)
 python engine/text_joins/show_leads.py           #   check eBL, write docs/TEXT_LEADS.md
 FROM=train scripts/regenerate_v9.sh              # data|photos|harvest|train|sweep|expand|desk
 ```
 
-**To change or add a pair:** edit `seed/joins.json`, run `app_data.py`, then `build_app.py`, and commit the results (CI checks they match). Record pairs you turn down in `seed/reviewed_leads.json` with the reason.
+**To change or add a pair:** edit `seed/joins.json`, run `app_data.py`, then `build_app.py`, and commit the results (CI checks they match). `show_leads.py` keeps leads from earlier runs. Record pairs you turn down in `seed/reviewed_leads.json` with the reason.
 
 **Out of date:** `results/nineveh_v82_unified_resweep.json`, the v9 benchmark and the other photo-search outputs were made before the photo scale was fixed. Re-run a search before quoting it.
 

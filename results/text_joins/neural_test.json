@@ -1,0 +1,89 @@
+{
+ "note": "Test of engine/text_joins/neural.py on the known joins, third training run (seed 2). Same test as join_metrics.json. The model is not used in the ranking.",
+ "models": {
+  "similar text only": {
+   "joins_among_candidates": 255,
+   "joins_known": 642,
+   "correct_in_top": {
+    "10": 2,
+    "20": 3,
+    "50": 5,
+    "100": 7,
+    "200": 13
+   },
+   "fragments_tested": 969,
+   "fragments_with_partner_first": 46,
+   "fragments_with_partner_in_top10": 171
+  },
+  "broken lines only": {
+   "joins_among_candidates": 255,
+   "joins_known": 642,
+   "correct_in_top": {
+    "10": 0,
+    "20": 0,
+    "50": 2,
+    "100": 4,
+    "200": 7
+   },
+   "fragments_tested": 969,
+   "fragments_with_partner_first": 26,
+   "fragments_with_partner_in_top10": 81
+  },
+  "lines, text, third tablet": {
+   "joins_among_candidates": 255,
+   "joins_known": 642,
+   "correct_in_top": {
+    "10": 2,
+    "20": 2,
+    "50": 4,
+    "100": 7,
+    "200": 17
+   },
+   "fragments_tested": 969,
+   "fragments_with_partner_first": 57,
+   "fragments_with_partner_in_top10": 193
+  },
+  "those + neural": {
+   "joins_among_candidates": 255,
+   "joins_known": 642,
+   "correct_in_top": {
+    "10": 2,
+    "20": 3,
+    "50": 6,
+    "100": 10,
+    "200": 13
+   },
+   "fragments_tested": 969,
+   "fragments_with_partner_first": 58,
+   "fragments_with_partner_in_top10": 200
+  },
+  "those + placement": {
+   "joins_among_candidates": 255,
+   "joins_known": 642,
+   "correct_in_top": {
+    "10": 4,
+    "20": 5,
+    "50": 8,
+    "100": 9,
+    "200": 11
+   },
+   "fragments_tested": 969,
+   "fragments_with_partner_first": 59,
+   "fragments_with_partner_in_top10": 208
+  },
+  "everything (the model)": {
+   "joins_among_candidates": 255,
+   "joins_known": 642,
+   "correct_in_top": {
+    "10": 4,
+    "20": 5,
+    "50": 7,
+    "100": 9,
+    "200": 13
+   },
+   "fragments_tested": 969,
+   "fragments_with_partner_first": 60,
+   "fragments_with_partner_in_top10": 207
+  }
+ }
+}

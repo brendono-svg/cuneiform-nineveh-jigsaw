@@ -162,9 +162,9 @@ function about(){
  $('about').innerHTML=`<h2>How it works</h2>
  <p>Nineveh fell in 612 BC, and the clay tablets of its royal library were smashed. The British Museum holds the pieces. Scholars have been fitting them together for 150 years, and many joins are still missing.</p>
  <h3>1. The search reads the broken lines</h3>
- <p>The program takes the text of ${m.fragments.toLocaleString('en')} fragments from the electronic Babylonian Library (eBL). When a line breaks off, it looks for another fragment whose line carries on, using phrases that survive complete on other tablets.</p>
+ <p>The program takes the text of ${m.fragments.toLocaleString('en')} fragments from the electronic Babylonian Library (eBL). When a line breaks off, it looks for another fragment whose line carries on, using phrases that survive complete on other tablets. It also looks for a better preserved copy of the same text, and checks whether two fragments cover neighbouring parts of it without overlapping.</p>
  <h3>2. The best suggestions are checked by hand</h3>
- <p>The search alone is usually wrong. On ${m.tested} fragments whose partner is already known, it put the right partner first ${m.first} times and in its top ten ${m.top10} times. So the strongest suggestions were read by hand. Where the text still looked convincing, the photographs were compared: line spacing, ruled lines and edges.</p>
+ <p>The search alone is usually wrong. On ${m.tested} fragments whose partner is already known, it put the right partner first ${m.first} times and in its top ten ${m.top10} times. So the strongest suggestions were read through, and the most promising checked line by line. Where the text still looked convincing, the photographs were compared: line spacing, ruled lines and edges.</p>
  <p>${m.leads} pairs reached that stage. eBL had already joined ${m.joined} of them, which the program had not been told. Of the ${m.open} that eBL does not link, ${m.new} passed every check and are listed here as new.</p>
  <p>The other ${m.other} pairs here came from comparing photographs or from scholars' notes. They went through the same checks by hand.</p>
  <h3>3. The pieces are shown at their true size</h3>

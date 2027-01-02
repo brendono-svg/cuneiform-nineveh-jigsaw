@@ -552,6 +552,39 @@
    ],
    "text_hint": "Words found on both pieces are highlighted.",
    "english": []
+  },
+  {
+   "a": "K.1972",
+   "b": "K.6872",
+   "left": "K.1972",
+   "group": "proposed",
+   "claim": "touching",
+   "shift": -2,
+   "title": "Month by month predictions",
+   "kind": "Omens with dates, in ruled sections",
+   "summary": "An eBL editor suspected this join. The search found the pair without knowing that, and the ruled lines on both pieces agree.",
+   "why": [
+    "Both pieces are divided by ruled lines, five lines of text apart. With one pairing of the lines, the rulings on the two pieces match.",
+    "At true scale the matching sections are almost the same height: 15.4 and 14.5 mm, then 16.4 and 15.7 mm.",
+    "With the rulings level, the bulge on the right of K.1972 sits beside a hollow in the left edge of K.6872.",
+    "Both list months, years and days. K.1972 breaks off in “month 1”, and K.6872 carries on with months 2 and 3."
+   ],
+   "doubts": [
+    "The clay looks different: K.1972 is pale and K.6872 is reddish brown. Fire or soil can do that to halves of one tablet, but so can two different tablets.",
+    "Lines on K.6872 are about 5% closer together.",
+    "No other copy of this text has been found that preserves the lines whole, so the words across the break cannot be checked."
+   ],
+   "credit": "Suggested by [TM] in eBL, with a question mark: “+ K.6872 ?”.",
+   "place": {
+    "views": [
+     0,
+     0
+    ],
+    "x": 28,
+    "y": 9.5,
+    "turn": 0
+   },
+   "english": []
   }
  ]
 }

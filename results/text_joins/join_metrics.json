@@ -1,85 +1,85 @@
 {
  "n_fragments": 15537,
- "n_candidates": 581521,
+ "n_candidates": 702726,
  "n_tablets_tested": 679,
  "models": {
   "similar text only": {
-   "joins_among_candidates": 187,
+   "joins_among_candidates": 230,
+   "joins_known": 642,
+   "correct_in_top": {
+    "10": 1,
+    "20": 2,
+    "50": 4,
+    "100": 7,
+    "200": 10
+   },
+   "fragments_tested": 969,
+   "fragments_with_partner_first": 39,
+   "fragments_with_partner_in_top10": 164
+  },
+  "broken lines only": {
+   "joins_among_candidates": 230,
    "joins_known": 642,
    "correct_in_top": {
     "10": 0,
     "20": 0,
-    "50": 3,
-    "100": 5,
-    "200": 9
-   },
-   "fragments_tested": 969,
-   "fragments_with_partner_first": 49,
-   "fragments_with_partner_in_top10": 168
-  },
-  "broken lines only": {
-   "joins_among_candidates": 187,
-   "joins_known": 642,
-   "correct_in_top": {
-    "10": 0,
-    "20": 1,
     "50": 2,
-    "100": 4,
-    "200": 7
+    "100": 3,
+    "200": 6
    },
    "fragments_tested": 969,
-   "fragments_with_partner_first": 27,
-   "fragments_with_partner_in_top10": 128
+   "fragments_with_partner_first": 26,
+   "fragments_with_partner_in_top10": 104
   },
-  "both, no third tablet": {
-   "joins_among_candidates": 187,
+  "lines, text, third tablet": {
+   "joins_among_candidates": 230,
    "joins_known": 642,
    "correct_in_top": {
     "10": 2,
     "20": 2,
-    "50": 6,
-    "100": 9,
-    "200": 13
+    "50": 2,
+    "100": 8,
+    "200": 14
    },
    "fragments_tested": 969,
-   "fragments_with_partner_first": 56,
-   "fragments_with_partner_in_top10": 187
+   "fragments_with_partner_first": 50,
+   "fragments_with_partner_in_top10": 185
   },
-  "third tablet only": {
-   "joins_among_candidates": 187,
+  "placement only": {
+   "joins_among_candidates": 230,
    "joins_known": 642,
    "correct_in_top": {
-    "10": 0,
-    "20": 0,
-    "50": 0,
-    "100": 0,
-    "200": 2
+    "10": 1,
+    "20": 1,
+    "50": 4,
+    "100": 6,
+    "200": 10
    },
    "fragments_tested": 969,
    "fragments_with_partner_first": 32,
-   "fragments_with_partner_in_top10": 127
+   "fragments_with_partner_in_top10": 108
   },
-  "both (the model)": {
-   "joins_among_candidates": 187,
+  "everything (the model)": {
+   "joins_among_candidates": 230,
    "joins_known": 642,
    "correct_in_top": {
-    "10": 2,
+    "10": 3,
     "20": 3,
-    "50": 5,
-    "100": 11,
-    "200": 13
+    "50": 6,
+    "100": 9,
+    "200": 14
    },
    "fragments_tested": 969,
-   "fragments_with_partner_first": 60,
-   "fragments_with_partner_in_top10": 187
+   "fragments_with_partner_first": 57,
+   "fragments_with_partner_in_top10": 199
   }
  },
  "lead_standard": {
-  "rule": "3+ different line breaks run on, fewer than 2 lines repeat the same words, same script, same kind of text",
-  "min_score": 0.43,
-  "known_tablets_pairs": 19,
-  "known_tablets_real": 0,
-  "shortlist_pairs": 54,
+  "rule": "3+ different line breaks run on, or both pieces fit side by side or one above the other in a better preserved copy without overlapping; fewer than 2 lines repeat the same words, same script, same kind of text",
+  "min_score": 0.67,
+  "known_tablets_pairs": 55,
+  "known_tablets_real": 4,
+  "shortlist_pairs": 153,
   "known_joins_checked": 642,
   "known_joins_wrongly_dropped": {
    "different script": 2,

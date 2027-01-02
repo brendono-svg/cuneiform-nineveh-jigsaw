@@ -1634,5 +1634,130 @@
    "K.7613": "Part of K.5165 [EJ]"
   },
   "checked": "2027-01-02"
+ },
+ {
+  "a": "K.1972",
+  "b": "K.6872",
+  "texts": [],
+  "status": "noted",
+  "rows": [
+   {
+    "l": "i-na ZAG ra-ki°",
+    "l_open": true,
+    "l_restored": "is"
+   },
+   {
+    "l": "ša₂ x",
+    "l_open": true
+   },
+   {
+    "l": "im",
+    "r": "x",
+    "l_open": true,
+    "r_open": true
+   },
+   {
+    "l": "ša₂",
+    "r": "x hur",
+    "l_open": true,
+    "r_open": true
+   },
+   {
+    "l": "an",
+    "r": "ITI°-4",
+    "l_open": true,
+    "r_open": true
+   },
+   {
+    "l": "e-ṣir-ma",
+    "r": "x x-ut KUR x",
+    "l_open": true,
+    "r_open": true
+   },
+   {
+    "l": "e-ṣir-ma x",
+    "r": "AN-GE₆°",
+    "l_open": true,
+    "r_open": true
+   },
+   {
+    "l": "nu",
+    "r": "bad-x",
+    "l_open": true,
+    "r_open": true
+   },
+   {
+    "l": "x bu MIN ru u₂",
+    "r": "x-ti MU-14-KAM₂",
+    "l_open": true,
+    "r_open": true
+   },
+   {
+    "l": "mar°-ti ITI-1-KAM₂°",
+    "r": "ITI°-2-KAM₂ ITI-3-KAM₂",
+    "l_open": true,
+    "r_open": true
+   },
+   {
+    "l": "mar°-ti ITI-1-KAM₂°",
+    "r": "ti ITI-1-KAM₂",
+    "l_open": true,
+    "r_open": true
+   },
+   {
+    "l": "mar°-ti ITI-1-KAM₂°",
+    "r": "ITI-4-KAM₂",
+    "l_open": true,
+    "r_open": true
+   },
+   {
+    "l": "mar°-ti MU-2-KAM₂°",
+    "r": "MU-3-KAM₂",
+    "l_open": true,
+    "r_open": true,
+    "parallel": {
+     "ids": [
+      "Rm.121"
+     ],
+     "n": 1,
+     "gap": ""
+    }
+   },
+   {
+    "l": "bu MIN ru u₂",
+    "r": "ti° MU-5-KAM₂",
+    "l_open": true,
+    "r_open": true
+   },
+   {
+    "l": "ti° ITI-3-KAM₂ U₄-9-KAM₂",
+    "r": "KAM₂° ITI-6-KAM₂ MU-9-KAM₂",
+    "l_open": true,
+    "r_open": true
+   },
+   {
+    "l": "mut°-tal-lik",
+    "r": "x E₂-ša₃°-mah i-dam",
+    "l_open": true,
+    "r_open": true
+   },
+   {
+    "l": "x e-ma DU-ku ma-gir°",
+    "r": "MU-9-KAM₂",
+    "l_open": true,
+    "r_open": true
+   },
+   {
+    "l": "ŠE° u KU₃-BABBAR TUKU TI",
+    "r": "x-KAM₂ MU-7-KAM₂",
+    "l_open": true,
+    "r_open": true
+   }
+  ],
+  "notes": {
+   "K.1972": "+ K.6872 ? [TM], also transliterated here\n\ncompare BM.40997 [AH]; compare K.9198 ? [TM]",
+   "K.6872": "+ K.1972 ? [TM], see there"
+  },
+  "checked": "2027-01-02"
  }
 ]

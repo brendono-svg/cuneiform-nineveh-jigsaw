@@ -15,7 +15,7 @@ Finds broken tablets from King Ashurbanipal's library at Nineveh that may fit ba
 | Group | Pairs |
 |---|---|
 | New: no link in eBL | K.2466 + K.7907, K.6215 + K.12202, K.10834 + K.6520, 1879,0708.246 + Rm-II.597 |
-| Suggested by scholars, and supported here | K.4497 + K.15968, K.14469 + K.15555, DT.223 (+) K.6459 |
+| Suggested by scholars, and supported here | K.4497 + K.15968, K.14469 + K.15555, DT.223 (+) K.6459, K.1972 + K.6872 |
 | Possible, but not proven | K.18918 (+) K.8678 (eight pieces in all), K.5302 (+) K.7613 |
 | Known joins the search found by itself | K.17130 + K.6474, K.11284 + K.7137, K.16940 + K.12121, K.10774 + K.10886 |
 
@@ -25,10 +25,10 @@ Finds broken tablets from King Ashurbanipal's library at Nineveh that may fit ba
 
 ## How it works
 
-1. **Search the text.** When a line breaks off, `engine/text_joins/` looks for a fragment whose line carries on, using phrases that survive complete on other tablets.
-2. **Filter.** At least three different lines must run on, and the pieces must share a script and a kind of text. 54 pairs passed.
-3. **Check eBL.** It already joined 4 of the 54, which the program had not been told, and mentions 4 more in its notes.
-4. **Review by hand.** The strongest pairs were read line by line. Where the text still looked convincing, the photographs were compared for line spacing, ruled lines and edges. The verdicts are in [docs/TEXT_LEADS.md](docs/TEXT_LEADS.md).
+1. **Search the text.** When a line breaks off, `engine/text_joins/` looks for a fragment whose line carries on, using phrases that survive complete on other tablets. It also places fragments in better preserved copies of the same text, and checks whether two of them cover neighbouring parts without overlapping.
+2. **Filter.** Either three different lines must run on, or both pieces must fit next to each other in a better preserved copy. They must also share a script and a kind of text. 166 pairs have passed, counting earlier runs.
+3. **Check eBL.** It already joined 8 of the 166, which the program had not been told, and mentions 18 more in its notes.
+4. **Review by hand.** All were read through, and the most promising checked line by line. Where the text still looked convincing, the photographs were compared for line spacing, ruled lines and edges. The verdicts are in [docs/TEXT_LEADS.md](docs/TEXT_LEADS.md).
 
 Four pairs did not come from this search but from comparing photographs or from scholars' notes: the eclipse omens, the water-clock table and the two possible pairs. They were reviewed the same way.
 
@@ -36,15 +36,16 @@ Four pairs did not come from this search but from comparing photographs or from 
 
 | Test | Result |
 |---|---|
-| Put the known partner first, out of 15,537 fragments | 60 of 969 |
-| Put the known partner in the top ten | 187 of 969 |
-| Top 100 pairs overall that are real joins | 11 |
-| Real joins among known tablets that pass the filter in step 2 | 0 of 19 |
+| Put the known partner first, out of 15,537 fragments | 57 of 969 |
+| Put the known partner in the top ten | 199 of 969 |
+| Top 100 pairs overall that are real joins | 9 |
+| Real joins among known tablets that pass the filter in step 2 | 4 of 55 |
 | Known joins that the script and text-type filter would wrongly drop | 17 of 642 |
+| Neural network trained on artificial breaks | no useful gain on real joins, so not used |
 | Matching the broken edges by computer | no better than chance |
 | Matching tablets by photo features (colour, surface, line spacing) | no better than chance |
 
-So the search finds candidates, and the hand review matters more than any score. The figures are in `results/text_joins/join_metrics.json`, `results/geometry_calibration.json` and `results/v9_indirect/`.
+So the search finds candidates, and the hand review matters more than any score. The figures are in `results/text_joins/join_metrics.json`, `results/text_joins/neural_test.json`, `results/geometry_calibration.json` and `results/v9_indirect/`.
 
 A second tool suggests a text type for 1,805 unlabelled fragments. Where eBL has since added its own label, 146 of 156 agree. The list is `results/text_joins/identified.json`.
 
@@ -58,7 +59,7 @@ python -m pytest -q tests                  # needs no downloads
 python engine/build_app.py                 # rebuild the app from the committed data
 
 scripts/regenerate_v9.sh                   # fetch the data and photos, and rerun the photo tests
-python engine/text_joins/broken_lines.py   # the text search, then rank_joins.py and show_leads.py
+python engine/text_joins/broken_lines.py   # the text search, then placement.py, rank_joins.py and show_leads.py
 python engine/text_joins/app_data.py       # refresh eBL status, text and pictures for the pairs in the app
 ```
 
