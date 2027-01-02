@@ -32,6 +32,7 @@ from lines import parse_atf  # noqa: E402
 PAD, UNK, MASK, LEDGE, REDGE, X = range(6)
 SPECIAL = 6
 MAX_LINES, MAX_SIGNS, MAX_TOK = 24, 22, 320
+DAMAGE = .32                                          # chance that a break leaves the sign beside it damaged
 FULL, PART = 0, 1                                     # state of a sign
 CLOSED, OPEN, CUT = 2, 3, 4                           # state of a line's edge: margin, broken, broken inside a word
 
@@ -141,13 +142,11 @@ def pair_scores(m, e, topic):
 def crop(ln, i, j, le, re, part_l=False, part_r=False):
     sg, st, w, a, b, rule = ln
     st = list(st[i:j])
-    if st and part_l:
+    if st and part_l and i > 0:
         st[0] = 'part'
-    if st and part_r:
+    if st and part_r and j < len(sg):
         st[-1] = 'part'
-    sg, w = sg[i:j], w[i:j]
-    ok = [k for k, t in enumerate(st) if t != 'x' or True]
-    return (sg if ok else [], st, w, a if i == 0 else le, b if j == len(ln[0]) else re, rule)
+    return (sg[i:j], st, w[i:j], a if i == 0 else le, b if j == len(ln[0]) else re, rule)
 
 
 def side_cut(seg, rng):
@@ -170,12 +169,15 @@ def side_cut(seg, rng):
         i = int(round(c))
         j = i + max(0, lost + rng.choice((-1, 0, 0, 0, 1)))
         i, j = min(max(i, 0), m), min(max(j, 0), m)
-        split = i == j and 0 < i < m and rng.random() < .5                    # the break runs through a sign
+        split = i == j and 0 < i < m and rng.random() < .25                    # the break runs through a sign
         inside = lambda k: 0 < k < m and ln[2][k - 1] == ln[2][k]                             # noqa: E731
         a = max(0, i - wl - rng.randint(0, 2))
         z = min(m, j + wr + rng.randint(0, 2))
-        L.append(crop(ln, a, i + split, CUT if inside(a) else OPEN, CUT if split or inside(i) else OPEN, part_r=split))
-        R.append(crop(ln, j, z, CUT if split or inside(j) else OPEN, CUT if inside(z) else OPEN, part_l=split))
+        # A real break usually damages the last sign on one side only, whatever happened on the other side.
+        # Without this the model learns that one-sided damage rules a join out (it is 41% of lines in real joins).
+        hurt_l, hurt_r = split or rng.random() < DAMAGE, split or rng.random() < DAMAGE
+        L.append(crop(ln, a, i + split, CUT if inside(a) else OPEN, CUT if hurt_l or inside(i) else OPEN, part_r=hurt_l))
+        R.append(crop(ln, j, z, CUT if hurt_r or inside(j) else OPEN, CUT if inside(z) else OPEN, part_l=hurt_r))
     # one piece, either one, usually covers only some of the other's lines
     small = [rng.choice((3, 4, 5, 6, 8, 12)) if rng.random() < .7 else h, h]
     rng.shuffle(small)

@@ -37,7 +37,7 @@ RANK_F = ['line_rank_best', 'line_rank_worst', 'text_rank_best', 'text_rank_wors
 THIRD_F = ['third_lines', 'third_weight', 'third_any']      # does one other tablet preserve these lines straight across the break?
 NEURAL_F = ['n_line', 'n_line_back', 'n_same', 'n_margin', 'n_rank_best', 'n_rank_worst', 'n_same_rank_best', 'n_same_rank_worst']
 FEATS = LINE_F + TEXT_F + RANK_F + THIRD_F + NEURAL_F + PLACE_F + ['p_rank']
-K_NEURAL, K_PLACE = 15, 20
+K_NEURAL, K_PLACE, N_TREES = 15, 20, 5
 MAX_GAP = 12
 S = {}
 
@@ -266,12 +266,18 @@ def fit(X, y):
     w = np.where(y == 1, 0.5 * len(y) / max(1, y.sum()), 1.0)
     lr = make_pipeline(StandardScaler(), LogisticRegression(max_iter=500))
     lr.fit(X, y, logisticregression__sample_weight=np.sqrt(w))
-    hg = HistGradientBoostingClassifier(max_depth=4, max_iter=150, learning_rate=.05, min_samples_leaf=30, l2_regularization=5, random_state=0)
-    return lr, hg.fit(X, y, sample_weight=np.sqrt(w))
+    trees = []
+    rng = np.random.default_rng(0)
+    for k in range(N_TREES):            # a few hundred known joins leave a single model noisy, so average several
+        use = (y == 1) | (rng.random(len(y)) < .5)
+        trees.append(HistGradientBoostingClassifier(max_depth=4, max_iter=150, learning_rate=.05, min_samples_leaf=30, l2_regularization=5, max_features=.5, random_state=k)
+                     .fit(X[use], y[use], sample_weight=np.sqrt(w[use])))
+    return [lr], trees
 
 
 def predict(m, X):
-    return sum(np.log(p / (1 - p)) for p in (np.clip(k.predict_proba(X)[:, 1], 1e-7, 1 - 1e-7) for k in m)) / 2
+    logit = lambda k: (lambda p: np.log(p / (1 - p)))(np.clip(k.predict_proba(X)[:, 1], 1e-7, 1 - 1e-7))      # noqa: E731
+    return sum(np.mean([logit(k) for k in part], 0) for part in m) / 2
 
 
 def evaluate(name, P, y, s, pairs, group):
@@ -351,6 +357,8 @@ def main():
     sets = {'similar text only': TEXT_F + RANK_F[2:], 'broken lines only': LINE_F + ['len_min', 'len_max'] + RANK_F[:2], 'lines, text, third tablet': LINE_F + TEXT_F + RANK_F + THIRD_F, 'those + neural': LINE_F + TEXT_F + RANK_F + THIRD_F + NEURAL_F,
             'those + placement': LINE_F + TEXT_F + RANK_F + THIRD_F + PLACE_F + ['p_rank'],
             'everything (the model)': FEATS}
+    if '--test' in sys.argv:
+        np.savez(os.path.join(WORK_DIR, 'rank_test.npz'), X=Xt, y=yt, g=g, P=np.array(Pt), feats=FEATS)
     out, oof = {}, {}
     for name, cols in sets.items():
         cols = [at_f[c] for c in cols]
