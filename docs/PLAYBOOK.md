@@ -31,10 +31,14 @@ For future work on datasets like this one: papyrus scraps, ostraca, manuscript l
 - **Keep the state of each sign** (whole, broken through, lost). Editors' restorations are not evidence.
 - **Repetition is not extra evidence, but do not simply divide it out.** Counting repeated line endings once cut the true partners found in the top 10 from 44 to 31. Let a trained re-ranker use repetition as one input.
 - **Build language statistics without the test tablets.**
+- **Report two success rates.** "Is the partner in this fragment's top 10?" and "how many of the best 100 pairs overall are right?" are different questions. Here the first was 185 of 969 fragments and the second 9 of 100. The first suits a scholar working on one fragment; the second decides whether you can publish a list.
+- **Count different evidence, not repeated evidence.** Seven lines that break in the same formula are one clue.
+- **Identify before you join.** Sorting unlabelled pieces by text type took minutes, was right over 90% of the time at high confidence, and is useful even if no join is ever found.
 
 ## Working with sources
 
 - One client module, one request at a time, at the delay the site asks for. Save every response with its date.
+- **Use later updates as a free test.** Train on an old snapshot, then see whether the source's newer entries agree. Nobody could have leaked them into your training data.
 - Start slow downloads first, in an order that makes partial data useful, and do the text work meanwhile.
 - Wait on the files themselves, not on a line in a log. A loose log match here started a test with 8 of 60 pairs.
 - Pin versions that exist on the public package index, and run the tests in a clean environment.

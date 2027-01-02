@@ -28,7 +28,7 @@ import broken_lines as B  # noqa: E402
 
 OUT = os.path.join(RESULTS_DIR, 'text_joins')
 K_LINES, K_TEXT = 30, 20
-LINE_F = ['raw', 'margin', 'distinct', 'strong', 'against', 'best_line', 'split_sign', 'rule_yes', 'rule_no', 'conflict', 'n_aligned', 'distinct_strong', 'echo']
+LINE_F = ['raw', 'margin', 'distinct', 'strong', 'against', 'best_line', 'split_sign', 'rule_yes', 'rule_no', 'conflict', 'n_aligned', 'distinct_strong', 'echo', 'overlap']
 TEXT_F = ['cos1', 'cos3', 'len_min', 'len_max', 'run', 'common3']
 RANK_F = ['line_rank_best', 'line_rank_worst', 'text_rank_best', 'text_rank_worst']
 FEATS = LINE_F + TEXT_F + RANK_F
@@ -73,7 +73,7 @@ def align(a, b):
         for sb in S['ends'][b]:
             for d in range(-len(sa) + 2, len(sb) - 1):
                 tot, seen = 0.0, {}
-                strong = against = split = ry = rn = conflict = n = echo = 0
+                strong = against = split = ry = rn = conflict = n = echo = over = 0
                 for i, (t, _, ra, wa) in enumerate(sa):
                     if not 0 <= i + d < len(sb):
                         continue
@@ -94,13 +94,15 @@ def align(a, b):
                         x, split = min(B.CLIP[1], math.log(.5 / B.G['P1'][h[0]])), split + 1
                     else:
                         x = llr(t[0], t[1], h[0]) + (.4 if t[3] == h[2] else -.8)
+                    # both pieces preserve the same two or more signs at the break: two copies, not two halves
+                    over += any(wa[-k:] == wb[:k] for k in range(2, min(len(wa), len(wb), 6) + 1))
                     tot += x
                     strong, against = strong + (x > 1.5), against + (x < -.5)
                     seen[(t[1], h[0])] = max(x, seen.get((t[1], h[0]), -9))
                 score = tot + 1.2 * ry - rn - 2 * conflict
                 if n >= 2 and (best is None or score > best[0]):
                     best = (score, sum(seen.values()), strong, against, max(seen.values()), split, ry, rn, conflict, n,
-                            sum(v > 1.5 for v in seen.values()), echo, d)
+                            sum(v > 1.5 for v in seen.values()), echo, over, d)
     return best
 
 
@@ -130,7 +132,7 @@ def features(pair):
     if opts:
         _, left, e = max(opts, key=lambda o: o[0])
         raw = S['raw'].get((left, b if left == a else a), 0.0)
-        row = [raw, raw - S['floor'][left], *e[1:12]]
+        row = [raw, raw - S['floor'][left], *e[1:13]]
     else:
         left, row = None, [0.0] * len(LINE_F)
     sa, sb = S['signs'][a], S['signs'][b]
@@ -231,13 +233,32 @@ def main():
     Xn = X[~test]
     o = np.argsort(-final)[:300]
     short = []
+    by_left = {}
+    for p, l, v in zip(P, left, X):
+        if l:
+            by_left.setdefault(l, []).append((float(v[0]), p[1] if l == p[0] else p[0]))
+            by_left.setdefault(p[1] if l == p[0] else p[0], [])
+    by_right = {}
+    for l, c in by_left.items():
+        for v, b in c:
+            by_right.setdefault(b, []).append((v, l))
+
+    def rivals(l, b, v):
+        """Other partners on the same side that fit nearly as well. If there are any, at most one can be right."""
+        return sorted({x for u, x in by_left[l] if u >= .85 * v and x != b} | {x for u, x in by_right[b] if u >= .85 * v and x != l}) if v > 0 else []
     for i in o:
         above = s >= final[i]
         e = dict(zip(FEATS, (round(float(v), 2) for v in Xn[i])))
-        short.append({'a': Pn[i][0], 'b': Pn[i][1], 'left': Ln[i], 'score': round(float(final[i]), 2),
+        short.append({'a': Pn[i][0], 'b': Pn[i][1], 'left': Ln[i], 'rivals': rivals(Ln[i], Pn[i][1] if Ln[i] == Pn[i][0] else Pn[i][0], float(Xn[i][0])) if Ln[i] else [], 'score': round(float(final[i]), 2),
                       'known_joins_scoring_higher': int(yt[above].sum()), 'wrong_pairs_scoring_higher': int((1 - yt[above]).sum()), 'evidence': e})
+    # How often is a pair like the ones we would publish a real join? Same score floor, same filter, on tablets with known joins.
+    ok = lambda M: (M[:, at_f['distinct_strong']] >= 3) & (M[:, at_f['overlap']] < 2)      # noqa: E731
+    like = ok(Xt) & (s >= final[o[-1]])
+    standard = {'rule': '3+ different line breaks run on, fewer than 2 lines repeat the same words', 'min_score': round(float(final[o[-1]]), 2),
+                'known_tablets_pairs': int(like.sum()), 'known_tablets_real': int(yt[like].sum()), 'shortlist_pairs': int(ok(Xn[o]).sum())}
+    print('  lead standard', standard)
     os.makedirs(OUT, exist_ok=True)
-    json.dump({'n_fragments': len(ids), 'n_candidates': len(P), 'n_tablets_tested': len(set(g)), 'models': out}, open(os.path.join(OUT, 'join_metrics.json'), 'w'), indent=1)
+    json.dump({'n_fragments': len(ids), 'n_candidates': len(P), 'n_tablets_tested': len(set(g)), 'models': out, 'lead_standard': standard}, open(os.path.join(OUT, 'join_metrics.json'), 'w'), indent=1)
     json.dump(short, open(os.path.join(OUT, 'join_shortlist.json'), 'w'), ensure_ascii=False, indent=0)
     for r in short[:15]:
         print(r['a'], r['b'], r['score'], r['known_joins_scoring_higher'], r['wrong_pairs_scoring_higher'], r['evidence'])

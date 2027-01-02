@@ -1,0 +1,2006 @@
+{
+ "summary": {
+  "min_confidence_0.5": {
+   "looked_up": 684,
+   "labelled_since": 218,
+   "agree": 180
+  },
+  "min_confidence_0.7": {
+   "looked_up": 501,
+   "labelled_since": 184,
+   "agree": 159
+  },
+  "min_confidence_0.9": {
+   "looked_up": 355,
+   "labelled_since": 145,
+   "agree": 135
+  }
+ },
+ "rows": [
+  {
+   "id": "K.12180",
+   "suggested": "CANONICAL > Divination > Terrestrial",
+   "confidence": 0.97,
+   "ebl_now": [
+    "CANONICAL > Divination > Terrestrial"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "K.4132",
+   "suggested": "CANONICAL > Divination > Teratological",
+   "confidence": 0.97,
+   "ebl_now": [
+    "CANONICAL > Divination > Teratological"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "K.4613",
+   "suggested": "CANONICAL > Literature > Lamentations",
+   "confidence": 0.97,
+   "ebl_now": [
+    "CANONICAL > Literature > Lamentations"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "K.19997",
+   "suggested": "ARCHIVAL > Letter",
+   "confidence": 0.97,
+   "ebl_now": [
+    "ARCHIVAL > Letter"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "K.5040",
+   "suggested": "CANONICAL > Literature > Lamentations",
+   "confidence": 0.97,
+   "ebl_now": [
+    "CANONICAL > Literature > Lamentations"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "K.9057",
+   "suggested": "CANONICAL > Divination > Terrestrial",
+   "confidence": 0.97,
+   "ebl_now": [
+    "CANONICAL > Divination > Terrestrial"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "Sm.1900",
+   "suggested": "CANONICAL > Divination > Teratological",
+   "confidence": 0.97,
+   "ebl_now": [
+    "CANONICAL > Divination > Teratological"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "K.18962",
+   "suggested": "CANONICAL > Divination > Terrestrial",
+   "confidence": 0.97,
+   "ebl_now": [
+    "CANONICAL > Divination > Terrestrial"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "K.7222",
+   "suggested": "CANONICAL > Divination > Extispicy",
+   "confidence": 0.97,
+   "ebl_now": [
+    "CANONICAL > Divination > Extispicy"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "K.4025",
+   "suggested": "CANONICAL > Divination > Celestial",
+   "confidence": 0.97,
+   "ebl_now": [
+    "CANONICAL > Divination > Celestial"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "K.4741",
+   "suggested": "CANONICAL > Literature > Lamentations",
+   "confidence": 0.97,
+   "ebl_now": [
+    "CANONICAL > Literature > Lamentations",
+    "CANONICAL > Literature > Lamentations"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "K.3453",
+   "suggested": "CANONICAL > Technical > Medicine",
+   "confidence": 0.97,
+   "ebl_now": [
+    "CANONICAL > Technical > Medicine"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "K.7845",
+   "suggested": "CANONICAL > Technical > Medicine",
+   "confidence": 0.97,
+   "ebl_now": [
+    "CANONICAL > Magic > Medical"
+   ],
+   "agrees": false
+  },
+  {
+   "id": "K.11652",
+   "suggested": "CANONICAL > Literature > Lamentations",
+   "confidence": 0.97,
+   "ebl_now": [
+    "CANONICAL > Literature > Lamentations"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "Sm.955",
+   "suggested": "CANONICAL > Divination > Celestial",
+   "confidence": 0.97,
+   "ebl_now": [
+    "CANONICAL > Divination > Celestial"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "K.3806",
+   "suggested": "CANONICAL > Divination > Extispicy",
+   "confidence": 0.97,
+   "ebl_now": [
+    "CANONICAL > Divination > Extispicy"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "K.6243",
+   "suggested": "CANONICAL > Divination > Celestial",
+   "confidence": 0.97,
+   "ebl_now": [
+    "CANONICAL > Divination > Celestial"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "K.13044",
+   "suggested": "ARCHIVAL > Letter",
+   "confidence": 0.97,
+   "ebl_now": [
+    "ARCHIVAL > Letter"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "K.8735",
+   "suggested": "CANONICAL > Divination > Celestial",
+   "confidence": 0.97,
+   "ebl_now": [
+    "CANONICAL > Divination > Celestial"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "K.7083",
+   "suggested": "CANONICAL > Literature > Lamentations",
+   "confidence": 0.97,
+   "ebl_now": [
+    "CANONICAL > Literature > Lamentations"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "K.6144",
+   "suggested": "CANONICAL > Divination > Hemerology",
+   "confidence": 0.967,
+   "ebl_now": [
+    "CANONICAL > Divination > Menology"
+   ],
+   "agrees": false
+  },
+  {
+   "id": "K.4031",
+   "suggested": "CANONICAL > Divination > Teratological",
+   "confidence": 0.967,
+   "ebl_now": [
+    "CANONICAL > Divination > Teratological"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "K.10070",
+   "suggested": "CANONICAL > Literature > Lamentations",
+   "confidence": 0.967,
+   "ebl_now": [
+    "CANONICAL > Literature > Lamentations"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "K.20898",
+   "suggested": "ARCHIVAL > Letter",
+   "confidence": 0.967,
+   "ebl_now": [
+    "ARCHIVAL > Letter"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "Rm-II.426",
+   "suggested": "CANONICAL > Literature > Lamentations",
+   "confidence": 0.967,
+   "ebl_now": [
+    "CANONICAL > Literature > Lamentations"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "BM.98655",
+   "suggested": "CANONICAL > Divination > Celestial",
+   "confidence": 0.967,
+   "ebl_now": [
+    "CANONICAL > Divination > Celestial"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "K.4954",
+   "suggested": "CANONICAL > Literature > Lamentations",
+   "confidence": 0.967,
+   "ebl_now": [
+    "CANONICAL > Literature > Lamentations",
+    "CANONICAL > Literature > Lamentations"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "K.4983",
+   "suggested": "CANONICAL > Literature > Lamentations",
+   "confidence": 0.967,
+   "ebl_now": [
+    "CANONICAL > Literature > Lamentations"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "Rm-II.544",
+   "suggested": "CANONICAL > Divination > Celestial",
+   "confidence": 0.967,
+   "ebl_now": [
+    "CANONICAL > Divination > Celestial",
+    "CANONICAL > Technical > Commentary"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "K.7030",
+   "suggested": "CANONICAL > Divination > Terrestrial",
+   "confidence": 0.967,
+   "ebl_now": [
+    "CANONICAL > Divination > Terrestrial"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "Rm-II.548",
+   "suggested": "CANONICAL > Divination > Celestial",
+   "confidence": 0.967,
+   "ebl_now": [
+    "CANONICAL > Divination > Celestial",
+    "CANONICAL > Technical > Commentary"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "K.11619",
+   "suggested": "CANONICAL > Divination > Celestial",
+   "confidence": 0.967,
+   "ebl_now": [
+    "CANONICAL > Divination > Celestial"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "K.11889",
+   "suggested": "CANONICAL > Divination > Teratological",
+   "confidence": 0.967,
+   "ebl_now": [
+    "CANONICAL > Divination > Teratological"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "K.20342",
+   "suggested": "CANONICAL > Divination > Terrestrial",
+   "confidence": 0.967,
+   "ebl_now": [
+    "CANONICAL > Divination > Terrestrial"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "1880,0719.369",
+   "suggested": "CANONICAL > Divination > Extispicy",
+   "confidence": 0.967,
+   "ebl_now": [
+    "CANONICAL > Divination > Extispicy"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "Rm.265",
+   "suggested": "CANONICAL > Technical > Medicine",
+   "confidence": 0.967,
+   "ebl_now": [
+    "CANONICAL > Technical > Medicine"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "BM.98577",
+   "suggested": "ARCHIVAL > Letter",
+   "confidence": 0.967,
+   "ebl_now": [
+    "ARCHIVAL > Letter"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "K.13555",
+   "suggested": "CANONICAL > Literature > Lamentations",
+   "confidence": 0.967,
+   "ebl_now": [
+    "CANONICAL > Literature > Lamentations"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "K.8678",
+   "suggested": "CANONICAL > Technical > Medicine",
+   "confidence": 0.967,
+   "ebl_now": [
+    "CANONICAL > Technical > Medicine"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "K.12222",
+   "suggested": "CANONICAL > Divination > Celestial",
+   "confidence": 0.967,
+   "ebl_now": [
+    "CANONICAL > Divination > Celestial"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "K.9315",
+   "suggested": "CANONICAL > Literature > Lamentations",
+   "confidence": 0.967,
+   "ebl_now": [
+    "CANONICAL > Literature > Lamentations"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "Sm.45",
+   "suggested": "CANONICAL > Divination > Celestial",
+   "confidence": 0.967,
+   "ebl_now": [
+    "CANONICAL > Divination > Celestial"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "K.10303",
+   "suggested": "CANONICAL > Literature > Lamentations",
+   "confidence": 0.967,
+   "ebl_now": [
+    "CANONICAL > Literature > Lamentations",
+    "CANONICAL > Literature > Lamentations"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "K.3832",
+   "suggested": "CANONICAL > Divination > Extispicy",
+   "confidence": 0.967,
+   "ebl_now": [
+    "CANONICAL > Divination > Extispicy"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "K.12538",
+   "suggested": "CANONICAL > Divination > Terrestrial",
+   "confidence": 0.967,
+   "ebl_now": [
+    "CANONICAL > Divination > Terrestrial"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "K.3681",
+   "suggested": "CANONICAL > Divination > Teratological",
+   "confidence": 0.967,
+   "ebl_now": [
+    "CANONICAL > Divination > Teratological"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "K.4022",
+   "suggested": "CANONICAL > Divination > Teratological",
+   "confidence": 0.967,
+   "ebl_now": [
+    "CANONICAL > Divination > Teratological"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "K.8900",
+   "suggested": "CANONICAL > Divination > Celestial",
+   "confidence": 0.967,
+   "ebl_now": [
+    "CANONICAL > Divination > Celestial"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "K.2960",
+   "suggested": "CANONICAL > Technical > Medicine",
+   "confidence": 0.967,
+   "ebl_now": [
+    "CANONICAL > Magic > Medical"
+   ],
+   "agrees": false
+  },
+  {
+   "id": "K.11325",
+   "suggested": "CANONICAL > Divination > Celestial",
+   "confidence": 0.967,
+   "ebl_now": [
+    "CANONICAL > Divination > Celestial"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "K.9257",
+   "suggested": "CANONICAL > Literature > Lamentations",
+   "confidence": 0.967,
+   "ebl_now": [
+    "CANONICAL > Literature > Lamentations",
+    "CANONICAL > Literature > Lamentations"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "K.5985",
+   "suggested": "CANONICAL > Divination > Celestial",
+   "confidence": 0.967,
+   "ebl_now": [
+    "CANONICAL > Divination > Celestial"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "K.7936",
+   "suggested": "CANONICAL > Divination > Celestial",
+   "confidence": 0.967,
+   "ebl_now": [
+    "CANONICAL > Divination > Celestial",
+    "CANONICAL > Technical > Commentary"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "K.3619",
+   "suggested": "CANONICAL > Divination > Celestial",
+   "confidence": 0.967,
+   "ebl_now": [
+    "CANONICAL > Divination > Celestial",
+    "CANONICAL > Technical > Commentary"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "K.2861",
+   "suggested": "CANONICAL > Literature > Lamentations",
+   "confidence": 0.967,
+   "ebl_now": [
+    "CANONICAL > Literature > Lamentations"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "1883,0118.417",
+   "suggested": "CANONICAL > Divination > Extispicy",
+   "confidence": 0.967,
+   "ebl_now": [
+    "CANONICAL > Divination > Extispicy"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "K.3524",
+   "suggested": "CANONICAL > Divination > Celestial",
+   "confidence": 0.967,
+   "ebl_now": [
+    "CANONICAL > Divination > Celestial"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "K.3547",
+   "suggested": "CANONICAL > Divination > Celestial",
+   "confidence": 0.967,
+   "ebl_now": [
+    "CANONICAL > Divination > Celestial"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "1881,0727.66",
+   "suggested": "CANONICAL > Literature > Lamentations",
+   "confidence": 0.967,
+   "ebl_now": [
+    "CANONICAL > Literature > Lamentations"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "K.9259",
+   "suggested": "CANONICAL > Literature > Lamentations",
+   "confidence": 0.967,
+   "ebl_now": [
+    "CANONICAL > Literature > Lamentations"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "K.4898",
+   "suggested": "CANONICAL > Literature > Lamentations",
+   "confidence": 0.96,
+   "ebl_now": [
+    "CANONICAL > Literature > Lamentations"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "K.11857",
+   "suggested": "CANONICAL > Literature > Lamentations",
+   "confidence": 0.96,
+   "ebl_now": [
+    "CANONICAL > Literature > Lamentations"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "K.4995",
+   "suggested": "CANONICAL > Literature > Lamentations",
+   "confidence": 0.959,
+   "ebl_now": [
+    "CANONICAL > Literature > Lamentations"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "K.3766",
+   "suggested": "CANONICAL > Divination > Celestial",
+   "confidence": 0.959,
+   "ebl_now": [
+    "CANONICAL > Divination > Celestial",
+    "CANONICAL > Technical > Commentary"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "K.5340.A",
+   "suggested": "CANONICAL > Literature > Lamentations",
+   "confidence": 0.959,
+   "ebl_now": [
+    "CANONICAL > Literature > Lamentations"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "K.2851",
+   "suggested": "CANONICAL > Divination > Terrestrial",
+   "confidence": 0.959,
+   "ebl_now": [
+    "CANONICAL > Divination > Terrestrial"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "K.13523",
+   "suggested": "CANONICAL > Literature > Lamentations",
+   "confidence": 0.959,
+   "ebl_now": [
+    "CANONICAL > Literature > Lamentations"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "K.9324",
+   "suggested": "CANONICAL > Literature > Lamentations",
+   "confidence": 0.959,
+   "ebl_now": [
+    "CANONICAL > Literature > Lamentations"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "K.4950",
+   "suggested": "CANONICAL > Literature > Lamentations",
+   "confidence": 0.959,
+   "ebl_now": [
+    "CANONICAL > Literature > Lamentations"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "K.8493",
+   "suggested": "CANONICAL > Divination > Celestial",
+   "confidence": 0.959,
+   "ebl_now": [
+    "CANONICAL > Divination > Celestial",
+    "CANONICAL > Technical > Commentary"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "K.8703",
+   "suggested": "CANONICAL > Divination > Terrestrial",
+   "confidence": 0.959,
+   "ebl_now": [
+    "CANONICAL > Divination > Terrestrial"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "K.5946",
+   "suggested": "CANONICAL > Literature > Monologue and dialogue",
+   "confidence": 0.959,
+   "ebl_now": [
+    "CANONICAL > Literature > Monologue and dialogue"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "K.6646",
+   "suggested": "CANONICAL > Divination > Extispicy",
+   "confidence": 0.959,
+   "ebl_now": [
+    "CANONICAL > Divination > Extispicy"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "K.8899",
+   "suggested": "CANONICAL > Literature > Lamentations",
+   "confidence": 0.959,
+   "ebl_now": [
+    "CANONICAL > Literature > Lamentations",
+    "CANONICAL > Literature > Lamentations"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "K.15242",
+   "suggested": "CANONICAL > Literature > Lamentations",
+   "confidence": 0.959,
+   "ebl_now": [
+    "CANONICAL > Literature > Lamentations"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "K.14766",
+   "suggested": "CANONICAL > Divination > Celestial",
+   "confidence": 0.959,
+   "ebl_now": [
+    "CANONICAL > Lexicography > God List"
+   ],
+   "agrees": false
+  },
+  {
+   "id": "K.12128",
+   "suggested": "CANONICAL > Divination > Celestial",
+   "confidence": 0.959,
+   "ebl_now": [
+    "CANONICAL > Divination > Celestial"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "Rm-II.549",
+   "suggested": "CANONICAL > Literature > Lamentations",
+   "confidence": 0.959,
+   "ebl_now": [
+    "CANONICAL > Literature > Lamentations"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "Sm.151",
+   "suggested": "CANONICAL > Divination > Celestial",
+   "confidence": 0.959,
+   "ebl_now": [
+    "CANONICAL > Divination > Celestial"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "K.3621",
+   "suggested": "CANONICAL > Divination > Celestial",
+   "confidence": 0.959,
+   "ebl_now": [
+    "CANONICAL > Divination > Celestial"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "K.8843",
+   "suggested": "CANONICAL > Literature > Monologue and dialogue",
+   "confidence": 0.959,
+   "ebl_now": [
+    "CANONICAL > Literature > Monologue and dialogue"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "K.9407",
+   "suggested": "CANONICAL > Literature > Lamentations",
+   "confidence": 0.959,
+   "ebl_now": [
+    "CANONICAL > Literature > Lamentations"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "Rm.220",
+   "suggested": "CANONICAL > Literature > Lamentations",
+   "confidence": 0.959,
+   "ebl_now": [
+    "CANONICAL > Literature > Lamentations"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "K.11952",
+   "suggested": "CANONICAL > Literature > Lamentations",
+   "confidence": 0.959,
+   "ebl_now": [
+    "CANONICAL > Literature > Lamentations"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "K.13561",
+   "suggested": "CANONICAL > Literature > Lamentations",
+   "confidence": 0.959,
+   "ebl_now": [
+    "CANONICAL > Literature > Lamentations"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "K.9299",
+   "suggested": "CANONICAL > Literature > Lamentations",
+   "confidence": 0.959,
+   "ebl_now": [
+    "CANONICAL > Literature > Lamentations"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "K.20332",
+   "suggested": "CANONICAL > Divination > Celestial",
+   "confidence": 0.959,
+   "ebl_now": [
+    "CANONICAL > Divination > Celestial"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "K.3118",
+   "suggested": "CANONICAL > Magic > Exorcistic",
+   "confidence": 0.959,
+   "ebl_now": [
+    "CANONICAL > Magic > Exorcistic"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "K.3432",
+   "suggested": "CANONICAL > Literature > Hymns",
+   "confidence": 0.959,
+   "ebl_now": [
+    "CANONICAL > Literature > Hymns"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "K.4899",
+   "suggested": "CANONICAL > Literature > Lamentations",
+   "confidence": 0.954,
+   "ebl_now": [
+    "CANONICAL > Literature > Lamentations"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "K.14265",
+   "suggested": "ARCHIVAL > Administrative",
+   "confidence": 0.954,
+   "ebl_now": [
+    "ARCHIVAL > Administrative > Lists"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "K.13309",
+   "suggested": "CANONICAL > Literature > Lamentations",
+   "confidence": 0.954,
+   "ebl_now": [
+    "CANONICAL > Literature > Lamentations"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "K.20253",
+   "suggested": "CANONICAL > Lexicography > Plant List",
+   "confidence": 0.954,
+   "ebl_now": [
+    "CANONICAL > Lexicography > Plant List"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "1883,0118.693",
+   "suggested": "CANONICAL > Literature > Narrative",
+   "confidence": 0.954,
+   "ebl_now": [
+    "CANONICAL > Literature > Narrative"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "K.10668",
+   "suggested": "CANONICAL > Divination > Terrestrial",
+   "confidence": 0.954,
+   "ebl_now": [
+    "CANONICAL > Divination > Terrestrial"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "K.5122",
+   "suggested": "CANONICAL > Literature > Lamentations",
+   "confidence": 0.954,
+   "ebl_now": [
+    "CANONICAL > Literature > Lamentations"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "K.4497",
+   "suggested": "CANONICAL > Literature > Lamentations",
+   "confidence": 0.954,
+   "ebl_now": [
+    "CANONICAL > Literature > Lamentations"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "K.11211",
+   "suggested": "CANONICAL > Literature > Lamentations",
+   "confidence": 0.954,
+   "ebl_now": [
+    "CANONICAL > Literature > Lamentations",
+    "CANONICAL > Literature > Lamentations"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "K.14414",
+   "suggested": "CANONICAL > Divination > Celestial",
+   "confidence": 0.954,
+   "ebl_now": [
+    "CANONICAL > Divination > Celestial"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "K.14475",
+   "suggested": "CANONICAL > Divination > Hemerology",
+   "confidence": 0.954,
+   "ebl_now": [
+    "CANONICAL > Divination > Terrestrial"
+   ],
+   "agrees": false
+  },
+  {
+   "id": "K.20607",
+   "suggested": "ARCHIVAL > Letter",
+   "confidence": 0.954,
+   "ebl_now": [
+    "ARCHIVAL > Letter"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "Sm.838",
+   "suggested": "CANONICAL > Divination > Extispicy",
+   "confidence": 0.954,
+   "ebl_now": [
+    "CANONICAL > Divination > Extispicy"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "K.10982",
+   "suggested": "CANONICAL > Magic > Varia",
+   "confidence": 0.954,
+   "ebl_now": [
+    "CANONICAL > Magic > Varia"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "K.18852",
+   "suggested": "CANONICAL > Divination > Terrestrial",
+   "confidence": 0.954,
+   "ebl_now": [
+    "CANONICAL > Divination > Terrestrial"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "K.4978",
+   "suggested": "CANONICAL > Literature > Lamentations",
+   "confidence": 0.947,
+   "ebl_now": [
+    "CANONICAL > Literature > Lamentations",
+    "CANONICAL > Literature > Lamentations"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "K.14906",
+   "suggested": "CANONICAL > Lexicography",
+   "confidence": 0.947,
+   "ebl_now": [
+    "CANONICAL > Lexicography > Vocabularies"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "K.9236",
+   "suggested": "CANONICAL > Divination > Celestial",
+   "confidence": 0.947,
+   "ebl_now": [
+    "CANONICAL > Divination > Celestial"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "K.11643",
+   "suggested": "CANONICAL > Literature > Lamentations",
+   "confidence": 0.947,
+   "ebl_now": [
+    "CANONICAL > Literature > Lamentations"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "K.5158",
+   "suggested": "CANONICAL > Literature > Lamentations",
+   "confidence": 0.947,
+   "ebl_now": [
+    "CANONICAL > Literature > Lamentations"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "K.4650",
+   "suggested": "CANONICAL > Magic > Exorcistic",
+   "confidence": 0.947,
+   "ebl_now": [
+    "CANONICAL > Magic > Exorcistic"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "K.5180",
+   "suggested": "CANONICAL > Literature > Lamentations",
+   "confidence": 0.947,
+   "ebl_now": [
+    "CANONICAL > Literature > Lamentations"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "1882,0323.17",
+   "suggested": "CANONICAL > Divination > Extispicy",
+   "confidence": 0.947,
+   "ebl_now": [
+    "CANONICAL > Divination > Extispicy"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "K.10261",
+   "suggested": "CANONICAL > Literature > Lamentations",
+   "confidence": 0.947,
+   "ebl_now": [
+    "CANONICAL > Literature > Lamentations"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "K.21114",
+   "suggested": "ARCHIVAL > Letter",
+   "confidence": 0.947,
+   "ebl_now": [
+    "ARCHIVAL > Letter"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "BM.121056",
+   "suggested": "CANONICAL > Divination > Extispicy",
+   "confidence": 0.947,
+   "ebl_now": [
+    "CANONICAL > Divination > Extispicy"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "K.8482",
+   "suggested": "CANONICAL > Literature > Lamentations",
+   "confidence": 0.94,
+   "ebl_now": [
+    "CANONICAL > Literature > Hymns"
+   ],
+   "agrees": false
+  },
+  {
+   "id": "K.5302",
+   "suggested": "CANONICAL > Magic > Exorcistic",
+   "confidence": 0.919,
+   "ebl_now": [
+    "CANONICAL > Magic",
+    "CANONICAL > Magic > Exorcistic",
+    "CANONICAL > Magic > Exorcistic"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "K.8907",
+   "suggested": "CANONICAL > Technical > Medicine",
+   "confidence": 0.919,
+   "ebl_now": [
+    "CANONICAL > Magic > Medical"
+   ],
+   "agrees": false
+  },
+  {
+   "id": "K.3242",
+   "suggested": "CANONICAL > Divination > Extispicy",
+   "confidence": 0.919,
+   "ebl_now": [
+    "CANONICAL > Technical > Ritual texts"
+   ],
+   "agrees": false
+  },
+  {
+   "id": "K.6228",
+   "suggested": "CANONICAL > Divination > Extispicy",
+   "confidence": 0.919,
+   "ebl_now": [
+    "CANONICAL > Divination > Extispicy"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "K.15201",
+   "suggested": "CANONICAL > Divination > Celestial",
+   "confidence": 0.919,
+   "ebl_now": [
+    "CANONICAL > Divination > Celestial"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "Sm.355",
+   "suggested": "CANONICAL > Literature > Lamentations",
+   "confidence": 0.919,
+   "ebl_now": [
+    "CANONICAL > Literature > Lamentations"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "K.14438",
+   "suggested": "CANONICAL > Divination > Celestial",
+   "confidence": 0.919,
+   "ebl_now": [
+    "CANONICAL > Divination > Celestial"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "K.17950",
+   "suggested": "CANONICAL > Literature > Lamentations",
+   "confidence": 0.919,
+   "ebl_now": [
+    "CANONICAL > Literature > Narrative"
+   ],
+   "agrees": false
+  },
+  {
+   "id": "K.8128",
+   "suggested": "CANONICAL > Divination > Extispicy",
+   "confidence": 0.919,
+   "ebl_now": [
+    "CANONICAL > Divination > Extispicy"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "K.9382",
+   "suggested": "CANONICAL > Magic > Exorcistic",
+   "confidence": 0.919,
+   "ebl_now": [
+    "CANONICAL > Magic > Exorcistic"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "K.3958",
+   "suggested": "CANONICAL > Divination > Terrestrial",
+   "confidence": 0.919,
+   "ebl_now": [
+    "CANONICAL > Divination > Terrestrial"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "Rm-II.420",
+   "suggested": "CANONICAL > Literature > Lamentations",
+   "confidence": 0.919,
+   "ebl_now": [
+    "CANONICAL > Literature > Lamentations",
+    "CANONICAL > Literature > Lamentations"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "Sm.1766",
+   "suggested": "CANONICAL > Magic > Exorcistic",
+   "confidence": 0.916,
+   "ebl_now": [
+    "CANONICAL > Magic > Exorcistic",
+    "CANONICAL > Magic > Exorcistic"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "K.5373",
+   "suggested": "CANONICAL > Magic > Exorcistic",
+   "confidence": 0.916,
+   "ebl_now": [
+    "CANONICAL > Magic > Exorcistic"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "K.14300",
+   "suggested": "ARCHIVAL > Administrative",
+   "confidence": 0.916,
+   "ebl_now": [
+    "ARCHIVAL > Administrative"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "K.14411",
+   "suggested": "CANONICAL > Divination > Celestial",
+   "confidence": 0.916,
+   "ebl_now": [
+    "CANONICAL > Divination > Celestial"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "K.12610",
+   "suggested": "CANONICAL > Divination > Celestial",
+   "confidence": 0.916,
+   "ebl_now": [
+    "CANONICAL > Divination > Celestial"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "K.12929",
+   "suggested": "CANONICAL > Magic",
+   "confidence": 0.916,
+   "ebl_now": [
+    "CANONICAL > Magic > Anti-witchcraft"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "K.10425",
+   "suggested": "CANONICAL > Divination > Extispicy",
+   "confidence": 0.916,
+   "ebl_now": [
+    "CANONICAL > Divination > Extispicy"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "K.9279",
+   "suggested": "CANONICAL > Literature > Lamentations",
+   "confidence": 0.916,
+   "ebl_now": [
+    "CANONICAL > Literature > Lamentations",
+    "CANONICAL > Literature > Lamentations"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "K.8504",
+   "suggested": "CANONICAL > Literature > Lamentations",
+   "confidence": 0.916,
+   "ebl_now": [
+    "CANONICAL > Literature > Lamentations"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "K.8837",
+   "suggested": "CANONICAL > Divination > Extispicy",
+   "confidence": 0.916,
+   "ebl_now": [
+    "CANONICAL > Divination > Extispicy"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "K.4057",
+   "suggested": "CANONICAL > Divination > Terrestrial",
+   "confidence": 0.916,
+   "ebl_now": [
+    "CANONICAL > Divination > Terrestrial"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "K.2736",
+   "suggested": "CANONICAL > Divination > Hemerology",
+   "confidence": 0.916,
+   "ebl_now": [
+    "CANONICAL > Divination > Menology"
+   ],
+   "agrees": false
+  },
+  {
+   "id": "K.9649",
+   "suggested": "CANONICAL > Divination > Terrestrial",
+   "confidence": 0.916,
+   "ebl_now": [
+    "CANONICAL > Divination > Terrestrial"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "1879,0708.184",
+   "suggested": "CANONICAL > Literature > Hymns",
+   "confidence": 0.916,
+   "ebl_now": [
+    "CANONICAL > Literature > Hymns"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "K.18990",
+   "suggested": "CANONICAL > Divination > Terrestrial",
+   "confidence": 0.916,
+   "ebl_now": [
+    "CANONICAL > Divination > Terrestrial"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "K.9848",
+   "suggested": "CANONICAL > Literature > Lamentations",
+   "confidence": 0.916,
+   "ebl_now": [
+    "CANONICAL > Literature > Lamentations"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "K.22032",
+   "suggested": "CANONICAL > Magic",
+   "confidence": 0.916,
+   "ebl_now": [
+    "CANONICAL > Magic > Anti-witchcraft"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "K.20303",
+   "suggested": "CANONICAL > Divination > Extispicy",
+   "confidence": 0.8,
+   "ebl_now": [
+    "CANONICAL > Divination > Extispicy"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "K.11016",
+   "suggested": "CANONICAL > Divination > Celestial",
+   "confidence": 0.8,
+   "ebl_now": [
+    "CANONICAL > Divination > Celestial"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "1881,0204.415",
+   "suggested": "CANONICAL > Divination > Extispicy",
+   "confidence": 0.8,
+   "ebl_now": [
+    "CANONICAL > Divination > Extispicy"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "Sm.1180",
+   "suggested": "CANONICAL > Literature > Lamentations",
+   "confidence": 0.8,
+   "ebl_now": [
+    "CANONICAL > Magic > Purification"
+   ],
+   "agrees": false
+  },
+  {
+   "id": "Rm.465",
+   "suggested": "CANONICAL > Literature > Lamentations",
+   "confidence": 0.8,
+   "ebl_now": [
+    "CANONICAL > Literature > Lamentations"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "K.20635",
+   "suggested": "CANONICAL > Divination > Celestial",
+   "confidence": 0.8,
+   "ebl_now": [
+    "CANONICAL > Divination > Celestial"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "K.3126",
+   "suggested": "CANONICAL > Magic > Exorcistic",
+   "confidence": 0.8,
+   "ebl_now": [
+    "CANONICAL > Magic > Exorcistic"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "K.5017",
+   "suggested": "CANONICAL > Literature > Lamentations",
+   "confidence": 0.8,
+   "ebl_now": [
+    "CANONICAL > Literature > Lamentations"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "K.11670",
+   "suggested": "CANONICAL > Divination > Extispicy",
+   "confidence": 0.8,
+   "ebl_now": [
+    "CANONICAL > Divination > Extispicy"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "K.14616",
+   "suggested": "ARCHIVAL > Letter",
+   "confidence": 0.8,
+   "ebl_now": [
+    "ARCHIVAL > Letter"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "K.12436",
+   "suggested": "CANONICAL > Divination > Celestial",
+   "confidence": 0.8,
+   "ebl_now": [
+    "CANONICAL > Divination > Celestial"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "K.13504",
+   "suggested": "CANONICAL > Literature > Lamentations",
+   "confidence": 0.8,
+   "ebl_now": [
+    "CANONICAL > Literature > Lamentations"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "K.4615",
+   "suggested": "CANONICAL > Literature > Lamentations",
+   "confidence": 0.8,
+   "ebl_now": [
+    "CANONICAL > Literature > Hymns"
+   ],
+   "agrees": false
+  },
+  {
+   "id": "K.3054",
+   "suggested": "CANONICAL > Magic > Exorcistic",
+   "confidence": 0.766,
+   "ebl_now": [
+    "CANONICAL > Magic > Exorcistic"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "K.10965",
+   "suggested": "CANONICAL > Literature > Lamentations",
+   "confidence": 0.766,
+   "ebl_now": [
+    "CANONICAL > Literature > Lamentations"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "K.19505",
+   "suggested": "CANONICAL > Technical > Medicine",
+   "confidence": 0.766,
+   "ebl_now": [
+    "CANONICAL > Technical > Medicine"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "K.4603",
+   "suggested": "CANONICAL > Literature > Lamentations",
+   "confidence": 0.766,
+   "ebl_now": [
+    "CANONICAL > Lexicography > Vocabularies"
+   ],
+   "agrees": false
+  },
+  {
+   "id": "K.4139",
+   "suggested": "CANONICAL > Magic",
+   "confidence": 0.766,
+   "ebl_now": [
+    "CANONICAL > Magic > Purification"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "Rm.129",
+   "suggested": "CANONICAL > Literature > Hymns",
+   "confidence": 0.766,
+   "ebl_now": [
+    "CANONICAL > Literature > Hymns",
+    "CANONICAL > Magic > Purification"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "K.6323",
+   "suggested": "ARCHIVAL > Administrative",
+   "confidence": 0.766,
+   "ebl_now": [
+    "CANONICAL > Literature > Lamentations"
+   ],
+   "agrees": false
+  },
+  {
+   "id": "K.5701",
+   "suggested": "CANONICAL > Divination > Hemerology",
+   "confidence": 0.766,
+   "ebl_now": [
+    "CANONICAL > Divination > Menology"
+   ],
+   "agrees": false
+  },
+  {
+   "id": "K.18202",
+   "suggested": "CANONICAL > Lexicography > God List",
+   "confidence": 0.766,
+   "ebl_now": [
+    "CANONICAL > Magic > Exorcistic"
+   ],
+   "agrees": false
+  },
+  {
+   "id": "K.14240",
+   "suggested": "ARCHIVAL > Administrative",
+   "confidence": 0.766,
+   "ebl_now": [
+    "CANONICAL > Magic"
+   ],
+   "agrees": false
+  },
+  {
+   "id": "K.18116",
+   "suggested": "CANONICAL > Literature > Lamentations",
+   "confidence": 0.766,
+   "ebl_now": [
+    "CANONICAL > Literature > Monologue and dialogue"
+   ],
+   "agrees": false
+  },
+  {
+   "id": "K.12903",
+   "suggested": "CANONICAL > Literature > Lamentations",
+   "confidence": 0.766,
+   "ebl_now": [
+    "CANONICAL > Magic",
+    "CANONICAL > Magic > Exorcistic"
+   ],
+   "agrees": false
+  },
+  {
+   "id": "K.6941",
+   "suggested": "CANONICAL > Literature > Lamentations",
+   "confidence": 0.766,
+   "ebl_now": [
+    "CANONICAL > Magic"
+   ],
+   "agrees": false
+  },
+  {
+   "id": "BM.121066",
+   "suggested": "CANONICAL > Literature > Hymns",
+   "confidence": 0.766,
+   "ebl_now": [
+    "CANONICAL > Literature > Hymns"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "K.7513",
+   "suggested": "ARCHIVAL > Letter",
+   "confidence": 0.766,
+   "ebl_now": [
+    "ARCHIVAL > Letter"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "K.4813",
+   "suggested": "CANONICAL > Magic > Purification",
+   "confidence": 0.766,
+   "ebl_now": [
+    "CANONICAL > Magic > Purification"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "K.4562",
+   "suggested": "CANONICAL > Literature > Lamentations",
+   "confidence": 0.766,
+   "ebl_now": [
+    "CANONICAL > Lexicography > Vocabularies"
+   ],
+   "agrees": false
+  },
+  {
+   "id": "K.8682",
+   "suggested": "CANONICAL > Divination > Terrestrial",
+   "confidence": 0.766,
+   "ebl_now": [
+    "CANONICAL > Divination > Terrestrial"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "K.6260",
+   "suggested": "CANONICAL > Divination > Terrestrial",
+   "confidence": 0.766,
+   "ebl_now": [
+    "CANONICAL > Divination > Teratological"
+   ],
+   "agrees": false
+  },
+  {
+   "id": "K.15362",
+   "suggested": "CANONICAL > Divination > Celestial",
+   "confidence": 0.766,
+   "ebl_now": [
+    "CANONICAL > Divination > Celestial"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "K.17294",
+   "suggested": "CANONICAL > Literature > Lamentations",
+   "confidence": 0.766,
+   "ebl_now": [
+    "CANONICAL > Literature > Lamentations",
+    "CANONICAL > Magic"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "K.4110",
+   "suggested": "CANONICAL > Divination > Terrestrial",
+   "confidence": 0.766,
+   "ebl_now": [
+    "CANONICAL > Divination > Terrestrial"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "Rm-II.568",
+   "suggested": "CANONICAL > Divination > Terrestrial",
+   "confidence": 0.766,
+   "ebl_now": [
+    "CANONICAL > Magic > Purification"
+   ],
+   "agrees": false
+  },
+  {
+   "id": "K.19277",
+   "suggested": "CANONICAL > Literature > Lamentations",
+   "confidence": 0.766,
+   "ebl_now": [
+    "CANONICAL > Literature > Lamentations"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "K.15981",
+   "suggested": "ARCHIVAL > Letter",
+   "confidence": 0.766,
+   "ebl_now": [
+    "CANONICAL > Magic > Exorcistic"
+   ],
+   "agrees": false
+  },
+  {
+   "id": "1889,0426.129",
+   "suggested": "CANONICAL > Literature > Hymns",
+   "confidence": 0.766,
+   "ebl_now": [
+    "CANONICAL > Lexicography > God List"
+   ],
+   "agrees": false
+  },
+  {
+   "id": "K.20738",
+   "suggested": "ARCHIVAL > Letter",
+   "confidence": 0.651,
+   "ebl_now": [
+    "ARCHIVAL > Legal"
+   ],
+   "agrees": false
+  },
+  {
+   "id": "K.7613",
+   "suggested": "CANONICAL > Magic > Exorcistic",
+   "confidence": 0.651,
+   "ebl_now": [
+    "CANONICAL > Magic > Exorcistic"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "K.4918",
+   "suggested": "CANONICAL > Magic > Exorcistic",
+   "confidence": 0.651,
+   "ebl_now": [
+    "CANONICAL > Magic > Exorcistic"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "K.10224",
+   "suggested": "CANONICAL > Literature > Lamentations",
+   "confidence": 0.651,
+   "ebl_now": [
+    "CANONICAL > Literature > Lamentations"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "K.8871",
+   "suggested": "CANONICAL > Magic",
+   "confidence": 0.651,
+   "ebl_now": [
+    "CANONICAL > Magic > Anti-witchcraft"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "K.20995",
+   "suggested": "CANONICAL > Divination > Terrestrial",
+   "confidence": 0.651,
+   "ebl_now": [
+    "CANONICAL > Divination > Terrestrial"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "1882,0323.115",
+   "suggested": "CANONICAL > Divination > Teratological",
+   "confidence": 0.651,
+   "ebl_now": [
+    "CANONICAL > Divination > Physiognomy"
+   ],
+   "agrees": false
+  },
+  {
+   "id": "K.8204",
+   "suggested": "CANONICAL > Literature > Hymns",
+   "confidence": 0.651,
+   "ebl_now": [
+    "CANONICAL > Literature > Hymns"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "K.9405",
+   "suggested": "CANONICAL > Magic > Exorcistic",
+   "confidence": 0.651,
+   "ebl_now": [
+    "CANONICAL > Magic > Exorcistic"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "K.12134",
+   "suggested": "CANONICAL > Divination > Celestial",
+   "confidence": 0.651,
+   "ebl_now": [
+    "CANONICAL > Divination > Celestial"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "K.18048",
+   "suggested": "CANONICAL > Literature > Lamentations",
+   "confidence": 0.651,
+   "ebl_now": [
+    "CANONICAL > Magic > Exorcistic"
+   ],
+   "agrees": false
+  },
+  {
+   "id": "K.12960",
+   "suggested": "ARCHIVAL > Letter",
+   "confidence": 0.651,
+   "ebl_now": [
+    "ARCHIVAL > Administrative"
+   ],
+   "agrees": false
+  },
+  {
+   "id": "K.20908",
+   "suggested": "ARCHIVAL > Letter",
+   "confidence": 0.651,
+   "ebl_now": [
+    "ARCHIVAL > Letter"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "K.9235",
+   "suggested": "CANONICAL > Magic",
+   "confidence": 0.651,
+   "ebl_now": [
+    "CANONICAL > Literature > Hymns",
+    "CANONICAL > Magic > Purification"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "K.20323",
+   "suggested": "CANONICAL > Divination > Extispicy",
+   "confidence": 0.651,
+   "ebl_now": [
+    "CANONICAL > Divination > Celestial"
+   ],
+   "agrees": false
+  },
+  {
+   "id": "Sm.1857",
+   "suggested": "CANONICAL > Divination > Celestial",
+   "confidence": 0.651,
+   "ebl_now": [
+    "CANONICAL > Divination > Celestial"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "K.4906",
+   "suggested": "CANONICAL > Magic > Purification",
+   "confidence": 0.651,
+   "ebl_now": [
+    "CANONICAL > Magic > Purification"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "K.15220",
+   "suggested": "CANONICAL > Divination > Extispicy",
+   "confidence": 0.641,
+   "ebl_now": [
+    "CANONICAL > Divination > Extispicy"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "K.16366",
+   "suggested": "CANONICAL > Magic",
+   "confidence": 0.611,
+   "ebl_now": [
+    "CANONICAL > Literature > Hymns"
+   ],
+   "agrees": false
+  },
+  {
+   "id": "K.11906",
+   "suggested": "CANONICAL > Literature > Lamentations",
+   "confidence": 0.611,
+   "ebl_now": [
+    "CANONICAL > Magic",
+    "CANONICAL > Magic > Exorcistic"
+   ],
+   "agrees": false
+  },
+  {
+   "id": "K.20240",
+   "suggested": "ARCHIVAL > Letter",
+   "confidence": 0.611,
+   "ebl_now": [
+    "ARCHIVAL > Legal > Decree"
+   ],
+   "agrees": false
+  },
+  {
+   "id": "K.18502",
+   "suggested": "ARCHIVAL > Letter",
+   "confidence": 0.611,
+   "ebl_now": [
+    "CANONICAL > Magic > Anti-witchcraft"
+   ],
+   "agrees": false
+  },
+  {
+   "id": "K.6000",
+   "suggested": "ARCHIVAL > Letter",
+   "confidence": 0.611,
+   "ebl_now": [
+    "CANONICAL > Literature > Hymns"
+   ],
+   "agrees": false
+  },
+  {
+   "id": "K.18227",
+   "suggested": "CANONICAL > Technical > Medicine",
+   "confidence": 0.531,
+   "ebl_now": [
+    "CANONICAL > Technical > Medicine"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "K.8435",
+   "suggested": "CANONICAL > Magic > Exorcistic",
+   "confidence": 0.531,
+   "ebl_now": [
+    "CANONICAL > Magic"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "K.1810",
+   "suggested": "ARCHIVAL > Letter",
+   "confidence": 0.531,
+   "ebl_now": [
+    "CANONICAL > Historiography > Letter"
+   ],
+   "agrees": false
+  },
+  {
+   "id": "K.17183",
+   "suggested": "ARCHIVAL > Letter",
+   "confidence": 0.531,
+   "ebl_now": [
+    "CANONICAL > Magic"
+   ],
+   "agrees": false
+  },
+  {
+   "id": "K.20382",
+   "suggested": "ARCHIVAL > Letter",
+   "confidence": 0.505,
+   "ebl_now": [
+    "CANONICAL > Magic > Exorcistic"
+   ],
+   "agrees": false
+  },
+  {
+   "id": "K.12000.S",
+   "suggested": "CANONICAL > Divination > Hemerology",
+   "confidence": 0.505,
+   "ebl_now": [
+    "CANONICAL > Divination > Hemerology"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "K.3177",
+   "suggested": "CANONICAL > Magic > Varia",
+   "confidence": 0.505,
+   "ebl_now": [
+    "CANONICAL > Magic > Varia"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "Sm.1978",
+   "suggested": "CANONICAL > Magic > Exorcistic",
+   "confidence": 0.505,
+   "ebl_now": [
+    "CANONICAL > Magic > Exorcistic"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "K.17762",
+   "suggested": "CANONICAL > Literature > Hymns",
+   "confidence": 0.505,
+   "ebl_now": [
+    "CANONICAL > Literature > Hymns"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "Sm.704",
+   "suggested": "CANONICAL > Magic > Exorcistic",
+   "confidence": 0.505,
+   "ebl_now": [
+    "CANONICAL > Magic > Exorcistic"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "K.8647",
+   "suggested": "CANONICAL > Divination > Celestial",
+   "confidence": 0.505,
+   "ebl_now": [
+    "CANONICAL > Divination > Celestial"
+   ],
+   "agrees": true
+  }
+ ]
+}

@@ -53,3 +53,27 @@ def test_longest_run():
 def test_labels():
     assert identify.label('CANONICAL > Divination > Celestial > EAE; X') == 'CANONICAL > Divination > Celestial'
     assert identify.label('CANONICAL') is None and identify.label('') is None
+
+
+def test_lead_filter_drops_copies_and_thin_evidence():
+    import show_leads
+    x = {'left': 'A', 'evidence': {'distinct_strong': 3, 'overlap': 1}}
+    assert show_leads.wanted(x)
+    assert not show_leads.wanted({**x, 'evidence': {'distinct_strong': 3, 'overlap': 2}})
+    assert not show_leads.wanted({**x, 'evidence': {'distinct_strong': 2, 'overlap': 0}})
+    assert not show_leads.wanted({**x, 'left': None})
+
+
+def test_leads_page_states_its_success_rate_and_keeps_unknown_apart():
+    import show_leads
+    lead = {'a': 'K.1', 'b': 'K.2', 'left': 'K.2', 'rivals': [], 'text': ['x | y'], 'evidence': {'distinct_strong': 3}}
+    page = show_leads.document([{**lead, 'ebl_status': 'unknown'}], {'lead_standard': {'known_tablets_real': 2, 'known_tablets_pairs': 24}}, '2027-01-02')
+    assert '2 of the 24' in page and '1 could not be checked' in page and '## No link in eBL' not in page
+    assert page.index('[K.2]') < page.index('[K.1]')      # the left piece comes first
+
+
+def test_identifier_check_compares_as_deep_as_both_labels_go():
+    from check_identified import agrees
+    assert agrees('CANONICAL > Divination > Extispicy', ['CANONICAL > Divination'])
+    assert agrees('CANONICAL > Divination > Extispicy', ['ARCHIVAL > Letter', 'CANONICAL > Divination > Extispicy'])
+    assert not agrees('CANONICAL > Divination > Extispicy', ['CANONICAL > Divination > Celestial'])

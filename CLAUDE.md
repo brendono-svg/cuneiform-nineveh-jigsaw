@@ -21,6 +21,10 @@ python engine/build_unified_workbench.py         # seed + results + media -> vie
 python engine/measure_pairs.py calibrate         # known joins vs mismatched pairs (needs photos)
 python engine/measure_pairs.py workbench         # measure the pairs in the viewer
 python engine/v9_indirect/train_benchmark_indirect_v9.py
+python engine/text_joins/identify.py             # suggest text types (~3 min); check_identified.py compares with eBL now
+python engine/text_joins/broken_lines.py         # text-only join search (~5 min), then:
+python engine/text_joins/rank_joins.py           #   re-rank and test on known joins (~3 min)
+python engine/text_joins/show_leads.py           #   check eBL, write docs/TEXT_LEADS.md
 FROM=train scripts/regenerate_v9.sh              # data|photos|harvest|train|sweep|expand|desk
 ```
 
@@ -51,7 +55,7 @@ Lessons from debugging on real tablets:
 ## 4. What to do next
 
 1. Make edge fitting beat chance on known joins, starting with two-piece joins whose photos show the break. Until then the v8 shortlist means little.
-2. Re-run the v8.2 and v9 searches with the fixed code, and check every result against eBL.
+2. Raise the precision of the text-only join search (`results/text_joins/join_metrics.json`): refrains, fixed first columns and star or stone lists cause most false leads. Then re-run the v8.2 and v9 searches with the fixed code.
 3. Collect tablets with known scribes, so same-scribe matching can be tested.
 4. Try a learned image encoder at a fixed 6 px/mm on photos only, against the same-prefix benchmark.
 5. Fetch the rest of the Kuyunjik photos (about 12,000 more, roughly 35 hours at the polite rate).
