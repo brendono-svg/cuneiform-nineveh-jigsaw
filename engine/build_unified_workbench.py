@@ -7,6 +7,8 @@ Build viewer/nineveh_workbench.html (one self-contained file, no external reques
   viewer/workbench_media.json          photographs, plates and 3D meshes
   results/workbench_measurements.json  engine/measure_pairs.py workbench
   results/geometry_calibration.json    engine/measure_pairs.py calibrate
+  results/text_joins/leads.json        engine/text_joins/show_leads.py
+  viewer/lead_media.json               photographs for those leads (optional)
   results/v7_stage1_metrics.json, results/v9_indirect/v9_indirect_benchmark_metrics.json
 
 Every number shown comes from a results file. Nothing numeric is typed in here or in the template.
@@ -39,6 +41,21 @@ def check_status(p, rec_a, rec_b):
     return live
 
 
+def text_leads():
+    """The pairs found from broken lines, strongest eBL status first, then known joins for comparison."""
+    d, std = load(RESULTS_DIR, 'text_joins', 'leads.json'), load(RESULTS_DIR, 'text_joins', 'join_metrics.json')['lead_standard']
+    path = os.path.join(VIEWER_DIR, 'lead_media.json')
+    photos = load(path) if os.path.exists(path) else {}
+    keep = ('a', 'b', 'left', 'rivals', 'rows')
+    leads = []
+    for group, rows in [(s, [x for x in d['leads'] if x['ebl_status'] == s]) for s in ('unjoined', 'noted', 'joined', 'unknown')] + [('known', d['known_joins'])]:
+        for x in rows:
+            pics = {f: photos[f] for f in (x['a'], x['b']) if f in photos}
+            leads.append({**{k: x[k] for k in keep}, 'group': group, 'evidence': {'distinct_strong': int(x['evidence']['distinct_strong'])},
+                          **({'photos': pics} if pics else {})})
+    return {'checked': d['checked'], 'lead_standard': std, 'leads': leads}
+
+
 def build_dataset():
     ebl = load(SEED_DIR, 'ebl_live_workbench.json')
     media = load(VIEWER_DIR, 'workbench_media.json')
@@ -61,6 +78,7 @@ def build_dataset():
     items.sort(key=lambda it: STATUS_ORDER.index(it['status']))
     return {
         'items': items,
+        'text': text_leads(),
         'stage1': load(RESULTS_DIR, 'v7_stage1_metrics.json'),
         'indirect': {k: v for k, v in load(V9_RESULTS, 'v9_indirect_benchmark_metrics.json').items() if k != 'oof_model_scores'},
         'geometry': {'n_joins': cal['n_joins'], 'n_mismatched': cal['n_mismatched'], 'pass_rate': cal['pass_rate'],

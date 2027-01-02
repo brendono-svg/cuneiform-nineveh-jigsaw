@@ -8,7 +8,7 @@ Each pair below has at least three different lines that seem to run from one pie
 
 Of 57 pairs, eBL already joins 0 and mentions 0 in its notes; 5 have no link there, and 52 could not be checked. Checked 2027-01-02.
 
-`°` marks a sign cut by the break, `[…` a broken edge, `‖` a preserved end of line.
+`°` marks a sign cut by the break, `[…` a broken edge, `‖` a preserved end of line. A line starting `^` gives the words between the two pieces as another tablet preserves them, with that tablet’s number. The viewer shows the same pairs under "Joined text".
 
 ## No link in eBL
 
@@ -20,9 +20,13 @@ Of 57 pairs, eBL already joins 0 and mentions 0 in its notes; 5 have no link the
                                         x [… | …] NAG°
                          UD-NA₂-A BAD-MEŠ [… | …] NAG
                     ina UD-NA₂-A ina KAŠ° [… | …] tara°-muk
+                                             ^ nothing missing (K.5834 and 3 more)
                         SIG₃-ṣu₂ ina KAŠ° [… | …] KAŠ NAG
+                                             ^ NAG šim-ŠEŠ SUD₂ ina (K.61)
                         SIG₃-ṣu₂ ina KAŠ° [… | …] KAŠ° NAG
+                                             ^ nothing missing (1882,0522.562 and 31 more)
                             ṣu₂° ina KAŠ° [… | …] KAŠ° NAG
+                                             ^ nothing missing (1882,0522.562 and 31 more)
                             ṣu₂° ina KAŠ° [… | …] NAG°
 ```
 
@@ -55,12 +59,16 @@ Of 57 pairs, eBL already joins 0 and mentions 0 in its notes; 5 have no link the
                                       eš₃ [… | …] e₂ gi₆-par₃ eš₃° e₂-ti-la
                                    še-eb° [… | …] x-gu₁₀ še-eb zimbir-ki x
                                    eš₃ e₂ [… | …] babbar°-ra x x e₂-di-ku₅-kalam-ma°
+                                             ^ nothing missing (K.2003 and 1 more)
                                še-eb tin° [… | …] x x x x še-eb tin-tir-ki x
                                  še-eb e₂ [… | …] sag-il₂-la eš₃ e₂-tur₃-kalam
+                                             ^ nothing missing (1879,0708.70 and 8 more)
                                še-eb bad₃ [… | …] gu₁₀° še-eb bad₃-si°
                                  še-eb e₂ [… | …] zi°-da-ta eš₃ e₂
+                                             ^ nothing missing (1879,0708.70 and 10 more)
                                e₂-mah-ti° [… | …] me-an-ki eš₃ e₂
                              e₂-te-me-an° [… | …] ki-na-ta še-eb
+                                             ^ nothing missing (K.13534 and 2 more)
 ```
 
 ### [Sm.784](https://www.ebl.lmu.de/library/Sm.784) + [K.58](https://www.ebl.lmu.de/library/K.58)
@@ -74,11 +82,17 @@ Of 57 pairs, eBL already joins 0 and mentions 0 in its notes; 5 have no link the
                                        e₂ [… | …] gu₁₀ e₂ zi-gu₁₀ še-eb e₂-kur-ra-gu₁₀
                                       eš₃ [… | …] gal-gu₁₀ eš₃ e₂-nam-ti-la
                                    še-eb° [… | …] zimbir°-ki-gu₁₀ e₂ zi-gu₁₀ še-eb zimbir-…
+                                             ^ nothing missing (1879,0708.301 and 2 more)
                                    eš₃ e₂ [… | …] babbar°-ra e₂-di-ku₅-kalam-ma
+                                             ^ nothing missing (K.2003 and 1 more)
                                še-eb tin° [… | …] tir°-ki-gu₁₀ e₂ zi-gu₁₀ še-eb tin-tir-ki…
+                                             ^ nothing missing (1879,0708.301 and 9 more)
                                  še-eb e₂ [… | …] sag°-il₂-la eš₃ e₂-tur₃-kalam-ma
+                                             ^ nothing missing (1879,0708.70 and 8 more)
                                še-eb bad₃ [… | …] si-ab-ba-ki-gu₁₀ e₂ zi-gu₁₀ še-eb bad₃-s…
+                                             ^ nothing missing (1879,0708.70 and 9 more)
                                  še-eb e₂ [… | …] zi°-da-ta eš₃ e₂-mah-ti-la
+                                             ^ nothing missing (1879,0708.70 and 10 more)
                                e₂-mah-ti° [… | …] te-me-an-ki eš₃ e₂-dara₃-an-na
                              e₂-te-me-an° [… | …] unug°-ki-gu₁₀ e₂ zi-gu₁₀ še-eb unug-ki-g…
                               e₂-dara₃-an [… | …] e₂-an-na-ta e₂-gi₆-par₃-imin-gu₁₀
@@ -94,8 +108,11 @@ Of 57 pairs, eBL already joins 0 and mentions 0 in its notes; 5 have no link the
 
 ```
                                   DIŠ mul [… | …] dil°-bat ina iti-AB IGI-ir
+                                             ^ nothing missing (K.11073 and 5 more)
                               DIŠ mul-dil [… | …] bat° ina iti-ZIZ₂ IGI
+                                             ^ nothing missing (K.11073 and 6 more)
                           DIŠ mul-dil-bat [… | …] iti-ŠE
+                                             ^ ina (K.42)
 ```
 
 ## Not checked
@@ -111,8 +128,11 @@ Of 57 pairs, eBL already joins 0 and mentions 0 in its notes; 5 have no link the
                                     d-mu° [… | …] sipa° d
                                     sipa° [… | …] sipa° sag-gig₂
                                    i-bi₂° [… | …] bi₂° du₈ ni₂-te°
+                                             ^ nothing missing (K.2003 and 5 more)
                                 am erin₂° [… | …] na° di
+                                             ^ nothing missing (K.1296 and 6 more)
                                   u₃ lul° [… | …] lul°-la ku°
+                                             ^ nothing missing (1881,0727.203 and 6 more)
                                umun d-am° [… | …] an°
                                   ur-sag° [… | …] lu₂
 ```
@@ -123,6 +143,7 @@ Of 57 pairs, eBL already joins 0 and mentions 0 in its notes; 5 have no link the
 
 ```
                               LUGAL° NIM° [… | …] MA°-ki GIG-ma NU
+                                             ^ nothing missing (K.14492 and 16 more)
                                LUGAL° URI [… | …] ki° GIG-ma NU°
                             LUGAL° SU-ki° [… | …] ki° LUGAL GU°
                            LUGAL° MAR-ki° [… | …] x
@@ -136,8 +157,11 @@ Of 57 pairs, eBL already joins 0 and mentions 0 in its notes; 5 have no link the
                                       LU₂ [… | …] x KUM₂-im u SED
                                     i-hu° [… | …] KUM₂-im u SED
                        DIŠ ADDA-šu₂ KUM₂° [… | …] KUM₂°-im u SED
+                                             ^ nothing missing (K.2243 and 1 more)
                        DIŠ ADDA-šu₂ KUM₂° [… | …] im° u SED°
+                                             ^ nothing missing (K.2243)
                     DIŠ ADDA-šu₂ KUM₂-im° [… | …] im° SED°
+                                             ^ nothing missing (K.3962)
 ```
 
 ### [K.16940](https://www.ebl.lmu.de/library/K.16940) + [K.12121](https://www.ebl.lmu.de/library/K.12121)
@@ -147,7 +171,9 @@ Of 57 pairs, eBL already joins 0 and mentions 0 in its notes; 5 have no link the
 ```
                             x mi EN-NUN-x [… | …] x-ta
                            a-na SIG₅ MU-3 [… | …] KAM₂ a
+                                             ^ nothing missing (Sm.768)
                     HI°-mi EN-NUN-MURUB₄° [… | …] MURUB₄°-BA x x
+                                             ^ nothing missing (1881,0204.409 and 26 more)
                           a-na° SIG₅° MU° [… | …] MU°-2-KAM₂ a-na
                                         x [… | …] ZAL°-LE ha-ṭa°
 ```
@@ -175,8 +201,11 @@ Of 57 pairs, eBL already joins 0 and mentions 0 in its notes; 5 have no link the
                               DIŠ ina iti [… | …] SIG₄
                               DIŠ ina iti [… | …] ŠU
                               DIŠ ina iti [… | …] iti°-NE
+                                             ^ ŠU (K.68 and 1 more)
                               DIŠ ina iti [… | …] iti°-KIN
+                                             ^ ŠU iti-NE u (K.68 and 1 more)
                              DIŠ ina iti° [… | …] iti°-KIN MIN-KAM₂-MA
+                                             ^ nothing missing (1879,0708.246 and 100 more)
                              DIŠ ina iti° [… | …] DU₆
                              DIŠ ina iti° [… | …] APIN
                               DIŠ ina iti [… | …] GAN°
@@ -196,6 +225,7 @@ Of 57 pairs, eBL already joins 0 and mentions 0 in its notes; 5 have no link the
                          KA-LUH-U₃-DA KA° [… | …] ma°-la ana DIGIR BI TE-u₂
    ana digir-mah d-ku₃-su₃ d-nin-girim₃ d [… | …] nin-a₂-gal d-ku₃-sig₁₇-ban₃
 …l d-ku₃-sig₁₇-ban₃-da d-nin-ildu₂ d-nin° [… | …] nin°-zadim GUB-su-nu-ti-ma
+                                             ^ nothing missing (K.2451 and 1 more)
 ```
 
 ### [K.8203](https://www.ebl.lmu.de/library/K.8203) + [K.21019](https://www.ebl.lmu.de/library/K.21019)
@@ -206,6 +236,7 @@ Of 57 pairs, eBL already joins 0 and mentions 0 in its notes; 5 have no link the
                                       UGA [… | …] mušen x
                              TU-KIL-mušen [… | …] mušen x
                            SUR₂-DU₃-mušen [… | …] UGA-mušen EGIR ŠE
+                                             ^ nothing missing (1891,0509.203 and 2 more)
                              HU-HUL-mušen [… | …] uš uš ši LUGAL x x
                     mušen u-bar-ru₃-mušen [… | …] UGA-mušen EGIR UGA-mušen°
                           URU-HUL-A-mušen [… | …] US₂-US₂-šu₂ LUGAL-šu₂-tam DU₃-uš x
@@ -222,6 +253,7 @@ Of 57 pairs, eBL already joins 0 and mentions 0 in its notes; 5 have no link the
             hul° gal₅-la₂ hul dingir hul° [… | …] eme hul°
                           x x hul lu₂ hul [… | …] uš₁₁-ri-a
                     x uš₁₁-ri-a nig₂-ak-a [… | …] nig₂-hul-dim₂-ma
+                                             ^ nothing missing (K.5210 and 2 more)
 ```
 
 ### [1881,0204.299](https://www.ebl.lmu.de/library/1881%2C0204.299) + [K.6618](https://www.ebl.lmu.de/library/K.6618)
@@ -275,11 +307,14 @@ Of 57 pairs, eBL already joins 0 and mentions 0 in its notes; 5 have no link the
 ```
                                         x [… | …] x PA giš-bi-ni PA u₂-SIKIL DIŠ-niš GAZ S…
                                 u₂-KUR-RA [… | …] KA-šu₂ ta-ka-par₂ PA giš-šu-še PA giš-GE…
+                                             ^ SUD₂ ana UGU (K.2290 and 1 more)
                                    šim-LI [… | …] šim-GUR₂-GUR₂ ZI₃ GIG ŠE₁₀ TU-mušen-MEŠ …
+                                             ^ nothing missing (K.13458 and 17 more)
                             DIŠ-niš GAZ x [… | …] x ina I₃-UDU HI-HI ina KUŠ SUR LA₂-ma in…
                               KA A-AB-BA° [… | …] ta°-ka-par₂ ina A giš-ŠE-NU RA-su šim-LI…
                           PA giš-MAŠ-HUŠ° [… | …] IM°-ŠU-RIN-NA DIŠ-niš GAZ SIM ina I₃-UDU…
                          DIŠ NA ši-in-na° [… | …] ta°-na-ka-la-šu₂ i-na pi₂-šu₂ ZI₃ SAHAR …
+                                             ^ bal d-ṣal-bat-a-nu it (K.3558)
                            BA-BA-ZA-MUNU₄ [… | …] x-la-ti ta-sar₂-raq gul-gul-la-ti°
                              GIG tab-li x [… | …] na₄-NA-ZA₃-HI-LI i-lik-ma
                                   NA° ZU₂ [… | …] x x
@@ -300,6 +335,7 @@ Of 57 pairs, eBL already joins 0 and mentions 0 in its notes; 5 have no link the
        GAR-at₂ suh-hur-ti-ma za-mar li-it [… | …] kal
        SIG₃-iṣ suh-hur-ti-ma za-mar li-it [… | …] kal
        15 DAR-ad₂ mur-te-ed-di-tu URU ZAG [… | …] MU KUR₂
+                                             ^ nothing missing (1883,0118.443 and 14 more)
 …na KUR₂ NIGIN-ur₂ ILLAT-MEŠ-u₂-a BAL-MEŠ [… | …] x x ma°
 ```
 
@@ -365,7 +401,6 @@ Of 57 pairs, eBL already joins 0 and mentions 0 in its notes; 5 have no link the
 3 different lines run on. 30 other fragments fit nearly as well: DT.67, K.10609, K.13028, K.14710, K.16207.
 
 ```
-                                          [… | …] x x
                          e₂-gi₆-par₃-ke₄° [… | …] lugal° d-en-lil₂-še₃ gal₂
                       gašan e₂-an-ki-ke₄° [… | …] ma° d
                         gašan tur₃ amaš-a [… | …] gašan° an-ki-a gašan bulug₃°
@@ -398,9 +433,13 @@ Of 57 pairs, eBL already joins 0 and mentions 0 in its notes; 5 have no link the
 ```
                            na₄-KIŠIB na₄° [… | ‖ na₄-KIŠIB MU AD-A-NI°
                                 na₄-KIŠIB [… | …] na₄°-KIŠIB MU AMA-A
+                                             ^ GU₂-šu₂ DU₈ GAM DIŠ (K.3687)
                                na₄-KIŠIB° [… | …] KIŠIB° MU ŠEŠ-A-NI°
+                                             ^ nothing missing (K.4212 and 2 more)
                                na₄-KIŠIB° [… | …] KIŠIB° MU NIN-A
+                                             ^ nothing missing (K.4212 and 2 more)
                                na₄-KIŠIB° [… | …] KIŠIB° MU x
+                                             ^ nothing missing (K.4212 and 2 more)
                                na₄-KIŠIB° [… | …] MU ŠEŠ
 ```
 
@@ -410,9 +449,13 @@ Of 57 pairs, eBL already joins 0 and mentions 0 in its notes; 5 have no link the
 
 ```
                           DIŠ mul-SAG-ME° [… | …] ME°-GAR
+                                             ^ nothing missing (1880,0719.103 and 117 more)
                           DIŠ mul-SAG-ME° [… | …] ME°-GAR ana EGIR mul°
+                                             ^ nothing missing (1880,0719.103 and 117 more)
                              DIŠ mul-SAG° [… | …] ME-GAR ana ZA₃ mul°
+                                             ^ nothing missing (1880,0719.103 and 51 more)
                                  DIŠ mul° [… | …] SAG°-ME-GAR ana GUB₃ mul°
+                                             ^ nothing missing (1889,0426.3 and 15 more)
 ```
 
 ### [K.17657](https://www.ebl.lmu.de/library/K.17657) + [K.5273](https://www.ebl.lmu.de/library/K.5273)
@@ -422,14 +465,20 @@ Of 57 pairs, eBL already joins 0 and mentions 0 in its notes; 5 have no link the
 ```
                                      gu₄° [… | …] dilmun-ki nigin₂-u₃ uru₂-zu u₆ ga-e-de₃
                                 umun kur° [… | …] kur-ra nigin-u₃-na
+                                             ^ nothing missing (1879,0708.322 and 14 more)
                                umun dug₄° [… | …] du₁₁-ga zi-da nigin-u₃-na
                                     d-mu° [… | …] ul-lil₂ a-a ka-nag-ga₂ nigin-u₃-na
+                                             ^ nothing missing (1879,0708.322 and 66 more)
                                     sipa° [… | …] sag-gi₆-ga nigin-u₃-na
                                    i-bi₂° [… | …] bi₂° du₈ ni₂-te-na nigin-u₃-na
+                                             ^ nothing missing (K.2003 and 5 more)
                                 am erin₂° [… | …] na di-di nigin-u₃-na
+                                             ^ nothing missing (K.1296 and 6 more)
                                   u₃ lul° [… | …] lul°-la ku-ku nigin-u₃-na
+                                             ^ nothing missing (1881,0727.203 and 6 more)
                                umun d-am° [… | …] am-an-ki nigin-u₃-na
                                   ur-sag° [… | …] d-asar-lu₂-hi nigin°-u₃-na
+                                             ^ nothing missing (1879,0708.23 and 11 more)
 ```
 
 ### [Rm.320](https://www.ebl.lmu.de/library/Rm.320) + [K.21824](https://www.ebl.lmu.de/library/K.21824)
@@ -466,12 +515,14 @@ Of 57 pairs, eBL already joins 0 and mentions 0 in its notes; 5 have no link the
 
 ```
                        du° i₃-gub-be₂-en° [… | …] mu-un-ši-x
+                                             ^ i-bi₂ zi bar (K.5271 and 1 more)
                                    mu°-lu [… | …] x x
                                    mu°-lu [… | …] er₂ im-ma-šeš₂-šeš₂°
                             be₂°-en mu-lu [… | …] a-še-er
                                    mu°-lu [… | …] a-še-er ba-an-ma-ma
                                        ku [… | …] mu°-lu
                             be₂°-en mu-lu [… | …] mu°-lu
+                                             ^ zi (K.4741)
                                        ku [… | …] mu°-lu
                                 numun zi° [… | …] mu°-lu
                                a-su₃-su₃° [… | …] x x il₂
@@ -484,8 +535,11 @@ Of 57 pairs, eBL already joins 0 and mentions 0 in its notes; 5 have no link the
 ```
                                       DIŠ [… | …] ŠU
                              DIŠ ina iti° [… | …] iti°-NE
+                                             ^ nothing missing (1882,0522.501 and 88 more)
                              DIŠ ina iti° [… | …] iti°-KIN
+                                             ^ nothing missing (1879,0708.246 and 99 more)
                              DIŠ ina iti° [… | …] iti°-KIN MIN-KAM₂-MA
+                                             ^ nothing missing (1879,0708.246 and 99 more)
                              DIŠ ina iti° [… | …] DU₆
                              DIŠ ina iti° [… | …] APIN
                              DIŠ ina iti° [… | …] GAN°
@@ -511,6 +565,7 @@ Of 57 pairs, eBL already joins 0 and mentions 0 in its notes; 5 have no link the
 
 ```
                          NUN° UR-SAG°-MEŠ [… | …] MU munus-SIG₅ TI°
+                                             ^ u₂-a (K.2232)
                                  UMUŠ KUR [… | …] MU munus-SIG₅ TI°
      ana 15 GAR-in AŠ-TE KUR₂-ir UMUŠ KUR [… | …] KUR₂° ME₃ EDIN DU₃
             x-tu₂ KUR NUN ana KUR₂ NIGIN° [… | …] ut° ERIN₂-MU°
@@ -535,11 +590,16 @@ Of 57 pairs, eBL already joins 0 and mentions 0 in its notes; 5 have no link the
 ```
                          d-ṣal-bat-a-nu x [… | …] ṣal°-bat-a-nu KUR-ma
                                   UŠ₂-MEŠ [… | …] ṣal°-bat-a-nu KUR-ma
+                                             ^ d (K.2329)
                                 x u d-ṣal [… | …] bat-a-nu KUR-ma
+                                             ^ nothing missing (1879,0708.42 and 108 more)
                   US₂ mul-AB-SIN₂ KUR-ma° [… | …] x mul-za-ap-pa KUR-ma
                      mul°-za-ap-pa KUR-ma [… | …] d-IŠKUR RA-iṣ
+                                             ^ nothing missing (K.14519)
                   US₂ mul-AB-SIN₂ KUR-ma° [… | …] UŠ₂°-MEŠ GAR-MEŠ
+                                             ^ nothing missing (K.3558 and 1 more)
                            mul°-za-ap-pa° [… | …] pa° KUR-ma
+                                             ^ nothing missing (K.2170 and 2 more)
                                     x x x [… | …] za-ap-pa KUR-ma
 ```
 
@@ -548,13 +608,13 @@ Of 57 pairs, eBL already joins 0 and mentions 0 in its notes; 5 have no link the
 3 different lines run on. 5 other fragments fit nearly as well: K.11883, K.20850, K.4660, K.4984, Sm.1486.
 
 ```
-                               x liš ta x [… | …] 
                                 li a₂ il° [… | …] ti-šu₂
                            x x x x me-ni° [… | …] a-ni-še₃
                         x x x x x x kar x [… | …] ru°-uš-ti-šu₂
                   x ag₂-gig-ga ma-du₃ ag₂ [… | …] gig°-ga-a-ni-še₃
                    x ma-ru-uš-ta i-pu-ša₂ [… | …] ru-uš-ti-šu₂
                       bar°-ra ag₂-gig-ga° [… | …] gig°-ga-a-ni-še₃
+                                             ^ nothing missing (K.2456 and 2 more)
                                       x x [… | …] ana° ma-ru-uš-ti-šu₂
 ```
 
@@ -563,10 +623,6 @@ Of 57 pairs, eBL already joins 0 and mentions 0 in its notes; 5 have no link the
 6 different lines run on. 1 other fragment fits nearly as well: K.27.
 
 ```
-                                      bit [… | …] 
-                        qer-bit U MUR TUR [… | …] 
-                    qer-bit U MUR TUR-ti° [… | …] 
-                           munus-URU₃ MUR [… | …] 
         KUR MUR ša₂ 15 EN-NUN KUR MUR ša₂ [… | …] 150
       SUHUŠ MUR ša₂ 15 tar-pa-aš₂ MUR ša₂ [… | …] 15°
                               SAG qer-bit [… | …] 15°
@@ -599,12 +655,17 @@ Of 57 pairs, eBL already joins 0 and mentions 0 in its notes; 5 have no link the
 ```
                                        BE [… | …] iz-bu GEŠTUG-MIN-šu₂ KIMIN-ma …-šu₂ ik-t…
                                    BE iz° [… | …] bu GEŠTUG-MIN-šu₂ KIMIN-ma 3-tu₄ ina ku-…
+                                             ^ nothing missing (K.216 and 1 more)
                                    BE iz° [… | …] šu₂ GAR-at E₂ LU₂ DAGAL-iš°
+                                             ^ bu ap-pa-šu₂ ina SAG-KI (K.3697 and 1 more)
                                       ka° [… | …] ma° 3-tu₄ ina KI-TA°-nu i-si-šu₂ GAR-at …
                                 BE iz-bu° [… | …] KIMIN-ma 3-tu₄ … su° kat₃-mat KUR TUR°
+                                             ^ nothing missing (K.3925)
                                  DUMU MAN [… | …] bu° GEŠTUG-MIN-šu₂ KIMIN-ma 3-tu₄ ina KI…
                                 BE iz-bu° [… | …] iz°-bu GEŠTUG-MIN-šu₂ KIMIN-ma 3-tu₄ ina…
+                                             ^ iz-ba U₃-TU-ma KI (K.3823)
                                    BE iz° [… | …] iz°-bu GEŠTUG-MIN-šu₂ KIMIN-ma 3-tu₄ ina…
+                                             ^ nothing missing (1882,0323.138 and 42 more)
 ```
 
 ### [K.16866](https://www.ebl.lmu.de/library/K.16866) + [K.3536](https://www.ebl.lmu.de/library/K.3536)
@@ -614,6 +675,7 @@ Of 57 pairs, eBL already joins 0 and mentions 0 in its notes; 5 have no link the
 ```
                                         x [… | …] DUMU LUGAL ša MU TUKU UŠ₂
                                 giš-TUKUL [… | …] ŠUB°-ti MAŠ₂-ANŠE GAL₂
+                                             ^ nothing missing (1879,0708.108 and 26 more)
                             x a na-ba x x [… | …] ša₂-šu₂ KAR-ʾi
                    na-maš-še-e UR-ME ša₂° [… | …] SIG°-am IZI GU₇
                              ina KUR GAL₂ [… | …] ma° uš-tab-ri
@@ -626,8 +688,11 @@ Of 57 pairs, eBL already joins 0 and mentions 0 in its notes; 5 have no link the
 
 ```
                                DIŠ DUNGU° [… | …] DUNGU° GE₆ AN-u₂ i-kil°
+                                             ^ nothing missing (K.2154 and 5 more)
                                DIŠ DUNGU° [… | …] SU₃ AN-u₂ i-kil°
+                                             ^ nothing missing (K.5689 and 1 more)
                                DIŠ DUNGU° [… | …] SIG₇° AN-u₂ i-kil°
+                                             ^ nothing missing (K.7966)
                                DIŠ DUNGU° [… | …] x x x
 ```
 
@@ -638,13 +703,12 @@ Of 57 pairs, eBL already joins 0 and mentions 0 in its notes; 5 have no link the
 ```
                                         a [… | …] uru₂°-ni-a
                                ma-a uru₂° [… | …] uru₂°-ni-a
+                                             ^ nothing missing (K.11652)
                                  ama₅-mu° [… | …] ni-a
                                  erim₃-ma [… | …] ni-a
                                       ama [… | …] ni-a
                                   na-am₂° [… | …] ni-a
                                        e₂ [… | …] uru₂°-ni-a
-                                          [… | …] uru₂°-ni-a
-                                          [… | …] uru₂°-ni-a
 ```
 
 ### [Rm.509](https://www.ebl.lmu.de/library/Rm.509) + [K.10005](https://www.ebl.lmu.de/library/K.10005)
@@ -656,14 +720,18 @@ Of 57 pairs, eBL already joins 0 and mentions 0 in its notes; 5 have no link the
             BE° KA₂-GAL DUL ŠA₃-bi KI-TA° [… | …] KAR° GAL ZI-am-ma°
                                  BE AN-TA [… | …] x E₂-GAL ša₂ KI-TA KAR suh-hur x
           BE 15 KA₂-GAL DUL ŠA₃-bi KI-TA° [… | …] KAR KUR₂ ki ri
+                                             ^ nothing missing (1880,0719.277 and 4 more)
                                  BE AN-TA [… | …] x KAR x x mu x kal x te an ma°
                        BE KUN ni-ri KI-TA [… | …] KAR SUHUŠ x tu₂ x nu x
                                  BE AN-TA [… | …] KI°-TA KAR ana KUR₂ x x zag° a x
+                                             ^ nothing missing (K.130 and 9 more)
               BE ni-ri ka-lu-šu°-ma KI-TA [… | …] IGI-IGI iš x KUR₂
                                  BE AN-TA [… | …] KAR° x ti ki ERIN₂-ni za
 … KI 15 AN IGI-et° KUN ID₂ BA₃ KI-TA KAR° [… | …] KAR° ERIN₂ KUR₂ HA-LA°
+                                             ^ nothing missing (1880,0719.277 and 6 more)
                             BE AN-TA KAR° [… | …] x KAR-ut ERIN₂°
 …R NIG₂-TAB° ša₂ 15 IGI-et TUR₃ KI-TA KAR [… | …] KAR-ut ERIN₂°
+                                             ^ nothing missing (BM.99039)
                           DU-MEŠ 13 DUMU° [… | …] KUR kal u ERIN₂°
                          BE AN-TA KAR bu° [… | …] kal u ERIN₂°
                           DU-MEŠ 13 DUMU° [… | …] KUR SAR-RA x
@@ -677,13 +745,20 @@ Of 57 pairs, eBL already joins 0 and mentions 0 in its notes; 5 have no link the
 ```
                                       eš₃ [… | …] ti°-la
                                    še-eb° [… | …] zimbir°-ki
+                                             ^ nothing missing (1879,0708.301 and 3 more)
                                    eš₃ e₂ [… | …] babbar
                                še-eb tin° [… | …] tir°-ki
+                                             ^ nothing missing (1879,0708.301 and 10 more)
                                  še-eb e₂ [… | …] sag°-il₂-la
+                                             ^ nothing missing (1879,0708.70 and 8 more)
                                še-eb bad₃ [… | …] si°-ab-ba-ki u₃
+                                             ^ nothing missing (1879,0708.70 and 10 more)
                                  še-eb e₂ [… | …] zi°-da u₃
+                                             ^ nothing missing (1879,0708.70 and 10 more)
                                e₂-mah-ti° [… | …] la° u₃
+                                             ^ nothing missing (K.193)
                              e₂-te-me-an° [… | …] ki° u₃
+                                             ^ nothing missing (K.193)
                               e₂-dara₃-an [… | …] u₃
                                 e₂-nam-bi [… | …] x
 ```
@@ -707,7 +782,9 @@ nin°-kilim iš-du-ud E₂ BI KAR-tu₂ GIN-ak° [… | …] MEŠ ma-ʾ-du-ti NU
 
 ```
                   DIŠ mul-dil-bat ina iti [… | …] AB° IGI šu°
+                                             ^ nothing missing (K.2246 and 2 more)
                   DIŠ mul-dil-bat ina iti [… | …] ZIZ₂° IGI x
+                                             ^ nothing missing (K.12788)
             DIŠ mul-dil-bat ina iti-SIG₄° [… | …] IGI°
 ```
 
@@ -718,11 +795,16 @@ nin°-kilim iš-du-ud E₂ BI KAR-tu₂ GIN-ak° [… | …] MEŠ ma-ʾ-du-ti NU
 ```
                                     x x x [… | …] GUN giš
                             iz° ina MU BI [… | …] ina MU BI x
+                                             ^ BURU₁₄ KUR SI-SA₂ KIMIN (K.8350)
                     LUM-MA GU₇ A-RA₂ ina° [… | …] ME° u ILLU-MEŠ DU-MEŠ°
                     šu₂° GUB-iz ina MU BI [… | …] MAŠ₂-ANŠE x
+                                             ^ nothing missing (K.12761 and 2 more)
                      NIM°-MA-ki ina MU BI [… | …] IM ZI
+                                             ^ SI-SA₂ (Rm.304)
                     šu₂° GUB-iz ina MU BI [… | …] UŠ₂-MEŠ GAL₂-MEŠ x
+                                             ^ nothing missing (K.2246)
             u LUGAL mar-tu-ki munus-KUR₂° [… | …] ina° KUR URI-ki UŠ₂°
+                                             ^ nothing missing (K.15566 and 11 more)
                               iz° KUR in° [… | …] KUR° MAR-TU
 ```
 
@@ -742,7 +824,6 @@ nin°-kilim iš-du-ud E₂ BI KAR-tu₂ GIN-ak° [… | …] MEŠ ma-ʾ-du-ti NU
                 šu₂-u u₂-hab hu-ub-bu-um° [… | …] um°-kit-ta-ad₂ du še E₂ sik-ti
         tu₄°-ma su-x x du° še E₂ sik-tu₄° [… | …] x-ru-um-mu še E₂-su ŠUB-di MAN-u₂ MU-NI …
        di° MAN-u₂ MU-NI° šu°-uh-hu mu-še° [… | …] BE° hab-šu-tu₄ pi-i kar-ši BE ku-ku-ud-r…
-                                          [… | …] BE° ku-ku-ud-ru sar-qat SUHUŠ ri-qi₂-tu₄
                                       qi₂ [… | …] BE° sar-qat x ri-qi₂-tu₄
                                      qi₂° [… | …] BE°-ma li-pi-it 15 ZALAG₂-ir ana IGI-ka …
                                   x x x x [… | ‖ ni-ik-su 15 ZALAG₂-ir i-na ak-ka-di-i qa-…
@@ -777,13 +858,13 @@ nin°-kilim iš-du-ud E₂ BI KAR-tu₂ GIN-ak° [… | …] MEŠ ma-ʾ-du-ti NU
 3 different lines run on. 2 other fragments fit nearly as well: K.1845, K.2356.
 
 ```
-                               KA-INIM-MA [… | …] 
-                  DU₃-DU₃-BI an-nu-u₂ ša° [… | …] 
              EN₂ igi bar igi bar-bar igi° [… | …] igi° bar-ra bar-bar igi huš igi bar-ra h…
+                                             ^ nothing missing (K.2456 and 1 more)
                    igi-bar na₂-a igi-bar° [… | …] bar ša a IGI bar hul a IGI-MIN a-ba-a-tu…
 …-a-tu am-min₃ tab-ba°-a am-min₃ taš-ša₂-a ‖ | …] x 50 na 50 sa-niq ga-bu-u₂ ša₂ d-gu-la
            tal°-tal-lu-u₂ ša₂ giš-GIŠIMMAR ‖ | …] x-ha-a-tu₄ ina bi-ru-ši-na pa-rik KUR-u₂…
                 šu° al-si-ki-na al-ka-ni° [… | …] ši°-na na₄-ZA-GIN₂ DUG-MEŠ-ši-na na₄-ŠE-…
+                                             ^ nothing missing (K.2290 and 1 more)
 …-ni la-am it-ba°-ki-na-ši IM-1 IM-2 IM-3 [… | …] x u₂-ri-du a-na lib₃-bi mu-suk-ka-tu la …
 ```
 
@@ -797,6 +878,7 @@ nin°-kilim iš-du-ud E₂ BI KAR-tu₂ GIN-ak° [… | …] MEŠ ma-ʾ-du-ti NU
                                      x NU [… | …] šu-u₂
                                   x ta ka [… | …] šu-u₂
                                   x mu ra [… | …] šu-u₂
+                                             ^ bu-u₂ ša₂ e-mu-qu i (K.5124)
                                     x x x [… | …] šu-u₂
 ```
 
@@ -806,8 +888,11 @@ nin°-kilim iš-du-ud E₂ BI KAR-tu₂ GIN-ak° [… | …] MEŠ ma-ʾ-du-ti NU
 
 ```
                                DIŠ U₄-21° [… | …] 21°-KAM₂ LUGAL ana LUGAL
+                                             ^ nothing missing (1879,0708.246 and 33 more)
                           DIŠ U₄-28-KAM₂° [… | …] KAM₂° LUGAL U₄-MEŠ-šu₂ GID₂-MEŠ
+                                             ^ nothing missing (K.2709.A and 1 more)
                     DIŠ U₄-29-KAM₂ LUGAL° [… | …] LUGAL° ina ar₂-ni DUGUD ša₂°
+                                             ^ nothing missing (K.7976)
        DIŠ U₄-30-KAM₂ LUGAL KUR BI LUGAL° [… | …] MEŠ° ma-du°
 ```
 
@@ -817,6 +902,7 @@ nin°-kilim iš-du-ud E₂ BI KAR-tu₂ GIN-ak° [… | …] MEŠ ma-ʾ-du-ti NU
 
 ```
       KAK°-SI-SA₂ mul-MUŠ u mul-UR-GU-LA° [… | …] LA° mul-KUŠU₂ mul₂-TI₈-mušen°
+                                             ^ nothing missing (1882,0522.512 and 4 more)
                          GU°-LA u mul-TI₈ [… | …] PAN u mul-MAŠ-TAB-BA-GAL-GAL KUR
       BAN° u mul-LUGAL KUR-ha u mul°-UZ₃° [… | …] mul°-NU-MUŠ-DA mul-SIM°
  NUN°-ki° u mul-UGA-mušen KUR-me-nim°-ma° [… | …] mul°-UGA°
@@ -835,6 +921,7 @@ nin°-kilim iš-du-ud E₂ BI KAR-tu₂ GIN-ak° [… | …] MEŠ ma-ʾ-du-ti NU
                       DIŠ AGA URUDU a-pir [… | …] TUR₃ a-pir KUR I₃-DUB°
                       DIŠ AGA AN-NA a-pir [… | …] TUR₃ GUR KUR°
   DIŠ AGA KU-li KIMIN bu₄-li KIMIN lu-lim [… | …] a-pir KUR₂ ana KUR ZI°
+                                             ^ nothing missing (K.6984)
      DIŠ AGA U₄-ŠU₂-UŠ-RU a-pir d-30 lu₂° [… | …] x DIRI UD IGI
 ```
 
@@ -846,7 +933,6 @@ nin°-kilim iš-du-ud E₂ BI KAR-tu₂ GIN-ak° [… | …] MEŠ ma-ʾ-du-ti NU
                                  UKU₂-in° [… | …] ZAH₂°
                                        x x ‖ | …] ak°
                              NU° TUKU-ši° [… | …] ši°
-                                          [… | …] ši
                                  NU° TUKU [… | …] ši
                                      TUKU [… | …] UKU₂°
                                        BA [… | …] in°
@@ -858,7 +944,10 @@ nin°-kilim iš-du-ud E₂ BI KAR-tu₂ GIN-ak° [… | …] MEŠ ma-ʾ-du-ti NU
 
 ```
                ina SIG ZE₂ IGI giš-TUKUL° [… | …] TUKUL° GAR-ma AN-TA-nu NIG₂-TAB UŠ°
+                                             ^ nothing missing (1880,0719.361 and 105 more)
                           A₂ 150 IGI KUR₂ [… | …] giš-TUKUL GAR-ma EDIN 15 ŠU-SI IGI
+                                             ^ nothing missing (K.12356 and 2 more)
                BE° ina MURUB₄ 150 ZE₂ giš [… | …] TUKUL° GAR-ma EDIN ŠU-SI MURUB₄ IGI
+                                             ^ nothing missing (1881,0204.236 and 11 more)
                            BE° AN-TA° IGI [… | …] ma SIG ZE₂ IGI
 ```

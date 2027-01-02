@@ -66,7 +66,7 @@ def test_lead_filter_drops_copies_and_thin_evidence():
 
 def test_leads_page_states_its_success_rate_and_keeps_unknown_apart():
     import show_leads
-    lead = {'a': 'K.1', 'b': 'K.2', 'left': 'K.2', 'rivals': [], 'text': ['x | y'], 'evidence': {'distinct_strong': 3}}
+    lead = {'a': 'K.1', 'b': 'K.2', 'left': 'K.2', 'rivals': [], 'rows': [{'l': 'x', 'r': 'y', 'l_open': True}], 'evidence': {'distinct_strong': 3}}
     page = show_leads.document([{**lead, 'ebl_status': 'unknown'}], {'lead_standard': {'known_tablets_real': 2, 'known_tablets_pairs': 24}}, '2027-01-02')
     assert '2 of the 24' in page and '1 could not be checked' in page and '## No link in eBL' not in page
     assert page.index('[K.2]') < page.index('[K.1]')      # the left piece comes first
@@ -77,3 +77,25 @@ def test_identifier_check_compares_as_deep_as_both_labels_go():
     assert agrees('CANONICAL > Divination > Extispicy', ['CANONICAL > Divination'])
     assert agrees('CANONICAL > Divination > Extispicy', ['ARCHIVAL > Letter', 'CANONICAL > Divination > Extispicy'])
     assert not agrees('CANONICAL > Divination > Extispicy', ['CANONICAL > Divination > Celestial'])
+
+
+def test_gap_is_filled_only_from_a_third_tablet():
+    from show_leads import Parallels
+    line = lambda t: parse_atf("1'. " + t)[0]      # noqa: E731
+    docs = {'L': [line('ana LUGAL be-[...]')], 'R': [line('[...] u₂-šal-lim')], 'T': [line('ana LUGAL be-li₂-ia u₂-šal-lim')], 'J': [line('LUGAL be mu u₂ šal')]}
+    p = Parallels(docs, {'J': 'tab', 'L': 'tab'})
+    assert p.bridge(docs['L'][0], docs['R'][0], ('L', 'R')) == (['T'], 'li₂-ia')       # J is on L's own tablet
+    del docs['T']
+    assert Parallels(docs, {'J': 'tab', 'L': 'tab'}).bridge(docs['L'][0], docs['R'][0], ('L', 'R')) is None
+
+
+def test_editor_restoration_is_kept_apart_from_preserved_signs():
+    from show_leads import restored
+    ln = parse_atf("1'. [...] ina NU SILIM-[ti₃ SILIM-at₂]")[0]
+    assert restored(ln, 'right') == 'ti₃ SILIM-at₂' and restored(ln, 'left') == ''
+
+
+def test_editor_restoration_that_the_other_piece_confirms():
+    from show_leads import editor_predicted
+    left, right, other = (parse_atf("1'. " + t)[0] for t in ('[...] ina K[AŠ NAG ...]', '[... K]AŠ NAG', '[... K]AŠ GU₇'))
+    assert editor_predicted(left, right) and not editor_predicted(left, other)

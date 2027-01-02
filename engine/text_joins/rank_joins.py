@@ -31,7 +31,9 @@ K_LINES, K_TEXT = 30, 20
 LINE_F = ['raw', 'margin', 'distinct', 'strong', 'against', 'best_line', 'split_sign', 'rule_yes', 'rule_no', 'conflict', 'n_aligned', 'distinct_strong', 'echo', 'overlap']
 TEXT_F = ['cos1', 'cos3', 'len_min', 'len_max', 'run', 'common3']
 RANK_F = ['line_rank_best', 'line_rank_worst', 'text_rank_best', 'text_rank_worst']
-FEATS = LINE_F + TEXT_F + RANK_F
+THIRD_F = ['third_lines', 'third_weight', 'third_any']      # does one other tablet preserve these lines straight across the break?
+FEATS = LINE_F + TEXT_F + RANK_F + THIRD_F
+MAX_GAP = 12
 S = {}
 
 
@@ -102,8 +104,63 @@ def align(a, b):
                 score = tot + 1.2 * ry - rn - 2 * conflict
                 if n >= 2 and (best is None or score > best[0]):
                     best = (score, sum(seen.values()), strong, against, max(seen.values()), split, ry, rn, conflict, n,
-                            sum(v > 1.5 for v in seen.values()), echo, over, d)
+                            sum(v > 1.5 for v in seen.values()), echo, over, (sa, sb), d)
     return best
+
+
+def index_passages(docs, group):
+    """Where every pair of neighbouring signs occurs, so a third tablet can be looked up. S['where'][(sign, sign)] -> [(tablet, line, place)]"""
+    v, S['rows'], S['where'] = B.G['vocab'], [], {}
+    for f, lines in docs.items():
+        for ln in lines:
+            if not ln or len(ln['signs']) < 3:
+                continue
+            row = [v.get(t[0], -1) if t[1] != 'x' else -1 for t in ln['signs']]
+            for i, key in enumerate(zip(row, row[1:])):
+                if min(key) >= 0:
+                    S['where'].setdefault(key, []).append((group.get(f, f), len(S['rows']), i))
+            S['rows'].append(row)
+    S['n_tablets'] = len({group.get(f, f) for f in docs})
+    S['tablet_of'] = group
+
+
+@functools.lru_cache(maxsize=400000)
+def tablets_reading(t2, t1, h1, h2, shared):
+    """Tablets that preserve the end of the left line and, soon after, the start of the right line."""
+    found = set()
+    for tab, k, i in S['where'].get((t2, t1), ()):
+        if tab in found:
+            continue
+        row = S['rows'][k]
+        for j in ((i + 1,) if shared else range(i + 2, min(i + 3 + MAX_GAP, len(row) - 1))):
+            if row[j:j + 2] == [h1, h2]:
+                found.add(tab)
+                break
+            if row[j] < 0:
+                break
+    return frozenset(found)
+
+
+def third_tablet(a, b, d, sa, sb):
+    """-> most different lines bridged by one other tablet, their summed rarity, and how many lines any tablet bridges."""
+    own, per, done = {S['tablet_of'].get(a, a), S['tablet_of'].get(b, b)}, {}, set()
+    for i, (t, _, _, _) in enumerate(sa):
+        if not 0 <= i + d < len(sb):
+            continue
+        _, h, _, wb = sb[i + d]
+        if not t or not h or min(t[0], t[1], h[0]) < 0 or len(wb) < 2 or not t[2] or not h[1]:
+            continue
+        key = (t[0], t[1], h[0], wb[1], t[1] == h[0] and t[4] and h[3])
+        if key in done:
+            continue
+        done.add(key)
+        tabs = tablets_reading(*key) - own
+        for tab in tabs:
+            per.setdefault(tab, []).append(math.log(S['n_tablets'] / len(tabs)))
+    if not per:
+        return 0, 0.0, 0
+    top = max(per.values(), key=sum)
+    return len(top), sum(top), len({k for k in done if tablets_reading(*k) - own})
 
 
 def longest_run(x, y):
@@ -133,13 +190,14 @@ def features(pair):
         _, left, e = max(opts, key=lambda o: o[0])
         raw = S['raw'].get((left, b if left == a else a), 0.0)
         row = [raw, raw - S['floor'][left], *e[1:13]]
+        third = third_tablet(left, b if left == a else a, e[-1], *e[-2])
     else:
-        left, row = None, [0.0] * len(LINE_F)
+        left, row, third = None, [0.0] * len(LINE_F), (0, 0.0, 0)
     sa, sb = S['signs'][a], S['signs'][b]
     ta, tb = set(zip(sa, sa[1:], sa[2:])), set(zip(sb, sb[1:], sb[2:]))
     row += [S['cos'][pair][0], S['cos'][pair][1], math.log1p(min(len(sa), len(sb))), math.log1p(max(len(sa), len(sb))),
             longest_run(sa[:400], sb[:400]), len(ta & tb) / (1 + min(len(ta), len(tb)))]
-    return row, left
+    return row, left, third
 
 
 def fit(X, y):
@@ -182,6 +240,7 @@ def main():
     for k, f in enumerate(B.G['owner']):
         S['seg_of'].setdefault(str(f), []).append(k)
     S['ends'] = {f: ends(f) for f in ids}
+    index_passages(docs, group)
     S['raw'] = {(a, b): s for a, c in C['candidates'].items() for b, s in c}
     S['floor'] = {a: (c[-1][1] if c else 0.0) for a, c in C['candidates'].items()}
     texts = [' '.join(S['signs'][f]) for f in ids]
@@ -211,14 +270,14 @@ def main():
         R = list(ex.map(features, P, chunksize=2000))
     ranks = np.array([[*sorted((math.log1p(line_rank.get((a, b), 200)), math.log1p(line_rank.get((b, a), 200)))),
                        *sorted((math.log1p(text_rank.get((a, b), 200)), math.log1p(text_rank.get((b, a), 200))))] for a, b in P])
-    X, left = np.hstack([np.array([r[0] for r in R]), ranks]).astype(np.float32), [r[1] for r in R]
+    X, left = np.hstack([np.array([r[0] for r in R]), ranks, np.array([r[2] for r in R])]).astype(np.float32), [r[1] for r in R]
     y = np.array([p in pairs for p in P], int)
     test = np.array([p[0] in group or p[1] in group for p in P])
     print(f'{int(test.sum())} involve a known joined tablet, {y.sum()} of them real', flush=True)
     Pt, Xt, yt = [p for p, t in zip(P, test) if t], X[test], y[test]
     g = np.array([group.get(a) or group.get(b) for a, b in Pt])
     at_f = {f: k for k, f in enumerate(FEATS)}
-    sets = {'similar text only': TEXT_F + RANK_F[2:], 'broken lines only': LINE_F + ['len_min', 'len_max'] + RANK_F[:2], 'both, without ranks': LINE_F + TEXT_F, 'both (the model)': FEATS}
+    sets = {'similar text only': TEXT_F + RANK_F[2:], 'broken lines only': LINE_F + ['len_min', 'len_max'] + RANK_F[:2], 'both, no third tablet': LINE_F + TEXT_F + RANK_F, 'third tablet only': THIRD_F, 'both (the model)': FEATS}
     out, oof = {}, {}
     for name, cols in sets.items():
         cols = [at_f[c] for c in cols]

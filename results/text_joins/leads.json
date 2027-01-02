@@ -38,14 +38,97 @@
     "text_rank_worst": 0.0
    },
    "ebl_status": "unjoined",
-   "text": [
-    "                                        x [… | …] NAG°",
-    "                         UD-NA₂-A BAD-MEŠ [… | …] NAG",
-    "                    ina UD-NA₂-A ina KAŠ° [… | …] tara°-muk",
-    "                        SIG₃-ṣu₂ ina KAŠ° [… | …] KAŠ NAG",
-    "                        SIG₃-ṣu₂ ina KAŠ° [… | …] KAŠ° NAG",
-    "                            ṣu₂° ina KAŠ° [… | …] KAŠ° NAG",
-    "                            ṣu₂° ina KAŠ° [… | …] NAG°"
+   "rows": [
+    {
+     "l": "x",
+     "r": "NAG°",
+     "l_open": true,
+     "r_open": true
+    },
+    {
+     "l": "UD-NA₂-A BAD-MEŠ",
+     "r": "NAG",
+     "l_open": true,
+     "r_open": true
+    },
+    {
+     "l": "ina UD-NA₂-A ina KAŠ°",
+     "r": "tara°-muk",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "NAG",
+     "parallel": {
+      "ids": [
+       "K.5834",
+       "K.61",
+       "K.71.B",
+       "K.9066"
+      ],
+      "n": 4,
+      "gap": ""
+     }
+    },
+    {
+     "l": "SIG₃-ṣu₂ ina KAŠ°",
+     "r": "KAŠ NAG",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "NAG",
+     "parallel": {
+      "ids": [
+       "K.61"
+      ],
+      "n": 1,
+      "gap": "NAG šim-ŠEŠ SUD₂ ina"
+     }
+    },
+    {
+     "l": "SIG₃-ṣu₂ ina KAŠ°",
+     "r": "KAŠ° NAG",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "NAG",
+     "split": true,
+     "predicted": true,
+     "parallel": {
+      "ids": [
+       "1882,0522.562",
+       "K.13808",
+       "K.191",
+       "K.2183",
+       "K.2290"
+      ],
+      "n": 32,
+      "gap": ""
+     }
+    },
+    {
+     "l": "ṣu₂° ina KAŠ°",
+     "r": "KAŠ° NAG",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "NAG",
+     "split": true,
+     "predicted": true,
+     "parallel": {
+      "ids": [
+       "1882,0522.562",
+       "K.13808",
+       "K.191",
+       "K.2183",
+       "K.2290"
+      ],
+      "n": 32,
+      "gap": ""
+     }
+    },
+    {
+     "l": "ṣu₂° ina KAŠ°",
+     "r": "NAG°",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "NAG"
+    }
    ]
   },
   {
@@ -85,17 +168,131 @@
     "text_rank_worst": 3.64
    },
    "ebl_status": "unknown",
-   "text": [
-    "                                     gu₄° [… | …] ti° lu-uq",
-    "                                umun kur° [… | …] kur",
-    "                               umun dug₄° [… | …] du₁₁°-ga zi",
-    "                                    d-mu° [… | …] sipa° d",
-    "                                    sipa° [… | …] sipa° sag-gig₂",
-    "                                   i-bi₂° [… | …] bi₂° du₈ ni₂-te°",
-    "                                am erin₂° [… | …] na° di",
-    "                                  u₃ lul° [… | …] lul°-la ku°",
-    "                               umun d-am° [… | …] an°",
-    "                                  ur-sag° [… | …] lu₂"
+   "rows": [
+    {
+     "r": "ga-an-na°",
+     "r_open": true,
+     "r_restored": "a-ra-zu"
+    },
+    {
+     "l": "gu₄°",
+     "r": "ti° lu-uq",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "sun₂ e-lum gu₄-sun₂ mu-zu kur-kur-še₃",
+     "r_restored": "tes₂-li"
+    },
+    {
+     "l": "umun kur°",
+     "r": "kur",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "kur-ra gu₄-sun₂ mu-zu kur-kur-še₃",
+     "r_restored": "umun"
+    },
+    {
+     "l": "umun dug₄°",
+     "r": "du₁₁°-ga zi",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "ga zi-da gu₄-sun₂ mu-zu kur-kur-še₃",
+     "r_restored": "umun"
+    },
+    {
+     "l": "d-mu°",
+     "r": "sipa° d",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "ul-lil₂ a-a ka-nag-ga₂ gu₄-sun₂ mu-zu kur-kur-še₃"
+    },
+    {
+     "l": "sipa°",
+     "r": "sipa° sag-gig₂",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "sag-gig₂-ga gu₄-sun₂ mu-zu kur-kur-še₃",
+     "split": true,
+     "predicted": true
+    },
+    {
+     "l": "i-bi₂°",
+     "r": "bi₂° du₈ ni₂-te°",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "du₈ ni₂-te-na gu₄-sun₂ mu-zu kur-kur-še₃",
+     "r_restored": "i",
+     "split": true,
+     "predicted": true,
+     "parallel": {
+      "ids": [
+       "K.2003",
+       "K.4981",
+       "K.5157",
+       "K.8213",
+       "K.9056"
+      ],
+      "n": 6,
+      "gap": ""
+     }
+    },
+    {
+     "l": "am erin₂°",
+     "r": "na° di",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "na di-di gu₄-sun₂ mu-zu kur-kur-še₃",
+     "r_restored": "am erin₂",
+     "predicted": true,
+     "parallel": {
+      "ids": [
+       "K.1296",
+       "K.13665",
+       "K.2003",
+       "K.4981",
+       "K.5992"
+      ],
+      "n": 7,
+      "gap": ""
+     }
+    },
+    {
+     "l": "u₃ lul°",
+     "r": "lul°-la ku°",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "la ku-ku gu₄-sun₂ mu-zu kur-kur-še₃",
+     "r_restored": "u₃",
+     "split": true,
+     "predicted": true,
+     "parallel": {
+      "ids": [
+       "1881,0727.203",
+       "K.193",
+       "K.2003",
+       "K.4981",
+       "K.5157"
+      ],
+      "n": 7,
+      "gap": ""
+     }
+    },
+    {
+     "l": "umun d-am°",
+     "r": "an°",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "an-ki gu₄-sun₂ mu-zu kur-kur-še₃",
+     "r_restored": "umun d-am",
+     "predicted": true
+    },
+    {
+     "l": "ur-sag°",
+     "r": "lu₂",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "d-asal-lu₂-hi gu₄-sun₂ mu-zu kur-kur-še₃",
+     "r_restored": "ur-sag d-asar"
+    }
    ]
   },
   {
@@ -139,11 +336,86 @@
     "text_rank_worst": 0.0
    },
    "ebl_status": "unknown",
-   "text": [
-    "                              LUGAL° NIM° [… | …] MA°-ki GIG-ma NU",
-    "                               LUGAL° URI [… | …] ki° GIG-ma NU°",
-    "                            LUGAL° SU-ki° [… | …] ki° LUGAL GU°",
-    "                           LUGAL° MAR-ki° [… | …] x"
+   "rows": [
+    {
+     "r": "IGI° ša₂ HUL°",
+     "r_open": true,
+     "r_restored": "KUR ša₂ HE₂-NUN IGI HUL"
+    },
+    {
+     "r": "LUGAL NIM",
+     "r_open": true,
+     "r_restored": "DIŠ mul-dele-bat ina iti-GU₄ ina d-UTU-E₃ KUR-ma TUR₃ NIGIN"
+    },
+    {
+     "r": "LUGAL NIM-MA",
+     "r_open": true,
+     "r_restored": "DIŠ mul-dele-bat ina iti-GU₄ MIN NIGIN-ma TUR₃ BI SA₅"
+    },
+    {
+     "r": "LUGAL NIM-MA-ki°",
+     "r_open": true,
+     "r_restored": "DIŠ mul-dele-bat ina iti-GU₄ MIN NIGIN-ma TUR₃ BI SIG₇"
+    },
+    {
+     "r": "LUGAL NIM-MA-ki munus°",
+     "r_open": true,
+     "r_restored": "DIŠ mul-dele-bat ina iti-GU₄ MIN NIGIN-ma TUR₃ BI BABBAR"
+    },
+    {
+     "r": "GAL°-GAL u mul-MAŠ-TAB-BA",
+     "r_open": true,
+     "r_restored": "DIŠ mul-dele-bat ina iti-GU₄ ina d-UTU-E₃ KUR-ma mul-MAŠ-TAB-BA"
+    },
+    {
+     "l": "LUGAL° NIM°",
+     "r": "MA°-ki GIG-ma NU",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "MA-ki",
+     "r_restored": "NIGIN-MEŠ-ši-ma u ši-i ad-rat LUGAL NIM",
+     "predicted": true,
+     "parallel": {
+      "ids": [
+       "K.14492",
+       "K.15588",
+       "K.158",
+       "K.16312",
+       "K.2144"
+      ],
+      "n": 17,
+      "gap": ""
+     }
+    },
+    {
+     "l": "LUGAL° URI",
+     "r": "ki° GIG-ma NU°",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "ki",
+     "r_restored": "DIŠ mul-dele-bat ina iti-GU₄ ina d-UTU-ŠU₂-A KUR-ma KIMIN LUGAL URI",
+     "predicted": true
+    },
+    {
+     "l": "LUGAL° SU-ki°",
+     "r": "ki° LUGAL GU°",
+     "l_open": true,
+     "r_open": true,
+     "r_restored": "DIŠ mul-dele-bat ina iti-GU₄ ina MURUB₄ AN-e KUR-ha LUGAL NIM-MA-ki LUGAL URI",
+     "split": true
+    },
+    {
+     "l": "LUGAL° MAR-ki°",
+     "r": "x",
+     "l_open": true,
+     "r_open": true,
+     "r_restored": "LUGAL KI LUGAL KUR₂-ir"
+    },
+    {
+     "l": "x KUR URI",
+     "l_open": true,
+     "l_restored": "ki"
+    }
    ]
   },
   {
@@ -183,12 +455,84 @@
     "text_rank_worst": 0.0
    },
    "ebl_status": "unknown",
-   "text": [
-    "                                      LU₂ [… | …] x KUM₂-im u SED",
-    "                                    i-hu° [… | …] KUM₂-im u SED",
-    "                       DIŠ ADDA-šu₂ KUM₂° [… | …] KUM₂°-im u SED",
-    "                       DIŠ ADDA-šu₂ KUM₂° [… | …] im° u SED°",
-    "                    DIŠ ADDA-šu₂ KUM₂-im° [… | …] im° SED°"
+   "rows": [
+    {
+     "r": "KUM₂°-im u SED",
+     "r_open": true
+    },
+    {
+     "l": "LU₂",
+     "r": "x KUM₂-im u SED",
+     "l_open": true,
+     "r_open": true
+    },
+    {
+     "l": "i-hu°",
+     "r": "KUM₂-im u SED",
+     "l_open": true,
+     "r_open": true
+    },
+    {
+     "l": "DIŠ ADDA-šu₂ KUM₂°",
+     "r": "KUM₂°-im u SED",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "im",
+     "split": true,
+     "predicted": true,
+     "parallel": {
+      "ids": [
+       "K.2243",
+       "K.3962"
+      ],
+      "n": 2,
+      "gap": ""
+     }
+    },
+    {
+     "l": "DIŠ ADDA-šu₂ KUM₂°",
+     "r": "im° u SED°",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "im",
+     "r_restored": "KUM₂",
+     "parallel": {
+      "ids": [
+       "K.2243"
+      ],
+      "n": 1,
+      "gap": ""
+     }
+    },
+    {
+     "l": "DIŠ ADDA-šu₂ KUM₂-im°",
+     "r": "im° SED°",
+     "l_open": true,
+     "r_open": true,
+     "r_restored": "KUM₂",
+     "split": true,
+     "predicted": true,
+     "parallel": {
+      "ids": [
+       "K.3962"
+      ],
+      "n": 1,
+      "gap": ""
+     }
+    },
+    {
+     "l": "DIŠ ADDA-šu₂ KUM₂-im",
+     "l_open": true
+    },
+    {
+     "l": "DIŠ ADDA-šu₂ KUM₂-im",
+     "l_open": true
+    },
+    {
+     "l": "ADDA°-šu₂ KUM₂ UD-DA°",
+     "l_open": true,
+     "l_restored": "TAB-BA"
+    }
    ]
   },
   {
@@ -226,12 +570,108 @@
     "text_rank_worst": 1.39
    },
    "ebl_status": "unknown",
-   "text": [
-    "                            x mi EN-NUN-x [… | …] x-ta",
-    "                           a-na SIG₅ MU-3 [… | …] KAM₂ a",
-    "                    HI°-mi EN-NUN-MURUB₄° [… | …] MURUB₄°-BA x x",
-    "                          a-na° SIG₅° MU° [… | …] MU°-2-KAM₂ a-na",
-    "                                        x [… | …] ZAL°-LE ha-ṭa°"
+   "rows": [
+    {
+     "l": "x ṣa-lil-ma°",
+     "l_open": true
+    },
+    {
+     "l": "x ṣa-lil-ma MAŠ₂",
+     "l_open": true
+    },
+    {
+     "l": "x mi EN-NUN-x",
+     "r": "x-ta",
+     "l_open": true,
+     "r_open": true
+    },
+    {
+     "l": "a-na SIG₅ MU-3",
+     "r": "KAM₂ a",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "KAM₂-KAM",
+     "r_restored": "MU-1",
+     "parallel": {
+      "ids": [
+       "Sm.768"
+      ],
+      "n": 1,
+      "gap": ""
+     }
+    },
+    {
+     "l": "HI°-mi EN-NUN-MURUB₄°",
+     "r": "MURUB₄°-BA x x",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "BA",
+     "r_restored": "EN-NUN",
+     "split": true,
+     "predicted": true,
+     "parallel": {
+      "ids": [
+       "1881,0204.409",
+       "1883,0118.694",
+       "1883,0118.831",
+       "K.11696",
+       "K.12122"
+      ],
+      "n": 27,
+      "gap": ""
+     }
+    },
+    {
+     "l": "a-na° SIG₅° MU°",
+     "r": "MU°-2-KAM₂ a-na",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "KAM₂-KAM",
+     "split": true
+    },
+    {
+     "l": "x",
+     "r": "ZAL°-LE ha-ṭa°",
+     "l_open": true,
+     "r_open": true,
+     "r_restored": "EN-NUN U₄"
+    },
+    {
+     "r": "MU°-3-KAM₂ a-na x",
+     "r_open": true
+    },
+    {
+     "r": "a-na SIG₅ MU-3-KAM₂ a-na°",
+     "r_open": true
+    },
+    {
+     "r": "tu",
+     "r_open": true
+    },
+    {
+     "r": "tu",
+     "r_open": true
+    },
+    {
+     "r": "an-na-ša₂ an-nu ul-la",
+     "r_open": true
+    },
+    {
+     "r": "ip-šur SIG₅ u HUL°",
+     "r_open": true
+    },
+    {
+     "r": "x šib-sat AN d-EN-ZU",
+     "r_open": true
+    },
+    {
+     "r": "x",
+     "r_open": true
+    },
+    {
+     "r": "ana ša₂",
+     "r_open": true
+    }
    ]
   },
   {
@@ -278,15 +718,111 @@
     "text_rank_worst": 0.69
    },
    "ebl_status": "unknown",
-   "text": [
-    "            nibru°-ki-ke₄ uru₂ ki ag₂-zu° [… | …] ri",
-    "                  E₂ ni-ip-pu₂-ri URU-ka° [… | …] lu ra-ma-ku",
-    "        šu°-me-ša₄ ki-tuš ša₃ du₁₀-ga-zu° [… | …] he₂-me-ni-ib₂-us₂",
-    "             E₂ MIN šu-bat ṭu-ub lib₃-bi° [… | …] lu e-la-a",
-    "                     gidlam°-zu ki-sikil° [… | …] he₂°-a",
-    "                                ir°-ti-ka [… | …] su°-nu",
-    "                            un°-na-ab-be₂ [… | …] e₂ šeš-gu₁₀°-e-ne-še₃ x-x-ga-bi he₂°-a",
-    "                                   bi°-ši [… | …] ina bi-ti ša₂ ah-hi-ia lu-u₂ ša₂-qu-šu°-…"
+   "rows": [
+    {
+     "l": "nin°-urta-ke₄ uru₂ ki ag₂-zu",
+     "l_open": true,
+     "l_restored": "še₃ ša₃-zu he₂-en-hug-ge₂₆"
+    },
+    {
+     "l": "li° d-MIN ina a-li-ka ša₂ ta°",
+     "l_open": true,
+     "l_restored": "ram-mu lib₃-ba-ka li-nu-uh"
+    },
+    {
+     "l": "nibru°-ki-ke₄ uru₂ ki ag₂-zu°",
+     "r": "ri",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "še₃ ša₃-zu he₂-en-hug-ge₂₆",
+     "r_restored": "a₂-gal₂ digir-re-e-ne-me-en ni₂ gal hu-mu-un-da"
+    },
+    {
+     "l": "E₂ ni-ip-pu₂-ri URU-ka°",
+     "r": "lu ra-ma-ku",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "ša₂ ta-ram-mu lib₃-ba-ka li-nu-uh",
+     "r_restored": "le-ʾ DIGIR-MEŠ ana-ku nam-ri-ir-ri"
+    },
+    {
+     "l": "šu°-me-ša₄ ki-tuš ša₃ du₁₀-ga-zu°",
+     "r": "he₂-me-ni-ib₂-us₂",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "asila₄ ku₄-ku₄-da-zu-ne",
+     "r_restored": "iri ki ag₂-gu₁₀ eš₃ nibru-ki an-gin₇ gu₂"
+    },
+    {
+     "l": "E₂ MIN šu-bat ṭu-ub lib₃-bi°",
+     "r": "lu e-la-a",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "ka ina ri-ša₂-a-ti ina e-re-bi-ka",
+     "r_restored": "a-li na-ra-me bi-ti ni-ip-pu-ru re-ša₂-a-šu₂ ki-ma AN-e"
+    },
+    {
+     "l": "gidlam°-zu ki-sikil°",
+     "r": "he₂°-a",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "d-nin-nibru-ki-ke₄",
+     "r_restored": "iri-gu₁₀ iri šeš-gu₁₀-e-ne-še₃ gu₂-gal-bi"
+    },
+    {
+     "l": "ir°-ti-ka",
+     "r": "su°-nu",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "ar-da-ti d-MIN",
+     "r_restored": "a-li ina a-li ša₂ ŠEŠ-MEŠ-ia lu-u₂ a-ša₂-rid"
+    },
+    {
+     "l": "un°-na-ab-be₂",
+     "r": "e₂ šeš-gu₁₀°-e-ne-še₃ x-x-ga-bi he₂°-a",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "bar-ra-zu mu-un-na-ab-be₂",
+     "r_restored": "e₂-gu₁₀"
+    },
+    {
+     "l": "bi°-ši",
+     "r": "ina bi-ti ša₂ ah-hi-ia lu-u₂ ša₂-qu-šu°-nu",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "ša₂ ka-bat-ti-ka qi₂-bi-ši",
+     "r_restored": "bi-ti"
+    },
+    {
+     "r": "ra° iri-gu₁₀ pu₂ a dug₃-ga-bi ki-in-gi-ra he₂°-a",
+     "r_open": true,
+     "r_restored": "ki-sur"
+    },
+    {
+     "r": "re°-e IRI-ia lu°-u₂ bu-ur A-MEŠ DUG₃-MEŠ ana ma-ti",
+     "r_open": true,
+     "r_restored": "ina ki-sur"
+    },
+    {
+     "r": "na° digir šeš-gu₁₀°-ne-ka he₂-em-ši-gurum-me-de₃°-eš",
+     "r_open": true,
+     "r_restored": "d-a-nun"
+    },
+    {
+     "r": "DIGIR°-MEŠ … x-ni",
+     "r_open": true,
+     "r_restored": "d-MIN"
+    },
+    {
+     "r": "iri°-gu₁₀° … gud₃ im-ma-an-us₂°-sa",
+     "r_open": true,
+     "r_restored": "mušen dal-la-bi"
+    },
+    {
+     "r": "nun",
+     "r_open": true,
+     "r_restored": "iṣ-ṣur-šu-nu mu-up-pa-ar-su IRI-ia qin-na liq"
+    }
    ]
   },
   {
@@ -326,18 +862,145 @@
     "text_rank_worst": 5.3
    },
    "ebl_status": "unknown",
-   "text": [
-    "                              DIŠ ina iti [… | …] SIG₄",
-    "                              DIŠ ina iti [… | …] ŠU",
-    "                              DIŠ ina iti [… | …] iti°-NE",
-    "                              DIŠ ina iti [… | …] iti°-KIN",
-    "                             DIŠ ina iti° [… | …] iti°-KIN MIN-KAM₂-MA",
-    "                             DIŠ ina iti° [… | …] DU₆",
-    "                             DIŠ ina iti° [… | …] APIN",
-    "                              DIŠ ina iti [… | …] GAN°",
-    "                          DIŠ ina iti-AB° [… | …] AB°",
-    "                        DIŠ ina iti-ZIZ₂° [… | …] ZIZ₂°",
-    "                         DIŠ ina iti-ŠE x [… | …] ŠE"
+   "rows": [
+    {
+     "r": "iti°-BARA₂ TA UD-1-KAM₂ EN UD-30-KAM₂ lu KUN°",
+     "r_open": true,
+     "r_restored": "DIŠ ina"
+    },
+    {
+     "r": "lu° BARA₂-SI-GA lu IM-DU₃-A DU₃-uš",
+     "r_open": true
+    },
+    {
+     "r": "iti-BARA₂ MIN-KAM₂-MA",
+     "r_open": true,
+     "r_restored": "DIŠ ina"
+    },
+    {
+     "r": "iti°-GU₄",
+     "r_open": true,
+     "r_restored": "DIŠ ina"
+    },
+    {
+     "l": "DIŠ ina iti",
+     "r": "SIG₄",
+     "l_open": true,
+     "r_open": true,
+     "r_restored": "DIŠ ina iti",
+     "predicted": true
+    },
+    {
+     "l": "DIŠ ina iti",
+     "r": "ŠU",
+     "l_open": true,
+     "r_open": true,
+     "r_restored": "DIŠ ina iti",
+     "predicted": true
+    },
+    {
+     "l": "DIŠ ina iti",
+     "r": "iti°-NE",
+     "l_open": true,
+     "r_open": true,
+     "r_restored": "DIŠ ina",
+     "parallel": {
+      "ids": [
+       "K.68",
+       "K.872"
+      ],
+      "n": 2,
+      "gap": "ŠU"
+     }
+    },
+    {
+     "l": "DIŠ ina iti",
+     "r": "iti°-KIN",
+     "l_open": true,
+     "r_open": true,
+     "r_restored": "DIŠ ina",
+     "parallel": {
+      "ids": [
+       "K.68",
+       "K.872"
+      ],
+      "n": 2,
+      "gap": "ŠU iti-NE u"
+     }
+    },
+    {
+     "l": "DIŠ ina iti°",
+     "r": "iti°-KIN MIN-KAM₂-MA",
+     "l_open": true,
+     "r_open": true,
+     "r_restored": "DIŠ ina",
+     "split": true,
+     "predicted": true,
+     "parallel": {
+      "ids": [
+       "1879,0708.246",
+       "1881,0204.206",
+       "1881,0204.317",
+       "1881,0204.476",
+       "1882,0522.501"
+      ],
+      "n": 101,
+      "gap": ""
+     }
+    },
+    {
+     "l": "DIŠ ina iti°",
+     "r": "DU₆",
+     "l_open": true,
+     "r_open": true,
+     "r_restored": "DIŠ ina iti",
+     "predicted": true
+    },
+    {
+     "l": "DIŠ ina iti°",
+     "r": "APIN",
+     "l_open": true,
+     "r_open": true,
+     "r_restored": "DIŠ ina iti",
+     "predicted": true
+    },
+    {
+     "l": "DIŠ ina iti",
+     "r": "GAN°",
+     "l_open": true,
+     "r_open": true,
+     "r_restored": "DIŠ ina iti",
+     "predicted": true
+    },
+    {
+     "l": "DIŠ ina iti-AB°",
+     "r": "AB°",
+     "l_open": true,
+     "r_open": true,
+     "r_restored": "DIŠ ina iti",
+     "split": true,
+     "predicted": true
+    },
+    {
+     "l": "DIŠ ina iti-ZIZ₂°",
+     "r": "ZIZ₂°",
+     "l_open": true,
+     "r_open": true,
+     "r_restored": "DIŠ ina iti",
+     "split": true,
+     "predicted": true
+    },
+    {
+     "l": "DIŠ ina iti-ŠE x",
+     "r": "ŠE",
+     "l_open": true,
+     "r_open": true,
+     "r_restored": "DIŠ ina iti"
+    },
+    {
+     "r": "x",
+     "r_open": true
+    }
    ]
   },
   {
@@ -425,13 +1088,80 @@
     "text_rank_worst": 0.0
    },
    "ebl_status": "unknown",
-   "text": [
-    "                                 d-IŠKUR° [… | …] qu₂-ru-ub°",
-    "                           9 NIG₂-NA-MEŠ° [… | …] u₂ nap-še-er°",
-    "                       UDU-NITA₂ SISKUR₂° [… | …] tu-lah₃-haš°",
-    "                         KA-LUH-U₃-DA KA° [… | …] ma°-la ana DIGIR BI TE-u₂",
-    "   ana digir-mah d-ku₃-su₃ d-nin-girim₃ d [… | …] nin-a₂-gal d-ku₃-sig₁₇-ban₃",
-    "…l d-ku₃-sig₁₇-ban₃-da d-nin-ildu₂ d-nin° [… | …] nin°-zadim GUB-su-nu-ti-ma"
+   "rows": [
+    {
+     "l": "d-IŠKUR°",
+     "r": "qu₂-ru-ub°",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "d-marduk d-gu-la d-nin-si₄-an-na",
+     "r_restored": "ana E₂-ka"
+    },
+    {
+     "l": "9 NIG₂-NA-MEŠ°",
+     "r": "u₂ nap-še-er°",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "ana MUL d-USAN₂ GAR-an KEŠ₂ KEŠ₂-as",
+     "r_restored": "ana KUR tab-nu"
+    },
+    {
+     "l": "UDU-NITA₂ SISKUR₂°",
+     "r": "tu-lah₃-haš°",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "BAL-qi₂ KAŠ SAG BAL-qi₂-ma",
+     "r_restored": "ana ŠA₃ GEŠTUG-2 150-GUB₃-šu₂"
+    },
+    {
+     "l": "KA-LUH-U₃-DA KA°",
+     "r": "ma°-la ana DIGIR BI TE-u₂",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "DU₈-U₃-DA DU₃-uš KEŠ₂ DU₈-ma",
+     "r_restored": "DUMU-MEŠ um-ma-ni"
+    },
+    {
+     "l": "ana digir-mah d-ku₃-su₃ d-nin-girim₃ d",
+     "r": "nin-a₂-gal d-ku₃-sig₁₇-ban₃",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "nin-kur-ra",
+     "r_restored": "d-nin-kur-ra d"
+    },
+    {
+     "l": "d-nin-a₂-gal d-ku₃-sig₁₇-ban₃-da d-nin-ildu₂ d-nin°",
+     "r": "nin°-zadim GUB-su-nu-ti-ma",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "zadim u DIGIR BI",
+     "r_restored": "d-nin-ildu₂ d",
+     "split": true,
+     "predicted": true,
+     "parallel": {
+      "ids": [
+       "K.2451",
+       "K.63.A"
+      ],
+      "n": 2,
+      "gap": ""
+     }
+    },
+    {
+     "l": "9 NIG₂-NA-MEŠ ana DIGIR-MEŠ GI₆-ti GAR°",
+     "l_open": true,
+     "l_restored": "an"
+    },
+    {
+     "l": "MU-šu₂-nu MU-ar₂ UDU SISKUR₂",
+     "l_open": true,
+     "l_restored": "BAL-qi₂"
+    },
+    {
+     "l": "KA°-LUH-U₃-DA KA-DU₈°",
+     "l_open": true,
+     "l_restored": "U₃-DA DU₃-uš"
+    }
    ]
   },
   {
@@ -475,11 +1205,80 @@
     "text_rank_worst": 1.39
    },
    "ebl_status": "unjoined",
-   "text": [
-    "                                     GIG° [… | …] GIG° BI UŠ₂",
-    "                                     GIG° [… | …] GIG° BI UŠ₂",
-    "                                  GIG BI° [… | …] GIG° BI UŠ₂",
-    "                                   GIG BI [… | …] UŠ₂°"
+   "rows": [
+    {
+     "r": "GIG BI UŠ₂",
+     "r_open": true
+    },
+    {
+     "l": "GIG°",
+     "r": "GIG° BI UŠ₂",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "BI",
+     "split": true,
+     "predicted": true
+    },
+    {
+     "l": "GIG°",
+     "r": "GIG° BI UŠ₂",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "BI",
+     "split": true,
+     "predicted": true
+    },
+    {
+     "l": "GIG BI°",
+     "r": "GIG° BI UŠ₂",
+     "l_open": true,
+     "r_open": true
+    },
+    {
+     "l": "GIG BI",
+     "r": "UŠ₂°",
+     "l_open": true,
+     "r_open": true,
+     "r_restored": "GIG BI",
+     "predicted": true
+    },
+    {
+     "l": "GIG BI",
+     "l_open": true
+    },
+    {
+     "l": "GIG° BI",
+     "l_open": true
+    },
+    {
+     "l": "GIG° BI d-a-nun-na-ki x",
+     "l_open": true
+    },
+    {
+     "l": "BI d-ma-al-ki",
+     "l_open": true
+    },
+    {
+     "l": "BI° d-KU₃-SUD",
+     "l_open": true
+    },
+    {
+     "l": "BI° GIDIM",
+     "l_open": true
+    },
+    {
+     "l": "ma° d-AMAR-UTU tu tu ma tag-zag ma d-ku₃°",
+     "l_open": true,
+     "l_restored": "bu"
+    },
+    {
+     "l": "x GU₄ maš su",
+     "l_open": true
+    },
+    {
+     "l": "x",
+     "l_open": true
+    }
    ]
   },
   {
@@ -517,15 +1316,103 @@
     "text_rank_worst": 2.2
    },
    "ebl_status": "unknown",
-   "text": [
-    "                                      UGA [… | …] mušen x",
-    "                             TU-KIL-mušen [… | …] mušen x",
-    "                           SUR₂-DU₃-mušen [… | …] UGA-mušen EGIR ŠE",
-    "                             HU-HUL-mušen [… | …] uš uš ši LUGAL x x",
-    "                    mušen u-bar-ru₃-mušen [… | …] UGA-mušen EGIR UGA-mušen°",
-    "                          URU-HUL-A-mušen [… | …] US₂-US₂-šu₂ LUGAL-šu₂-tam DU₃-uš x",
-    "              ŠEN-ŠEN-BAL-MAŠ₂-GIR₃-mušen [… | …] UGA°-mušen EGIR u₂",
-    "                          x-lu-bu-u-mušen [… | …] uš° ši"
+   "rows": [
+    {
+     "r": "ki",
+     "r_open": true
+    },
+    {
+     "r": "UGA°-mušen x",
+     "r_open": true
+    },
+    {
+     "r": "x-MEŠ",
+     "r_open": true
+    },
+    {
+     "r": "x",
+     "r_open": true
+    },
+    {
+     "r": "x",
+     "r_open": true
+    },
+    {
+     "l": "UGA",
+     "r": "mušen x",
+     "l_open": true,
+     "r_open": true
+    },
+    {
+     "l": "TU-KIL-mušen",
+     "r": "mušen x",
+     "l_open": true,
+     "r_open": true
+    },
+    {
+     "l": "SUR₂-DU₃-mušen",
+     "r": "UGA-mušen EGIR ŠE",
+     "l_open": true,
+     "r_open": true,
+     "parallel": {
+      "ids": [
+       "1891,0509.203",
+       "K.4110",
+       "Rm-II.135"
+      ],
+      "n": 3,
+      "gap": ""
+     }
+    },
+    {
+     "l": "HU-HUL-mušen",
+     "r": "uš uš ši LUGAL x x",
+     "l_open": true,
+     "r_open": true
+    },
+    {
+     "l": "mušen u-bar-ru₃-mušen",
+     "r": "UGA-mušen EGIR UGA-mušen°",
+     "l_open": true,
+     "r_open": true
+    },
+    {
+     "l": "URU-HUL-A-mušen",
+     "r": "US₂-US₂-šu₂ LUGAL-šu₂-tam DU₃-uš x",
+     "l_open": true,
+     "r_open": true
+    },
+    {
+     "l": "ŠEN-ŠEN-BAL-MAŠ₂-GIR₃-mušen",
+     "r": "UGA°-mušen EGIR u₂",
+     "l_open": true,
+     "r_open": true
+    },
+    {
+     "l": "x-lu-bu-u-mušen",
+     "r": "uš° ši",
+     "l_open": true,
+     "r_open": true
+    },
+    {
+     "l": "rak-rak-mušen",
+     "l_open": true
+    },
+    {
+     "l": "x-a-a-mušen",
+     "l_open": true
+    },
+    {
+     "l": "še-bu-mušen",
+     "l_open": true
+    },
+    {
+     "l": "bu-mušen",
+     "l_open": true
+    },
+    {
+     "l": "MUŠEN"
+    }
    ]
   },
   {
@@ -574,11 +1461,59 @@
     "text_rank_worst": 1.1
    },
    "ebl_status": "unknown",
-   "text": [
-    "                            iš u₂-ma-i-ru [… | …] ra°",
-    "            hul° gal₅-la₂ hul dingir hul° [… | …] eme hul°",
-    "                          x x hul lu₂ hul [… | …] uš₁₁-ri-a",
-    "                    x uš₁₁-ri-a nig₂-ak-a [… | …] nig₂-hul-dim₂-ma"
+   "rows": [
+    {
+     "l": "mu-da-an-x",
+     "l_open": true
+    },
+    {
+     "l": "iš u₂-ma-i-ru",
+     "r": "ra°",
+     "l_open": true,
+     "r_open": true,
+     "r_restored": "dih dim₂-ma bar-giš"
+    },
+    {
+     "l": "hul° gal₅-la₂ hul dingir hul°",
+     "r": "eme hul°",
+     "l_open": true,
+     "r_open": true,
+     "r_restored": "lu₂ hul igi hul zu₂ hul"
+    },
+    {
+     "l": "x x hul lu₂ hul",
+     "r": "uš₁₁-ri-a",
+     "l_open": true,
+     "r_open": true,
+     "r_restored": "uš₁₁ hul uš₁₁-zu"
+    },
+    {
+     "l": "x uš₁₁-ri-a nig₂-ak-a",
+     "r": "nig₂-hul-dim₂-ma",
+     "l_open": true,
+     "r_open": true,
+     "r_restored": "nig₂-ak-a",
+     "predicted": true,
+     "parallel": {
+      "ids": [
+       "K.5210",
+       "K.5680",
+       "K.7968"
+      ],
+      "n": 3,
+      "gap": ""
+     }
+    },
+    {
+     "r": "an-na he₂-pa₃",
+     "r_open": true,
+     "r_restored": "sil₇-la₂ igi-mu-ta zi"
+    },
+    {
+     "r": "udug° hul-a-kam",
+     "r_open": true,
+     "r_restored": "ka-inim-ma"
+    }
    ]
   },
   {
@@ -626,18 +1561,86 @@
     "text_rank_worst": 0.69
    },
    "ebl_status": "unknown",
-   "text": [
-    "                                   na₄-ZA [… | …] me°-luh-ha hu x",
-    "                             na₄-šu-u na₄ [… | …] BABBAR-DIL na₄",
-    "                         na₄-zib-tum na₄° [… | …] NIR₂° e-lal-lu₄ x",
-    "                              na₄-GUG na₄ [… | …] AMAŠ°-PA-E₃ na₄°",
-    "                    na₄-šu-u NITA u MUNUS [… | …] x su na₄-GUG na₄",
-    "                       na₄-BABBAR-DIL na₄ [… | …] GUG°-GAZI-SAR na₄-x",
-    "                        na₄-hu-luh-hu na₄ [… | …] li-ba",
-    "                            na₄-mu-ṣa na₄ [… | …] x na₄-MIN na₄°",
-    "                         na₄-NIR₂ na₄-GUG [… | …] x na₄-DUR₂-MI°",
-    "                         na₄-PA na₄-ni-ba [… | …] na₄°-ša₂ x",
-    "                  na₄-MUŠ-GIR₂ na₄-ZALAG₂ [… | …] na₄°-x"
+   "rows": [
+    {
+     "r": "x na₄-BABBAR-DIL na₄",
+     "r_open": true
+    },
+    {
+     "l": "na₄-ZA",
+     "r": "me°-luh-ha hu x",
+     "l_open": true,
+     "r_open": true
+    },
+    {
+     "l": "na₄-šu-u na₄",
+     "r": "BABBAR-DIL na₄",
+     "l_open": true,
+     "r_open": true,
+     "r_restored": "na₄"
+    },
+    {
+     "l": "na₄-zib-tum na₄°",
+     "r": "NIR₂° e-lal-lu₄ x",
+     "l_open": true,
+     "r_open": true,
+     "r_restored": "na₄"
+    },
+    {
+     "l": "na₄-GUG na₄",
+     "r": "AMAŠ°-PA-E₃ na₄°",
+     "l_open": true,
+     "r_open": true,
+     "r_restored": "na₄"
+    },
+    {
+     "l": "na₄-šu-u NITA u MUNUS",
+     "r": "x su na₄-GUG na₄",
+     "l_open": true,
+     "r_open": true
+    },
+    {
+     "l": "na₄-BABBAR-DIL na₄",
+     "r": "GUG°-GAZI-SAR na₄-x",
+     "l_open": true,
+     "r_open": true,
+     "r_restored": "na₄"
+    },
+    {
+     "l": "na₄-hu-luh-hu na₄",
+     "r": "li-ba",
+     "l_open": true,
+     "r_open": true,
+     "r_restored": "hi"
+    },
+    {
+     "l": "na₄-mu-ṣa na₄",
+     "r": "x na₄-MIN na₄°",
+     "l_open": true,
+     "r_open": true
+    },
+    {
+     "l": "na₄-NIR₂ na₄-GUG",
+     "r": "x na₄-DUR₂-MI°",
+     "l_open": true,
+     "r_open": true
+    },
+    {
+     "l": "na₄-PA na₄-ni-ba",
+     "r": "na₄°-ša₂ x",
+     "l_open": true,
+     "r_open": true
+    },
+    {
+     "l": "na₄-MUŠ-GIR₂ na₄-ZALAG₂",
+     "r": "na₄°-x",
+     "l_open": true,
+     "r_open": true
+    },
+    {
+     "l": "na₄-GIŠ-NU₁₁-GAL",
+     "l_open": true
+    }
    ]
   },
   {
@@ -678,26 +1681,213 @@
     "text_rank_worst": 1.61
    },
    "ebl_status": "unjoined",
-   "text": [
-    "                                   ina ba [… | …] x",
-    "                                    a uh₂ [… | …] pa-di u₂-AN-TI",
-    "                                  ina ba° [… | …] ar x x",
-    "                             umun-e uru₂° [… | …] še-eb e₂",
-    "                                  be-lu₄° [… | …] igi-gu₁₀ eš₃ e₂-nam°",
-    "                                   e-lum° [… | …] gu₁₀° še-eb urim₂-ki",
-    "                                        d [… | …] giš-nu₁₁-gal eš₃ e₂-ni₂-te",
-    "                                    d-en° [… | …] gu₁₀ še-eb e₂-dub-la₂-mah°",
-    "                                   še-eb° [… | …] e₂-aga-du₇-du₇ eš₃ e₂-gissu",
-    "                                       e₂ [… | …] x-gu₁₀ še-eb e₂-mud-kur°",
-    "                                      eš₃ [… | …] e₂ gi₆-par₃ eš₃° e₂-ti-la",
-    "                                   še-eb° [… | …] x-gu₁₀ še-eb zimbir-ki x",
-    "                                   eš₃ e₂ [… | …] babbar°-ra x x e₂-di-ku₅-kalam-ma°",
-    "                               še-eb tin° [… | …] x x x x še-eb tin-tir-ki x",
-    "                                 še-eb e₂ [… | …] sag-il₂-la eš₃ e₂-tur₃-kalam",
-    "                               še-eb bad₃ [… | …] gu₁₀° še-eb bad₃-si°",
-    "                                 še-eb e₂ [… | …] zi°-da-ta eš₃ e₂",
-    "                               e₂-mah-ti° [… | …] me-an-ki eš₃ e₂",
-    "                             e₂-te-me-an° [… | …] ki-na-ta še-eb"
+   "rows": [
+    {
+     "l": "ina ba",
+     "r": "x",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "lu na-a-ri a-gu-u₂ it-ta-ki-pa"
+    },
+    {
+     "l": "a uh₂",
+     "r": "pa-di u₂-AN-TI",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "pu₂ nu-me-a peš₁₀ ba-an-gul-la"
+    },
+    {
+     "l": "ina ba°",
+     "r": "ar x x",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "lu la-a-i-ra-a-ni kib-ru u₂-tab-bit"
+    },
+    {
+     "l": "umun-e uru₂°",
+     "r": "še-eb e₂",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "ni-a na-ag₂ ze₂-eb ba-an-tar-re"
+    },
+    {
+     "l": "be-lu₄°",
+     "r": "igi-gu₁₀ eš₃ e₂-nam°",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "ša₂ URU-šu₂ šim-ti ṭa-ab-ti i-ši-mu"
+    },
+    {
+     "l": "e-lum°",
+     "r": "gu₁₀° še-eb urim₂-ki",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "uru₂-ni-a na-ag₂ ze₂-eb ba-an-tar-re"
+    },
+    {
+     "l": "d",
+     "r": "giš-nu₁₁-gal eš₃ e₂-ni₂-te",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "uru₂-ni-a na-ag₂ ze₂-eb ba-an-tar-re",
+     "r_restored": "e₂"
+    },
+    {
+     "l": "d-en°",
+     "r": "gu₁₀ še-eb e₂-dub-la₂-mah°",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "uru₂ na-ag₂ ze₂-eb ba-an-tar-re"
+    },
+    {
+     "l": "še-eb°",
+     "r": "e₂-aga-du₇-du₇ eš₃ e₂-gissu",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "na-ag₂ ze₂-eb ba-an-tar-re"
+    },
+    {
+     "l": "e₂",
+     "r": "x-gu₁₀ še-eb e₂-mud-kur°",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "na-ag₂ ze₂-eb ba-an-tar-re"
+    },
+    {
+     "l": "eš₃",
+     "r": "e₂ gi₆-par₃ eš₃° e₂-ti-la",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "na-ag₂ ze₂-eb ba-an-tar-re"
+    },
+    {
+     "l": "še-eb°",
+     "r": "x-gu₁₀ še-eb zimbir-ki x",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "na-ag₂ ze₂-eb ba-an-tar-re"
+    },
+    {
+     "l": "eš₃ e₂",
+     "r": "babbar°-ra x x e₂-di-ku₅-kalam-ma°",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "na-ag₂ ze₂-eb ba-an-tar-re",
+     "r_restored": "e₂",
+     "parallel": {
+      "ids": [
+       "K.2003",
+       "K.4613"
+      ],
+      "n": 2,
+      "gap": ""
+     }
+    },
+    {
+     "l": "še-eb tin°",
+     "r": "x x x x še-eb tin-tir-ki x",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "tir-ki na-ag₂ ze₂-eb ba-an-tar-re"
+    },
+    {
+     "l": "še-eb e₂",
+     "r": "sag-il₂-la eš₃ e₂-tur₃-kalam",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "sag-il₂-la na-ag₂ ze₂-eb ba-an-tar-re",
+     "r_restored": "e₂",
+     "predicted": true,
+     "parallel": {
+      "ids": [
+       "1879,0708.70",
+       "K.10178",
+       "K.11652",
+       "K.2003",
+       "K.2786"
+      ],
+      "n": 9,
+      "gap": ""
+     }
+    },
+    {
+     "l": "še-eb bad₃",
+     "r": "gu₁₀° še-eb bad₃-si°",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "si-ab-ba-ki na-ag₂ ze₂-eb ba-an-tar-re"
+    },
+    {
+     "l": "še-eb e₂",
+     "r": "zi°-da-ta eš₃ e₂",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "zi-da na-ag₂ ze₂-eb ba-an-tar-re",
+     "r_restored": "e₂",
+     "predicted": true,
+     "parallel": {
+      "ids": [
+       "1879,0708.70",
+       "K.11652",
+       "K.193",
+       "K.2003",
+       "K.2786"
+      ],
+      "n": 11,
+      "gap": ""
+     }
+    },
+    {
+     "l": "e₂-mah-ti°",
+     "r": "me-an-ki eš₃ e₂",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "la na-ag₂ ze₂-eb ba-an-tar-re",
+     "r_restored": "e₂-te"
+    },
+    {
+     "l": "e₂-te-me-an°",
+     "r": "ki-na-ta še-eb",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "ki na-ag₂ ze₂-eb ba-an-tar-re",
+     "r_restored": "i₃-si-in",
+     "predicted": true,
+     "parallel": {
+      "ids": [
+       "K.13534",
+       "K.3414",
+       "K.4956"
+      ],
+      "n": 3,
+      "gap": ""
+     }
+    },
+    {
+     "l": "e₂-dara₃-an",
+     "l_open": true,
+     "l_restored": "na na-ag₂ ze₂-eb ba-an-tar-re"
+    },
+    {
+     "l": "e₂-nam-bi",
+     "l_open": true,
+     "l_restored": "zi-da na-ag₂ ze₂-eb ba-an-tar-re"
+    },
+    {
+     "l": "ur₄-an",
+     "l_open": true,
+     "l_restored": "na na-ag₂ ze₂-eb ba-an-tar-re"
+    },
+    {
+     "l": "šir₃°-sag",
+     "l_open": true,
+     "l_restored": "us₂-sa na-ag₂ ze₂-eb ba-an-tar-re"
+    },
+    {
+     "l": "ki° e₂-dub",
+     "l_open": true,
+     "l_restored": "ba na-ag₂ ze₂-eb ba-an-tar-re"
+    }
    ]
   },
   {
@@ -788,14 +1978,70 @@
     "text_rank_worst": 0.0
    },
    "ebl_status": "unknown",
-   "text": [
-    "                                   e-diri [… | …] x bi še₃°",
-    "                    lu₄° man-nu ma-la-ka° [… | …] šid° AN-e x",
-    "                         gal° a-ba e-diri [… | …] im-ta-an",
-    "                      lu₂°-hi a-ba e-diri [… | …] u₂ tu-uš-ta°",
-    "                              il₂°-la-zu° [… | …] zu° ki sa₂ um",
-    "                              iš i-ni-ka° [… | …] tak-ta",
-    "                                       zu [… | …] ba-e-diri°"
+   "rows": [
+    {
+     "l": "x x",
+     "l_open": true
+    },
+    {
+     "l": "e-diri",
+     "r": "x bi še₃°",
+     "l_open": true,
+     "r_open": true
+    },
+    {
+     "l": "lu₄° man-nu ma-la-ka°",
+     "r": "šid° AN-e x",
+     "l_open": true,
+     "r_open": true,
+     "r_restored": "i"
+    },
+    {
+     "l": "gal° a-ba e-diri",
+     "r": "im-ta-an",
+     "l_open": true,
+     "r_open": true,
+     "r_restored": "ag₂ bi₂-du₁₁-ga-zu"
+    },
+    {
+     "l": "lu₂°-hi a-ba e-diri",
+     "r": "u₂ tu-uš-ta°",
+     "l_open": true,
+     "r_open": true,
+     "r_restored": "taq-bu"
+    },
+    {
+     "l": "il₂°-la-zu°",
+     "r": "zu° ki sa₂ um",
+     "l_open": true,
+     "r_open": true,
+     "r_restored": "ki bi₂-du₁₁-ga",
+     "split": true
+    },
+    {
+     "l": "iš i-ni-ka°",
+     "r": "tak-ta",
+     "l_open": true,
+     "r_open": true,
+     "r_restored": "e-ma taq-bu-u₂"
+    },
+    {
+     "l": "zu",
+     "r": "ba-e-diri°",
+     "l_open": true,
+     "r_open": true,
+     "r_restored": "ag₂ bi₂-du₁₁-ga-zu"
+    },
+    {
+     "r": "tu°-ta°",
+     "r_open": true,
+     "r_restored": "el ša₂ taq-bu-u₂"
+    },
+    {
+     "r": "e-de₃°",
+     "r_open": true,
+     "r_restored": "ki na-ag₂-ku₅-da-ra₂-zu ba"
+    }
    ]
   },
   {
@@ -833,12 +2079,107 @@
     "text_rank_worst": 3.09
    },
    "ebl_status": "unknown",
-   "text": [
-    "                                        x [… | …] ši°",
-    "                                  NU TUKU [… | …] ši",
-    "                                a-am TUKU [… | …] ši",
-    "                         NIG₂°-TUKU UKU₂° [… | …] UKU₂°",
-    "                                      in° [… | …] in°"
+   "rows": [
+    {
+     "r": "šu₂",
+     "r_open": true
+    },
+    {
+     "r": "ZAH₂°",
+     "r_open": true
+    },
+    {
+     "r": "ak°",
+     "r_open": true,
+     "r_restored": "GIN"
+    },
+    {
+     "l": "x",
+     "r": "ši°",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "KUR-pi₂",
+     "r_restored": "TUKU"
+    },
+    {
+     "l": "NU TUKU",
+     "r": "ši",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "ši",
+     "r_restored": "TUKU"
+    },
+    {
+     "l": "a-am TUKU",
+     "r": "ši",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "ši",
+     "r_restored": "TUKU"
+    },
+    {
+     "l": "NIG₂°-TUKU UKU₂°",
+     "r": "UKU₂°",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "in",
+     "split": true
+    },
+    {
+     "l": "in°",
+     "r": "in°",
+     "l_open": true,
+     "r_open": true,
+     "r_restored": "UKU₂",
+     "split": true
+    },
+    {
+     "l": "sad°-rat-su°",
+     "l_open": true
+    },
+    {
+     "l": "x u₂-ṣa-rap°",
+     "l_open": true,
+     "l_restored": "šu₂"
+    },
+    {
+     "l": "iš°-šar-rak",
+     "l_open": true,
+     "l_restored": "šu₂"
+    },
+    {
+     "l": "DINGIR° TUKU",
+     "l_open": true,
+     "l_restored": "ši"
+    },
+    {
+     "l": "šar°-rak",
+     "l_open": true,
+     "l_restored": "šu₂"
+    },
+    {
+     "l": "sa°-dir",
+     "l_open": true,
+     "l_restored": "šu₂"
+    },
+    {
+     "l": "ik°",
+     "l_open": true,
+     "l_restored": "šu₂"
+    },
+    {
+     "l": "mar°-ṣu₂°",
+     "l_open": true
+    },
+    {
+     "l": "ma°-al",
+     "l_open": true,
+     "l_restored": "lu"
+    },
+    {
+     "l": "x",
+     "l_open": true
+    }
    ]
   },
   {
@@ -876,17 +2217,124 @@
     "text_rank_worst": 3.26
    },
    "ebl_status": "unknown",
-   "text": [
-    "                                        x [… | …] x PA giš-bi-ni PA u₂-SIKIL DIŠ-niš GAZ S…",
-    "                                u₂-KUR-RA [… | …] KA-šu₂ ta-ka-par₂ PA giš-šu-še PA giš-GE…",
-    "                                   šim-LI [… | …] šim-GUR₂-GUR₂ ZI₃ GIG ŠE₁₀ TU-mušen-MEŠ …",
-    "                            DIŠ-niš GAZ x [… | …] x ina I₃-UDU HI-HI ina KUŠ SUR LA₂-ma in…",
-    "                              KA A-AB-BA° [… | …] ta°-ka-par₂ ina A giš-ŠE-NU RA-su šim-LI…",
-    "                          PA giš-MAŠ-HUŠ° [… | …] IM°-ŠU-RIN-NA DIŠ-niš GAZ SIM ina I₃-UDU…",
-    "                         DIŠ NA ši-in-na° [… | …] ta°-na-ka-la-šu₂ i-na pi₂-šu₂ ZI₃ SAHAR …",
-    "                           BA-BA-ZA-MUNU₄ [… | …] x-la-ti ta-sar₂-raq gul-gul-la-ti°",
-    "                             GIG tab-li x [… | …] na₄-NA-ZA₃-HI-LI i-lik-ma",
-    "                                  NA° ZU₂ [… | …] x x"
+   "rows": [
+    {
+     "r": "x x u₂",
+     "r_open": true
+    },
+    {
+     "r": "x en ina DUL il-la-tu-šu₂",
+     "r_open": true
+    },
+    {
+     "r": "ta-ka-par₂ A GAZI-sar ana na-hi°",
+     "r_open": true
+    },
+    {
+     "r": "ILLU ba-lu-hi PA giš-pu",
+     "r_open": true
+    },
+    {
+     "r": "GAZ° SIM ina I₃-UDU HI-HI ina KUŠ SUR-ri",
+     "r_open": true
+    },
+    {
+     "r": "KA°-šu₂ ta-ka-par₂ A giš-ŠE-NU₂-A ana na-hi-ri°",
+     "r_open": true
+    },
+    {
+     "r": "x šim-LI šim-GUR₂-GUR₂ šim-HAB šim-GAM-MA šim°",
+     "r_open": true
+    },
+    {
+     "l": "x",
+     "r": "x PA giš-bi-ni PA u₂-SIKIL DIŠ-niš GAZ SIM ina I₃-UDU HI-HI ina KUŠ SUR°",
+     "l_open": true,
+     "r_open": true
+    },
+    {
+     "l": "u₂-KUR-RA",
+     "r": "KA-šu₂ ta-ka-par₂ PA giš-šu-še PA giš-GE₆-PAR₇ PA giš-HAŠHUR ina A ŠEG₆-šal RA",
+     "l_open": true,
+     "r_open": true,
+     "parallel": {
+      "ids": [
+       "K.2290",
+       "K.2419"
+      ],
+      "n": 2,
+      "gap": "SUD₂ ana UGU"
+     }
+    },
+    {
+     "l": "šim-LI",
+     "r": "šim-GUR₂-GUR₂ ZI₃ GIG ŠE₁₀ TU-mušen-MEŠ A-GAR-GAR MAŠ",
+     "l_open": true,
+     "r_open": true,
+     "parallel": {
+      "ids": [
+       "K.13458",
+       "K.16450",
+       "K.17548",
+       "K.2354",
+       "K.2386"
+      ],
+      "n": 18,
+      "gap": ""
+     }
+    },
+    {
+     "l": "DIŠ-niš GAZ x",
+     "r": "x ina I₃-UDU HI-HI ina KUŠ SUR LA₂-ma ina-eš",
+     "l_open": true,
+     "r_open": true
+    },
+    {
+     "l": "KA A-AB-BA°",
+     "r": "ta°-ka-par₂ ina A giš-ŠE-NU RA-su šim-LI šim-GAM-MA ILLU ba-lu-hi",
+     "l_open": true,
+     "r_open": true,
+     "r_restored": "KA-šu₂"
+    },
+    {
+     "l": "PA giš-MAŠ-HUŠ°",
+     "r": "IM°-ŠU-RIN-NA DIŠ-niš GAZ SIM ina I₃-UDU HI-HI ina KUŠ SUR LA₂-ma ina-eš",
+     "l_open": true,
+     "r_open": true
+    },
+    {
+     "l": "DIŠ NA ši-in-na°",
+     "r": "ta°-na-ka-la-šu₂ i-na pi₂-šu₂ ZI₃ SAHAR MUNU₄",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "šu₂",
+     "r_restored": "i",
+     "parallel": {
+      "ids": [
+       "K.3558"
+      ],
+      "n": 1,
+      "gap": "bal d-ṣal-bat-a-nu it"
+     }
+    },
+    {
+     "l": "BA-BA-ZA-MUNU₄",
+     "r": "x-la-ti ta-sar₂-raq gul-gul-la-ti°",
+     "l_open": true,
+     "r_open": true
+    },
+    {
+     "l": "GIG tab-li x",
+     "r": "na₄-NA-ZA₃-HI-LI i-lik-ma",
+     "l_open": true,
+     "r_open": true
+    },
+    {
+     "l": "NA° ZU₂",
+     "r": "x x",
+     "l_open": true,
+     "r_open": true
+    }
    ]
   },
   {
@@ -924,18 +2372,130 @@
     "text_rank_worst": 1.1
    },
    "ebl_status": "unknown",
-   "text": [
-    "  BE-ma URU KUR₂ NIGIN-ta a-šib URU x x x [… | …] x x",
-    "…GAG DAGAL-aš₂ E₂ LU₂ BE-ma ana giš-TUKUL [… | …] gur du x",
-    "…UŠ₂-šu₂ ZI-ah NU EN UR₅-UŠ₂ ina UR₅-UŠ₂° [… | …] x-šu₂ GAR-an ša₂ ana SILIM x",
-    "…-šu₂ KU₄-ub KU₄-tu₄ BE-ma TAG₄-tu₄ ana x [… | …] šu₂ GUR-ar₂ URU ša₂ ina IGI KUR₂",
-    "            ZAG°-MU ša₂ BAL-an-ni ana ma° [… | …] it° ERIN₂-MU x",
-    "…-ma DU₈-ar₂ ṣu₂-mi-rat ERIN₂-MU KUR-MEŠ° [… | …] MEŠ° BE-ma URU ZAG-MU ša₂ BAL-an-ni x",
-    "                        ILLAT KI KUR₂ DIB [… | …] ma GAZ-an",
-    "       GAR-at₂ suh-hur-ti-ma za-mar li-it [… | …] kal",
-    "       SIG₃-iṣ suh-hur-ti-ma za-mar li-it [… | …] kal",
-    "       15 DAR-ad₂ mur-te-ed-di-tu URU ZAG [… | …] MU KUR₂",
-    "…na KUR₂ NIGIN-ur₂ ILLAT-MEŠ-u₂-a BAL-MEŠ [… | …] x x ma°"
+   "rows": [
+    {
+     "l": "x x",
+     "l_open": true
+    },
+    {
+     "l": "SIŠKUR₂° MAŠ-EN-GAG x x",
+     "l_open": true
+    },
+    {
+     "l": "BE-ma URU KUR₂ NIGIN-ta a-šib URU x x x",
+     "r": "x x",
+     "l_open": true,
+     "r_open": true
+    },
+    {
+     "l": "EN-GAG DAGAL-aš₂ E₂ LU₂ BE-ma ana giš-TUKUL",
+     "r": "gur du x",
+     "l_open": true,
+     "r_open": true
+    },
+    {
+     "l": "UR₅°-UŠ₂ ina UR₅-UŠ₂-šu₂ ZI-ah NU EN UR₅-UŠ₂ ina UR₅-UŠ₂°",
+     "r": "x-šu₂ GAR-an ša₂ ana SILIM x",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "šu₂"
+    },
+    {
+     "l": "tu₄° ana E₂-šu₂ KU₄-ub KU₄-tu₄ BE-ma TAG₄-tu₄ ana x",
+     "r": "šu₂ GUR-ar₂ URU ša₂ ina IGI KUR₂",
+     "l_open": true,
+     "r_open": true
+    },
+    {
+     "l": "ZAG°-MU ša₂ BAL-an-ni ana ma°",
+     "r": "it° ERIN₂-MU x",
+     "l_open": true,
+     "r_open": true,
+     "r_restored": "li"
+    },
+    {
+     "l": "x ILLAT-MEŠ-MU KUR₂ ŠE-GA-ma DU₈-ar₂ ṣu₂-mi-rat ERIN₂-MU KUR-MEŠ°",
+     "r": "MEŠ° BE-ma URU ZAG-MU ša₂ BAL-an-ni x",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "ad₂",
+     "split": true
+    },
+    {
+     "l": "ILLAT KI KUR₂ DIB",
+     "r": "ma GAZ-an",
+     "l_open": true,
+     "r_open": true
+    },
+    {
+     "l": "GAR-at₂ suh-hur-ti-ma za-mar li-it",
+     "r": "kal",
+     "l_open": true,
+     "r_open": true
+    },
+    {
+     "l": "SIG₃-iṣ suh-hur-ti-ma za-mar li-it",
+     "r": "kal",
+     "l_open": true,
+     "r_open": true
+    },
+    {
+     "l": "15 DAR-ad₂ mur-te-ed-di-tu URU ZAG",
+     "r": "MU KUR₂",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "MU",
+     "parallel": {
+      "ids": [
+       "1883,0118.443",
+       "K.14993",
+       "K.2323",
+       "K.2712",
+       "K.2985"
+      ],
+      "n": 15,
+      "gap": ""
+     }
+    },
+    {
+     "l": "150 DAR-ad₂ URU ZAG-MU ana KUR₂ NIGIN-ur₂ ILLAT-MEŠ-u₂-a BAL-MEŠ",
+     "r": "x x ma°",
+     "l_open": true,
+     "r_open": true
+    },
+    {
+     "l": "BE-ma ana ŠU DINGIR DU₃°-uš",
+     "l_open": true
+    },
+    {
+     "l": "ši LUGAL DINGIR-MEŠ-šu₂ TAG₄-MEŠ-šu₂ ILLAT-MEŠ-šu₂ BAL-MEŠ-šu₂",
+     "l_open": true
+    },
+    {
+     "l": "x-ši u SAG-sa₃ BAR-ma DU₈ LUGAL DINGIR-MEŠ-šu₂ TAG₄-MEŠ°",
+     "l_open": true,
+     "l_restored": "šu₂"
+    },
+    {
+     "l": "re°-bi DAB-ma BAD₃ x",
+     "l_open": true
+    },
+    {
+     "l": "x x x u mi LUGAL ša₂ KUR x",
+     "l_open": true
+    },
+    {
+     "l": "DAB°-ma BAD₃",
+     "l_open": true
+    },
+    {
+     "l": "KIN° GAL₂ x",
+     "l_open": true
+    },
+    {
+     "l": "an",
+     "l_open": true
+    }
    ]
   },
   {
@@ -997,16 +2557,91 @@
     "text_rank_worst": 1.61
    },
    "ebl_status": "unknown",
-   "text": [
-    "                                      du₈ [… | …] du₈-a",
-    "                                      du₈ [… | …] an°-šum₂-mu",
-    "                              giš šu₂ šu₂ [… | …] e₃-a",
-    "                         digir-ra šu il₂° [… | …] a-ṣi-šu₂",
-    "                       digir-ra an-ta zi° [… | …] dumu° digir-ra-na",
-    "                       ama d-inana ina ka [… | …] li°-ku DUMU DINGIR-šu₂",
-    "                               i-d-NANNA° [… | …] na°-an-te°",
-    "                                      i-d [… | …] UTU° liṭ",
-    "                                pi a an x [… | …] bi"
+   "rows": [
+    {
+     "l": "du₈",
+     "r": "du₈-a",
+     "l_open": true,
+     "r_open": true,
+     "r_restored": "nam-ba"
+    },
+    {
+     "l": "du₈",
+     "r": "an°-šum₂-mu",
+     "l_open": true,
+     "r_open": true,
+     "r_restored": "he₂-en-na"
+    },
+    {
+     "l": "giš šu₂ šu₂",
+     "r": "e₃-a",
+     "l_open": true,
+     "r_open": true,
+     "r_restored": "agrun-ta"
+    },
+    {
+     "l": "digir-ra šu il₂°",
+     "r": "a-ṣi-šu₂",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "la₂"
+    },
+    {
+     "l": "digir-ra an-ta zi°",
+     "r": "dumu° digir-ra-na",
+     "l_open": true,
+     "r_open": true
+    },
+    {
+     "l": "ama d-inana ina ka",
+     "r": "li°-ku DUMU DINGIR-šu₂",
+     "l_open": true,
+     "r_open": true,
+     "r_restored": "mut-tal"
+    },
+    {
+     "l": "i-d-NANNA°",
+     "r": "na°-an-te°",
+     "l_open": true,
+     "r_open": true,
+     "r_restored": "he₂-en"
+    },
+    {
+     "l": "i-d",
+     "r": "UTU° liṭ",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "UTU",
+     "r_restored": "d"
+    },
+    {
+     "l": "pi a an x",
+     "r": "bi",
+     "l_open": true,
+     "r_open": true,
+     "r_restored": "zil₂-zil₂"
+    },
+    {
+     "l": "pi a an en sig₇°",
+     "l_open": true,
+     "l_restored": "dub₂"
+    },
+    {
+     "l": "x gun₃ x",
+     "l_open": true
+    },
+    {
+     "l": "id₂°-da giš gi₄",
+     "l_open": true
+    },
+    {
+     "l": "id₂° giš-sar-sar°",
+     "l_open": true
+    },
+    {
+     "l": "x",
+     "l_open": true
+    }
    ]
   },
   {
@@ -1085,12 +2720,57 @@
     "text_rank_worst": 0.0
    },
    "ebl_status": "unknown",
-   "text": [
-    "          ka° ina KI-TUŠ-ša₂ UR₄-UR₄-ar₂° [… | …] x",
-    "                KUR₂° ina KI-TUŠ-ša₂ UR₄° [… | …] am₃",
-    "                           x e-na-at KUR₂ [… | …] KI°-KAL-MU",
-    "                        x ŠA₃-SI₃-SI₃-KI° [… | …] KAL KUR₂",
-    "                            x ŠA₃-SI₃-SI₃ [… | …] SI₃-SI₃-KI-ša₂ NU°"
+   "rows": [
+    {
+     "l": "x KI-KAL-MU KUR₂ DIB-bat"
+    },
+    {
+     "l": "x KI-KAL KUR₂ DIB-bat"
+    },
+    {
+     "l": "ŠA₃-SI₃-SI₃-KI-šu₂ NU KUR-ad"
+    },
+    {
+     "l": "x GABA-RI"
+    },
+    {
+     "l": "ka° ina KI-TUŠ-ša₂ UR₄-UR₄-ar₂°",
+     "r": "x",
+     "l_open": true,
+     "r_open": true
+    },
+    {
+     "l": "KUR₂° ina KI-TUŠ-ša₂ UR₄°",
+     "r": "am₃",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "UR₄-ar₂"
+    },
+    {
+     "l": "x e-na-at KUR₂",
+     "r": "KI°-KAL-MU",
+     "l_open": true,
+     "r_open": true
+    },
+    {
+     "l": "x ŠA₃-SI₃-SI₃-KI°",
+     "r": "KAL KUR₂",
+     "l_open": true,
+     "r_open": true,
+     "r_restored": "KI"
+    },
+    {
+     "l": "x ŠA₃-SI₃-SI₃",
+     "r": "SI₃-SI₃-KI-ša₂ NU°",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "KI",
+     "r_restored": "ŠA₃"
+    },
+    {
+     "r": "x eš",
+     "r_open": true
+    }
    ]
   },
   {
@@ -1166,16 +2846,105 @@
     "text_rank_worst": 1.61
    },
    "ebl_status": "unknown",
-   "text": [
-    "                                        x [… | …] ina° E₂ ul aš₂-ba-ku ina nu-še-e ul aš₂-…",
-    "                                    gu₁₀° [… | …] dam° nu-mu-un-ti-le-en dumu nu-mu-un-ti-…",
-    "                           x a-dan-ni-ia° [… | …] aš₂-šat ul aš₂-ba-ku ina ma-ri ul aš₂-ba…",
-    "                           bi nu-du₁₀-ga° [… | …] gu₁₀ e₂ i-si-iš nu-mu-un-nu₂-nu₂°",
-    "                           la ṭu₂-ub lib₃ [… | …] x E₂ ni-is-sa-tim-ma ul a-ṣal-lal°",
-    "                        u₄ mu-ni-ib₂-zal° [… | …] gu₁₀° tur₃-ga-am₃ nu-mu-ni-ib₂-gub°",
-    "                               uš°-ta-bar [… | …] ti°-ia ina tar°-ba-ṣi-ši-na ul iz-za-az",
-    "                       e ša₃-sig₃-ga-am₃° [… | …] am₃° nu-mu-ni-ib₂-gub",
-    "                                x ku-uš x [… | …] de₂° uru₂-gu₁₀ gu₃ nu°"
+   "rows": [
+    {
+     "r": "ma-al",
+     "r_open": true,
+     "r_restored": "šu-dul mu-ši"
+    },
+    {
+     "r": "ma taš-ku-nu",
+     "r_open": true,
+     "r_restored": "rab-bu-um"
+    },
+    {
+     "r": "ša₃ nu-du₁₀-ga hu-mu°-ni-gal₂"
+    },
+    {
+     "r": "la ṭu-ub lib₃-bi taš-ku-na"
+    },
+    {
+     "r": "ša₃ nu-du₁₀-ga bar nu-zalag₂-ga hu-mu-ni-gal₂"
+    },
+    {
+     "r": "la ṭu₂-ub lib₃-bi la na-mar ka-bat-ti taš-ku-nu"
+    },
+    {
+     "r": "e₂-a e₂-a nu-mu-un-di-ni-gal₂"
+    },
+    {
+     "r": "ina E₂-MEŠ ul aš₂-ša₂-ba-ku"
+    },
+    {
+     "r": "e₂-a nu-mu-un-ti-le-en ag₂-ma-al nu-mu-un-ti-le-en"
+    },
+    {
+     "l": "x",
+     "r": "ina° E₂ ul aš₂-ba-ku ina nu-še-e ul aš₂-ba-ku",
+     "l_open": true,
+     "r_open": true
+    },
+    {
+     "l": "gu₁₀°",
+     "r": "dam° nu-mu-un-ti-le-en dumu nu-mu-un-ti-le-en",
+     "l_open": true,
+     "r_open": true
+    },
+    {
+     "l": "x a-dan-ni-ia°",
+     "r": "aš₂-šat ul aš₂-ba-ku ina ma-ri ul aš₂-ba-ku",
+     "l_open": true,
+     "r_open": true,
+     "r_restored": "ina"
+    },
+    {
+     "l": "bi nu-du₁₀-ga°",
+     "r": "gu₁₀ e₂ i-si-iš nu-mu-un-nu₂-nu₂°",
+     "l_open": true,
+     "r_open": true
+    },
+    {
+     "l": "la ṭu₂-ub lib₃",
+     "r": "x E₂ ni-is-sa-tim-ma ul a-ṣal-lal°",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "bi"
+    },
+    {
+     "l": "u₄ mu-ni-ib₂-zal°",
+     "r": "gu₁₀° tur₃-ga-am₃ nu-mu-ni-ib₂-gub°",
+     "l_open": true,
+     "r_open": true,
+     "r_restored": "ab₂"
+    },
+    {
+     "l": "uš°-ta-bar",
+     "r": "ti°-ia ina tar°-ba-ṣi-ši-na ul iz-za-az",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "ru-u₂",
+     "r_restored": "la-a"
+    },
+    {
+     "l": "e ša₃-sig₃-ga-am₃°",
+     "r": "am₃° nu-mu-ni-ib₂-gub",
+     "l_open": true,
+     "r_open": true,
+     "r_restored": "e-ze₂-gu₁₀ amaš",
+     "split": true
+    },
+    {
+     "l": "x ku-uš x",
+     "r": "de₂° uru₂-gu₁₀ gu₃ nu°",
+     "l_open": true,
+     "r_open": true,
+     "r_restored": "e₂-gu₁₀ gu₃ nu"
+    },
+    {
+     "r": "si° ina URU-ia ul aša₂°",
+     "r_open": true,
+     "r_restored": "ina E₂-ia ul a-ša₂-as"
+    }
    ]
   },
   {
@@ -1252,13 +3021,68 @@
     "text_rank_worst": 2.08
    },
    "ebl_status": "unknown",
-   "text": [
-    "                       ta° kur-ta nam-ta° [… | …] ri-a-ta",
-    "                       pat° KUR-i ana KUR [… | …] ri-a-ta",
-    "                         gi₄°-a-ta nam-ta [… | …] ri-a-ta",
-    "                         ga°-ri la ta-ri° [… | …] ši°-uš-a-ta°",
-    "                      tur₃°-ta nam-ta-e₁₁ [… | …] ra°-bad-ra₂-a",
-    "                   pa°-ri a-na tar-ba-ṣu° [… | …] dug₄°-ga-eš°"
+   "rows": [
+    {
+     "l": "x x",
+     "l_open": true
+    },
+    {
+     "l": "ta° kur-ta nam-ta°",
+     "r": "ri-a-ta",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "e₁₁-de₃",
+     "r_restored": "d-utu u₄-ri-a-ta u₄-sud-ra₂"
+    },
+    {
+     "l": "pat° KUR-i ana KUR",
+     "r": "ri-a-ta",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "ur-da",
+     "r_restored": "d-utu ge₆-ri-a-ta ge₆-bad-ra₂"
+    },
+    {
+     "l": "gi₄°-a-ta nam-ta",
+     "r": "ri-a-ta",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "e₁₁-de₃",
+     "r_restored": "d-utu mu-ri-a-ta mu-sud-ra₂"
+    },
+    {
+     "l": "ga°-ri la ta-ri°",
+     "r": "ši°-uš-a-ta°",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "ur-da",
+     "r_restored": "d-utu u₄-ba ni-ir ge₆-ba"
+    },
+    {
+     "l": "tur₃°-ta nam-ta-e₁₁",
+     "r": "ra°-bad-ra₂-a",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "de₃",
+     "r_restored": "d-utu u₄ an ki-ta ba"
+    },
+    {
+     "l": "pa°-ri a-na tar-ba-ṣu°",
+     "r": "dug₄°-ga-eš°",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "ur-da",
+     "r_restored": "d-utu u₄ ge₆-ba giškim ba-na-an"
+    },
+    {
+     "l": "la°-ta nam-ta",
+     "l_open": true,
+     "l_restored": "e₁₁-de₃"
+    },
+    {
+     "l": "x x",
+     "l_open": true
+    }
    ]
   },
   {
@@ -1327,17 +3151,82 @@
     "text_rank_worst": 1.61
    },
    "ebl_status": "unknown",
-   "text": [
-    "                                          [… | …] x x",
-    "                         e₂-gi₆-par₃-ke₄° [… | …] lugal° d-en-lil₂-še₃ gal₂",
-    "                      gašan e₂-an-ki-ke₄° [… | …] ma° d",
-    "                        gašan tur₃ amaš-a [… | …] gašan° an-ki-a gašan bulug₃°",
-    "                      d-da-da nu-nus ša₆° [… | …] ga gašan ki ku₃-ga-ke₄ gašan",
-    "                           dumu° sag e₂-a [… | …] gašan° uri₂-ki-ma gašan°",
-    "                             dub° šir₃-ra [… | …] e₂-giš-nu₁₁-gal",
-    "                            dub° lil₂-la₂ [… | …] e₂-gi₆-par₃ ku₃-ga",
-    "                             la° ama° gu° [… | …] ni°-du₃-ir",
-    "                                      la° [… | …] x"
+   "rows": [
+    {
+     "l_open": true
+    },
+    {
+     "r": "x x",
+     "l_open": true,
+     "r_open": true
+    },
+    {
+     "l": "e₂-gi₆-par₃-ke₄°",
+     "r": "lugal° d-en-lil₂-še₃ gal₂",
+     "l_open": true,
+     "r_open": true,
+     "r_restored": "nam-en nam"
+    },
+    {
+     "l": "gašan e₂-an-ki-ke₄°",
+     "r": "ma° d",
+     "l_open": true,
+     "r_open": true,
+     "r_restored": "er₂-šem₃"
+    },
+    {
+     "l": "gašan tur₃ amaš-a",
+     "r": "gašan° an-ki-a gašan bulug₃°",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "ke₄",
+     "r_restored": "egi₂ mah"
+    },
+    {
+     "l": "d-da-da nu-nus ša₆°",
+     "r": "ga gašan ki ku₃-ga-ke₄ gašan",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "ga",
+     "r_restored": "gašan du₆-ku₃"
+    },
+    {
+     "l": "dumu° sag e₂-a",
+     "r": "gašan° uri₂-ki-ma gašan°",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "ke₄"
+    },
+    {
+     "l": "dub° šir₃-ra",
+     "r": "e₂-giš-nu₁₁-gal",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "gu₁₀",
+     "r_restored": "gašan"
+    },
+    {
+     "l": "dub° lil₂-la₂",
+     "r": "e₂-gi₆-par₃ ku₃-ga",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "gu₁₀",
+     "r_restored": "gašan"
+    },
+    {
+     "l": "la° ama° gu°",
+     "r": "ni°-du₃-ir",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "nu-NE"
+    },
+    {
+     "l": "la°",
+     "r": "x",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "gu₁₀"
+    }
    ]
   },
   {
@@ -1423,14 +3312,103 @@
     "text_rank_worst": 1.1
    },
    "ebl_status": "unknown",
-   "text": [
-    "                  E₂ ni-ip-pu₂-ri URU-ka° [… | …] u₂ he₂",
-    "        šu°-me-ša₄ ki-tuš ša₃ du₁₀-ga-zu° [… | …] gud₃° im-ma-an-us₂-sa",
-    "             E₂ MIN šu-bat ṭu-ub lib₃-bi° [… | …] ia qin-na liq-nun",
-    "                     gidlam°-zu ki-sikil° [… | …] ši-in-te-en-te-en",
-    "                                ir°-ti-ka [… | …] li-šap-ši-ih",
-    "                            un°-na-ab-be₂ [… | …] a-ṣi-šu₂ e₃-a-ni-ta",
-    "                                   bi°-ši [… | …] di ur-sag-ga₂-ke₄"
+   "rows": [
+    {
+     "l": "nin°-urta-ke₄ uru₂ ki ag₂-zu",
+     "l_open": true,
+     "l_restored": "še₃ ša₃-zu he₂-en-hug-ge₂₆"
+    },
+    {
+     "l": "li° d-MIN ina a-li-ka ša₂ ta°",
+     "l_open": true,
+     "l_restored": "ram-mu lib₃-ba-ka li-nu-uh"
+    },
+    {
+     "l": "nibru°-ki-ke₄ uru₂ ki ag₂-zu°",
+     "l_open": true,
+     "l_restored": "še₃ ša₃-zu he₂-en-hug-ge₂₆"
+    },
+    {
+     "l": "E₂ ni-ip-pu₂-ri URU-ka°",
+     "r": "u₂ he₂",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "ša₂ ta-ram-mu lib₃-ba-ka li-nu-uh",
+     "r_restored": "d-a-nun-na dingir šeš-gu₁₀ d-a-nun-na-ku i-lu"
+    },
+    {
+     "l": "šu°-me-ša₄ ki-tuš ša₃ du₁₀-ga-zu°",
+     "r": "gud₃° im-ma-an-us₂-sa",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "asila₄ ku₄-ku₄-da-zu-ne",
+     "r_restored": "mušen dal-la-bi iri-gu₁₀-a"
+    },
+    {
+     "l": "E₂ MIN šu-bat ṭu-ub lib₃-bi°",
+     "r": "ia qin-na liq-nun",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "ka ina ri-ša₂-a-ti ina e-re-bi-ka",
+     "r_restored": "URU"
+    },
+    {
+     "l": "gidlam°-zu ki-sikil°",
+     "r": "ši-in-te-en-te-en",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "d-nin-nibru-ki-ke₄",
+     "r_restored": "lu₂ kar-ra-bi gissu-gu₁₀-še₃ ni₂ he₂-en"
+    },
+    {
+     "l": "ir°-ti-ka",
+     "r": "li-šap-ši-ih",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "ar-da-ti d-MIN",
+     "r_restored": "mu-na-rib-šu₂-un"
+    },
+    {
+     "l": "un°-na-ab-be₂",
+     "r": "a-ṣi-šu₂ e₃-a-ni-ta",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "bar-ra-zu mu-un-na-ab-be₂",
+     "r_restored": "e₂ d-en-lil₂-la₂-ta iš-tu E₂ d-MIN i-na"
+    },
+    {
+     "l": "bi°-ši",
+     "r": "di ur-sag-ga₂-ke₄",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "ša₂ ka-bat-ti-ka qi₂-bi-ši",
+     "r_restored": "sag-ki zalag₂-ga zi-me nam-ru-ti ša₂ qar-ra"
+    },
+    {
+     "r": "nin°-urta-ka-ta",
+     "r_open": true,
+     "r_restored": "inim sa₆-ga d"
+    },
+    {
+     "r": "ša₂° d-MIN",
+     "r_open": true,
+     "r_restored": "a-mat da-me-eq-ti"
+    },
+    {
+     "r": "in-tuku-am₃",
+     "r_open": true,
+     "r_restored": "d-nin-kar-nun-na geš d-MIN iš-me-e-ma bi₂"
+    },
+    {
+     "r": "ab°-be₂",
+     "r_open": true,
+     "r_restored": "en d-nin-urta-ra mu-un-na-an-gub siškur₂ mu-un-na"
+    },
+    {
+     "r": "bi°",
+     "r_open": true,
+     "r_restored": "a-na be-li d-MIN iz-ziz-ma tas-li-ta i-qab"
+    }
    ]
   },
   {
@@ -1472,13 +3450,116 @@
     "text_rank_worst": 1.39
    },
    "ebl_status": "unknown",
-   "text": [
-    "                           na₄-KIŠIB na₄° [… | ‖ na₄-KIŠIB MU AD-A-NI°",
-    "                                na₄-KIŠIB [… | …] na₄°-KIŠIB MU AMA-A",
-    "                               na₄-KIŠIB° [… | …] KIŠIB° MU ŠEŠ-A-NI°",
-    "                               na₄-KIŠIB° [… | …] KIŠIB° MU NIN-A",
-    "                               na₄-KIŠIB° [… | …] KIŠIB° MU x",
-    "                               na₄-KIŠIB° [… | …] MU ŠEŠ"
+   "rows": [
+    {
+     "r": "na₄-KIŠIB MU"
+    },
+    {
+     "r": "na₄-KIŠIB MU-šu₂ x"
+    },
+    {
+     "r": "na₄-KIŠIB MU-šu₂ x"
+    },
+    {
+     "r": "na₄-KIŠIB MU-šu₂ KU₃-BABBAR"
+    },
+    {
+     "r": "na₄-KIŠIB MU-šu₂ KU₃-SIG₁₇°"
+    },
+    {
+     "r": "na₄-KIŠIB MU-šu₂ i-hi°"
+    },
+    {
+     "r": "na₄°-KIŠIB MU-šu₂ ih-liq°",
+     "r_open": true
+    },
+    {
+     "r": "na₄°-KIŠIB MU-šu₂ im-x",
+     "r_open": true
+    },
+    {
+     "r": "na₄-KIŠIB MU KUR₂ it"
+    },
+    {
+     "l": "na₄-KIŠIB na₄°",
+     "r": "na₄-KIŠIB MU AD-A-NI°",
+     "l_open": true
+    },
+    {
+     "l": "na₄-KIŠIB",
+     "r": "na₄°-KIŠIB MU AMA-A",
+     "l_open": true,
+     "r_open": true,
+     "parallel": {
+      "ids": [
+       "K.3687"
+      ],
+      "n": 1,
+      "gap": "GU₂-šu₂ DU₈ GAM DIŠ"
+     }
+    },
+    {
+     "l": "na₄-KIŠIB°",
+     "r": "KIŠIB° MU ŠEŠ-A-NI°",
+     "l_open": true,
+     "r_open": true,
+     "r_restored": "na₄",
+     "split": true,
+     "predicted": true,
+     "parallel": {
+      "ids": [
+       "K.4212",
+       "Rm.320",
+       "Sm.801"
+      ],
+      "n": 3,
+      "gap": ""
+     }
+    },
+    {
+     "l": "na₄-KIŠIB°",
+     "r": "KIŠIB° MU NIN-A",
+     "l_open": true,
+     "r_open": true,
+     "r_restored": "na₄",
+     "split": true,
+     "predicted": true,
+     "parallel": {
+      "ids": [
+       "K.4212",
+       "Rm.320",
+       "Sm.801"
+      ],
+      "n": 3,
+      "gap": ""
+     }
+    },
+    {
+     "l": "na₄-KIŠIB°",
+     "r": "KIŠIB° MU x",
+     "l_open": true,
+     "r_open": true,
+     "r_restored": "na₄",
+     "split": true,
+     "predicted": true,
+     "parallel": {
+      "ids": [
+       "K.4212",
+       "Rm.320",
+       "Sm.801"
+      ],
+      "n": 3,
+      "gap": ""
+     }
+    },
+    {
+     "l": "na₄-KIŠIB°",
+     "r": "MU ŠEŠ",
+     "l_open": true,
+     "r_open": true,
+     "r_restored": "na₄-KIŠIB",
+     "predicted": true
+    }
    ]
   },
   {
@@ -1519,11 +3600,114 @@
     "text_rank_worst": 2.89
    },
    "ebl_status": "unknown",
-   "text": [
-    "                          DIŠ mul-SAG-ME° [… | …] ME°-GAR",
-    "                          DIŠ mul-SAG-ME° [… | …] ME°-GAR ana EGIR mul°",
-    "                             DIŠ mul-SAG° [… | …] ME-GAR ana ZA₃ mul°",
-    "                                 DIŠ mul° [… | …] SAG°-ME-GAR ana GUB₃ mul°"
+   "rows": [
+    {
+     "l": "DIŠ mul-SAG°",
+     "l_open": true,
+     "l_restored": "ME-GAR"
+    },
+    {
+     "l": "DIŠ mul-SAG",
+     "l_open": true,
+     "l_restored": "ME-GAR"
+    },
+    {
+     "l": "DIŠ mul-SAG-ME°",
+     "r": "ME°-GAR",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "GAR",
+     "r_restored": "DIŠ mul-SAG",
+     "split": true,
+     "predicted": true,
+     "parallel": {
+      "ids": [
+       "1880,0719.103",
+       "1881,0204.280",
+       "1889,0426.3",
+       "1891,0509.164",
+       "BM.98594"
+      ],
+      "n": 118,
+      "gap": ""
+     }
+    },
+    {
+     "l": "DIŠ mul-SAG-ME°",
+     "r": "ME°-GAR ana EGIR mul°",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "GAR",
+     "r_restored": "DIŠ mul-SAG",
+     "split": true,
+     "predicted": true,
+     "parallel": {
+      "ids": [
+       "1880,0719.103",
+       "1881,0204.280",
+       "1889,0426.3",
+       "1891,0509.164",
+       "BM.98594"
+      ],
+      "n": 118,
+      "gap": ""
+     }
+    },
+    {
+     "l": "DIŠ mul-SAG°",
+     "r": "ME-GAR ana ZA₃ mul°",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "ME-GAR",
+     "r_restored": "DIŠ mul-SAG",
+     "predicted": true,
+     "parallel": {
+      "ids": [
+       "1880,0719.103",
+       "1881,0204.280",
+       "1889,0426.3",
+       "1891,0509.164",
+       "BM.99065"
+      ],
+      "n": 52,
+      "gap": ""
+     }
+    },
+    {
+     "l": "DIŠ mul°",
+     "r": "SAG°-ME-GAR ana GUB₃ mul°",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "SAG-ME-GAR",
+     "r_restored": "DIŠ mul",
+     "predicted": true,
+     "parallel": {
+      "ids": [
+       "1889,0426.3",
+       "1891,0509.164",
+       "DT.51",
+       "K.12164",
+       "K.12803"
+      ],
+      "n": 16,
+      "gap": ""
+     }
+    },
+    {
+     "r": "SAG°-ME-GAR ana mul-KU₆ TE x",
+     "r_open": true,
+     "r_restored": "DIŠ mul"
+    },
+    {
+     "r": "SAG°-ME-GAR ana SAG mul-KU₆°",
+     "r_open": true,
+     "r_restored": "DIŠ mul"
+    },
+    {
+     "r": "ME-GAR ana SAG mul",
+     "r_open": true,
+     "r_restored": "DIŠ mul-SAG"
+    }
    ]
   },
   {
@@ -1563,17 +3747,176 @@
     "text_rank_worst": 5.3
    },
    "ebl_status": "unknown",
-   "text": [
-    "                                     gu₄° [… | …] dilmun-ki nigin₂-u₃ uru₂-zu u₆ ga-e-de₃",
-    "                                umun kur° [… | …] kur-ra nigin-u₃-na",
-    "                               umun dug₄° [… | …] du₁₁-ga zi-da nigin-u₃-na",
-    "                                    d-mu° [… | …] ul-lil₂ a-a ka-nag-ga₂ nigin-u₃-na",
-    "                                    sipa° [… | …] sag-gi₆-ga nigin-u₃-na",
-    "                                   i-bi₂° [… | …] bi₂° du₈ ni₂-te-na nigin-u₃-na",
-    "                                am erin₂° [… | …] na di-di nigin-u₃-na",
-    "                                  u₃ lul° [… | …] lul°-la ku-ku nigin-u₃-na",
-    "                               umun d-am° [… | …] am-an-ki nigin-u₃-na",
-    "                                  ur-sag° [… | …] d-asar-lu₂-hi nigin°-u₃-na"
+   "rows": [
+    {
+     "r": "nigin₂°-u₃ uru₂-zu u₆ ga-e-de₃",
+     "r_open": true,
+     "r_restored": "dilmun-ki"
+    },
+    {
+     "l": "gu₄°",
+     "r": "dilmun-ki nigin₂-u₃ uru₂-zu u₆ ga-e-de₃",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "sun₂ e-lum gu₄-sun₂ mu-zu kur-kur-še₃",
+     "r_restored": "alim-ma"
+    },
+    {
+     "l": "umun kur°",
+     "r": "kur-ra nigin-u₃-na",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "kur-ra gu₄-sun₂ mu-zu kur-kur-še₃",
+     "r_restored": "umun kur",
+     "predicted": true,
+     "parallel": {
+      "ids": [
+       "1879,0708.322",
+       "BM.128024",
+       "K.13517",
+       "K.17571",
+       "K.2003"
+      ],
+      "n": 15,
+      "gap": ""
+     }
+    },
+    {
+     "l": "umun dug₄°",
+     "r": "du₁₁-ga zi-da nigin-u₃-na",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "ga zi-da gu₄-sun₂ mu-zu kur-kur-še₃",
+     "r_restored": "umun"
+    },
+    {
+     "l": "d-mu°",
+     "r": "ul-lil₂ a-a ka-nag-ga₂ nigin-u₃-na",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "ul-lil₂ a-a ka-nag-ga₂ gu₄-sun₂ mu-zu kur-kur-še₃",
+     "r_restored": "d-mu",
+     "predicted": true,
+     "parallel": {
+      "ids": [
+       "1879,0708.322",
+       "1881,0204.303",
+       "1881,0727.203",
+       "1881,0727.66",
+       "BM.128024"
+      ],
+      "n": 67,
+      "gap": ""
+     }
+    },
+    {
+     "l": "sipa°",
+     "r": "sag-gi₆-ga nigin-u₃-na",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "sag-gig₂-ga gu₄-sun₂ mu-zu kur-kur-še₃",
+     "r_restored": "sipa"
+    },
+    {
+     "l": "i-bi₂°",
+     "r": "bi₂° du₈ ni₂-te-na nigin-u₃-na",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "du₈ ni₂-te-na gu₄-sun₂ mu-zu kur-kur-še₃",
+     "r_restored": "i",
+     "split": true,
+     "predicted": true,
+     "parallel": {
+      "ids": [
+       "K.2003",
+       "K.4981",
+       "K.5157",
+       "K.8213",
+       "K.9056"
+      ],
+      "n": 6,
+      "gap": ""
+     }
+    },
+    {
+     "l": "am erin₂°",
+     "r": "na di-di nigin-u₃-na",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "na di-di gu₄-sun₂ mu-zu kur-kur-še₃",
+     "r_restored": "am erin₂",
+     "predicted": true,
+     "parallel": {
+      "ids": [
+       "K.1296",
+       "K.13665",
+       "K.2003",
+       "K.4981",
+       "K.5992"
+      ],
+      "n": 7,
+      "gap": ""
+     }
+    },
+    {
+     "l": "u₃ lul°",
+     "r": "lul°-la ku-ku nigin-u₃-na",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "la ku-ku gu₄-sun₂ mu-zu kur-kur-še₃",
+     "r_restored": "u₃",
+     "split": true,
+     "predicted": true,
+     "parallel": {
+      "ids": [
+       "1881,0727.203",
+       "K.193",
+       "K.2003",
+       "K.4981",
+       "K.5157"
+      ],
+      "n": 7,
+      "gap": ""
+     }
+    },
+    {
+     "l": "umun d-am°",
+     "r": "am-an-ki nigin-u₃-na",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "an-ki gu₄-sun₂ mu-zu kur-kur-še₃",
+     "r_restored": "umun d"
+    },
+    {
+     "l": "ur-sag°",
+     "r": "d-asar-lu₂-hi nigin°-u₃-na",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "d-asal-lu₂-hi gu₄-sun₂ mu-zu kur-kur-še₃",
+     "r_restored": "ur-sag",
+     "predicted": true,
+     "parallel": {
+      "ids": [
+       "1879,0708.23",
+       "BM.141781",
+       "K.193",
+       "K.2003",
+       "K.4741"
+      ],
+      "n": 12,
+      "gap": ""
+     }
+    },
+    {
+     "r": "bi-lu-lu nigin°-u₃-na",
+     "r_open": true,
+     "r_restored": "umun d-en"
+    },
+    {
+     "r": "ze₂°-eb-ba-sa₄",
+     "r_open": true,
+     "r_restored": "ur-sag d-mu"
+    }
    ]
   },
   {
@@ -1616,12 +3959,85 @@
     "text_rank_worst": 2.64
    },
    "ebl_status": "unknown",
-   "text": [
-    "             na₄-KIŠIB MU-šu₂ na₄-ZA-GIN₃ [… | …] na₄°",
-    "            na₄-KIŠIB MU-šu₂ na₄-DU₈-ŠI-A [… | …] na₄°",
-    "    na₄-KIŠIB MU-šu₂ na₄-NIR₂-BABBAR-DILI [… | …] na₄°",
-    "       na₄-KIŠIB MU-šu₂ na₄-NIR₂-MUŠ-GIR₂ [… | …] na₄°",
-    "                 na₄-KIŠIB MU-šu₂ na₄-GUG [… | …] na₄°"
+   "rows": [
+    {
+     "l": "na₄-KIŠIB na₄-U₅",
+     "l_open": true,
+     "l_restored": "RI₂-ZU"
+    },
+    {
+     "l": "na₄-KIŠIB na₄-GUG",
+     "l_open": true,
+     "l_restored": "GAZI-sar"
+    },
+    {
+     "l": "na₄-KIŠIB na₄-d-LAMMA",
+     "l_open": true,
+     "l_restored": "GAR DINGIR"
+    },
+    {
+     "l": "na₄-KIŠIB na₄-ŠIM°-BI-ZI",
+     "l_open": true,
+     "l_restored": "DA"
+    },
+    {
+     "l": "na₄-KIŠIB MU-šu₂ na₄-KA-GI-NA°",
+     "l_open": true
+    },
+    {
+     "l": "na₄-KIŠIB MU-šu₂ na₄-ZA-GIN₃",
+     "r": "na₄°",
+     "l_open": true,
+     "r_open": true
+    },
+    {
+     "l": "na₄-KIŠIB MU-šu₂ na₄-DU₈-ŠI-A",
+     "r": "na₄°",
+     "l_open": true,
+     "r_open": true
+    },
+    {
+     "l": "na₄-KIŠIB MU-šu₂ na₄-NIR₂-BABBAR-DILI",
+     "r": "na₄°",
+     "l_open": true,
+     "r_open": true
+    },
+    {
+     "l": "na₄-KIŠIB MU-šu₂ na₄-NIR₂-MUŠ-GIR₂",
+     "r": "na₄°",
+     "l_open": true,
+     "r_open": true
+    },
+    {
+     "l": "na₄-KIŠIB MU-šu₂ na₄-GUG",
+     "r": "na₄°",
+     "l_open": true,
+     "r_open": true
+    },
+    {
+     "l": "na₄-KIŠIB MU-šu₂ na₄-ab-aš-mi",
+     "l_open": true
+    },
+    {
+     "l": "na₄-KIŠIB MU-šu₂ na₄-UGU-AŠ₂",
+     "l_open": true,
+     "l_restored": "GI₄-GI₄"
+    },
+    {
+     "l": "na₄-KIŠIB MU-šu₂ na₄-AŠ₂-GI₄°",
+     "l_open": true,
+     "l_restored": "GI₄"
+    },
+    {
+     "l": "na₄-KIŠIB MU-šu₂ na₄-mar°",
+     "l_open": true,
+     "l_restored": "hal-lu₄"
+    },
+    {
+     "l": "na₄",
+     "l_open": true,
+     "l_restored": "DAG-GAZ"
+    }
    ]
   },
   {
@@ -1681,16 +4097,133 @@
     "text_rank_worst": 1.1
    },
    "ebl_status": "unknown",
-   "text": [
-    "                MUL₂ mul₂-ŠU-GI mul₂-a-nu [… | …] mul°",
-    "                            mul₂-GIR₂-TAB [… | …] mul",
-    "         mul°-SIPA-ZI-AN-NA mul-UR-A mul° [… | …] mul°-MAŠ-TAB-BA°",
-    "     nu° KI-GUB KUR₂-KUR₂ mul-UD-KA-DUH-A [… | …] mul°-UR-GU",
-    "     mul°-KAK-SI-SA₂ mul-MAŠ-TAB-BA u mul [… | …] mul°-ŠU-GI°",
-    "            LA° mul-KUŠU₂ mul₂-TI₈-mušen° [… | …] mul-UZ₃",
-    "         PAN u mul-MAŠ-TAB-BA-GAL-GAL KUR [… | …] MEŠ° šu-ut d-en-lil₂",
-    "                  mul°-NU-MUŠ-DA mul-SIM° [… | …] MAH mul-AŠ-GAN₂",
-    "                                mul°-UGA° [… | …] ni-tu₄ MUL-MUL"
+   "rows": [
+    {
+     "l": "IKU° mul",
+     "l_open": true,
+     "l_restored": "dili-bat mul-APIN KUR-MEŠ-nim-ma"
+    },
+    {
+     "l": "mul-NIN-MAH mul°",
+     "l_open": true,
+     "l_restored": "zi-ba-ni-tum u mul-EN-TE-NA-BAR-HUM ŠU₂-MEŠ"
+    },
+    {
+     "l": "MUL₂ mul₂-ŠU-GI mul₂-a-nu",
+     "r": "mul°",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "ni-tum KUR-MEŠ-nim-ma"
+    },
+    {
+     "l": "mul₂-GIR₂-TAB",
+     "r": "mul",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "mul-LUGAL ŠU₂-MEŠ",
+     "r_restored": "mul"
+    },
+    {
+     "l": "mul°-SIPA-ZI-AN-NA mul-UR-A mul°",
+     "r": "mul°-MAŠ-TAB-BA°",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "MUŠ KUR-MEŠ-nim-ma",
+     "r_restored": "mul",
+     "split": true
+    },
+    {
+     "l": "nu° KI-GUB KUR₂-KUR₂ mul-UD-KA-DUH-A",
+     "r": "mul°-UR-GU",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "u mul-UZ₃ ŠU₂-MEŠ",
+     "r_restored": "mul"
+    },
+    {
+     "l": "mul°-KAK-SI-SA₂ mul-MAŠ-TAB-BA u mul",
+     "r": "mul°-ŠU-GI°",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "šul-pa-e₃-a KUR-MEŠ-nim-ma",
+     "r_restored": "mul"
+    },
+    {
+     "l": "LA° mul-KUŠU₂ mul₂-TI₈-mušen°",
+     "r": "mul-UZ₃",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "ŠU₂-MEŠ",
+     "r_restored": "mul"
+    },
+    {
+     "l": "PAN u mul-MAŠ-TAB-BA-GAL-GAL KUR",
+     "r": "MEŠ° šu-ut d-en-lil₂",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "MEŠ-nim-ma",
+     "r_restored": "12 MUL"
+    },
+    {
+     "l": "mul°-NU-MUŠ-DA mul-SIM°",
+     "r": "MAH mul-AŠ-GAN₂",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "MAH u mul-da-mu ŠU₂-MEŠ",
+     "r_restored": "mul-SIM",
+     "predicted": true
+    },
+    {
+     "l": "mul°-UGA°",
+     "r": "ni-tu₄ MUL-MUL",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "u mul-ŠU-PA KUR-MEŠ-nim-ma",
+     "r_restored": "mul-a-nu"
+    },
+    {
+     "r": "GU₄°-AN-NA mul-SIPA-ZI-AN-NA",
+     "r_open": true,
+     "r_restored": "mul"
+    },
+    {
+     "r": "GAG°-SI-SA₂ mul-UGA-mušen",
+     "r_open": true,
+     "r_restored": "mul"
+    },
+    {
+     "r": "AB-SIN₂ mul-zi-ba-ni-tu₄",
+     "r_open": true,
+     "r_restored": "mul"
+    },
+    {
+     "r": "mul°-DINGIR-TUŠ-A-MEŠ mul-TI₈-mušen",
+     "r_open": true
+    },
+    {
+     "r": "12 MUL-MEŠ šu-ut d-a-nim"
+    },
+    {
+     "r": "mul-GU-LA mul-UDU-IDIM ša₂ ina KUN-MEŠ"
+    },
+    {
+     "r": "mul-NU-MUŠ-DA mul-KU₆"
+    },
+    {
+     "r": "mul-d-u₂-ge-e mul-DAR-LUGAL-mušen"
+    },
+    {
+     "r": "mul-NUN-ki mul-NIN-MAH"
+    },
+    {
+     "r": "mul-šullat₂ u d-haniš₂ mul-šar₂-ur₄ d-šar₂-gaz"
+    },
+    {
+     "r": "mul-pa-bil₂-sag mul-SUHUR-MAŠ₂-ku₆"
+    },
+    {
+     "r": "12 MUL-MEŠ šu-ut d-e₂-a"
+    }
    ]
   },
   {
@@ -1798,17 +4331,96 @@
     "text_rank_worst": 1.61
    },
    "ebl_status": "unknown",
-   "text": [
-    "                       du° i₃-gub-be₂-en° [… | …] mu-un-ši-x",
-    "                                   mu°-lu [… | …] x x",
-    "                                   mu°-lu [… | …] er₂ im-ma-šeš₂-šeš₂°",
-    "                            be₂°-en mu-lu [… | …] a-še-er",
-    "                                   mu°-lu [… | …] a-še-er ba-an-ma-ma",
-    "                                       ku [… | …] mu°-lu",
-    "                            be₂°-en mu-lu [… | …] mu°-lu",
-    "                                       ku [… | …] mu°-lu",
-    "                                numun zi° [… | …] mu°-lu",
-    "                               a-su₃-su₃° [… | …] x x il₂"
+   "rows": [
+    {
+     "l": "x x x x",
+     "l_open": true
+    },
+    {
+     "l": "mu-lu",
+     "l_open": true
+    },
+    {
+     "l": "du° i₃-gub-be₂-en°",
+     "r": "mu-un-ši-x",
+     "l_open": true,
+     "r_open": true,
+     "parallel": {
+      "ids": [
+       "K.5271",
+       "Rm.317"
+      ],
+      "n": 2,
+      "gap": "i-bi₂ zi bar"
+     }
+    },
+    {
+     "l": "mu°-lu",
+     "r": "x x",
+     "l_open": true,
+     "r_open": true
+    },
+    {
+     "l": "mu°-lu",
+     "r": "er₂ im-ma-šeš₂-šeš₂°",
+     "l_open": true,
+     "r_open": true
+    },
+    {
+     "l": "be₂°-en mu-lu",
+     "r": "a-še-er",
+     "l_open": true,
+     "r_open": true
+    },
+    {
+     "l": "mu°-lu",
+     "r": "a-še-er ba-an-ma-ma",
+     "l_open": true,
+     "r_open": true
+    },
+    {
+     "l": "ku",
+     "r": "mu°-lu",
+     "l_open": true,
+     "r_open": true
+    },
+    {
+     "l": "be₂°-en mu-lu",
+     "r": "mu°-lu",
+     "l_open": true,
+     "r_open": true,
+     "parallel": {
+      "ids": [
+       "K.4741"
+      ],
+      "n": 1,
+      "gap": "zi"
+     }
+    },
+    {
+     "l": "ku",
+     "r": "mu°-lu",
+     "l_open": true,
+     "r_open": true
+    },
+    {
+     "l": "numun zi°",
+     "r": "mu°-lu",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "da-gen"
+    },
+    {
+     "l": "a-su₃-su₃°",
+     "r": "x x il₂",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "ra-gen"
+    },
+    {
+     "r": "x A AN x x x x x",
+     "r_open": true
+    }
    ]
   },
   {
@@ -1854,17 +4466,149 @@
     "text_rank_worst": 5.3
    },
    "ebl_status": "unknown",
-   "text": [
-    "                                      DIŠ [… | …] ŠU",
-    "                             DIŠ ina iti° [… | …] iti°-NE",
-    "                             DIŠ ina iti° [… | …] iti°-KIN",
-    "                             DIŠ ina iti° [… | …] iti°-KIN MIN-KAM₂-MA",
-    "                             DIŠ ina iti° [… | …] DU₆",
-    "                             DIŠ ina iti° [… | …] APIN",
-    "                             DIŠ ina iti° [… | …] GAN°",
-    "                             DIŠ ina iti° [… | …] AB°",
-    "                             DIŠ ina iti° [… | …] ZIZ₂°",
-    "                                      DIŠ [… | …] ŠE"
+   "rows": [
+    {
+     "r": "iti°-BARA₂ TA UD-1-KAM₂ EN UD-30-KAM₂ lu KUN°",
+     "r_open": true,
+     "r_restored": "DIŠ ina"
+    },
+    {
+     "r": "lu° BARA₂-SI-GA lu IM-DU₃-A DU₃-uš",
+     "r_open": true
+    },
+    {
+     "r": "iti-BARA₂ MIN-KAM₂-MA",
+     "r_open": true,
+     "r_restored": "DIŠ ina"
+    },
+    {
+     "r": "iti°-GU₄",
+     "r_open": true,
+     "r_restored": "DIŠ ina"
+    },
+    {
+     "r": "SIG₄",
+     "r_open": true,
+     "r_restored": "DIŠ ina iti"
+    },
+    {
+     "l": "DIŠ",
+     "r": "ŠU",
+     "l_open": true,
+     "r_open": true,
+     "r_restored": "DIŠ ina iti"
+    },
+    {
+     "l": "DIŠ ina iti°",
+     "r": "iti°-NE",
+     "l_open": true,
+     "r_open": true,
+     "r_restored": "DIŠ ina",
+     "split": true,
+     "predicted": true,
+     "parallel": {
+      "ids": [
+       "1882,0522.501",
+       "1883,0118.424",
+       "1891,0509.21",
+       "1891,0509.211",
+       "K.10340"
+      ],
+      "n": 89,
+      "gap": ""
+     }
+    },
+    {
+     "l": "DIŠ ina iti°",
+     "r": "iti°-KIN",
+     "l_open": true,
+     "r_open": true,
+     "r_restored": "DIŠ ina",
+     "split": true,
+     "predicted": true,
+     "parallel": {
+      "ids": [
+       "1879,0708.246",
+       "1881,0204.206",
+       "1881,0204.476",
+       "1882,0522.501",
+       "1891,0509.21"
+      ],
+      "n": 100,
+      "gap": ""
+     }
+    },
+    {
+     "l": "DIŠ ina iti°",
+     "r": "iti°-KIN MIN-KAM₂-MA",
+     "l_open": true,
+     "r_open": true,
+     "r_restored": "DIŠ ina",
+     "split": true,
+     "predicted": true,
+     "parallel": {
+      "ids": [
+       "1879,0708.246",
+       "1881,0204.206",
+       "1881,0204.476",
+       "1882,0522.501",
+       "1891,0509.21"
+      ],
+      "n": 100,
+      "gap": ""
+     }
+    },
+    {
+     "l": "DIŠ ina iti°",
+     "r": "DU₆",
+     "l_open": true,
+     "r_open": true,
+     "r_restored": "DIŠ ina iti",
+     "predicted": true
+    },
+    {
+     "l": "DIŠ ina iti°",
+     "r": "APIN",
+     "l_open": true,
+     "r_open": true,
+     "r_restored": "DIŠ ina iti",
+     "predicted": true
+    },
+    {
+     "l": "DIŠ ina iti°",
+     "r": "GAN°",
+     "l_open": true,
+     "r_open": true,
+     "r_restored": "DIŠ ina iti",
+     "predicted": true
+    },
+    {
+     "l": "DIŠ ina iti°",
+     "r": "AB°",
+     "l_open": true,
+     "r_open": true,
+     "r_restored": "DIŠ ina iti",
+     "predicted": true
+    },
+    {
+     "l": "DIŠ ina iti°",
+     "r": "ZIZ₂°",
+     "l_open": true,
+     "r_open": true,
+     "r_restored": "DIŠ ina iti",
+     "predicted": true
+    },
+    {
+     "l": "DIŠ",
+     "r": "ŠE",
+     "l_open": true,
+     "r_open": true,
+     "r_restored": "DIŠ ina iti"
+    },
+    {
+     "r": "x",
+     "r_open": true
+    }
    ]
   },
   {
@@ -1936,11 +4680,67 @@
     "text_rank_worst": 2.08
    },
    "ebl_status": "unknown",
-   "text": [
-    "                                     DIŠ° [… | …] DIŠ° U₄-8-KAM",
-    "                         DIŠ ina iti-ZIZ₂ [… | …] 9-KAM",
-    "                   DIŠ ina iti-ZIZ₂ U₄-15 [… | …] KAM°",
-    "                 DIŠ ina iti-ŠE U₄-1-KAM° [… | …] KAM°"
+   "rows": [
+    {
+     "r": "DIŠ ina°"
+    },
+    {
+     "r": "DIŠ U₄"
+    },
+    {
+     "r": "DIŠ U₄-3"
+    },
+    {
+     "r": "DIŠ U₄-4-KAM°"
+    },
+    {
+     "r": "DIŠ U₄-5-KAM"
+    },
+    {
+     "r": "DIŠ U₄-6-KAM"
+    },
+    {
+     "r": "DIŠ U₄-7-KAM"
+    },
+    {
+     "l": "DIŠ°",
+     "r": "DIŠ° U₄-8-KAM",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "ina iti",
+     "split": true
+    },
+    {
+     "l": "DIŠ ina iti-ZIZ₂",
+     "r": "9-KAM",
+     "l_open": true,
+     "r_open": true,
+     "r_restored": "DIŠ U₄"
+    },
+    {
+     "l": "DIŠ ina iti-ZIZ₂ U₄-15",
+     "r": "KAM°",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "KAM",
+     "r_restored": "DIŠ U₄-10"
+    },
+    {
+     "l": "DIŠ ina iti-ŠE U₄-1-KAM°",
+     "r": "KAM°",
+     "l_open": true,
+     "r_open": true,
+     "r_restored": "DIŠ U₄-11",
+     "split": true
+    },
+    {
+     "l": "DIŠ ina iti-ŠE U₄-15-KAM x",
+     "l_open": true
+    },
+    {
+     "l": "IGI-DU₈-A-MEŠ u KUR",
+     "l_open": true
+    }
    ]
   },
   {
@@ -1978,23 +4778,185 @@
     "text_rank_worst": 0.0
    },
    "ebl_status": "unknown",
-   "text": [
-    "                         NUN° UR-SAG°-MEŠ [… | …] MU munus-SIG₅ TI°",
-    "                                 UMUŠ KUR [… | …] MU munus-SIG₅ TI°",
-    "     ana 15 GAR-in AŠ-TE KUR₂-ir UMUŠ KUR [… | …] KUR₂° ME₃ EDIN DU₃",
-    "            x-tu₂ KUR NUN ana KUR₂ NIGIN° [… | …] ut° ERIN₂-MU°",
-    "            x-tu₂ KUR KUR₂ ana NUN NIGIN° [… | …] ut° ERIN₂ KUR₂°",
-    "…EŠ GABA-RI-šu₂ LA₂-mi-ma NIG₂-ŠU-šu₂-nu° [… | …] ŠU°-KU₆ ša₂ ina se-ker ID₂ i-mu",
-    "                 giš-TUKUL-MEŠ GIG-MEŠ I₃ [… | …] ak° ša₂-niš SUHUŠ ERIN₂-MU GI-NA°",
-    "            UR°-SAG-MEŠ-MU pu-luh-tu₂ ŠUB [… | …] TAH₂ NU GI-NA",
-    "            SAG°-MEŠ KUR₂ pu-luh-tu₂ ŠUB° [… | …] IGI°-tu₄°",
-    "                             ŠUB-ti ERIN₂ [… | …] KUR₂° tu-šam-qat°",
-    "                         ŠUB-ti ERIN₂-ni° [… | …] ka° u₂-šam-qat°",
-    "                  NA-MEŠ KALAG-MEŠ nam-zi [… | …] x KUR₂ a-dak°",
-    "               GIN°-kam-ma d-IŠKUR RA-iṣ° [… | …] u₂-šam-x",
-    "                 NUN° GABA-RI NU TUKU-ši° [… | …] x ZI-am°",
-    "     MEŠ° NAM-KUR₂ KI DINGIR GID₂-DA-MEŠ° [… | …] x u₂",
-    "            KUR₂° GAL₂-ma NU GID₂-DA-MEŠ° [… | …] x x"
+   "rows": [
+    {
+     "r": "KUR₂ GAL₂-ma",
+     "r_open": true,
+     "r_restored": "BE MUR šer₃-še-ri SA₅ NAM"
+    },
+    {
+     "r": "ZI°-ib ME₃",
+     "r_open": true,
+     "r_restored": "BE"
+    },
+    {
+     "r": "šu₂° ZI-am-ma LUGAL UG₇°",
+     "r_open": true,
+     "r_restored": "BE MUR šer₃-še-ri SA₅-ma ina 150 MUR BUR₃ ŠUB-di hup"
+    },
+    {
+     "r": "ZI°-am-ma LUGAL GAZ-šu₂-nu",
+     "r_open": true,
+     "r_restored": "BE MUR šer₃-še-ri SA₅-ma ina 15 MUR BUR₃ ŠUB-di hup-šu₂"
+    },
+    {
+     "l": "NUN° UR-SAG°-MEŠ",
+     "r": "MU munus-SIG₅ TI°",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "TUKU-ši",
+     "r_restored": "BE MUR 15 ka-pi₂-iṣ ERIN₂-ni",
+     "parallel": {
+      "ids": [
+       "K.2232"
+      ],
+      "n": 1,
+      "gap": "u₂-a"
+     }
+    },
+    {
+     "l": "UMUŠ KUR",
+     "r": "MU munus-SIG₅ TI°",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "MAN-ni",
+     "r_restored": "BE MUR 150 ka-pi₂-iṣ ERIN₂ KUR₂"
+    },
+    {
+     "l": "ana 15 GAR-in AŠ-TE KUR₂-ir UMUŠ KUR",
+     "r": "KUR₂° ME₃ EDIN DU₃",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "MAN-ni",
+     "r_restored": "BE MUR 15 u 150 ka-pi₂-iṣ ERIN₂-ni u ERIN₂"
+    },
+    {
+     "l": "x-tu₂ KUR NUN ana KUR₂ NIGIN°",
+     "r": "ut° ERIN₂-MU°",
+     "l_open": true,
+     "r_open": true,
+     "r_restored": "BE MUR 15 na-par₂-qud KAR"
+    },
+    {
+     "l": "x-tu₂ KUR KUR₂ ana NUN NIGIN°",
+     "r": "ut° ERIN₂ KUR₂°",
+     "l_open": true,
+     "r_open": true,
+     "r_restored": "BE MUR 150 na-par₂-qud KAR"
+    },
+    {
+     "l": "MEŠ-ma LUGAL LUGAL-MEŠ GABA-RI-šu₂ LA₂-mi-ma NIG₂-ŠU-šu₂-nu°",
+     "r": "ŠU°-KU₆ ša₂ ina se-ker ID₂ i-mu",
+     "l_open": true,
+     "r_open": true,
+     "r_restored": "BE MUR 15 u 150 na-par₂-qud BA₃-ut d-utu-he₂-gal₂"
+    },
+    {
+     "l": "giš-TUKUL-MEŠ GIG-MEŠ I₃",
+     "r": "ak° ša₂-niš SUHUŠ ERIN₂-MU GI-NA°",
+     "l_open": true,
+     "r_open": true,
+     "r_restored": "BE MUR 15 ta-li-il re-ṣu-ut ERIN₂ NUN DINGIR GIN"
+    },
+    {
+     "l": "UR°-SAG-MEŠ-MU pu-luh-tu₂ ŠUB",
+     "r": "TAH₂ NU GI-NA",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "ŠUB-di",
+     "r_restored": "SUHUŠ ERIN₂"
+    },
+    {
+     "l": "SAG°-MEŠ KUR₂ pu-luh-tu₂ ŠUB°",
+     "r": "IGI°-tu₄°",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "ŠUB-di",
+     "r_restored": "BE MUR 15 u 150 ta-li-il IGI"
+    },
+    {
+     "l": "ŠUB-ti ERIN₂",
+     "r": "KUR₂° tu-šam-qat°",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "ni",
+     "r_restored": "BE MUR 15 ta-li-il-ma u ŠU-SI MUR MURUB₄ ana 15 TE-at ERIN₂-TAH₂"
+    },
+    {
+     "l": "ŠUB-ti ERIN₂-ni°",
+     "r": "ka° u₂-šam-qat°",
+     "l_open": true,
+     "r_open": true,
+     "r_restored": "BE MUR 150 ta-li-il-ma u ŠU-SI MUR MURUB₄ ana 150 TE-at KUR₂ ERIN₂-TAH₂"
+    },
+    {
+     "l": "NA-MEŠ KALAG-MEŠ nam-zi",
+     "r": "x KUR₂ a-dak°",
+     "l_open": true,
+     "r_open": true
+    },
+    {
+     "l": "GIN°-kam-ma d-IŠKUR RA-iṣ°",
+     "r": "u₂-šam-x",
+     "l_open": true,
+     "r_open": true
+    },
+    {
+     "l": "NUN° GABA-RI NU TUKU-ši°",
+     "r": "x ZI-am°",
+     "l_open": true,
+     "r_open": true
+    },
+    {
+     "l": "MEŠ° NAM-KUR₂ KI DINGIR GID₂-DA-MEŠ°",
+     "r": "x u₂",
+     "l_open": true,
+     "r_open": true
+    },
+    {
+     "l": "KUR₂° GAL₂-ma NU GID₂-DA-MEŠ°",
+     "r": "x x",
+     "l_open": true,
+     "r_open": true
+    },
+    {
+     "l": "ib° ME₃ x",
+     "l_open": true
+    },
+    {
+     "l": "di° hup-šu₂ ZI-am-ma LUGAL UG₇°",
+     "l_open": true
+    },
+    {
+     "l": "di hup-šu₂ ZI-am-ma LUGAL GAZ-šu₂°",
+     "l_open": true,
+     "l_restored": "nu-ti"
+    },
+    {
+     "l": "ERIN₂-ni MU munus-SIG₅ TI°",
+     "l_open": true,
+     "l_restored": "qe₂"
+    },
+    {
+     "l": "ERIN₂ KUR₂ MU munus-SIG₅ TI°",
+     "l_open": true,
+     "l_restored": "qe₂"
+    },
+    {
+     "l": "ERIN₂-ni u ERIN₂ KUR₂ ME₃ EDIN°",
+     "l_open": true,
+     "l_restored": "DU₃-uš"
+    },
+    {
+     "l": "KAR-ut°",
+     "l_open": true,
+     "l_restored": "ERIN₂-MU"
+    },
+    {
+     "l": "KAR",
+     "l_open": true,
+     "l_restored": "ut ERIN₂ KUR₂"
+    }
    ]
   },
   {
@@ -2034,15 +4996,120 @@
     "text_rank_worst": 0.0
    },
    "ebl_status": "unknown",
-   "text": [
-    "                         d-ṣal-bat-a-nu x [… | …] ṣal°-bat-a-nu KUR-ma",
-    "                                  UŠ₂-MEŠ [… | …] ṣal°-bat-a-nu KUR-ma",
-    "                                x u d-ṣal [… | …] bat-a-nu KUR-ma",
-    "                  US₂ mul-AB-SIN₂ KUR-ma° [… | …] x mul-za-ap-pa KUR-ma",
-    "                     mul°-za-ap-pa KUR-ma [… | …] d-IŠKUR RA-iṣ",
-    "                  US₂ mul-AB-SIN₂ KUR-ma° [… | …] UŠ₂°-MEŠ GAR-MEŠ",
-    "                           mul°-za-ap-pa° [… | …] pa° KUR-ma",
-    "                                    x x x [… | …] za-ap-pa KUR-ma"
+   "rows": [
+    {
+     "l": "d-ṣal-bat-a-nu x",
+     "r": "ṣal°-bat-a-nu KUR-ma",
+     "l_open": true,
+     "r_open": true,
+     "r_restored": "d"
+    },
+    {
+     "l": "UŠ₂-MEŠ",
+     "r": "ṣal°-bat-a-nu KUR-ma",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "GAR-MEŠ",
+     "r_restored": "d",
+     "parallel": {
+      "ids": [
+       "K.2329"
+      ],
+      "n": 1,
+      "gap": "d"
+     }
+    },
+    {
+     "l": "x u d-ṣal",
+     "r": "bat-a-nu KUR-ma",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "bat-a-nu",
+     "r_restored": "d-ṣal",
+     "predicted": true,
+     "parallel": {
+      "ids": [
+       "1879,0708.42",
+       "1881,0204.280",
+       "1881,0727.137",
+       "1882,0522.519",
+       "1883,0118.525"
+      ],
+      "n": 109,
+      "gap": ""
+     }
+    },
+    {
+     "l": "US₂ mul-AB-SIN₂ KUR-ma°",
+     "r": "x mul-za-ap-pa KUR-ma",
+     "l_open": true,
+     "r_open": true
+    },
+    {
+     "l": "mul°-za-ap-pa KUR-ma",
+     "r": "d-IŠKUR RA-iṣ",
+     "l_open": true,
+     "r_open": true,
+     "parallel": {
+      "ids": [
+       "K.14519"
+      ],
+      "n": 1,
+      "gap": ""
+     }
+    },
+    {
+     "l": "US₂ mul-AB-SIN₂ KUR-ma°",
+     "r": "UŠ₂°-MEŠ GAR-MEŠ",
+     "l_open": true,
+     "r_open": true,
+     "parallel": {
+      "ids": [
+       "K.3558",
+       "K.5713"
+      ],
+      "n": 2,
+      "gap": ""
+     }
+    },
+    {
+     "l": "mul°-za-ap-pa°",
+     "r": "pa° KUR-ma",
+     "l_open": true,
+     "r_open": true,
+     "r_restored": "d-za-ap",
+     "split": true,
+     "predicted": true,
+     "parallel": {
+      "ids": [
+       "K.2170",
+       "K.2177",
+       "K.5713"
+      ],
+      "n": 3,
+      "gap": ""
+     }
+    },
+    {
+     "l": "x x x",
+     "r": "za-ap-pa KUR-ma",
+     "l_open": true,
+     "r_open": true,
+     "r_restored": "d"
+    },
+    {
+     "r": "SIN₂° KUR-ma",
+     "r_open": true,
+     "r_restored": "mul-AB"
+    },
+    {
+     "r": "KUR-ma",
+     "r_open": true
+    },
+    {
+     "r": "SUR°-nun°",
+     "r_open": true
+    }
    ]
   },
   {
@@ -2086,15 +5153,81 @@
     "text_rank_worst": 1.79
    },
    "ebl_status": "unknown",
-   "text": [
-    "                               x liš ta x [… | …] ",
-    "                                li a₂ il° [… | …] ti-šu₂",
-    "                           x x x x me-ni° [… | …] a-ni-še₃",
-    "                        x x x x x x kar x [… | …] ru°-uš-ti-šu₂",
-    "                  x ag₂-gig-ga ma-du₃ ag₂ [… | …] gig°-ga-a-ni-še₃",
-    "                   x ma-ru-uš-ta i-pu-ša₂ [… | …] ru-uš-ti-šu₂",
-    "                      bar°-ra ag₂-gig-ga° [… | …] gig°-ga-a-ni-še₃",
-    "                                      x x [… | …] ana° ma-ru-uš-ti-šu₂"
+   "rows": [
+    {
+     "l": "x",
+     "l_open": true
+    },
+    {
+     "l": "x liš ta x",
+     "l_open": true,
+     "r_open": true
+    },
+    {
+     "l": "li a₂ il°",
+     "r": "ti-šu₂",
+     "l_open": true,
+     "r_open": true,
+     "r_restored": "ana ma-ru-uš"
+    },
+    {
+     "l": "x x x x me-ni°",
+     "r": "a-ni-še₃",
+     "l_open": true,
+     "r_open": true,
+     "r_restored": "eg₃-gig-ga"
+    },
+    {
+     "l": "x x x x x x kar x",
+     "r": "ru°-uš-ti-šu₂",
+     "l_open": true,
+     "r_open": true,
+     "r_restored": "ana ma"
+    },
+    {
+     "l": "x ag₂-gig-ga ma-du₃ ag₂",
+     "r": "gig°-ga-a-ni-še₃",
+     "l_open": true,
+     "r_open": true,
+     "r_restored": "eg₃"
+    },
+    {
+     "l": "x ma-ru-uš-ta i-pu-ša₂",
+     "r": "ru-uš-ti-šu₂",
+     "l_open": true,
+     "r_open": true,
+     "r_restored": "ana ma"
+    },
+    {
+     "l": "bar°-ra ag₂-gig-ga°",
+     "r": "gig°-ga-a-ni-še₃",
+     "l_open": true,
+     "r_open": true,
+     "r_restored": "eg₃",
+     "parallel": {
+      "ids": [
+       "K.2456",
+       "K.2570",
+       "K.2573"
+      ],
+      "n": 3,
+      "gap": ""
+     }
+    },
+    {
+     "l": "x x",
+     "r": "ana° ma-ru-uš-ti-šu₂",
+     "l_open": true,
+     "r_open": true
+    },
+    {
+     "r": "eg₃°-gig-ga-a-ni-še₃°",
+     "r_open": true
+    },
+    {
+     "r": "ana° ma-ru-uš-ti°",
+     "r_open": true
+    }
    ]
   },
   {
@@ -2134,24 +5267,140 @@
     "text_rank_worst": 3.26
    },
    "ebl_status": "unknown",
-   "text": [
-    "                                      bit [… | …] ",
-    "                        qer-bit U MUR TUR [… | …] ",
-    "                    qer-bit U MUR TUR-ti° [… | …] ",
-    "                           munus-URU₃ MUR [… | …] ",
-    "        KUR MUR ša₂ 15 EN-NUN KUR MUR ša₂ [… | …] 150",
-    "      SUHUŠ MUR ša₂ 15 tar-pa-aš₂ MUR ša₂ [… | …] 15°",
-    "                              SAG qer-bit [… | …] 15°",
-    "                          MURUB₄° qer-bit [… | …] 150°",
-    "                           SUHUŠ° qer-bit [… | …] 15°",
-    "                 munus°-URU₃ MUR ša₂ 150° [… | …] 150°",
-    "     MUR° ša₂ 150 EN-NUN KUR MUR ša₂ 150° [… | …] 150°",
-    "      MUR ša₂ 150 tar-pa-aš₂ MUR ša₂ 150° [… | …] 150°",
-    "            ŠA₃ ŠA₃ BE-ma a MUR bu tar ti [… | …] 15°",
-    "                            ŠA₃ BAR-ma KI [… | …] 15°",
-    "                                x ŠA₃ 15° [… | …] 150°",
-    "                            BAD₃° ŠA₃ 15° [… | …] 15°",
-    "                                  ŠA₃ 15° [… | …] 150°"
+   "rows": [
+    {
+     "r_open": true
+    },
+    {
+     "r_open": true
+    },
+    {
+     "l": "bit",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "U MUR TUR-ti"
+    },
+    {
+     "l": "qer-bit U MUR TUR",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "ti"
+    },
+    {
+     "l": "qer-bit U MUR TUR-ti°",
+     "l_open": true,
+     "r_open": true
+    },
+    {
+     "l": "munus-URU₃ MUR",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "ša₂ 15"
+    },
+    {
+     "l": "KUR MUR ša₂ 15 EN-NUN KUR MUR ša₂",
+     "r": "150",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "15"
+    },
+    {
+     "l": "SUHUŠ MUR ša₂ 15 tar-pa-aš₂ MUR ša₂",
+     "r": "15°",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "15 15"
+    },
+    {
+     "l": "SAG qer-bit",
+     "r": "15°",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "150"
+    },
+    {
+     "l": "MURUB₄° qer-bit",
+     "r": "150°",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "150"
+    },
+    {
+     "l": "SUHUŠ° qer-bit",
+     "r": "15°",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "150"
+    },
+    {
+     "l": "munus°-URU₃ MUR ša₂ 150°",
+     "r": "150°",
+     "l_open": true,
+     "r_open": true,
+     "split": true
+    },
+    {
+     "l": "MUR° ša₂ 150 EN-NUN KUR MUR ša₂ 150°",
+     "r": "150°",
+     "l_open": true,
+     "r_open": true,
+     "split": true
+    },
+    {
+     "l": "MUR ša₂ 150 tar-pa-aš₂ MUR ša₂ 150°",
+     "r": "150°",
+     "l_open": true,
+     "r_open": true,
+     "split": true
+    },
+    {
+     "l": "ŠA₃ ŠA₃ BE-ma a MUR bu tar ti",
+     "r": "15°",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "ERIN₂"
+    },
+    {
+     "l": "ŠA₃ BAR-ma KI",
+     "r": "15°",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "ru₃"
+    },
+    {
+     "l": "x ŠA₃ 15°",
+     "r": "150°",
+     "l_open": true,
+     "r_open": true
+    },
+    {
+     "l": "BAD₃° ŠA₃ 15°",
+     "r": "15°",
+     "l_open": true,
+     "r_open": true,
+     "split": true
+    },
+    {
+     "l": "ŠA₃ 15°",
+     "r": "150°",
+     "l_open": true,
+     "r_open": true
+    },
+    {
+     "l": "ŠA₃ 150°",
+     "l_open": true
+    },
+    {
+     "l": "x ŠA₃ x"
+    },
+    {
+     "l": "ŠA₃ 150°",
+     "l_open": true
+    },
+    {
+     "l": "SILIM° MURUB₄ BAR-ma",
+     "l_open": true
+    }
    ]
   },
   {
@@ -2199,10 +5448,88 @@
     "text_rank_worst": 0.0
    },
    "ebl_status": "unknown",
-   "text": [
-    "                          DIŠ UD-4-KAM 40 [… | …] GUB° 42-52 GI₆-ZAL°",
-    "                          DIŠ UD-5-KAM 80 [… | …] GUB° 2-24 GI₆-ZAL°",
-    "                          DIŠ UD-6-KAM 96 [… | …] GUB° 56 GI₆°"
+   "rows": [
+    {
+     "l": "30° UD-1-KAM 5",
+     "l_open": true,
+     "l_restored": "GUB"
+    },
+    {
+     "l": "DIŠ UD-2-KAM 10",
+     "l_open": true,
+     "l_restored": "GUB"
+    },
+    {
+     "l": "DIŠ UD-3-KAM 20",
+     "l_open": true,
+     "l_restored": "GUB"
+    },
+    {
+     "l": "DIŠ UD-4-KAM 40",
+     "r": "GUB° 42-52 GI₆-ZAL°",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "GUB"
+    },
+    {
+     "l": "DIŠ UD-5-KAM 80",
+     "r": "GUB° 2-24 GI₆-ZAL°",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "GUB"
+    },
+    {
+     "l": "DIŠ UD-6-KAM 96",
+     "r": "GUB° 56 GI₆°",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "GUB"
+    },
+    {
+     "l": "DIŠ UD-7-KAM 112 GUB"
+    },
+    {
+     "l": "DIŠ UD-8-KAM 128 GUB"
+    },
+    {
+     "l": "DIŠ UD-9-KAM 144 GUB"
+    },
+    {
+     "l": "DIŠ UD-10-KAM 160 GUB"
+    },
+    {
+     "l": "DIŠ UD-11-KAM 176 GUB"
+    },
+    {
+     "l": "DIŠ UD-12-KAM 192 GUB"
+    },
+    {
+     "l": "DIŠ UD-13-KAM 208 GUB"
+    },
+    {
+     "l": "DIŠ UD-14-KAM 224 GUB"
+    },
+    {
+     "l": "DIŠ UD-15-KAM 240 GUB"
+    },
+    {
+     "l": "DIŠ UD-16-KAM 224 GUB 16 GI₆-ZAL"
+    },
+    {
+     "l": "DIŠ UD-17-KAM 208 GUB 32 GI₆-ZAL"
+    },
+    {
+     "l": "DIŠ UD-18-KAM 192 GUB 48 GI₆-ZAL"
+    },
+    {
+     "l": "DIŠ UD-19-KAM 176 GUB 64 GI₆-ZAL"
+    },
+    {
+     "l": "DIŠ UD-20-KAM 160 GUB 80 GI₆-ZAL"
+    },
+    {
+     "l": "DIŠ UD-21-KAM 144 GUB 96 GI₆-ZAL"
+    }
    ]
   },
   {
@@ -2250,15 +5577,158 @@
     "text_rank_worst": 3.43
    },
    "ebl_status": "unknown",
-   "text": [
-    "                                       BE [… | …] iz-bu GEŠTUG-MIN-šu₂ KIMIN-ma …-šu₂ ik-t…",
-    "                                   BE iz° [… | …] bu GEŠTUG-MIN-šu₂ KIMIN-ma 3-tu₄ ina ku-…",
-    "                                   BE iz° [… | …] šu₂ GAR-at E₂ LU₂ DAGAL-iš°",
-    "                                      ka° [… | …] ma° 3-tu₄ ina KI-TA°-nu i-si-šu₂ GAR-at …",
-    "                                BE iz-bu° [… | …] KIMIN-ma 3-tu₄ … su° kat₃-mat KUR TUR°",
-    "                                 DUMU MAN [… | …] bu° GEŠTUG-MIN-šu₂ KIMIN-ma 3-tu₄ ina KI…",
-    "                                BE iz-bu° [… | …] iz°-bu GEŠTUG-MIN-šu₂ KIMIN-ma 3-tu₄ ina…",
-    "                                   BE iz° [… | …] iz°-bu GEŠTUG-MIN-šu₂ KIMIN-ma 3-tu₄ ina…"
+   "rows": [
+    {
+     "r": "BE"
+    },
+    {
+     "r": "BE iz°"
+    },
+    {
+     "r": "BE iz"
+    },
+    {
+     "r": "BE iz-bu"
+    },
+    {
+     "r": "BE iz-bu"
+    },
+    {
+     "r": "BE iz-bu"
+    },
+    {
+     "r": "BE iz-bu GEŠTUG-MIN-šu₂ KIMIN-ma 3-tu₄ ina bu-ud ZAG"
+    },
+    {
+     "r": "BE iz-bu GEŠTUG-MIN-šu₂ KIMIN-ma 3-tu₄ ina 150-šu₂°"
+    },
+    {
+     "r": "BE iz-bu GEŠTUG-MIN-šu₂ KIMIN-ma 3-tu₄ ina SAG-KI"
+    },
+    {
+     "r": "BE iz-bu GEŠTUG-MIN-šu₂ KIMIN-ma 3-tu₄ ina SAG-KI-šu₂ GAR-ma 8"
+    },
+    {
+     "r": "BE iz-bu GEŠTUG-MIN-šu₂ KIMIN-ma 3-tu₄ ina SAG-KI-šu₂ GAR-ma 6"
+    },
+    {
+     "r": "BE iz-bu GEŠTUG-MIN-šu₂ KIMIN-ma 3-tu₄ ina IGI-šu₂ GAR-at"
+    },
+    {
+     "r": "BE iz-bu GEŠTUG-MIN-šu₂ KIMIN-ma 3-tu₄ IGI-šu₂ ik-tum"
+    },
+    {
+     "r": "BE iz-bu GEŠTUG-MIN-šu₂ KIMIN-ma 3-tu₄ ina EGIR-šu₂ GAR-at"
+    },
+    {
+     "r": "BE iz-bu GEŠTUG-MIN-šu₂ KIMIN-ma 3-tu₄ ina KI-TA-nu"
+    },
+    {
+     "r": "BE iz-bu GEŠTUG-MIN-šu₂ KIMIN-ma 3-tu₄ ina KI-TA-nu ša₂ 150 GAR"
+    },
+    {
+     "l": "BE",
+     "r": "iz-bu GEŠTUG-MIN-šu₂ KIMIN-ma …-šu₂ ik-tum SU-GU₇ ina KUR GAL₂",
+     "l_open": true,
+     "r_open": true,
+     "r_restored": "BE"
+    },
+    {
+     "l": "BE iz°",
+     "r": "bu GEŠTUG-MIN-šu₂ KIMIN-ma 3-tu₄ ina ku-tal-li-šu₂ GAR-at DUMU LUGAL ma-li-ku-ut AD-šu₂",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "bu",
+     "r_restored": "BE iz",
+     "predicted": true,
+     "parallel": {
+      "ids": [
+       "K.216",
+       "K.3998"
+      ],
+      "n": 2,
+      "gap": ""
+     }
+    },
+    {
+     "l": "BE iz°",
+     "r": "šu₂ GAR-at E₂ LU₂ DAGAL-iš°",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "bu",
+     "r_restored": "BE iz-bu GEŠTUG-MIN-šu₂ SAG-UŠ-MEŠ GAR-MEŠ",
+     "parallel": {
+      "ids": [
+       "K.3697",
+       "K.3998"
+      ],
+      "n": 2,
+      "gap": "bu ap-pa-šu₂ ina SAG-KI"
+     }
+    },
+    {
+     "l": "ka°",
+     "r": "ma° 3-tu₄ ina KI-TA°-nu i-si-šu₂ GAR-at KUR TUR°",
+     "l_open": true,
+     "r_open": true,
+     "r_restored": "BE iz-bu GEŠTUG-MIN-šu₂ KIMIN"
+    },
+    {
+     "l": "BE iz-bu°",
+     "r": "KIMIN-ma 3-tu₄ … su° kat₃-mat KUR TUR°",
+     "l_open": true,
+     "r_open": true,
+     "r_restored": "BE iz-bu GEŠTUG-MIN-šu₂",
+     "parallel": {
+      "ids": [
+       "K.3925"
+      ],
+      "n": 1,
+      "gap": ""
+     }
+    },
+    {
+     "l": "DUMU MAN",
+     "r": "bu° GEŠTUG-MIN-šu₂ KIMIN-ma 3-tu₄ ina KI-TA 15-šu₂ GAR-at taš-nin-tu°",
+     "l_open": true,
+     "r_open": true,
+     "r_restored": "BE iz"
+    },
+    {
+     "l": "BE iz-bu°",
+     "r": "iz°-bu GEŠTUG-MIN-šu₂ KIMIN-ma 3-tu₄ ina šu-bat 150-šu₂ GAR-at LUGAL ša₂-ak-na-ti-šu₂ ina KUR₂-šu₂ GAR-GAR",
+     "l_open": true,
+     "r_open": true,
+     "r_restored": "BE",
+     "parallel": {
+      "ids": [
+       "K.3823"
+      ],
+      "n": 1,
+      "gap": "iz-ba U₃-TU-ma KI"
+     }
+    },
+    {
+     "l": "BE iz°",
+     "r": "iz°-bu GEŠTUG-MIN-šu₂ KIMIN-ma 3-tu₄ ina 15 GAR NUN ILLAT-MEŠ TUK",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "bu",
+     "r_restored": "BE",
+     "split": true,
+     "predicted": true,
+     "parallel": {
+      "ids": [
+       "1882,0323.138",
+       "BM.134580",
+       "K.10242",
+       "K.11889",
+       "K.12003"
+      ],
+      "n": 43,
+      "gap": ""
+     }
+    }
    ]
   },
   {
@@ -2305,13 +5775,113 @@
     "text_rank_worst": 1.39
    },
    "ebl_status": "unknown",
-   "text": [
-    "                                        x [… | …] DUMU LUGAL ša MU TUKU UŠ₂",
-    "                                giš-TUKUL [… | …] ŠUB°-ti MAŠ₂-ANŠE GAL₂",
-    "                            x a na-ba x x [… | …] ša₂-šu₂ KAR-ʾi",
-    "                   na-maš-še-e UR-ME ša₂° [… | …] SIG°-am IZI GU₇",
-    "                             ina KUR GAL₂ [… | …] ma° uš-tab-ri",
-    "                       tu ina KUR x x x x [… | …] KAR-ʾi"
+   "rows": [
+    {
+     "r": "MURU₂ ša₂ ma x",
+     "r_open": true
+    },
+    {
+     "r": "TUM₃ ŠUB-ti₃ MAŠ₂-ANŠE",
+     "r_open": true
+    },
+    {
+     "l": "x",
+     "r": "DUMU LUGAL ša MU TUKU UŠ₂",
+     "l_open": true,
+     "r_open": true
+    },
+    {
+     "l": "giš-TUKUL",
+     "r": "ŠUB°-ti MAŠ₂-ANŠE GAL₂",
+     "l_open": true,
+     "r_open": true,
+     "parallel": {
+      "ids": [
+       "1879,0708.108",
+       "1881,0204.337",
+       "1883,0118.494",
+       "K.10633",
+       "K.11100"
+      ],
+      "n": 27,
+      "gap": ""
+     }
+    },
+    {
+     "l": "x a na-ba x x",
+     "r": "ša₂-šu₂ KAR-ʾi",
+     "l_open": true,
+     "r_open": true,
+     "r_restored": "LUGAL na-maš"
+    },
+    {
+     "l": "na-maš-še-e UR-ME ša₂°",
+     "r": "SIG°-am IZI GU₇",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "me",
+     "r_restored": "u₂-lu E₂ DINGIR"
+    },
+    {
+     "l": "ina KUR GAL₂",
+     "r": "ma° uš-tab-ri",
+     "l_open": true,
+     "r_open": true,
+     "r_restored": "ŠA₃-šu₂ KU₄"
+    },
+    {
+     "l": "tu ina KUR x x x x",
+     "r": "KAR-ʾi",
+     "l_open": true,
+     "r_open": true
+    },
+    {
+     "r": "maš°-še-e",
+     "r_open": true,
+     "r_restored": "na"
+    },
+    {
+     "r": "GU₇",
+     "r_open": true
+    },
+    {
+     "r": "ina giš-TUKUL ŠUB-ut",
+     "r_open": true
+    },
+    {
+     "r": "ti° MAŠ₂-ANŠE",
+     "r_open": true,
+     "r_restored": "ŠUB"
+    },
+    {
+     "r": "x KUR GAL₂",
+     "r_open": true
+    },
+    {
+     "r": "na°-maš-še-e",
+     "r_open": true,
+     "r_restored": "MAŠ₂-ANŠE u"
+    },
+    {
+     "r": "x ina A-ŠA₃ GAL₂",
+     "r_open": true
+    },
+    {
+     "r": "x ma x",
+     "r_open": true
+    },
+    {
+     "r": "x KUR x",
+     "r_open": true
+    },
+    {
+     "r": "x TE x",
+     "r_open": true
+    },
+    {
+     "r": "x x",
+     "r_open": true
+    }
    ]
   },
   {
@@ -2368,11 +5938,105 @@
     "text_rank_worst": 1.61
    },
    "ebl_status": "unknown",
-   "text": [
-    "                               DIŠ DUNGU° [… | …] DUNGU° GE₆ AN-u₂ i-kil°",
-    "                               DIŠ DUNGU° [… | …] SU₃ AN-u₂ i-kil°",
-    "                               DIŠ DUNGU° [… | …] SIG₇° AN-u₂ i-kil°",
-    "                               DIŠ DUNGU° [… | …] x x x"
+   "rows": [
+    {
+     "r": "DIŠ x x ma x"
+    },
+    {
+     "r": "DIŠ DUNGU SU₃ u₂"
+    },
+    {
+     "r": "DIŠ DUNGU BABBAR AN-u₂ i-kil x"
+    },
+    {
+     "l": "DIŠ DUNGU°",
+     "r": "DUNGU° GE₆ AN-u₂ i-kil°",
+     "l_open": true,
+     "r_open": true,
+     "r_restored": "DIŠ",
+     "split": true,
+     "predicted": true,
+     "parallel": {
+      "ids": [
+       "K.2154",
+       "K.2299",
+       "K.2913",
+       "K.2928",
+       "K.5689"
+      ],
+      "n": 6,
+      "gap": ""
+     }
+    },
+    {
+     "l": "DIŠ DUNGU°",
+     "r": "SU₃ AN-u₂ i-kil°",
+     "l_open": true,
+     "r_open": true,
+     "r_restored": "DIŠ DUNGU",
+     "predicted": true,
+     "parallel": {
+      "ids": [
+       "K.5689",
+       "K.7966"
+      ],
+      "n": 2,
+      "gap": ""
+     }
+    },
+    {
+     "l": "DIŠ DUNGU°",
+     "r": "SIG₇° AN-u₂ i-kil°",
+     "l_open": true,
+     "r_open": true,
+     "r_restored": "DIŠ DUNGU",
+     "predicted": true,
+     "parallel": {
+      "ids": [
+       "K.7966"
+      ],
+      "n": 1,
+      "gap": ""
+     }
+    },
+    {
+     "l": "DIŠ DUNGU°",
+     "r": "x x x",
+     "l_open": true,
+     "r_open": true
+    },
+    {
+     "l": "x",
+     "l_open": true
+    },
+    {
+     "l": "DIŠ DUNGU°",
+     "l_open": true
+    },
+    {
+     "l": "DIŠ DUNGU°",
+     "l_open": true
+    },
+    {
+     "l": "DIŠ DUNGU SIG₇°",
+     "l_open": true
+    },
+    {
+     "l": "DIŠ DUNGU i",
+     "l_open": true
+    },
+    {
+     "l": "DIŠ DUNGU BABBAR x",
+     "l_open": true
+    },
+    {
+     "l": "DIŠ igi x x",
+     "l_open": true
+    },
+    {
+     "l": "DIŠ ud x",
+     "l_open": true
+    }
    ]
   },
   {
@@ -2495,16 +6159,122 @@
     "text_rank_worst": 2.08
    },
    "ebl_status": "unknown",
-   "text": [
-    "                                        a [… | …] uru₂°-ni-a",
-    "                               ma-a uru₂° [… | …] uru₂°-ni-a",
-    "                                 ama₅-mu° [… | …] ni-a",
-    "                                 erim₃-ma [… | …] ni-a",
-    "                                      ama [… | …] ni-a",
-    "                                  na-am₂° [… | …] ni-a",
-    "                                       e₂ [… | …] uru₂°-ni-a",
-    "                                          [… | …] uru₂°-ni-a",
-    "                                          [… | …] uru₂°-ni-a"
+   "rows": [
+    {
+     "r": "ni°",
+     "r_open": true,
+     "r_restored": "uru₂"
+    },
+    {
+     "r": "uru₂°-ni",
+     "r_open": true
+    },
+    {
+     "r": "uru₂°-ni-a",
+     "r_open": true
+    },
+    {
+     "r": "uru₂°-ni-a",
+     "r_open": true
+    },
+    {
+     "r": "uru₂°-ni-a",
+     "r_open": true
+    },
+    {
+     "r": "uru₂°-ni-a",
+     "r_open": true
+    },
+    {
+     "r": "uru₂°-ni-a",
+     "r_open": true
+    },
+    {
+     "l": "a",
+     "r": "uru₂°-ni-a",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "uru₂-mu me-er im-ta-e₃ me-ri nu-un-zu-e"
+    },
+    {
+     "l": "ma-a uru₂°",
+     "r": "uru₂°-ni-a",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "mu mu-lu im-ta-e₃ mu-lu nu-un-zu-e",
+     "split": true,
+     "parallel": {
+      "ids": [
+       "K.11652"
+      ],
+      "n": 1,
+      "gap": ""
+     }
+    },
+    {
+     "l": "ama₅-mu°",
+     "r": "ni-a",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "sahar ba-da-dub-dub sahar ba-da-šu₂-šu₂",
+     "r_restored": "uru₂"
+    },
+    {
+     "l": "erim₃-ma",
+     "r": "ni-a",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "mu sahar gar id₂-da-gin₇ šu am₃-ši-nigin",
+     "r_restored": "uru₂"
+    },
+    {
+     "l": "ama",
+     "r": "ni-a",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "e₂-sag-il₂-la me-e gig-ga-bi-še₃ šu am₃-ši",
+     "r_restored": "uru₂"
+    },
+    {
+     "l": "na-am₂°",
+     "r": "ni-a",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "bi-še₃ e₂-a nu-ti am₂-ma-al nu-ti",
+     "r_restored": "uru₂"
+    },
+    {
+     "l": "e₂",
+     "r": "uru₂°-ni-a",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "a-še₃ am-e umun-e u₄-ri-le-na aš mu-un-ši-in-tar-re"
+    },
+    {
+     "r": "uru₂°-ni-a",
+     "l_open": true,
+     "r_open": true
+    },
+    {
+     "r": "uru₂°-ni-a",
+     "l_open": true,
+     "r_open": true
+    },
+    {
+     "l": "am°",
+     "l_open": true,
+     "l_restored": "e e-lum-e mu umun d-am-an-ki mu"
+    },
+    {
+     "l": "e",
+     "l_open": true,
+     "l_restored": "lum-e mu umun kur-kur-ra-ke₄ mu"
+    },
+    {
+     "l": "ša₃ su₃°",
+     "l_open": true,
+     "l_restored": "ra-ke₄ mu e-ne-em₃ zi-da-ke₄ mu"
+    }
    ]
   },
   {
@@ -2544,23 +6314,162 @@
     "text_rank_worst": 3.47
    },
    "ebl_status": "unknown",
-   "text": [
-    "                                   AN°-TA [… | …] x x pad te x x x x",
-    "            BE° KA₂-GAL DUL ŠA₃-bi KI-TA° [… | …] KAR° GAL ZI-am-ma°",
-    "                                 BE AN-TA [… | …] x E₂-GAL ša₂ KI-TA KAR suh-hur x",
-    "          BE 15 KA₂-GAL DUL ŠA₃-bi KI-TA° [… | …] KAR KUR₂ ki ri",
-    "                                 BE AN-TA [… | …] x KAR x x mu x kal x te an ma°",
-    "                       BE KUN ni-ri KI-TA [… | …] KAR SUHUŠ x tu₂ x nu x",
-    "                                 BE AN-TA [… | …] KI°-TA KAR ana KUR₂ x x zag° a x",
-    "              BE ni-ri ka-lu-šu°-ma KI-TA [… | …] IGI-IGI iš x KUR₂",
-    "                                 BE AN-TA [… | …] KAR° x ti ki ERIN₂-ni za",
-    "… KI 15 AN IGI-et° KUN ID₂ BA₃ KI-TA KAR° [… | …] KAR° ERIN₂ KUR₂ HA-LA°",
-    "                            BE AN-TA KAR° [… | …] x KAR-ut ERIN₂°",
-    "…R NIG₂-TAB° ša₂ 15 IGI-et TUR₃ KI-TA KAR [… | …] KAR-ut ERIN₂°",
-    "                          DU-MEŠ 13 DUMU° [… | …] KUR kal u ERIN₂°",
-    "                         BE AN-TA KAR bu° [… | …] kal u ERIN₂°",
-    "                          DU-MEŠ 13 DUMU° [… | …] KUR SAR-RA x",
-    "                           BE … x x … KAR [… | …] x x x"
+   "rows": [
+    {
+     "l": "KA₂-GAL DUL ŠA₃",
+     "l_open": true,
+     "l_restored": "bi KI-TA KAR"
+    },
+    {
+     "l": "AN°-TA",
+     "r": "x x pad te x x x x",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "KAR"
+    },
+    {
+     "l": "BE° KA₂-GAL DUL ŠA₃-bi KI-TA°",
+     "r": "KAR° GAL ZI-am-ma°",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "KAR"
+    },
+    {
+     "l": "BE AN-TA",
+     "r": "x E₂-GAL ša₂ KI-TA KAR suh-hur x",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "KAR"
+    },
+    {
+     "l": "BE 15 KA₂-GAL DUL ŠA₃-bi KI-TA°",
+     "r": "KAR KUR₂ ki ri",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "KAR",
+     "parallel": {
+      "ids": [
+       "1880,0719.277",
+       "1891,0509.202",
+       "K.127",
+       "K.1999",
+       "K.3968"
+      ],
+      "n": 5,
+      "gap": ""
+     }
+    },
+    {
+     "l": "BE AN-TA",
+     "r": "x KAR x x mu x kal x te an ma°",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "KAR"
+    },
+    {
+     "l": "BE KUN ni-ri KI-TA",
+     "r": "KAR SUHUŠ x tu₂ x nu x",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "KAR"
+    },
+    {
+     "l": "BE AN-TA",
+     "r": "KI°-TA KAR ana KUR₂ x x zag° a x",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "KAR",
+     "parallel": {
+      "ids": [
+       "K.130",
+       "K.131",
+       "K.170",
+       "K.2007",
+       "K.2164"
+      ],
+      "n": 10,
+      "gap": ""
+     }
+    },
+    {
+     "l": "BE ni-ri ka-lu-šu°-ma KI-TA",
+     "r": "IGI-IGI iš x KUR₂",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "KAR"
+    },
+    {
+     "l": "BE AN-TA",
+     "r": "KAR° x ti ki ERIN₂-ni za",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "KAR"
+    },
+    {
+     "l": "BE KI 15 AN IGI-et° KUN ID₂ BA₃ KI-TA KAR°",
+     "r": "KAR° ERIN₂ KUR₂ HA-LA°",
+     "l_open": true,
+     "r_open": true,
+     "split": true,
+     "parallel": {
+      "ids": [
+       "1880,0719.277",
+       "1881,0204.300",
+       "1883,0118.467",
+       "1891,0509.202",
+       "BM.99039"
+      ],
+      "n": 7,
+      "gap": ""
+     }
+    },
+    {
+     "l": "BE AN-TA KAR°",
+     "r": "x KAR-ut ERIN₂°",
+     "l_open": true,
+     "r_open": true
+    },
+    {
+     "l": "BE SUR NIG₂-TAB° ša₂ 15 IGI-et TUR₃ KI-TA KAR",
+     "r": "KAR-ut ERIN₂°",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "bu-ul-ka KUR₂ GU₄-UD-iṭ DINGIR-MEŠ A₂ ERIN₂ KUR₂",
+     "parallel": {
+      "ids": [
+       "BM.99039"
+      ],
+      "n": 1,
+      "gap": ""
+     }
+    },
+    {
+     "l": "DU-MEŠ 13 DUMU°",
+     "r": "KUR kal u ERIN₂°",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "LUGAL ana KUR KUR₂ DU"
+    },
+    {
+     "l": "BE AN-TA KAR bu°",
+     "r": "kal u ERIN₂°",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "ul KUR₂ GU₄-UD-iṭ DINGIR-MEŠ A₂ ERIN₂-ia₅"
+    },
+    {
+     "l": "DU-MEŠ 13 DUMU°",
+     "r": "KUR SAR-RA x",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "LUGAL ša₂ KUR KUR₂ ana KUR-ia₅ DU"
+    },
+    {
+     "l": "BE … x x … KAR",
+     "r": "x x x",
+     "l_open": true,
+     "r_open": true
+    }
    ]
   },
   {
@@ -2598,18 +6507,232 @@
     "text_rank_worst": 5.3
    },
    "ebl_status": "unknown",
-   "text": [
-    "                                      eš₃ [… | …] ti°-la",
-    "                                   še-eb° [… | …] zimbir°-ki",
-    "                                   eš₃ e₂ [… | …] babbar",
-    "                               še-eb tin° [… | …] tir°-ki",
-    "                                 še-eb e₂ [… | …] sag°-il₂-la",
-    "                               še-eb bad₃ [… | …] si°-ab-ba-ki u₃",
-    "                                 še-eb e₂ [… | …] zi°-da u₃",
-    "                               e₂-mah-ti° [… | …] la° u₃",
-    "                             e₂-te-me-an° [… | …] ki° u₃",
-    "                              e₂-dara₃-an [… | …] u₃",
-    "                                e₂-nam-bi [… | …] x"
+   "rows": [
+    {
+     "l": "ina ba",
+     "l_open": true,
+     "l_restored": "lu na-a-ri a-gu-u₂ it-ta-ki-pa"
+    },
+    {
+     "l": "a uh₂",
+     "l_open": true,
+     "l_restored": "pu₂ nu-me-a peš₁₀ ba-an-gul-la"
+    },
+    {
+     "l": "ina ba°",
+     "l_open": true,
+     "l_restored": "lu la-a-i-ra-a-ni kib-ru u₂-tab-bit"
+    },
+    {
+     "l": "umun-e uru₂°",
+     "l_open": true,
+     "l_restored": "ni-a na-ag₂ ze₂-eb ba-an-tar-re"
+    },
+    {
+     "l": "be-lu₄°",
+     "l_open": true,
+     "l_restored": "ša₂ URU-šu₂ šim-ti ṭa-ab-ti i-ši-mu"
+    },
+    {
+     "l": "e-lum°",
+     "l_open": true,
+     "l_restored": "uru₂-ni-a na-ag₂ ze₂-eb ba-an-tar-re"
+    },
+    {
+     "l": "d",
+     "l_open": true,
+     "l_restored": "uru₂-ni-a na-ag₂ ze₂-eb ba-an-tar-re"
+    },
+    {
+     "l": "d-en°",
+     "l_open": true,
+     "l_restored": "uru₂ na-ag₂ ze₂-eb ba-an-tar-re"
+    },
+    {
+     "l": "še-eb°",
+     "l_open": true,
+     "l_restored": "na-ag₂ ze₂-eb ba-an-tar-re"
+    },
+    {
+     "l": "e₂",
+     "l_open": true,
+     "l_restored": "na-ag₂ ze₂-eb ba-an-tar-re"
+    },
+    {
+     "l": "eš₃",
+     "r": "ti°-la",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "na-ag₂ ze₂-eb ba-an-tar-re",
+     "r_restored": "e₂-nam"
+    },
+    {
+     "l": "še-eb°",
+     "r": "zimbir°-ki",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "na-ag₂ ze₂-eb ba-an-tar-re",
+     "parallel": {
+      "ids": [
+       "1879,0708.301",
+       "K.2789",
+       "K.4613",
+       "K.58"
+      ],
+      "n": 4,
+      "gap": ""
+     }
+    },
+    {
+     "l": "eš₃ e₂",
+     "r": "babbar",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "na-ag₂ ze₂-eb ba-an-tar-re",
+     "r_restored": "e₂"
+    },
+    {
+     "l": "še-eb tin°",
+     "r": "tir°-ki",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "tir-ki na-ag₂ ze₂-eb ba-an-tar-re",
+     "r_restored": "tin",
+     "predicted": true,
+     "parallel": {
+      "ids": [
+       "1879,0708.301",
+       "1879,0708.70",
+       "DT.67",
+       "K.10178",
+       "K.2003"
+      ],
+      "n": 11,
+      "gap": ""
+     }
+    },
+    {
+     "l": "še-eb e₂",
+     "r": "sag°-il₂-la",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "sag-il₂-la na-ag₂ ze₂-eb ba-an-tar-re",
+     "r_restored": "e₂",
+     "predicted": true,
+     "parallel": {
+      "ids": [
+       "1879,0708.70",
+       "K.10178",
+       "K.11652",
+       "K.2003",
+       "K.2786"
+      ],
+      "n": 9,
+      "gap": ""
+     }
+    },
+    {
+     "l": "še-eb bad₃",
+     "r": "si°-ab-ba-ki u₃",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "si-ab-ba-ki na-ag₂ ze₂-eb ba-an-tar-re",
+     "r_restored": "bad₃",
+     "predicted": true,
+     "parallel": {
+      "ids": [
+       "1879,0708.70",
+       "K.10178",
+       "K.193",
+       "K.2003",
+       "K.2786"
+      ],
+      "n": 11,
+      "gap": ""
+     }
+    },
+    {
+     "l": "še-eb e₂",
+     "r": "zi°-da u₃",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "zi-da na-ag₂ ze₂-eb ba-an-tar-re",
+     "r_restored": "e₂",
+     "predicted": true,
+     "parallel": {
+      "ids": [
+       "1879,0708.70",
+       "K.11652",
+       "K.193",
+       "K.2003",
+       "K.2786"
+      ],
+      "n": 11,
+      "gap": ""
+     }
+    },
+    {
+     "l": "e₂-mah-ti°",
+     "r": "la° u₃",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "la na-ag₂ ze₂-eb ba-an-tar-re",
+     "r_restored": "e₂-mah-ti",
+     "predicted": true,
+     "parallel": {
+      "ids": [
+       "K.193"
+      ],
+      "n": 1,
+      "gap": ""
+     }
+    },
+    {
+     "l": "e₂-te-me-an°",
+     "r": "ki° u₃",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "ki na-ag₂ ze₂-eb ba-an-tar-re",
+     "r_restored": "e₂-te-me-an",
+     "predicted": true,
+     "parallel": {
+      "ids": [
+       "K.193"
+      ],
+      "n": 1,
+      "gap": ""
+     }
+    },
+    {
+     "l": "e₂-dara₃-an",
+     "r": "u₃",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "na na-ag₂ ze₂-eb ba-an-tar-re",
+     "r_restored": "e₂-dara₃-an-na"
+    },
+    {
+     "l": "e₂-nam-bi",
+     "r": "x",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "zi-da na-ag₂ ze₂-eb ba-an-tar-re"
+    },
+    {
+     "l": "ur₄-an",
+     "l_open": true,
+     "l_restored": "na na-ag₂ ze₂-eb ba-an-tar-re"
+    },
+    {
+     "l": "šir₃°-sag",
+     "l_open": true,
+     "l_restored": "us₂-sa na-ag₂ ze₂-eb ba-an-tar-re"
+    },
+    {
+     "l": "ki° e₂-dub",
+     "l_open": true,
+     "l_restored": "ba na-ag₂ ze₂-eb ba-an-tar-re"
+    }
    ]
   },
   {
@@ -2720,13 +6843,114 @@
     "text_rank_worst": 1.1
    },
    "ebl_status": "unknown",
-   "text": [
-    "                                E₂ BI ŠUB [… | …] ma° NIG₂-KI KU₄ u E₃ KI-MAH BI°",
-    "                      na-a-tu₄ KUR₂-MEŠ x [… | …] ma° PEŠ₂ KU₄ u E₃ E₂ BI°",
-    "nin°-kilim iš-du-ud E₂ BI KAR-tu₂ GIN-ak° [… | …] MEŠ ma-ʾ-du-ti NU x-MEŠ",
-    "                     ina KI NU ZU-u₂ UG₇° [… | …] DUMU° UŠ₂ LU₂",
-    "          ŠUB°-di U₄-MEŠ-šu₂ GID₂-DA-MEŠ° [… | …] MEŠ° TUR-TUR",
-    "                        di NA BI ar₂-hiš x ‖ | …] x x"
+   "rows": [
+    {
+     "r": "x a kin qa x",
+     "r_open": true
+    },
+    {
+     "r": "ma-šu-nam ir-na-ti",
+     "r_open": true
+    },
+    {
+     "r": "ip-pu-ul-ma KI-MAH",
+     "r_open": true
+    },
+    {
+     "r": "MAH° NIG₂-ŠU-šu KU₄-ib",
+     "r_open": true,
+     "r_restored": "ana KI"
+    },
+    {
+     "r": "ana ŠA₃ KU₄-KU₄ U₄-MEŠ",
+     "r_open": true
+    },
+    {
+     "r": "MAH DU₃-uš U₄-MEŠ",
+     "r_open": true,
+     "r_restored": "KI"
+    },
+    {
+     "r": "MAH° DU₃-uš U₄-MEŠ",
+     "r_open": true,
+     "r_restored": "KI"
+    },
+    {
+     "r": "x MU₂-ah E₂ BI ina",
+     "r_open": true
+    },
+    {
+     "r": "be LU₂ BI x",
+     "r_open": true
+    },
+    {
+     "l": "E₂ BI ŠUB",
+     "r": "ma° NIG₂-KI KU₄ u E₃ KI-MAH BI°",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "di"
+    },
+    {
+     "l": "na-a-tu₄ KUR₂-MEŠ x",
+     "r": "ma° PEŠ₂ KU₄ u E₃ E₂ BI°",
+     "l_open": true,
+     "r_open": true
+    },
+    {
+     "l": "nin°-kilim iš-du-ud E₂ BI KAR-tu₂ GIN-ak°",
+     "r": "MEŠ ma-ʾ-du-ti NU x-MEŠ",
+     "l_open": true,
+     "r_open": true
+    },
+    {
+     "l": "ina KI NU ZU-u₂ UG₇°",
+     "r": "DUMU° UŠ₂ LU₂",
+     "l_open": true,
+     "r_open": true
+    },
+    {
+     "l": "ŠUB°-di U₄-MEŠ-šu₂ GID₂-DA-MEŠ°",
+     "r": "MEŠ° TUR-TUR",
+     "l_open": true,
+     "r_open": true,
+     "split": true
+    },
+    {
+     "l": "di NA BI ar₂-hiš x",
+     "r": "x x",
+     "r_open": true
+    },
+    {
+     "l": "x-ti NA BI ina NU U₄-MEŠ-šu₂",
+     "l_open": true,
+     "l_restored": "UŠ₂"
+    },
+    {
+     "l": "RA°-aṣ DIŠ ina ŠA₃ KI-MAH SA-A qin-na iq-nun NA BI UŠ₂",
+     "l_open": true
+    },
+    {
+     "l": "x-ti NA BI iq",
+     "l_open": true
+    },
+    {
+     "l": "KI°-MAH DU₃-uš E₂ BI BIR°",
+     "l_open": true,
+     "l_restored": "ah"
+    },
+    {
+     "l": "x DIŠ KI-MAH DU₃-ma ana ŠA₃ TU-mušen°",
+     "l_open": true
+    },
+    {
+     "l": "MEŠ° DIŠ NA ma-x",
+     "l_open": true
+    },
+    {
+     "l": "x E₂",
+     "l_open": true,
+     "l_restored": "BI"
+    }
    ]
   },
   {
@@ -2766,25 +6990,262 @@
     "text_rank_worst": 2.83
    },
    "ebl_status": "unjoined",
-   "text": [
-    "                                        d [… | …] gi₄",
-    "                                    d-en° [… | …] u₄-me-na-gin₇ ma°-a-a di-di-in°",
-    "                                   še-eb° [… | …] x bi-ke₄ zi-da šeš gul-la-bi er₂-ra-gin₇…",
-    "                                       e₂ [… | …] gu₁₀ e₂ zi-gu₁₀ še-eb e₂-kur-ra-gu₁₀",
-    "                                      eš₃ [… | …] gal-gu₁₀ eš₃ e₂-nam-ti-la",
-    "                                   še-eb° [… | …] zimbir°-ki-gu₁₀ e₂ zi-gu₁₀ še-eb zimbir-…",
-    "                                   eš₃ e₂ [… | …] babbar°-ra e₂-di-ku₅-kalam-ma",
-    "                               še-eb tin° [… | …] tir°-ki-gu₁₀ e₂ zi-gu₁₀ še-eb tin-tir-ki…",
-    "                                 še-eb e₂ [… | …] sag°-il₂-la eš₃ e₂-tur₃-kalam-ma",
-    "                               še-eb bad₃ [… | …] si-ab-ba-ki-gu₁₀ e₂ zi-gu₁₀ še-eb bad₃-s…",
-    "                                 še-eb e₂ [… | …] zi°-da-ta eš₃ e₂-mah-ti-la",
-    "                               e₂-mah-ti° [… | …] te-me-an-ki eš₃ e₂-dara₃-an-na",
-    "                             e₂-te-me-an° [… | …] unug°-ki-gu₁₀ e₂ zi-gu₁₀ še-eb unug-ki-g…",
-    "                              e₂-dara₃-an [… | …] e₂-an-na-ta e₂-gi₆-par₃-imin-gu₁₀",
-    "                                e₂-nam-bi [… | …] la°-ga-me nu-me-a-gu₁₀",
-    "                                   ur₄-an [… | …] la-ga-me nu-me-a-gu₁₀",
-    "                                šir₃°-sag [… | …] mu gal-gu₁₀ e₂-gi₄ gal-gu₁₀",
-    "                               ki° e₂-dub [… | ‖ unu₂ du₃-a-gu₁₀ na₄-šuba-gu₁₀"
+   "rows": [
+    {
+     "l": "ina ba",
+     "l_open": true,
+     "l_restored": "lu na-a-ri a-gu-u₂ it-ta-ki-pa"
+    },
+    {
+     "l": "a uh₂",
+     "l_open": true,
+     "l_restored": "pu₂ nu-me-a peš₁₀ ba-an-gul-la"
+    },
+    {
+     "l": "ina ba°",
+     "l_open": true,
+     "l_restored": "lu la-a-i-ra-a-ni kib-ru u₂-tab-bit"
+    },
+    {
+     "l": "umun-e uru₂°",
+     "l_open": true,
+     "l_restored": "ni-a na-ag₂ ze₂-eb ba-an-tar-re"
+    },
+    {
+     "l": "be-lu₄°",
+     "l_open": true,
+     "l_restored": "ša₂ URU-šu₂ šim-ti ṭa-ab-ti i-ši-mu"
+    },
+    {
+     "l": "e-lum°",
+     "l_open": true,
+     "l_restored": "uru₂-ni-a na-ag₂ ze₂-eb ba-an-tar-re"
+    },
+    {
+     "l": "d",
+     "r": "gi₄",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "uru₂-ni-a na-ag₂ ze₂-eb ba-an-tar-re"
+    },
+    {
+     "l": "d-en°",
+     "r": "u₄-me-na-gin₇ ma°-a-a di-di-in°",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "uru₂ na-ag₂ ze₂-eb ba-an-tar-re",
+     "r_restored": "ma-a a-ba"
+    },
+    {
+     "l": "še-eb°",
+     "r": "x bi-ke₄ zi-da šeš gul-la-bi er₂-ra-gin₇ u₄ mu-ni-ib₂-zal-e",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "na-ag₂ ze₂-eb ba-an-tar-re"
+    },
+    {
+     "l": "e₂",
+     "r": "gu₁₀ e₂ zi-gu₁₀ še-eb e₂-kur-ra-gu₁₀",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "na-ag₂ ze₂-eb ba-an-tar-re",
+     "r_restored": "še-eb e₂-kur-ra"
+    },
+    {
+     "l": "eš₃",
+     "r": "gal-gu₁₀ eš₃ e₂-nam-ti-la",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "na-ag₂ ze₂-eb ba-an-tar-re",
+     "r_restored": "še-eb ki-ur₃ ki"
+    },
+    {
+     "l": "še-eb°",
+     "r": "zimbir°-ki-gu₁₀ e₂ zi-gu₁₀ še-eb zimbir-ki-gu₁₀",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "na-ag₂ ze₂-eb ba-an-tar-re",
+     "r_restored": "še-eb",
+     "predicted": true,
+     "parallel": {
+      "ids": [
+       "1879,0708.301",
+       "K.2789",
+       "K.4613"
+      ],
+      "n": 3,
+      "gap": ""
+     }
+    },
+    {
+     "l": "eš₃ e₂",
+     "r": "babbar°-ra e₂-di-ku₅-kalam-ma",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "na-ag₂ ze₂-eb ba-an-tar-re",
+     "r_restored": "eš₃ e₂",
+     "predicted": true,
+     "parallel": {
+      "ids": [
+       "K.2003",
+       "K.4613"
+      ],
+      "n": 2,
+      "gap": ""
+     }
+    },
+    {
+     "l": "še-eb tin°",
+     "r": "tir°-ki-gu₁₀ e₂ zi-gu₁₀ še-eb tin-tir-ki-gu₁₀",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "tir-ki na-ag₂ ze₂-eb ba-an-tar-re",
+     "r_restored": "še-eb tin",
+     "predicted": true,
+     "parallel": {
+      "ids": [
+       "1879,0708.301",
+       "1879,0708.70",
+       "DT.67",
+       "K.10178",
+       "K.2003"
+      ],
+      "n": 10,
+      "gap": ""
+     }
+    },
+    {
+     "l": "še-eb e₂",
+     "r": "sag°-il₂-la eš₃ e₂-tur₃-kalam-ma",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "sag-il₂-la na-ag₂ ze₂-eb ba-an-tar-re",
+     "r_restored": "še-eb e₂",
+     "predicted": true,
+     "parallel": {
+      "ids": [
+       "1879,0708.70",
+       "K.10178",
+       "K.11652",
+       "K.2003",
+       "K.2786"
+      ],
+      "n": 9,
+      "gap": ""
+     }
+    },
+    {
+     "l": "še-eb bad₃",
+     "r": "si-ab-ba-ki-gu₁₀ e₂ zi-gu₁₀ še-eb bad₃-si-ab-ba-ki-gu₁₀",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "si-ab-ba-ki na-ag₂ ze₂-eb ba-an-tar-re",
+     "r_restored": "še-eb bad₃",
+     "predicted": true,
+     "parallel": {
+      "ids": [
+       "1879,0708.70",
+       "K.10178",
+       "K.193",
+       "K.2003",
+       "K.2786"
+      ],
+      "n": 10,
+      "gap": ""
+     }
+    },
+    {
+     "l": "še-eb e₂",
+     "r": "zi°-da-ta eš₃ e₂-mah-ti-la",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "zi-da na-ag₂ ze₂-eb ba-an-tar-re",
+     "r_restored": "še-eb e₂",
+     "predicted": true,
+     "parallel": {
+      "ids": [
+       "1879,0708.70",
+       "K.11652",
+       "K.193",
+       "K.2003",
+       "K.2786"
+      ],
+      "n": 11,
+      "gap": ""
+     }
+    },
+    {
+     "l": "e₂-mah-ti°",
+     "r": "te-me-an-ki eš₃ e₂-dara₃-an-na",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "la na-ag₂ ze₂-eb ba-an-tar-re",
+     "r_restored": "še-eb e₂"
+    },
+    {
+     "l": "e₂-te-me-an°",
+     "r": "unug°-ki-gu₁₀ e₂ zi-gu₁₀ še-eb unug-ki-gu₁₀",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "ki na-ag₂ ze₂-eb ba-an-tar-re",
+     "r_restored": "še-eb"
+    },
+    {
+     "l": "e₂-dara₃-an",
+     "r": "e₂-an-na-ta e₂-gi₆-par₃-imin-gu₁₀",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "na na-ag₂ ze₂-eb ba-an-tar-re",
+     "r_restored": "še-eb"
+    },
+    {
+     "l": "e₂-nam-bi",
+     "r": "la°-ga-me nu-me-a-gu₁₀",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "zi-da na-ag₂ ze₂-eb ba-an-tar-re",
+     "r_restored": "ma"
+    },
+    {
+     "l": "ur₄-an",
+     "r": "la-ga-me nu-me-a-gu₁₀",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "na na-ag₂ ze₂-eb ba-an-tar-re",
+     "r_restored": "ma"
+    },
+    {
+     "l": "šir₃°-sag",
+     "r": "mu gal-gu₁₀ e₂-gi₄ gal-gu₁₀",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "us₂-sa na-ag₂ ze₂-eb ba-an-tar-re",
+     "r_restored": "du₅"
+    },
+    {
+     "l": "ki° e₂-dub",
+     "r": "unu₂ du₃-a-gu₁₀ na₄-šuba-gu₁₀",
+     "l_open": true,
+     "l_restored": "ba na-ag₂ ze₂-eb ba-an-tar-re"
+    },
+    {
+     "r": "e₂ umun bur-ra ba-e-gub-gu₁₀"
+    },
+    {
+     "r": "e₂ gašan za₃-bi ba-e-tuš-a-gu₁₀"
+    },
+    {
+     "r": "e₂ ši ka-nag-ga₂ mu-un-ma-al-la-gu₁₀"
+    },
+    {
+     "r": "ši kur-kur-ra mu-un-ma-al-la-gu₁₀"
+    },
+    {
+     "r": "ši-bi kur-kur-ra im-mi-in-il₂-il₂-gu₁₀"
+    },
+    {
+     "r": "ši d-a-nun-na-ke₄-e-ne an-da-ma-al-la-gu₁₀"
+    }
    ]
   },
   {
@@ -2869,10 +7330,135 @@
     "text_rank_worst": 1.79
    },
    "ebl_status": "unknown",
-   "text": [
-    "                  DIŠ mul-dil-bat ina iti [… | …] AB° IGI šu°",
-    "                  DIŠ mul-dil-bat ina iti [… | …] ZIZ₂° IGI x",
-    "            DIŠ mul-dil-bat ina iti-SIG₄° [… | …] IGI°"
+   "rows": [
+    {
+     "r": "MURUB₄°",
+     "r_open": true,
+     "r_restored": "ina iti-BARA₂ IGI"
+    },
+    {
+     "r": "KI°-LAM°",
+     "r_open": true,
+     "r_restored": "ina iti-GU₄ IGI"
+    },
+    {
+     "r": "IGI",
+     "r_open": true,
+     "r_restored": "ina iti-SIG₄"
+    },
+    {
+     "r": "IGI",
+     "r_open": true,
+     "r_restored": "ina iti-ŠU"
+    },
+    {
+     "r": "NE° IGI",
+     "r_open": true,
+     "r_restored": "ina iti"
+    },
+    {
+     "r": "iti°-KIN IGI",
+     "r_open": true,
+     "r_restored": "ina"
+    },
+    {
+     "r": "iti°-DU₆ IGI",
+     "r_open": true,
+     "r_restored": "ina"
+    },
+    {
+     "r": "iti°-APIN IGI ŠEG₃-MEŠ ina",
+     "r_open": true,
+     "r_restored": "ina"
+    },
+    {
+     "r": "iti°-GAN IGI SU",
+     "r_open": true,
+     "r_restored": "ina"
+    },
+    {
+     "l": "DIŠ mul-dil-bat ina iti",
+     "r": "AB° IGI šu°",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "BARA₂ IGI-ir",
+     "r_restored": "ina iti",
+     "predicted": true,
+     "parallel": {
+      "ids": [
+       "K.2246",
+       "K.3091",
+       "K.3547"
+      ],
+      "n": 3,
+      "gap": ""
+     }
+    },
+    {
+     "l": "DIŠ mul-dil-bat ina iti",
+     "r": "ZIZ₂° IGI x",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "GU₄ IGI-ir",
+     "r_restored": "ina iti",
+     "predicted": true,
+     "parallel": {
+      "ids": [
+       "K.12788"
+      ],
+      "n": 1,
+      "gap": ""
+     }
+    },
+    {
+     "l": "DIŠ mul-dil-bat ina iti-SIG₄°",
+     "r": "IGI°",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "IGI-ir",
+     "r_restored": "ina iti-ŠE"
+    },
+    {
+     "l": "DIŠ mul-dil-bat ina iti-ŠU",
+     "l_open": true,
+     "l_restored": "IGI-ir"
+    },
+    {
+     "l": "DIŠ mul-dil-bat ina iti-NE",
+     "l_open": true,
+     "l_restored": "IGI-ir"
+    },
+    {
+     "l": "DIŠ mul-dil-bat ina iti-KIN IGI",
+     "l_open": true,
+     "l_restored": "ir"
+    },
+    {
+     "l": "DIŠ mul-dil-bat ina iti DU₆ IGI",
+     "l_open": true,
+     "l_restored": "ir"
+    },
+    {
+     "l": "DIŠ mul-dil-bat ina iti-APIN IGI-ir",
+     "l_open": true
+    },
+    {
+     "l": "mul-dil-bat ina iti-GAN IGI-ir"
+    },
+    {
+     "l": "dil°-bat ina iti-AB IGI-ir",
+     "l_open": true
+    },
+    {
+     "l": "bat° ina iti-ZIZ₂ IGI",
+     "l_open": true,
+     "l_restored": "ir"
+    },
+    {
+     "l": "iti-ŠE",
+     "l_open": true,
+     "l_restored": "IGI-ir"
+    }
    ]
   },
   {
@@ -2925,15 +7511,135 @@
     "text_rank_worst": 2.08
    },
    "ebl_status": "unknown",
-   "text": [
-    "                                    x x x [… | …] GUN giš",
-    "                            iz° ina MU BI [… | …] ina MU BI x",
-    "                    LUM-MA GU₇ A-RA₂ ina° [… | …] ME° u ILLU-MEŠ DU-MEŠ°",
-    "                    šu₂° GUB-iz ina MU BI [… | …] MAŠ₂-ANŠE x",
-    "                     NIM°-MA-ki ina MU BI [… | …] IM ZI",
-    "                    šu₂° GUB-iz ina MU BI [… | …] UŠ₂-MEŠ GAL₂-MEŠ x",
-    "            u LUGAL mar-tu-ki munus-KUR₂° [… | …] ina° KUR URI-ki UŠ₂°",
-    "                              iz° KUR in° [… | …] KUR° MAR-TU"
+   "rows": [
+    {
+     "r": "ina MU BI°",
+     "r_open": true
+    },
+    {
+     "r": "ina MU BI°",
+     "r_open": true
+    },
+    {
+     "r": "ina MU BI",
+     "r_open": true
+    },
+    {
+     "l": "x x x",
+     "r": "GUN giš",
+     "l_open": true,
+     "r_open": true
+    },
+    {
+     "l": "iz° ina MU BI",
+     "r": "ina MU BI x",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "PEŠ₂-GIŠ-GI-GU₇-E ZI-ma ŠE-GIŠ-I₃ giš-GIŠIMMAR",
+     "parallel": {
+      "ids": [
+       "K.8350"
+      ],
+      "n": 1,
+      "gap": "BURU₁₄ KUR SI-SA₂ KIMIN"
+     }
+    },
+    {
+     "l": "LUM-MA GU₇ A-RA₂ ina°",
+     "r": "ME° u ILLU-MEŠ DU-MEŠ°",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "KUR KUD-as",
+     "r_restored": "ŠEG₃"
+    },
+    {
+     "l": "šu₂° GUB-iz ina MU BI",
+     "r": "MAŠ₂-ANŠE x",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "BURU₅-HI-A ZI-ma BURU₁₄ KUR GU₇",
+     "parallel": {
+      "ids": [
+       "K.12761",
+       "K.2246",
+       "K.3547"
+      ],
+      "n": 3,
+      "gap": ""
+     }
+    },
+    {
+     "l": "NIM°-MA-ki ina MU BI",
+     "r": "IM ZI",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "GAZ-MEŠ-šu₂",
+     "parallel": {
+      "ids": [
+       "Rm.304"
+      ],
+      "n": 1,
+      "gap": "SI-SA₂"
+     }
+    },
+    {
+     "l": "šu₂° GUB-iz ina MU BI",
+     "r": "UŠ₂-MEŠ GAL₂-MEŠ x",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "BURU₅-HI-A ZI-ma giš-GIŠIMMAR GU₇",
+     "parallel": {
+      "ids": [
+       "K.2246"
+      ],
+      "n": 1,
+      "gap": ""
+     }
+    },
+    {
+     "l": "u LUGAL mar-tu-ki munus-KUR₂°",
+     "r": "ina° KUR URI-ki UŠ₂°",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "GAR-MEŠ ME₃ ŠITA₃",
+     "parallel": {
+      "ids": [
+       "K.15566",
+       "K.2068",
+       "K.2219",
+       "K.2920",
+       "K.2936"
+      ],
+      "n": 12,
+      "gap": ""
+     }
+    },
+    {
+     "l": "iz° KUR in°",
+     "r": "KUR° MAR-TU",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "neš-ši",
+     "r_restored": "ina"
+    },
+    {
+     "l": "mul°-GIR₂-TAB GIM",
+     "l_open": true,
+     "l_restored": "TUR₃ NIGIN-šu₂ ina MU BI ZI-ut ERIN₂-man-da"
+    },
+    {
+     "l": "kur-URI-ki",
+     "l_open": true
+    },
+    {
+     "l": "MU BI°",
+     "l_open": true,
+     "l_restored": "ina KUR DU₃-A-BI"
+    },
+    {
+     "l": "x x",
+     "l_open": true
+    }
    ]
   },
   {
@@ -3007,22 +7713,123 @@
     "text_rank_worst": 0.0
    },
    "ebl_status": "unknown",
-   "text": [
-    "                                   x a-ṣu [… | …] x is ru x x",
-    "                                id ša₂ 15 [… | …] x-šu₂ 15 u₂-še-eš-še",
-    "                                be-ta x x [… | …] x 15-šu₂ GIM u₂-še-eš-še",
-    "                ša₂° man šu ut qu sal ru° [… | …] bu° 15 150-šu₂ kur₂ pi en 150-šu₂ GIM u₂…",
-    "                          šu₂ MU-NI i ša₂ [… | …] ra-pa-aš₂",
-    "           pi° en 15-šu₂ GIM u₂-še-eš-še° [… | …] bu ka-par₂-tu₄°",
-    "                                 ra-pa-aš [… | …] ar°-ka-tu₄ šu-uh-hu-u u₂-hab hu-ub-bu-um…",
-    "                                  ka-par₂ [… | …] tu₄ u ir-ru-šu-nu sik-tu₄-ma",
-    "                šu₂-u u₂-hab hu-ub-bu-um° [… | …] um°-kit-ta-ad₂ du še E₂ sik-ti",
-    "        tu₄°-ma su-x x du° še E₂ sik-tu₄° [… | …] x-ru-um-mu še E₂-su ŠUB-di MAN-u₂ MU-NI …",
-    "       di° MAN-u₂ MU-NI° šu°-uh-hu mu-še° [… | …] BE° hab-šu-tu₄ pi-i kar-ši BE ku-ku-ud-r…",
-    "                                          [… | …] BE° ku-ku-ud-ru sar-qat SUHUŠ ri-qi₂-tu₄",
-    "                                      qi₂ [… | …] BE° sar-qat x ri-qi₂-tu₄",
-    "                                     qi₂° [… | …] BE°-ma li-pi-it 15 ZALAG₂-ir ana IGI-ka …",
-    "                                  x x x x [… | ‖ ni-ik-su 15 ZALAG₂-ir i-na ak-ka-di-i qa-…"
+   "rows": [
+    {
+     "l": "nu šu x",
+     "l_open": true
+    },
+    {
+     "l": "x a-ṣu",
+     "r": "x is ru x x",
+     "l_open": true,
+     "r_open": true
+    },
+    {
+     "l": "id ša₂ 15",
+     "r": "x-šu₂ 15 u₂-še-eš-še",
+     "l_open": true,
+     "r_open": true
+    },
+    {
+     "l": "be-ta x x",
+     "r": "x 15-šu₂ GIM u₂-še-eš-še",
+     "l_open": true,
+     "r_open": true
+    },
+    {
+     "l": "ša₂° man šu ut qu sal ru°",
+     "r": "bu° 15 150-šu₂ kur₂ pi en 150-šu₂ GIM u₂-še-eš°",
+     "l_open": true,
+     "r_open": true
+    },
+    {
+     "l": "šu₂ MU-NI i ša₂",
+     "r": "ra-pa-aš₂",
+     "l_open": true,
+     "r_open": true
+    },
+    {
+     "l": "pi° en 15-šu₂ GIM u₂-še-eš-še°",
+     "r": "bu ka-par₂-tu₄°",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "bu"
+    },
+    {
+     "l": "ra-pa-aš",
+     "r": "ar°-ka-tu₄ šu-uh-hu-u u₂-hab hu-ub-bu-um-ma",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "tu₄",
+     "r_restored": "BE šu-ub-tu₄"
+    },
+    {
+     "l": "ka-par₂",
+     "r": "tu₄ u ir-ru-šu-nu sik-tu₄-ma",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "tu₄"
+    },
+    {
+     "l": "šu₂-u u₂-hab hu-ub-bu-um°",
+     "r": "um°-kit-ta-ad₂ du še E₂ sik-ti",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "ma",
+     "r_restored": "su",
+     "split": true
+    },
+    {
+     "l": "tu₄°-ma su-x x du° še E₂ sik-tu₄°",
+     "r": "x-ru-um-mu še E₂-su ŠUB-di MAN-u₂ MU-NI šu-uh-hu mu-še-lu-u A-GAR-GAR",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "ma"
+    },
+    {
+     "l": "di° MAN-u₂ MU-NI° šu°-uh-hu mu-še°",
+     "r": "BE° hab-šu-tu₄ pi-i kar-ši BE ku-ku-ud-ru mi-si-is-sa-am",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "lu-u A-GAR-GAR"
+    },
+    {
+     "r": "BE° ku-ku-ud-ru sar-qat SUHUŠ ri-qi₂-tu₄",
+     "l_open": true,
+     "r_open": true
+    },
+    {
+     "l": "qi₂",
+     "r": "BE° sar-qat x ri-qi₂-tu₄",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "tu₄"
+    },
+    {
+     "l": "qi₂°",
+     "r": "BE°-ma li-pi-it 15 ZALAG₂-ir ana IGI-ka la-pa-tu₄ na-ka-su ina EME qa-bi",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "tu₄"
+    },
+    {
+     "l": "x x x x",
+     "r": "ni-ik-su 15 ZALAG₂-ir i-na ak-ka-di-i qa-bi",
+     "l_open": true
+    },
+    {
+     "r": "BE-ma šu-bat 15 ZALAG₂-ir ana IGI-ka šu-bat 15 ir-tu₄ ir-tu₄ 15 ZALAG₂-ir MU-šu₂"
+    },
+    {
+     "r": "BE-ma ba-ma-at 15 ZALAG₂-ir ana IGI-ka ba-ma-at 15 ṣe-lu"
+    },
+    {
+     "r": "BE-ma nim-ši 15 ana IGI-šu₂-nu il-li-ku ana IGI-ka nim-ši 15 ni-ip-qu"
+    },
+    {
+     "r": "BE° ša₂-šal qer-bit 15 ana IGI-šu₂-nu il-li-ku-ma ša₂-niš ana IGI-šu₂-nu i-ra-qu₂-ma",
+     "r_open": true
+    }
    ]
   },
   {
@@ -3108,11 +7915,79 @@
     "text_rank_worst": 0.0
    },
    "ebl_status": "unknown",
-   "text": [
-    "                 mes°-lam-ta-e₃-a DIB-iq° [… | …] LUGAL° URI-ki",
-    "                ŠUB°-ma d-U-GUR MAŠ₂-ANŠE [… | …] i-ka-an x",
-    "                     x KUR₂ x kur-ELAM-MA [… | …] ki KA-MEŠ ka an",
-    "                            x x SU°-BIR₄° [… | …] aš₂°-tu₂ ina KUR GAR ta-nu-qa-tu₂ ina KU…"
+   "rows": [
+    {
+     "l": "x",
+     "l_open": true
+    },
+    {
+     "l": "x AN x",
+     "l_open": true
+    },
+    {
+     "l": "BURU₁₄ KUR URI-ki iš°",
+     "l_open": true,
+     "l_restored": "ša₂-kan"
+    },
+    {
+     "l": "DIB°-iq ina KUR URI°-ki ka-la x",
+     "l_open": true
+    },
+    {
+     "l": "tu₄ d-IŠKUR x",
+     "l_open": true
+    },
+    {
+     "l": "tu₂° ina KUR ELAM-MA-ki",
+     "l_open": true
+    },
+    {
+     "l": "tu₂° ina KUR SU-BIR₄ u gu-ti°",
+     "l_open": true,
+     "l_restored": "um-ki"
+    },
+    {
+     "l": "tu₂° ina KUR MAR-TU-ki°",
+     "l_open": true
+    },
+    {
+     "l": "mes°-lam-ta-e₃-a DIB-iq°",
+     "r": "LUGAL° URI-ki",
+     "l_open": true,
+     "r_open": true
+    },
+    {
+     "l": "ŠUB°-ma d-U-GUR MAŠ₂-ANŠE",
+     "r": "i-ka-an x",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "TUR-ir"
+    },
+    {
+     "l": "x KUR₂ x kur-ELAM-MA",
+     "r": "ki KA-MEŠ ka an",
+     "l_open": true,
+     "r_open": true
+    },
+    {
+     "l": "x x SU°-BIR₄°",
+     "r": "aš₂°-tu₂ ina KUR GAR ta-nu-qa-tu₂ ina KUR GAR x",
+     "l_open": true,
+     "r_open": true,
+     "r_restored": "šag-ga"
+    },
+    {
+     "r": "x x-niq DU kur-ELAM-MA-ki x",
+     "r_open": true
+    },
+    {
+     "r": "x-šu-ME SUM-nu KIMIN i-x",
+     "r_open": true
+    },
+    {
+     "r": "x kur-ELAM-MA-ki",
+     "r_open": true
+    }
    ]
   },
   {
@@ -3197,13 +8072,63 @@
     "text_rank_worst": 1.79
    },
    "ebl_status": "unknown",
-   "text": [
-    "                                    x ZAG [… | …] x ir-ri x",
-    "                      x ZAG ZALAG₂-BABBAR [… | …] IM-BABBAR TA GUB₃ x",
-    "                       GUB₃ ZALAG₂-BABBAR [… | …] ŠUB-di a x bi x",
-    "                 ZAG u GUB₃ ZALAG₂-BABBAR [… | …] HUL-tim ina E₂ NA x",
-    "                         x ZAG u GUB₃ GE₆ [… | …] DINGIR ŠA₃-DIB-BA",
-    "                              x x x ZAG x [… | …] x-di x"
+   "rows": [
+    {
+     "r": "x MEŠ",
+     "r_open": true
+    },
+    {
+     "r": "KA₂ SAG x",
+     "r_open": true
+    },
+    {
+     "r": "MEŠ ina KI BAD-MEŠ x",
+     "r_open": true
+    },
+    {
+     "r": "ZAG u GUB₃ BAD-MEŠ-ma kal°",
+     "r_open": true
+    },
+    {
+     "r": "šu₂ ŠA₃ x MEŠ im-x",
+     "r_open": true
+    },
+    {
+     "l": "x ZAG",
+     "r": "x ir-ri x",
+     "l_open": true,
+     "r_open": true
+    },
+    {
+     "l": "x ZAG ZALAG₂-BABBAR",
+     "r": "IM-BABBAR TA GUB₃ x",
+     "l_open": true,
+     "r_open": true
+    },
+    {
+     "l": "GUB₃ ZALAG₂-BABBAR",
+     "r": "ŠUB-di a x bi x",
+     "l_open": true,
+     "r_open": true
+    },
+    {
+     "l": "ZAG u GUB₃ ZALAG₂-BABBAR",
+     "r": "HUL-tim ina E₂ NA x",
+     "l_open": true,
+     "r_open": true
+    },
+    {
+     "l": "x ZAG u GUB₃ GE₆",
+     "r": "DINGIR ŠA₃-DIB-BA",
+     "l_open": true,
+     "r_open": true
+    },
+    {
+     "l": "x x x ZAG x",
+     "r": "x-di x",
+     "l_open": true,
+     "r_open": true
+    }
    ]
   },
   {
@@ -3244,15 +8169,130 @@
     "text_rank_worst": 1.1
    },
    "ebl_status": "unknown",
-   "text": [
-    "                               KA-INIM-MA [… | …] ",
-    "                  DU₃-DU₃-BI an-nu-u₂ ša° [… | …] ",
-    "             EN₂ igi bar igi bar-bar igi° [… | …] igi° bar-ra bar-bar igi huš igi bar-ra h…",
-    "                   igi-bar na₂-a igi-bar° [… | …] bar ša a IGI bar hul a IGI-MIN a-ba-a-tu…",
-    "…-a-tu am-min₃ tab-ba°-a am-min₃ taš-ša₂-a ‖ | …] x 50 na 50 sa-niq ga-bu-u₂ ša₂ d-gu-la",
-    "           tal°-tal-lu-u₂ ša₂ giš-GIŠIMMAR ‖ | …] x-ha-a-tu₄ ina bi-ru-ši-na pa-rik KUR-u₂…",
-    "                šu° al-si-ki-na al-ka-ni° [… | …] ši°-na na₄-ZA-GIN₂ DUG-MEŠ-ši-na na₄-ŠE-…",
-    "…-ni la-am it-ba°-ki-na-ši IM-1 IM-2 IM-3 [… | …] x u₂-ri-du a-na lib₃-bi mu-suk-ka-tu la …"
+   "rows": [
+    {
+     "l": "u₂ ša SIG₂ BABBAR DUR NU-NU 7 KA-KEŠDA KEŠDA e-ma KEŠDA EN₂ ŠID-nu ina IGI-šu₂ TI-LA-ti KEŠDA-su"
+    },
+    {
+     "l": "bar°-bar igi bar-ra bar-bar igi huš igi huš igi bar-ra huš-huš"
+    },
+    {
+     "l": "bar da-a igi bar hul-a IGI-MIN a-ba-a-tu IGI-MIN a-ša-tu IGI-MIN ša MUD DIRI-a"
+    },
+    {
+     "l": "x 50 NA 50 sa-niq qa₂-bu-u₂ ša₂ d-gu-la"
+    },
+    {
+     "l": "2-ma ši-na-ma° ah-ha-a-tu₄ ina be₂-ru-ši-na pa-rik KUR-u₂ man-na lu-uš-pur ana DUMU-MUNUS d-a-nim ša₂ AN-e"
+    },
+    {
+     "l": "liš-ša₂-ni tal-li°-ši°-na na₄-NIR₂ DUG-MEŠ-ši-na na₄-ZA-GIN₃ eb-bu li-sa-pa-a-ni A-MEŠ A-AB-BA ta-ma-ti DAGAL-ti"
+    },
+    {
+     "l": "ša ha-riš-tu° la° u₂-ri-du a-na lib₃-bi mu-suk-ka-tu la LUH-u qa-te-ša₂"
+    },
+    {
+     "l": "lim-la-ni-im-ma° li°-ke-eṣ-ṣa-a KUM₂ ṣi-ri-ih-tu ša₂ ŠA₃ IGI-MIN-šu₂"
+    },
+    {
+     "l": "EN₂ ul ia-at°-tu-un EN₂° d-40 u d-asal-lu₂-hi EN₂ d-da-mu u d-gu-la"
+    },
+    {
+     "l": "EN₂ d-nin-girima₃° be-let šip-te° d-gu-la TI-LA°-ma NIG₂-BA-ki° TI-i TU₆-EN₂"
+    },
+    {
+     "l": "KA-INIM-MA",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "IGI GIG-GA-A-KAM₂"
+    },
+    {
+     "l": "DU₃-DU₃-BI an-nu-u₂ ša°",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "SIG₂ SA₅ DUR NU-NU 7 KA-KEŠDA KEŠDA e-ma KEŠDA EN₂ ŠID-nu ina IGI-šu₂ GIG-ti₃ KEŠDA"
+    },
+    {
+     "l": "EN₂ igi bar igi bar-bar igi°",
+     "r": "igi° bar-ra bar-bar igi huš igi bar-ra huš-huš",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "bar-ra bar-bar igi huš igi huš-huš igi bar-ra huš-huš",
+     "split": true,
+     "predicted": true,
+     "parallel": {
+      "ids": [
+       "K.2456",
+       "K.2573"
+      ],
+      "n": 2,
+      "gap": ""
+     }
+    },
+    {
+     "l": "igi-bar na₂-a igi-bar°",
+     "r": "bar ša a IGI bar hul a IGI-MIN a-ba-a-tu IGI-MIN a-ša-tu IGI-MIN ša mud dir-a",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "da-a igi-bar hul-a IGI-MIN a-pa-tu IGI-MIN a-ša-tu"
+    },
+    {
+     "l": "IGI-MIN pur-sit₂ MUD₂ šu-te-eṣ-li-pa-a-tu am-min₃ tab-ba°-a am-min₃ taš-ša₂-a",
+     "r": "x 50 na 50 sa-niq ga-bu-u₂ ša₂ d-gu-la",
+     "r_open": true
+    },
+    {
+     "l": "tal°-tal-lu-u₂ ša₂ giš-GIŠIMMAR",
+     "r": "x-ha-a-tu₄ ina bi-ru-ši-na pa-rik KUR-u₂ man-na lu-uš-pur a-na DUMU-MUNUS-MEŠ d-a-nim ša₂ AN-e",
+     "r_open": true
+    },
+    {
+     "l": "šu° al-si-ki-na al-ka-ni°",
+     "r": "ši°-na na₄-ZA-GIN₂ DUG-MEŠ-ši-na na₄-ŠE-EB-ŠE li-sa-pa-ni A-MEŠ A-AB-BA ta-ma-ti DAGAL-ti",
+     "l_open": true,
+     "r_open": true,
+     "parallel": {
+      "ids": [
+       "K.2290",
+       "K.2419"
+      ],
+      "n": 2,
+      "gap": ""
+     }
+    },
+    {
+     "l": "ul al-si-ki-na-ši ul ta-la-ka-ni la-am it-ba°-ki-na-ši IM-1 IM-2 IM-3",
+     "r": "x u₂-ri-du a-na lib₃-bi mu-suk-ka-tu la LUH-u x-te-ša₂",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "IM-4 EN₂"
+    },
+    {
+     "l": "KA-INIM-MA IGI GIG-GA",
+     "l_open": true,
+     "l_restored": "KAM₂"
+    },
+    {
+     "l": "DU₃-DU₃-BI SIG₂ SA₅ SIG₂ BABBAR° a-he-en-na-a NU-NU 7 u 7 KA-KEŠDA KEŠDA e-ma KEŠDA EN₂ ŠID°",
+     "l_open": true,
+     "l_restored": "nu"
+    },
+    {
+     "l": "DUR SIG₂ SA₅ ina IGI-šu₂ GIG°-ti₃ KEŠDA DUR° SIG₂ BABBAR ina IGI-šu₂ TI-LA KEŠDA-ma ina°",
+     "l_open": true,
+     "l_restored": "eš"
+    },
+    {
+     "l": "EN₂ igi bar igi bar-bar igi bar-ra° bar-bar igi hul° igi hul-hul igi bar-ra hul-hul°",
+     "l_open": true
+    },
+    {
+     "l": "ši-it-ta-ši-na DUMU-MUNUS d-a-ni ina° be-ru-ši-na pi-tiq-tu₄ pat-qat°",
+     "l_open": true
+    },
+    {
+     "l": "ul il-lak a-ha-tu a-na° le-et° a-ha-ti-ša₂ man-na lu-uš-pur a-na DUMU-MUNUS d-a-ni₃ ša₂ AN-e"
+    }
    ]
   },
   {
@@ -3358,13 +8398,75 @@
     "text_rank_worst": 0.69
    },
    "ebl_status": "unknown",
-   "text": [
-    "                      x NIM-MA-ki i-ša₂ x [… | …] u₂",
-    "                          KIMIN° a-na ŠA₃ [… | …] šu-u₂",
-    "                                     x NU [… | …] šu-u₂",
-    "                                  x ta ka [… | …] šu-u₂",
-    "                                  x mu ra [… | …] šu-u₂",
-    "                                    x x x [… | …] šu-u₂"
+   "rows": [
+    {
+     "l": "x x x",
+     "l_open": true
+    },
+    {
+     "l": "x-ti na-šu-u₂",
+     "l_open": true
+    },
+    {
+     "l": "šu-nu DU°",
+     "l_open": true
+    },
+    {
+     "l": "x LUGAL it-ta-x",
+     "l_open": true
+    },
+    {
+     "l": "x-u₂-šu₂ an°",
+     "l_open": true
+    },
+    {
+     "l": "x NIM-MA-ki i-ša₂ x",
+     "r": "u₂",
+     "l_open": true,
+     "r_open": true,
+     "r_restored": "šu"
+    },
+    {
+     "l": "KIMIN° a-na ŠA₃",
+     "r": "šu-u₂",
+     "l_open": true,
+     "r_open": true
+    },
+    {
+     "l": "x NU",
+     "r": "šu-u₂",
+     "l_open": true,
+     "r_open": true
+    },
+    {
+     "l": "x ta ka",
+     "r": "šu-u₂",
+     "l_open": true,
+     "r_open": true
+    },
+    {
+     "l": "x mu ra",
+     "r": "šu-u₂",
+     "l_open": true,
+     "r_open": true,
+     "parallel": {
+      "ids": [
+       "K.5124"
+      ],
+      "n": 1,
+      "gap": "bu-u₂ ša₂ e-mu-qu i"
+     }
+    },
+    {
+     "l": "x x x",
+     "r": "šu-u₂",
+     "l_open": true,
+     "r_open": true
+    },
+    {
+     "r": "x-šu₂",
+     "r_open": true
+    }
    ]
   },
   {
@@ -3416,10 +8518,102 @@
     "text_rank_worst": 1.39
    },
    "ebl_status": "unjoined",
-   "text": [
-    "                                  DIŠ mul [… | …] dil°-bat ina iti-AB IGI-ir",
-    "                              DIŠ mul-dil [… | …] bat° ina iti-ZIZ₂ IGI",
-    "                          DIŠ mul-dil-bat [… | …] iti-ŠE"
+   "rows": [
+    {
+     "r": "DIŠ mul-dil-bat ina iti"
+    },
+    {
+     "r": "DIŠ mul-dil-bat ina iti"
+    },
+    {
+     "r": "DIŠ mul-dil-bat ina iti-SIG₄°"
+    },
+    {
+     "r": "DIŠ mul-dil-bat ina iti-ŠU"
+    },
+    {
+     "r": "DIŠ mul-dil-bat ina iti-NE"
+    },
+    {
+     "r": "DIŠ mul-dil-bat ina iti-KIN IGI"
+    },
+    {
+     "r": "DIŠ mul-dil-bat ina iti DU₆ IGI"
+    },
+    {
+     "r": "DIŠ mul-dil-bat ina iti-APIN IGI-ir"
+    },
+    {
+     "r": "mul-dil-bat ina iti-GAN IGI-ir",
+     "r_open": true,
+     "r_restored": "DIŠ"
+    },
+    {
+     "l": "DIŠ mul",
+     "r": "dil°-bat ina iti-AB IGI-ir",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "dil-bat",
+     "r_restored": "DIŠ mul",
+     "predicted": true,
+     "parallel": {
+      "ids": [
+       "K.11073",
+       "K.2816",
+       "K.2876",
+       "K.3601",
+       "K.42"
+      ],
+      "n": 6,
+      "gap": ""
+     }
+    },
+    {
+     "l": "DIŠ mul-dil",
+     "r": "bat° ina iti-ZIZ₂ IGI",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "bat",
+     "r_restored": "DIŠ mul-dil",
+     "predicted": true,
+     "parallel": {
+      "ids": [
+       "K.11073",
+       "K.15451",
+       "K.2816",
+       "K.3601",
+       "K.42"
+      ],
+      "n": 7,
+      "gap": ""
+     }
+    },
+    {
+     "l": "DIŠ mul-dil-bat",
+     "r": "iti-ŠE",
+     "l_open": true,
+     "r_open": true,
+     "r_restored": "DIŠ mul-dil-bat ina",
+     "parallel": {
+      "ids": [
+       "K.42"
+      ],
+      "n": 1,
+      "gap": "ina"
+     }
+    },
+    {
+     "l": "DIŠ mul-dil-bat",
+     "l_open": true
+    },
+    {
+     "l": "DIŠ mul-dil-bat°",
+     "l_open": true
+    },
+    {
+     "l": "DIŠ mul-dil-bat°",
+     "l_open": true
+    }
    ]
   },
   {
@@ -3467,11 +8661,176 @@
     "text_rank_worst": 3.53
    },
    "ebl_status": "unknown",
-   "text": [
-    "                               DIŠ U₄-21° [… | …] 21°-KAM₂ LUGAL ana LUGAL",
-    "                          DIŠ U₄-28-KAM₂° [… | …] KAM₂° LUGAL U₄-MEŠ-šu₂ GID₂-MEŠ",
-    "                    DIŠ U₄-29-KAM₂ LUGAL° [… | …] LUGAL° ina ar₂-ni DUGUD ša₂°",
-    "       DIŠ U₄-30-KAM₂ LUGAL KUR BI LUGAL° [… | …] MEŠ° ma-du°"
+   "rows": [
+    {
+     "r_open": true
+    },
+    {
+     "r": "KAM₂° EN U₄",
+     "r_open": true,
+     "r_restored": "DIŠ TA U₄-1"
+    },
+    {
+     "r": "d-dil-bat u d-U₄-AL-TAR x x x x x-ma LUGAL°",
+     "r_open": true,
+     "r_restored": "DIŠ u₄-ma-um KAN₅"
+    },
+    {
+     "r": "MEŠ°-šu₂ KAN₅ NIG₂-HA-LAM-MA KUR su x KIMIN x ki-kimin ša₂ ša₂ x",
+     "r_open": true,
+     "r_restored": "DIŠ ina NU-la ŠID"
+    },
+    {
+     "r": "BARA₂° KAN₅ mi₃-tu₄ ina KUR GAL₂ LUGAL x x šu₂-nu KIMIN KUR NIG₂-HUL°",
+     "r_open": true,
+     "r_restored": "DIŠ ina iti"
+    },
+    {
+     "r": "GU₄° U₄-1-KAM₂ 20 KAN₅ KUR ip-pi-ra IGI BURU₅-HI-A",
+     "r_open": true,
+     "r_restored": "DIŠ ina iti"
+    },
+    {
+     "r": "A₂-MEŠ KIMIN ub-bu-ṭu₂ x",
+     "r_open": true
+    },
+    {
+     "r": "x ka u a-ki-lu ina KUR GAL₂ ERIN₂ mat-tu₄ KIMIN x",
+     "r_open": true
+    },
+    {
+     "r": "KAM₂° LUGAL ṭa-ri-du-tu₂ DU KIMIN",
+     "r_open": true,
+     "r_restored": "DIŠ U₄-9"
+    },
+    {
+     "r": "KAM₂ ŠEG₃-MEŠ ina AN-e ILLU-MEŠ ina IDIM DU-MEŠ-ni KIMIN",
+     "r_open": true,
+     "r_restored": "DIŠ U₄-13"
+    },
+    {
+     "r": "15°-KAM₂ LUGAL ELAM-MA-ki",
+     "r_open": true,
+     "r_restored": "DIŠ U₄"
+    },
+    {
+     "r": "16°-KAM₂ LUGAL ana LUGAL munus-KUR₂ KIN-ar₂ KIMIN LUGAL SU-BIR₄-ki x",
+     "r_open": true,
+     "r_restored": "DIŠ U₄"
+    },
+    {
+     "r": "18°-KAM₂ LUGAL KUR-su BAL-su-ma ša₂ ša₂ ša₂ ša-ga-ša₂°",
+     "r_open": true,
+     "r_restored": "DIŠ U₄"
+    },
+    {
+     "r": "20°-KAM₂ bi-bil₂ A-MEŠ KUR TUM₃ KUR°",
+     "r_open": true,
+     "r_restored": "DIŠ U₄"
+    },
+    {
+     "l": "DIŠ U₄-21°",
+     "r": "21°-KAM₂ LUGAL ana LUGAL",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "KAM₂ di-hu ina KUR GAL₂-ši",
+     "r_restored": "DIŠ U₄",
+     "split": true,
+     "predicted": true,
+     "parallel": {
+      "ids": [
+       "1879,0708.246",
+       "1881,0204.409",
+       "1881,0727.134",
+       "DT.188",
+       "K.10109"
+      ],
+      "n": 34,
+      "gap": ""
+     }
+    },
+    {
+     "l": "DIŠ U₄-28-KAM₂°",
+     "r": "KAM₂° LUGAL U₄-MEŠ-šu₂ GID₂-MEŠ",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "d-IŠKUR ina KUR BI RA",
+     "r_restored": "DIŠ U₄-28",
+     "split": true,
+     "predicted": true,
+     "parallel": {
+      "ids": [
+       "K.2709.A",
+       "Sm.145"
+      ],
+      "n": 2,
+      "gap": ""
+     }
+    },
+    {
+     "l": "DIŠ U₄-29-KAM₂ LUGAL°",
+     "r": "LUGAL° ina ar₂-ni DUGUD ša₂°",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "KUR-su BAL-su-ma E₂-GAL-šu₂ KAR",
+     "r_restored": "DIŠ U₄-29-KAM₂",
+     "split": true,
+     "predicted": true,
+     "parallel": {
+      "ids": [
+       "K.7976"
+      ],
+      "n": 1,
+      "gap": ""
+     }
+    },
+    {
+     "l": "DIŠ U₄-30-KAM₂ LUGAL KUR BI LUGAL°",
+     "r": "MEŠ° ma-du°",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "ME KUR₂-MEŠ-šu₂ KUR-ad₂ ina KUR KUR₂-šu₂ ana 1 DANNA-AM₃ DAG NE-HA TUŠ-ab",
+     "r_restored": "DIŠ U₄-30-KAM₂ LUGAL U₄"
+    },
+    {
+     "l": "DIŠ TA U₄-1-KAM₂ EN U₄-30-KAM₂",
+     "l_open": true,
+     "l_restored": "KAN₅ GAN₂-BA KUR ina-pu-uš"
+    },
+    {
+     "l": "mul-dili-bat u d",
+     "l_open": true,
+     "l_restored": "UD-AL-TAR KI-šu₂ IGI-MEŠ"
+    },
+    {
+     "l": "KUR SU-GU₇°",
+     "l_open": true,
+     "l_restored": "KIMIN LUGAL ina na-me-e UŠ₂ KIMIN d-IŠKUR ina KUR-šu₂ RA"
+    },
+    {
+     "l": "ŠID°-MEŠ-šu₂ KAN₅°",
+     "l_open": true,
+     "l_restored": "u UD-DA GIM IZI TAB-at₂"
+    },
+    {
+     "l": "GU°-GU KIMIN°",
+     "l_open": true,
+     "l_restored": "ŠE u GU ina KUR GAL₂ d-IŠKUR RA-iṣ"
+    },
+    {
+     "l": "SU°-GU₇ ina KUR GAL₂°",
+     "l_open": true,
+     "l_restored": "šum-ma LUGAL URI-ki IR₃-MEŠ-šu₂ GAZ-MEŠ-šu₂"
+    },
+    {
+     "l": "iti°-ŠE KAN₅°",
+     "l_open": true,
+     "l_restored": "LUGAL KUR KUR₂-šu₂ EN-el"
+    },
+    {
+     "l": "x x",
+     "l_open": true
+    }
    ]
   },
   {
@@ -3519,11 +8878,85 @@
     "text_rank_worst": 1.61
    },
    "ebl_status": "unknown",
-   "text": [
-    "      KAK°-SI-SA₂ mul-MUŠ u mul-UR-GU-LA° [… | …] LA° mul-KUŠU₂ mul₂-TI₈-mušen°",
-    "                         GU°-LA u mul-TI₈ [… | …] PAN u mul-MAŠ-TAB-BA-GAL-GAL KUR",
-    "      BAN° u mul-LUGAL KUR-ha u mul°-UZ₃° [… | …] mul°-NU-MUŠ-DA mul-SIM°",
-    " NUN°-ki° u mul-UGA-mušen KUR-me-nim°-ma° [… | …] mul°-UGA°"
+   "rows": [
+    {
+     "r": "IKU° mul",
+     "r_open": true,
+     "r_restored": "DIŠ iti-BARA₂ mul"
+    },
+    {
+     "r": "mul-NIN-MAH mul°",
+     "r_open": true
+    },
+    {
+     "r": "MUL₂ mul₂-ŠU-GI mul₂-a-nu",
+     "r_open": true,
+     "r_restored": "DIŠ iti-GU₄ MUL₂"
+    },
+    {
+     "r": "mul₂-GIR₂-TAB",
+     "r_open": true,
+     "r_restored": "mul-UR-IDIM"
+    },
+    {
+     "r": "mul°-SIPA-ZI-AN-NA mul-UR-A mul°",
+     "r_open": true,
+     "r_restored": "DIŠ itu-SIG₄"
+    },
+    {
+     "r": "nu° KI-GUB KUR₂-KUR₂ mul-UD-KA-DUH-A",
+     "r_open": true,
+     "r_restored": "mul-ṣal-ba-ta"
+    },
+    {
+     "r": "mul°-KAK-SI-SA₂ mul-MAŠ-TAB-BA u mul",
+     "r_open": true,
+     "r_restored": "DIŠ iti-ŠU"
+    },
+    {
+     "l": "KAK°-SI-SA₂ mul-MUŠ u mul-UR-GU-LA°",
+     "r": "LA° mul-KUŠU₂ mul₂-TI₈-mušen°",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "KUR-ME-nim-ma",
+     "r_restored": "mul-UR-GU",
+     "split": true,
+     "predicted": true,
+     "parallel": {
+      "ids": [
+       "1882,0522.512",
+       "K.12431",
+       "K.2315",
+       "K.4292",
+       "Rm.322"
+      ],
+      "n": 5,
+      "gap": ""
+     }
+    },
+    {
+     "l": "GU°-LA u mul-TI₈",
+     "r": "PAN u mul-MAŠ-TAB-BA-GAL-GAL KUR",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "mušen ŠU₂-MEŠ",
+     "r_restored": "DIŠ iti-NE mul"
+    },
+    {
+     "l": "BAN° u mul-LUGAL KUR-ha u mul°-UZ₃°",
+     "r": "mul°-NU-MUŠ-DA mul-SIM°",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "ŠU₂-bi"
+    },
+    {
+     "l": "NUN°-ki° u mul-UGA-mušen KUR-me-nim°-ma°",
+     "r": "mul°-UGA°",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "mul-UD-KA-DU₈-A ŠU₂-bi",
+     "r_restored": "DIŠ iti-KIN mul-ELLAG₂"
+    }
    ]
   },
   {
@@ -3611,16 +9044,131 @@
     "text_rank_worst": 1.79
    },
    "ebl_status": "unknown",
-   "text": [
-    "                                     AGA° [… | …] AGA° x-pa a-pir",
-    "                            AGA ME₃ a-pir [… | …] AGA° x-x-x-bu a-pir x",
-    "            AGA KU₃-BABBAR a-pir IRI HE₂° [… | …] AGA° AN-TA u KI-TA a",
-    "              AGA KU₃-SIG₁₇ a-pir IRI HE° [… | …] iš₈-tar₂ a-pir LUGAL mar x",
-    "                          AGA ZABAR a-pir [… | …] mi-ša₂-ri a-pir ina KUR ŠEG₃°",
-    "                      DIŠ AGA URUDU a-pir [… | …] TUR₃ a-pir KUR I₃-DUB°",
-    "                      DIŠ AGA AN-NA a-pir [… | …] TUR₃ GUR KUR°",
-    "  DIŠ AGA KU-li KIMIN bu₄-li KIMIN lu-lim [… | …] a-pir KUR₂ ana KUR ZI°",
-    "     DIŠ AGA U₄-ŠU₂-UŠ-RU a-pir d-30 lu₂° [… | …] x DIRI UD IGI"
+   "rows": [
+    {
+     "r": "x x",
+     "r_open": true
+    },
+    {
+     "r": "AGA° uz-zi a",
+     "r_open": true,
+     "r_restored": "DIŠ"
+    },
+    {
+     "l": "AGA°",
+     "r": "AGA° x-pa a-pir",
+     "l_open": true,
+     "r_open": true,
+     "r_restored": "DIŠ",
+     "split": true
+    },
+    {
+     "l": "AGA ME₃ a-pir",
+     "r": "AGA° x-x-x-bu a-pir x",
+     "l_open": true,
+     "r_open": true,
+     "r_restored": "DIŠ"
+    },
+    {
+     "l": "AGA KU₃-BABBAR a-pir IRI HE₂°",
+     "r": "AGA° AN-TA u KI-TA a",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "GAL₂ eṣ-ṣe-ed",
+     "r_restored": "DIŠ"
+    },
+    {
+     "l": "AGA KU₃-SIG₁₇ a-pir IRI HE°",
+     "r": "iš₈-tar₂ a-pir LUGAL mar x",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "GAL₂ eṣ-ṣe-ed",
+     "r_restored": "DIŠ AGA d"
+    },
+    {
+     "l": "AGA ZABAR a-pir",
+     "r": "mi-ša₂-ri a-pir ina KUR ŠEG₃°",
+     "l_open": true,
+     "r_open": true,
+     "r_restored": "DIŠ AGA"
+    },
+    {
+     "l": "DIŠ AGA URUDU a-pir",
+     "r": "TUR₃ a-pir KUR I₃-DUB°",
+     "l_open": true,
+     "r_open": true,
+     "r_restored": "DIŠ AGA-šu₂"
+    },
+    {
+     "l": "DIŠ AGA AN-NA a-pir",
+     "r": "TUR₃ GUR KUR°",
+     "l_open": true,
+     "r_open": true,
+     "r_restored": "DIŠ AGA-šu₂ ana"
+    },
+    {
+     "l": "DIŠ AGA KU-li KIMIN bu₄-li KIMIN lu-lim",
+     "r": "a-pir KUR₂ ana KUR ZI°",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "kur₃-ri GAZ-pi",
+     "r_restored": "DIŠ AGA BABBAR",
+     "parallel": {
+      "ids": [
+       "K.6984"
+      ],
+      "n": 1,
+      "gap": ""
+     }
+    },
+    {
+     "l": "DIŠ AGA U₄-ŠU₂-UŠ-RU a-pir d-30 lu₂°",
+     "r": "x DIRI UD IGI",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "KUR₂ SAG₃-aṣ"
+    },
+    {
+     "l": "DIŠ AGA IM-HUL a-pir LUGAL°",
+     "l_open": true
+    },
+    {
+     "l": "DIŠ AGA ša la su-uq-ti a-pir a-bu°",
+     "l_open": true,
+     "l_restored": "bu E BI DU₈"
+    },
+    {
+     "l": "DIŠ AGA HE₂-NUN a-pir MAR-TU KUR DU₃-A-BI TUM₃°",
+     "l_open": true
+    },
+    {
+     "l": "DIŠ AGA IM KIMIN IM-1 a-pir KUR DU₃-A",
+     "l_open": true,
+     "l_restored": "BI"
+    },
+    {
+     "l": "DIŠ AGA mi-ša₂-ri a-pir KUR SU°",
+     "l_open": true,
+     "l_restored": "GU₇ IGI IGI ERIN₂ ŠUB"
+    },
+    {
+     "l": "DIŠ AGA nam-ra a-pir ŠEG₃-ME ri°",
+     "l_open": true,
+     "l_restored": "it-ku-su ŠE ina KUR la"
+    },
+    {
+     "l": "DIŠ AGA uz-zi a-pir LUGAL",
+     "l_open": true,
+     "l_restored": "A-RI-A DAGAL"
+    },
+    {
+     "l": "AGA MIN LUGAL°",
+     "l_open": true
+    },
+    {
+     "l": "x",
+     "l_open": true
+    }
    ]
   },
   {
@@ -3678,14 +9226,74 @@
     "text_rank_worst": 2.77
    },
    "ebl_status": "unknown",
-   "text": [
-    "                                 UKU₂-in° [… | …] ZAH₂°",
-    "                                       x x ‖ | …] ak°",
-    "                             NU° TUKU-ši° [… | …] ši°",
-    "                                          [… | …] ši",
-    "                                 NU° TUKU [… | …] ši",
-    "                                     TUKU [… | …] UKU₂°",
-    "                                       BA [… | …] in°"
+   "rows": [
+    {
+     "r": "šu₂",
+     "r_open": true
+    },
+    {
+     "l": "UKU₂-in°",
+     "r": "ZAH₂°",
+     "l_open": true,
+     "r_open": true
+    },
+    {
+     "l": "x x",
+     "r": "ak°",
+     "r_open": true,
+     "r_restored": "GIN"
+    },
+    {
+     "l": "NU° TUKU-ši°",
+     "r": "ši°",
+     "l_open": true,
+     "r_open": true,
+     "r_restored": "TUKU",
+     "split": true,
+     "predicted": true
+    },
+    {
+     "r": "ši",
+     "l_open": true,
+     "r_open": true,
+     "r_restored": "TUKU"
+    },
+    {
+     "l": "NU° TUKU",
+     "r": "ši",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "ši",
+     "r_restored": "TUKU"
+    },
+    {
+     "l": "TUKU",
+     "r": "UKU₂°",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "ši"
+    },
+    {
+     "l": "BA",
+     "r": "in°",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "UŠ₂",
+     "r_restored": "UKU₂"
+    },
+    {
+     "l_open": true
+    },
+    {
+     "l_open": true
+    },
+    {
+     "l_open": true
+    },
+    {
+     "l": "x",
+     "l_open": true
+    }
    ]
   },
   {
@@ -3723,11 +9331,1160 @@
     "text_rank_worst": 1.61
    },
    "ebl_status": "unknown",
-   "text": [
-    "               ina SIG ZE₂ IGI giš-TUKUL° [… | …] TUKUL° GAR-ma AN-TA-nu NIG₂-TAB UŠ°",
-    "                          A₂ 150 IGI KUR₂ [… | …] giš-TUKUL GAR-ma EDIN 15 ŠU-SI IGI",
-    "               BE° ina MURUB₄ 150 ZE₂ giš [… | …] TUKUL° GAR-ma EDIN ŠU-SI MURUB₄ IGI",
-    "                           BE° AN-TA° IGI [… | …] ma SIG ZE₂ IGI"
+   "rows": [
+    {
+     "l": "SUR°-MURUB₂ 15 ZE₂ giš-TUKUL GAR",
+     "l_open": true,
+     "l_restored": "ma"
+    },
+    {
+     "l": "AN°-TA IGI giš-TUKUL SUH₃",
+     "l_open": true
+    },
+    {
+     "l": "15°-EDIN ZE₂ IGI giš-TUKUL",
+     "l_open": true
+    },
+    {
+     "l": "A₂ IGI giš-TUKUL NU GI-x",
+     "l_open": true
+    },
+    {
+     "l": "BE° ina SAG 15 ZE₂ giš-TUKUL GAR-ma°",
+     "l_open": true
+    },
+    {
+     "l": "BE° AN°-TA IGI d-en-lil₂ ina x",
+     "l_open": true
+    },
+    {
+     "l": "BE° SAG ZE₂ IGI giš-TUKUL AN-ŠAR₂",
+     "l_open": true
+    },
+    {
+     "l": "ME-NI IGI KUR₂ ana",
+     "l_open": true,
+     "l_restored": "NUN ana KA NUN TUŠ-ab"
+    },
+    {
+     "l": "BE° ina SIG 150 ZE₂ giš-TUKUL GAR-ma",
+     "l_open": true
+    },
+    {
+     "l": "AN-TA IGI giš-TUKUL d-en",
+     "l_open": true,
+     "l_restored": "lil₂"
+    },
+    {
+     "l": "ina SIG ZE₂ IGI giš-TUKUL°",
+     "r": "TUKUL° GAR-ma AN-TA-nu NIG₂-TAB UŠ°",
+     "l_open": true,
+     "r_open": true,
+     "r_restored": "BE ina UGU ki-ṣir-ti giš",
+     "split": true,
+     "predicted": true,
+     "parallel": {
+      "ids": [
+       "1880,0719.361",
+       "1881,0204.236",
+       "1881,0204.316",
+       "1882,0323.97",
+       "1883,0118.434"
+      ],
+      "n": 106,
+      "gap": ""
+     }
+    },
+    {
+     "l": "A₂ 150 IGI KUR₂",
+     "r": "giš-TUKUL GAR-ma EDIN 15 ŠU-SI IGI",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "ina ŠA₃ KUR NAM-RA E₃-a",
+     "r_restored": "BE ina UGU ki-ṣir-ti",
+     "parallel": {
+      "ids": [
+       "K.12356",
+       "K.187",
+       "K.4003"
+      ],
+      "n": 3,
+      "gap": ""
+     }
+    },
+    {
+     "l": "BE° ina MURUB₄ 150 ZE₂ giš",
+     "r": "TUKUL° GAR-ma EDIN ŠU-SI MURUB₄ IGI",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "TUKUL GAR-ma",
+     "r_restored": "BE ina UGU ki-ṣir-ti giš",
+     "predicted": true,
+     "parallel": {
+      "ids": [
+       "1881,0204.236",
+       "1881,0204.316",
+       "K.12713",
+       "K.13757",
+       "K.187"
+      ],
+      "n": 12,
+      "gap": ""
+     }
+    },
+    {
+     "l": "BE° AN-TA° IGI",
+     "r": "ma SIG ZE₂ IGI",
+     "l_open": true,
+     "r_open": true,
+     "r_restored": "BE ina UGU ki-ṣir-ti giš-TUKUL GAR"
+    }
+   ]
+  }
+ ],
+ "known_joins": [
+  {
+   "a": "K.2890",
+   "b": "K.3123",
+   "left": "K.2890",
+   "rivals": [],
+   "ebl_status": "joined",
+   "evidence": {
+    "distinct_strong": 6,
+    "overlap": 0,
+    "distinct": 21.727097323573744
+   },
+   "rows": [
+    {
+     "l": "DIŠ",
+     "l_open": true
+    },
+    {
+     "l": "DIŠ AGA",
+     "l_open": true
+    },
+    {
+     "l": "DIŠ AGA 2",
+     "l_open": true,
+     "l_restored": "a-pir"
+    },
+    {
+     "l": "DIŠ 2 AGA-MEŠ a-pir°",
+     "l_open": true
+    },
+    {
+     "l": "DIŠ 2 AGA a-pir x",
+     "l_open": true
+    },
+    {
+     "l": "DIŠ AGA 3 a-pir LUGAL°",
+     "l_open": true
+    },
+    {
+     "l": "DIŠ 3 AGA-MEŠ a-pir",
+     "l_open": true
+    },
+    {
+     "l": "DIŠ 3 AGA a-pir",
+     "l_open": true
+    },
+    {
+     "l": "DIŠ AGA 4 a-pir NIG₂-HA-LAM-MA x",
+     "l_open": true
+    },
+    {
+     "l": "EGIR a-ha-meš iš-šak-ka",
+     "l_open": true,
+     "l_restored": "nu"
+    },
+    {
+     "l": "DIŠ 4 AGA-MEŠ a-pir 4 ŠU-SI°",
+     "l_open": true
+    },
+    {
+     "l": "DIŠ KU₃-BABBAR d-a-nu KU₃-SIG₁₇ d-en-lil₂ URUDU d-e₂",
+     "l_open": true,
+     "l_restored": "a"
+    },
+    {
+     "l": "DIŠ še-e-ru-um-ma ina EN-NUN-U₄-ZAL-LE GAR-an",
+     "r": "x IM x",
+     "l_open": true,
+     "r_open": true
+    },
+    {
+     "l": "ZA₃-u₂ GUB₃-u₂ KI MI TA GAM x",
+     "r": "TAG°-TAG-ma ina ri-bi ina a-sur-rak",
+     "l_open": true,
+     "r_open": true
+    },
+    {
+     "l": "ša₂ ina ṭa-ra-di u na-ma-ri GAL₂ x",
+     "r": "x x a-la-ku na-ma-ru a-ma-tu°",
+     "l_open": true,
+     "r_open": true
+    },
+    {
+     "l": "DIŠ d-30 U₄-13-KAM KI-TA",
+     "r": "x SILIM-ma KI d-UTU IGI-mar",
+     "l_open": true,
+     "r_open": true
+    },
+    {
+     "l": "DIŠ d-30 U₄-14-KAM AN-TA x",
+     "r": "NU° SILIM-ma KI d-UTU NU IGI-mar",
+     "l_open": true,
+     "r_open": true
+    },
+    {
+     "l": "DIŠ U₄-14-KAM 30 u 20",
+     "r": "AN-30GE₆ 30 NU GAR-an",
+     "l_open": true,
+     "r_open": true
+    },
+    {
+     "l": "DIŠ UD-ma ina ta-mar-ti°",
+     "r": "GAL₂°-ku li-ti-ik-šu₂ DUG",
+     "l_open": true,
+     "r_open": true,
+     "r_restored": "e-nu-ma ina IGI-DU₈-A d-30 u₄-mu er-pu"
+    },
+    {
+     "l": "DIŠ UD-ma ina bi-ib",
+     "r": "li°-ti-ik-šu₂ maš-qu-u₂ KIMIN na₄-aš-pu-u₂ ša₂ U₄-SAKAR ša₂ ŠA₃ d-30 d-ŠULLAT₂ ša₂ ŠA₃ d-UTU d-HANIŠ₂",
+     "l_open": true,
+     "r_open": true,
+     "r_restored": "e-nu-ma ina bi-ib-lu u₄-mu er-pu GAL₂-ku"
+    },
+    {
+     "l": "DIŠ AN-GI₆ EN-NUN°",
+     "r": "USAN₂° a-na NAM-UŠ₂-MEŠ DIŠ AN-GE₆ EN-NUN MURUB₄-BA a-na KI-LAM TUR-ra",
+     "l_open": true,
+     "r_open": true,
+     "r_restored": "DIŠ AN-GE₆ EN-NUN AN",
+     "parallel": {
+      "ids": [
+       "1880,0719.103"
+      ],
+      "n": 1,
+      "gap": "AN"
+     }
+    },
+    {
+     "l": "DIŠ AN-GI₆ EN-NUN°",
+     "r": "ZAL-LE a-na GIG AN-TI-LA DIŠ U₄-DUG₄-GA EN-NUN AN-USAN₂ a-na 3 ITI U₄-10-KAM",
+     "l_open": true,
+     "r_open": true,
+     "r_restored": "DIŠ AN-GE₆ EN-NUN U₄",
+     "parallel": {
+      "ids": [
+       "DT.194",
+       "K.10539",
+       "K.10817",
+       "K.11131",
+       "K.12068"
+      ],
+      "n": 30,
+      "gap": "U₄"
+     }
+    },
+    {
+     "l": "DIŠ U₄-DUG₄-GA°",
+     "r": "EN°-NUN MURUB₄-BA a-na 6 ITI U₄-20-KAM DIŠ U₄-DUG₄-GA EN-NUN U₄-ZAL-LE a-na 10 ITI-MEŠ",
+     "l_open": true,
+     "r_open": true,
+     "r_restored": "DIŠ U₄-DUG₄-GA",
+     "predicted": true,
+     "parallel": {
+      "ids": [
+       "1880,0719.103",
+       "K.8088"
+      ],
+      "n": 2,
+      "gap": ""
+     }
+    },
+    {
+     "l": "DIŠ AN-GI₆ EN",
+     "r": "NUN° AN-USAN₂ a-na KUR URI-ki DIŠ AN-GE₆ EN-NUN MURUB₄-BA a-na KUR SU-BIR₄-ki",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "NUN",
+     "r_restored": "DIŠ AN-GE₆ EN",
+     "parallel": {
+      "ids": [
+       "1880,0719.103",
+       "K.11131",
+       "K.1348",
+       "K.2134",
+       "K.2193"
+      ],
+      "n": 20,
+      "gap": ""
+     }
+    },
+    {
+     "r": "U₄-ZAL-LE a-na KUR NIM-MA-ki DIŠ iti-BARA₂ iti-NE iti-GAN KUR URI-ki",
+     "r_open": true,
+     "r_restored": "DIŠ AN-GE₆ EN-NUN"
+    },
+    {
+     "r": "AB° KUR NIM-MA-ki DIŠ iti-SIG₄ iti-DU₆ iti-ZIZ₂ KUR MAR-TU-ki",
+     "r_open": true,
+     "r_restored": "DIŠ iti-GU₄ iti-KIN iti"
+    },
+    {
+     "r": "SU°-BIR₄-ki ITI-MEŠ ša₂ AN-TA-LU₃ d-30",
+     "r_open": true,
+     "r_restored": "DIŠ iti-ŠU iti-APIN iti-ŠE KUR"
+    },
+    {
+     "r": "KAM° KUR NIM-MA-ki U₄-15-KAM KUR MAR-TU-ki U₄-16-KAM KUR SU-BIR₄-ki U₄-MEŠ ša₂ AN-TA-LU₃ d-30",
+     "r_open": true,
+     "r_restored": "DIŠ U₄-13-KAM KUR URI-ki U₄-14"
+    },
+    {
+     "r": "SI-SA₂ KUR URI-ki im-KUR-RA KUR SU-BIR₄-ki u gu-ti-i im-MAR-TU KUR MAR-TU-ki",
+     "r_open": true,
+     "r_restored": "DIŠ im-U₁₈-LU KUR NIM-MA-ki im"
+    },
+    {
+     "r": "ut° d-en-lil₂° KUR URI-ki KASKAL šu-ut d-a-nim KUR NIM-MA-ki KASKAL šu-ut d-e₂-a KUR MAR-TU-ki u SU-BIR₄-ki",
+     "r_open": true,
+     "r_restored": "DIŠ KASKAL šu"
+    },
+    {
+     "r": "d-30 AN-GE₆ iš-tak-nu ITI u₄-ma EN-NUN IM KASKAL u KI-MEŠ MUL-MEŠ ša₂ ina lib₃-bi AN-GE₆ GAR-nu HI-HI-ma",
+     "r_open": true,
+     "r_restored": "DIŠ ki-ma"
+    },
+    {
+     "r": "BAR° a-na ša₂ ITI-šu₂ U₄-um-šu₂ EN-NUN-šu₂ IM-šu₂ KASKAL-šu₂ u MUL-šu₂ SUM-in",
+     "r_open": true,
+     "r_restored": "EŠ"
+    },
+    {
+     "r": "MUL₄° pa-ni-ma 30 ar-ki MU BI eš-ret DIŠ MUL₄-MUL₄ ar-ki-ma 30 pa-ni MU BI TAG₄-it",
+     "r_open": true,
+     "r_restored": "DIŠ MUL₄"
+    },
+    {
+     "r": "BARA₂° U₄-3-KAM MUL₄-MUL₄ u 30 ta-mur-šu₂-nu-ti-ma šit-qu-lu MU BI eš-ret",
+     "r_open": true,
+     "r_restored": "DIŠ ina iti"
+    },
+    {
+     "r": "pal°-si-hu TAG₄-it MU 1 SI-SA₂ MU 2 GAR SI-SA₂ MU 3 TAG₄-it ina mi-ni-i lu-mur-mi ta-qab°",
+     "r_open": true,
+     "r_restored": "ip"
+    },
+    {
+     "r": "U₄-1-KAM DIR MU 12 u₄-mi MU-3-KAM ITI DIR AN",
+     "r_open": true
+    }
+   ]
+  },
+  {
+   "a": "K.5142",
+   "b": "K.6923",
+   "left": "K.5142",
+   "rivals": [],
+   "ebl_status": "joined",
+   "evidence": {
+    "distinct_strong": 6,
+    "overlap": 0,
+    "distinct": 20.458111074365355
+   },
+   "rows": [
+    {
+     "l": "in° ek",
+     "l_open": true,
+     "l_restored": "le-ti"
+    },
+    {
+     "l": "d-a-nun-na dingir gal",
+     "r": "x x",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "gal-e-ne"
+    },
+    {
+     "l": "na°-aš ṣa di-im a-na°",
+     "r": "ra°-bu-ti ša ma-ti",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "d-a-nun-na-ki DINGIR-MEŠ ra-bu-ti ša ma-ti"
+    },
+    {
+     "l": "d-utu na-de₅ gi",
+     "r": "na-ke₄",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "na-ke₄",
+     "r_restored": "gi",
+     "predicted": true
+    },
+    {
+     "l": "a-ši-ir d-UTU",
+     "r": "GI-tim",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "NIG₂-GI-ti₃",
+     "r_restored": "NIG₂"
+    },
+    {
+     "l": "an°-usan₂ mul ur₅-re gu₃ mu°",
+     "r": "ra°-an-de₂-e",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "ra-an-de₂-e",
+     "r_restored": "gu₃ mu",
+     "predicted": true,
+     "parallel": {
+      "ids": [
+       "K.222",
+       "K.2960",
+       "K.4957",
+       "K.9172"
+      ],
+      "n": 4,
+      "gap": ""
+     }
+    },
+    {
+     "l": "ši-mi-ta-an kak-ka-ba ba-bil₂ a",
+     "r": "wa°-at ka-bat-ti₃",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "wa-at ka-bat-ti₃",
+     "r_restored": "a",
+     "predicted": true
+    },
+    {
+     "l": "ša₃-dab-ba mu-un",
+     "r": "si₃°-ke",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "si₃-ke",
+     "r_restored": "mu-un",
+     "predicted": true
+    },
+    {
+     "l": "mu-na-pi₂-iš li",
+     "r": "ŠA₃°-bi",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "bi-im"
+    },
+    {
+     "l": "mu-ba lugal-bi-ir i₃-bar°",
+     "r": "ra°-a",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "bar-ra-a",
+     "r_restored": "i₃-bar-bar",
+     "parallel": {
+      "ids": [
+       "K.9172"
+      ],
+      "n": 1,
+      "gap": "bar"
+     }
+    },
+    {
+     "l": "re-du i-za-a",
+     "r": "ru°-šu",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "ru",
+     "r_restored": "i-ze-er"
+    },
+    {
+     "l": "mu dingir",
+     "r": "na",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "ra-na-ke₄",
+     "r_restored": "mu dingir-ra"
+    },
+    {
+     "l": "MU DINGIR",
+     "l_open": true,
+     "l_restored": "šu₂ la iz-ku-ru"
+    },
+    {
+     "l": "x",
+     "l_open": true
+    }
+   ]
+  },
+  {
+   "a": "K.4874",
+   "b": "Rm.255",
+   "left": "Rm.255",
+   "rivals": [],
+   "ebl_status": "joined",
+   "evidence": {
+    "distinct_strong": 6,
+    "overlap": 0,
+    "distinct": 6.004365018423815
+   },
+   "rows": [
+    {
+     "r": "nam°-kalag ki-šar₂-ra u₄ ul-du₃-a-a-ni-še₃",
+     "r_open": true
+    },
+    {
+     "r": "nu°-us-su ša₂ kiš-ša₂-ti ana u₄-mi ṣa-a-ti",
+     "r_open": true,
+     "r_restored": "dan"
+    },
+    {
+     "r": "la₂° ka-tar zi du₁₁-ga",
+     "r_open": true,
+     "r_restored": "la₂"
+    },
+    {
+     "l": "la° DINGIR°",
+     "r": "šu₂° ṭa-a-bu šu-pa-a a-na da-la-li",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "MEŠ šur-bu-ti per-ʾi ni-ip-pu-ru ki-si-it-ti ṣa-a-ti"
+    },
+    {
+     "l": "an°-na-ke₄ nam°",
+     "r": "ba-ab-la₂-e giškim-bi i₃-ma-al-la",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "ul₄-gal an-šar₂ gal-la an-gub-bu-u reš-tu-u ša₂ d-šu-zi-an-na ta-li-mat an-šar₂"
+    },
+    {
+     "l": "da° mu-ni°",
+     "r": "taš° UN-MEŠ kul-lu-mu na-ṣa-ar it-ti-šu₂",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "in-sa₄ digir gal-gal-e-ne ša₃-ge pa₃-da-me-en"
+    },
+    {
+     "l": "da°-gan i",
+     "r": "al°-si-sa₂ ki-šu-peš₆ da-gan-bi sa₂ du₁₁ bi₂-in-gi₄-gi₄",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "tu-ut lib₃-bi DINGIR-MEŠ GAL-MEŠ a-na-ku-ma"
+    },
+    {
+     "l": "ga₂°-ke₄ giškim-bi ab",
+     "r": "ina kul-lat ma-ha-zi mu-kin sat-tuk-ki",
+     "l_open": true,
+     "r_open": true
+    },
+    {
+     "l": "nam°-hul-la ba-ab-x",
+     "r": "a₂-na ar₂ mu-un-da-i-i sag-bi-še₃ ib₂-ta-an-e₃",
+     "l_open": true,
+     "r_open": true
+    },
+    {
+     "l": "dib-ba in",
+     "r": "is-su u₂-še-ṣa-a ana re-še-e-ti",
+     "l_open": true,
+     "r_open": true
+    },
+    {
+     "l": "ab°-be₂ digir-re-e-ne x",
+     "r": "ul-la-a pa-ra-aṣ nar-bi-šu₂",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "sag-ga₂-na ni₃-lul-la ab-zi-zi-e-a"
+    },
+    {
+     "l": "id-du-ši DIGIR-MEŠ-ša₂°",
+     "r": "si°-sa₂ ki-šu-peš₆ da-gan-bi sa₂ du₁₁ bi₂-in-gi₄-gi₄",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "UN-MEŠ-ša₂ šu-hu-za sur-ra-a-ti",
+     "r_restored": "al"
+    },
+    {
+     "l": "šub-ba-meš ul°",
+     "r": "lat ma-ha-zi mu-kin sat-tuk-ki",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "he₂ ši-in-e₁₁ d-lamma ni₃-si-sa₂ ki-bar-ra al-gub-bu",
+     "r_restored": "ina kul"
+    },
+    {
+     "l": "šul-me e-lu",
+     "r": "a-ma₂-ru₁₀ ba-an-ag₂",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "u ana šu-puk AN-e mi-ša₂-ri it-ta-ziz a-hi-ta"
+    },
+    {
+     "l": "nam°-lu₂-u₁₈-lu ba°",
+     "r": "ru ša₂ la-am a-bu-bi",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "an-šub-ba digir na-ab-tuku-a gu₂ sag-kal-ir si₃-ga"
+    },
+    {
+     "l": "nap°-ša₂-a-ti ni-ši i",
+     "r": "bur°-zi gal ku₃-ga al-gub-ba giš-eren-na-ta gur₃-ru",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "bu-uk ki-i la DIGIR-ma e-ma-a gim-rat-si-in",
+     "r_restored": "dug"
+    },
+    {
+     "l": "ma° e-ra nam-tar sag°",
+     "r": "kal°-ti na-šu-u₂ e-re-ni",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "mu-un uru₂ šu-peš₆ al-bur₂-de₃-eš",
+     "r_restored": "ma"
+    },
+    {
+     "l": "im°-lu-u qe₂-reb ma-a-ti°",
+     "r": "d-UTU u d-IŠKUR DINGIR-MEŠ da-a-a-ni",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "nam-tar du-u ma-ha-zi-iš i-ter-bu",
+     "parallel": {
+      "ids": [
+       "1879,0708.41",
+       "K.3641"
+      ],
+      "n": 2,
+      "gap": ""
+     }
+    },
+    {
+     "l": "dimma°-bi ši-in-kur₂-ru°",
+     "r": "da° suhuš kalam-ma bi₂-in-gi-na-ta",
+     "l_open": true,
+     "r_open": true,
+     "r_restored": "zi"
+    },
+    {
+     "l": "mu°-un-da-ab-kal°",
+     "r": "re°-ʾ-u ki-i-nu mu-kin iš-di ma-a-ti",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "la me₃ GIR₃ il₂-la-a-ni ši-in-sar-re"
+    },
+    {
+     "l": "mu-ša₂-qir AN",
+     "r": "ke₄° u₄ ul-du₃-a u₄ ul-du₃-a-ke₄",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "ta-ha-za-šu₂ ti-bu-šu₂ ih-tam-ṭu₃",
+     "r_restored": "dur-an-ki"
+    },
+    {
+     "r": "ru° ki-si-it-ti ṣa-a-ti",
+     "r_open": true,
+     "r_restored": "ni-ip-pu"
+    },
+    {
+     "r": "u₂ ša₂ d-šu-zi-an-na ta-li-mat AN-ŠAR₂",
+     "r_open": true,
+     "r_restored": "reš-tu"
+    },
+    {
+     "r": "ne ša₃-ge pa₃-da-me-en",
+     "r_open": true,
+     "r_restored": "gal-gal-e"
+    }
+   ]
+  },
+  {
+   "a": "K.61",
+   "b": "K.6941",
+   "left": "K.61",
+   "rivals": [],
+   "ebl_status": "joined",
+   "evidence": {
+    "distinct_strong": 5,
+    "overlap": 0,
+    "distinct": 17.588087435856835
+   },
+   "rows": [
+    {
+     "l": "u₂-ri eṭ-li e-el₃ ša li-li x",
+     "r": "am₃",
+     "l_open": true,
+     "r_open": true
+    },
+    {
+     "l": "x ti ma ga-ra-aš-ga-ra-aš°",
+     "r": "x pa-ta-ra-ma",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "ša ŠAH"
+    },
+    {
+     "l": "an ra ti e-zib ba mu x x",
+     "r": "si°-tum-ma di-ni di-in ki-x x",
+     "l_open": true,
+     "r_open": true
+    },
+    {
+     "l": "MA°",
+     "r": "ṭa-ba-ti ši°",
+     "l_open": true,
+     "r_open": true
+    },
+    {
+     "l": "u₂",
+     "r": "x u₂-ze₂-gin₇",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "šim-gen₇"
+    },
+    {
+     "r": "x il₂ maš₂-maš₂-da-gin₇",
+     "l_open": true,
+     "r_open": true
+    },
+    {
+     "l": "eme°",
+     "r": "na-na e₃-de₃ muš-ke-xna ina kim-ṣi ṣi",
+     "l_open": true,
+     "r_open": true
+    },
+    {
+     "l": "za mu-e",
+     "r": "un-ši-du₃ a-ga-gin₇ mu-un",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "ši-du₃-a",
+     "r_restored": "mu"
+    },
+    {
+     "l": "izi-gen₇ te-niER-ib₂°",
+     "r": "ib₂°-de₃-gi šah-gin₇ ah-za",
+     "l_open": true,
+     "r_open": true,
+     "split": true
+    },
+    {
+     "l": "tu₆-du₁₁-ga d-nin°",
+     "r": "nin°-girim₃-ke₄ zi",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "girim₃",
+     "r_restored": "d",
+     "split": true,
+     "predicted": true,
+     "parallel": {
+      "ids": [
+       "BM.93014",
+       "K.10176",
+       "K.10306",
+       "K.13333",
+       "K.1451"
+      ],
+      "n": 33,
+      "gap": ""
+     }
+    },
+    {
+     "l": "d-en-ki-ke₄ dag°",
+     "r": "a-nun-na-ke₄",
+     "l_open": true,
+     "r_open": true
+    },
+    {
+     "l": "lag mun šu u₃-me-ti nam-šub eridu-ki-ga",
+     "r": "me°-ti nam-šub eridu-ki°",
+     "l_open": true,
+     "r_open": true,
+     "r_restored": "šu u₃",
+     "parallel": {
+      "ids": [
+       "1882,0323.59"
+      ],
+      "n": 1,
+      "gap": "ke₄ šu u₃"
+     }
+    },
+    {
+     "l": "ka-ka-naMA u₃",
+     "r": "me°-ni-gar",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "me-ni-gar",
+     "r_restored": "u₃",
+     "predicted": true
+    },
+    {
+     "l": "imAH-gen₇ gu-du-ni-ta he₂-em°-ma-ra-du° bu-lu-uh-gen₇ he₂",
+     "r": "im°-ma-ra-e₃",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "si-il-le",
+     "parallel": {
+      "ids": [
+       "K.191"
+      ],
+      "n": 1,
+      "gap": "en-si-il-e"
+     }
+    },
+    {
+     "l": "EN₂ mar-tu mar-tu mar-tu pa-šit°",
+     "l_open": true,
+     "l_restored": "tu₂-ma"
+    },
+    {
+     "l": "mar-tu GIM IGIRA₂-mušen SIG₇ it-ta-na-al-lak a-lak°",
+     "l_open": true,
+     "l_restored": "ta"
+    },
+    {
+     "l": "it-ta-na-za-az ina gi-sal-li ša BAD₃"
+    },
+    {
+     "l": "i-da-gal a-ki-lum ak-li i-da-gal ša₂-tu-u₂ ku-ru-un-ni"
+    },
+    {
+     "l": "ki-i tak-ka-la ak-la ki-i ta-ša-ta-a ku-ru-un-ni"
+    },
+    {
+     "l": "a-ma-qu₂-tak-ku-nu-šim-ma tu-ga-ša-a ki-i GUD TU₆ EN₂"
+    },
+    {
+     "l": "EN₂ UD₅ ar-qa₂-at a-ruq DUMU-ša a-ruq lu₂-SIPA-ša a-ruq na-qid-sa"
+    },
+    {
+     "l": "ina e-ki SIG₇ U₂-MEŠ SIG₇-MEŠ ik-kal ina a-tap-pi a-ruq-ti A-MEŠ SIG₇-MEŠ i-šat-ti"
+    },
+    {
+     "l": "i-suk-ši giš-GIDRU ul u₂-tir-ra pa-ni-ša i-suk-ši kir-ba-na₇ ul u₂-šaq-qa-a re-ši-ša"
+    },
+    {
+     "l": "i-suk-ši pil₂-li u₂-HAR-HAR u MUN mar-tu GIM im-ba-ri ana ša₂-ha-hi it-bi"
+    }
+   ]
+  },
+  {
+   "a": "K.11860",
+   "b": "K.2297",
+   "left": "K.11860",
+   "rivals": [],
+   "ebl_status": "joined",
+   "evidence": {
+    "distinct_strong": 5,
+    "overlap": 0,
+    "distinct": 10.629859733676543
+   },
+   "rows": [
+    {
+     "l": "x x",
+     "l_open": true
+    },
+    {
+     "l": "BE MUNUS U₃",
+     "l_open": true,
+     "l_restored": "TU-ma"
+    },
+    {
+     "l": "ana KUR ZI°",
+     "l_open": true
+    },
+    {
+     "l": "BE MUNUS U₃-TU-ma°",
+     "r": "KUN-šu₂-nu 1-ma ina KUR ub-bu-ṭu₂ GAR-ma",
+     "l_open": true,
+     "r_open": true,
+     "r_restored": "2 GABA-MEŠ-šu₂-nu 4 ŠU-šu₂-nu 4 GIR₃-šu₂-nu GIŠ"
+    },
+    {
+     "l": "BE MUNUS U₃-TU-ma",
+     "r": "1 i-be-el-ši",
+     "l_open": true,
+     "r_open": true,
+     "r_restored": "KUR ša₂ 2 i-be-lu-ši",
+     "parallel": {
+      "ids": [
+       "K.3688"
+      ],
+      "n": 1,
+      "gap": "ina TI-šu₂-nu DAB-DAB-tu₄ KUR ša₂"
+     }
+    },
+    {
+     "l": "LUGAL dan-nu°",
+     "r": "x 4 x MEŠ …-MEŠ-šu₂ 4 GIR₃-MIN-MEŠ-šu₂ BAL d-U-GUR ZI-bu GAL₂ KUR₂ ana KUR ZI-am",
+     "l_open": true,
+     "r_open": true
+    },
+    {
+     "l": "BE MUNUS U₃-TU-ma 2",
+     "r": "šu₂ 2 GU₂-MURGU-MEŠ-šu₂ 2 GABA-MEŠ-šu₂° … ZI-bu dan-nu ana KUR ZI-am",
+     "l_open": true,
+     "r_open": true,
+     "r_restored": "BE MUNUS U₃-TU-ma 2 SAG-DU-MEŠ"
+    },
+    {
+     "l": "NIG₂-HA-LAM-MA°",
+     "r": "MEŠ-šu₂ 2 GU₂-MURGU-MEŠ-šu₂ 2 KA-šu₂ x u 4 ŠU-MEŠ-šu₂ 4 GIR₃-MEŠ-šu₂ GABA-RI",
+     "l_open": true,
+     "r_open": true,
+     "r_restored": "BE MUNUS U₃-TU-ma 2 SAG-DU"
+    },
+    {
+     "l": "BE MUNUS U₃-TU-ma 2 SAG°",
+     "r": "SAG°-DU-MEŠ-šu₂ 2 KA-šu₂ 4 IGI-MEŠ x 4 ŠU-MEŠ-šu₂ 4 GIR₃-MEŠ-šu₂ ZI dan-nu",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "DU-MEŠ",
+     "r_restored": "BE MUNUS U₃-TU-ma 2",
+     "split": true,
+     "predicted": true,
+     "parallel": {
+      "ids": [
+       "1880,0719.92",
+       "1882,0323.32",
+       "1891,0509.117",
+       "BM.128120",
+       "K.12588"
+      ],
+      "n": 23,
+      "gap": ""
+     }
+    },
+    {
+     "l": "BE MUNUS U₃-TU-ma 2 SAG°",
+     "r": "LUGAL AD-šu₂ DAB-ma i-dak",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "DU-MEŠ",
+     "r_restored": "DUMU"
+    },
+    {
+     "l": "4 GU",
+     "r": "DU°-MEŠ-šu₂ 2 KA-šu₂ 2 GU₂-MURGU-MEŠ-šu₂ 4 ŠU-MEŠ-šu₂ 4 GIR₃-MEŠ-šu₂ NIG₂-HA-LAM-MA ma-a-ti",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "DU",
+     "r_restored": "BE MUNUS U₃-TU-ma 2 SAG"
+    },
+    {
+     "l": "BE MUNUS U₃-TU-ma 2",
+     "r": "KA-šu₂ 2 GU₂-MURGU-MEŠ-šu₂ 4 ŠU-MEŠ-šu₂ 4 GIR₃-MEŠ-šu₂ 4 GU-DU-MEŠ-šu₂",
+     "l_open": true,
+     "r_open": true,
+     "r_restored": "BE MUNUS U₃-TU-ma 2 SAG-DU-MEŠ-šu₂ 2",
+     "parallel": {
+      "ids": [
+       "K.4132"
+      ],
+      "n": 1,
+      "gap": ""
+     }
+    },
+    {
+     "l": "DAB-su-ma",
+     "r": "HA-LAM-MA ina KUR GAR-an",
+     "l_open": true,
+     "r_open": true,
+     "r_restored": "NIG₂"
+    },
+    {
+     "l": "TU-ma°",
+     "r": "KA°-šu₂ 2 GU₂-MURGU-MEŠ-šu₂ 4 ŠU-MEŠ-šu₂ 4 GIR₃-MEŠ-šu₂ 4 GU-DU-ME-šu₂",
+     "l_open": true,
+     "r_open": true,
+     "r_restored": "BE MUNUS U₃-TU-ma 2 SAG-DU-MEŠ-šu₂ 2",
+     "parallel": {
+      "ids": [
+       "K.10086",
+       "K.12588",
+       "K.4132",
+       "K.6289"
+      ],
+      "n": 4,
+      "gap": ""
+     }
+    },
+    {
+     "r": "KUR BAL-at₂",
+     "r_open": true
+    },
+    {
+     "r": "KA-šu₂ 2 GIŠ₃-MEŠ-šu₂ 4 ŠU-MEŠ-šu₂ 4 GIR₃-MEŠ-šu₂ 4 GU-DU-MEŠ-šu₂ NIG₂-HA-LAM-MA ma-a-ti",
+     "r_open": true,
+     "r_restored": "BE MUNUS U₃-TU-ma 2 SAG-DU-MEŠ-šu₂ 2"
+    },
+    {
+     "r": "2 KA-šu₂ 2 EME-MEŠ-šu₂ 4 IGI-MEŠ-šu₂ 4 GU₂-MURGU-MEŠ-šu₂ 4 ŠU-MEŠ-šu₂ 4 GIR₃-MEŠ-šu₂",
+     "r_open": true,
+     "r_restored": "BE MUNUS U₃-TU-ma 2 SAG-DU-MEŠ-šu₂"
+    },
+    {
+     "r": "šu₂ GABA-RI",
+     "r_open": true
+    },
+    {
+     "r": "MEŠ°-šu₂ 2 KA-šu₂ 4 ŠU-MEŠ-šu₂ 4 GIR₃-MEŠ-šu₂ ina MURUB₄-šu₂-nu 1-ma URU BI NIG₂-GIG KALA-GA",
+     "r_open": true,
+     "r_restored": "BE MUNUS U₃-TU-ma 2 SAG-DU"
+    },
+    {
+     "r": "le°-eṣ-ṣi KUR BI ZAH₂",
+     "r_open": true,
+     "r_restored": "IGI NUN ina GALGA-šu₂ ih-he"
+    },
+    {
+     "r": "DU°-MEŠ-šu₂ 2 GU₂-MEŠ-šu₂ 2 GU₂-MURGU-MEŠ-šu₂ 2 GABA-MEŠ-šu₂ 4 ŠU-MEŠ-šu₂ 4 GIR₃-MEŠ-šu₂",
+     "r_open": true,
+     "r_restored": "BE MUNUS U₃-TU-ma 2 SAG"
+    },
+    {
+     "r": "šu₂-nu DAB-DAB ZI dan-nu ana KUR ZI-ma x x x",
+     "r_open": true
+    },
+    {
+     "r": "DU-MEŠ-šu₂ 2 GU₂-MEŠ-šu₂ 2 x-šu₂ 4 x",
+     "r_open": true,
+     "r_restored": "BE MUNUS U₃-TU-ma 2 SAG"
+    }
+   ]
+  },
+  {
+   "a": "K.18831",
+   "b": "K.2133",
+   "left": "K.2133",
+   "rivals": [],
+   "ebl_status": "joined",
+   "evidence": {
+    "distinct_strong": 4,
+    "overlap": 0,
+    "distinct": 20.315271277429265
+   },
+   "rows": [
+    {
+     "l": "x x x x x x DAB-bat-ma KUR EN",
+     "l_open": true,
+     "l_restored": "el"
+    },
+    {
+     "l": "mul°-KAK-SI-SA₂ mul-dele-bat ana IGI-šu₂ DU",
+     "r": "x",
+     "l_open": true,
+     "r_open": true
+    },
+    {
+     "l": "15°-KAM₂ U₄-16-KAM₂ AN-GI₆ GAR-ma DUMU LUGAL ina°",
+     "r": "HI-GAR",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "HI-GAR",
+     "r_restored": "ina iti-GAN U₄-15-KAM₂ U₄-16-KAM₂ AN-GI₆ GAR-ma DUMU LUGAL ina",
+     "predicted": true,
+     "parallel": {
+      "ids": [
+       "1891,0509.17",
+       "K.10340",
+       "K.12594",
+       "K.137",
+       "K.2219"
+      ],
+      "n": 11,
+      "gap": ""
+     }
+    },
+    {
+     "l": "giš LUGAL DUMU-šu₂ ana ṭa-ri-du-ti i-ṭar",
+     "r": "rad°-ma",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "rad-ma",
+     "r_restored": "ana AŠ-TE AD-šu₂ LUGAL DUMU-šu₂ ana ṭa-ri-du-ti i-ṭar",
+     "predicted": true,
+     "parallel": {
+      "ids": [
+       "K.5824"
+      ],
+      "n": 1,
+      "gap": ""
+     }
+    },
+    {
+     "l": "BURU₁₄ KUR NU SI°",
+     "r": "SI-SA₂",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "SA₂",
+     "r_restored": "BURU₁₄ KUR NU",
+     "parallel": {
+      "ids": [
+       "K.3563"
+      ],
+      "n": 1,
+      "gap": "SA BURU₁₄ ŠE-GIŠ-I₃ NU"
+     }
+    },
+    {
+     "l": "GI₆ GAR-ma NIG₂-HA-LAM-MA KUR DU₃",
+     "r": "A-BI GAR-an",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "A-BI GAR-an",
+     "r_restored": "DIŠ AN-GI₆ GAR-ma NIG₂-HA-LAM-MA KUR DU₃",
+     "predicted": true,
+     "parallel": {
+      "ids": [
+       "1879,0708.144",
+       "1880,0719.158",
+       "1881,0204.204",
+       "1883,0118.525",
+       "1889,0426.82"
+      ],
+      "n": 128,
+      "gap": ""
+     }
+    },
+    {
+     "l": "AN-GI₆ GAR-ma LUGAL ina",
+     "r": "NU SUMUN-bar",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "AŠ-TE NU SUMUN-bar",
+     "r_restored": "DIŠ AN-GI₆ GAR-ma LUGAL ina AŠ-TE",
+     "parallel": {
+      "ids": [
+       "K.5824"
+      ],
+      "n": 1,
+      "gap": "AŠ-TE"
+     }
+    },
+    {
+     "l": "ah° kur-SU°",
+     "r": "BIR₄°-ki",
+     "l_open": true,
+     "r_open": true,
+     "l_restored": "BIR₄-ki",
+     "r_restored": "DIŠ BIR-ah kur-SU",
+     "predicted": true,
+     "parallel": {
+      "ids": [
+       "K.11632",
+       "K.2230",
+       "K.2256",
+       "K.2904",
+       "K.3792"
+      ],
+      "n": 14,
+      "gap": ""
+     }
+    },
+    {
+     "r": "x",
+     "r_open": true
+    }
    ]
   }
  ]
