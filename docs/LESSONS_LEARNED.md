@@ -117,6 +117,8 @@ Even after passing ALL 6 visual & geometric gates (`ΔE < 4`, `RMS < 0.65 mm`, `
 - **Count tablets, not pairs.** One tablet supplied a quarter of the v9 positives. It is now capped at three pairs per tablet, and intervals resample whole tablets.
 - **Compare with mismatched pairs.** The fitting program always returns its best fit. A good-looking gap means nothing until you know how often unrelated fragments do as well. Run `engine/measure_pairs.py calibrate`.
 
+- **Look at the control.** `BENCH-01` was used to set the fitting limits, but its K.16457 photo already shows both pieces glued together. Nobody had opened the two photos side by side.
+
 **Text**
 
 - **Sharing a canonical line does not prove two copies.** A vertical break leaves half of every line on each piece. `is_parallel_copy` therefore needs the same *words* of the same line on both.

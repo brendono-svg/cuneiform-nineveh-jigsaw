@@ -261,7 +261,7 @@ def _w_eval_v82(args):
     clay_m = {'ab_d': round(ab_d, 1), 'L_d': round(L_d, 1), 'dE': round(dE, 1),
               'grain_r': round(gr_r, 2), 'th_d': round(th_d, 1), 'rev_ab': round(rev_ab, 1)}
 
-    # Calibrated 6-Gate Pass/Fail (calibrated directly to ground-truth real BM join BENCH-01: RMS=0.79, dL=34, dAB=1.0!)
+    # Limits were tuned to BENCH-01, which is not a valid control (see docs/LESSONS_LEARNED.md section 6).
     fails = []
     if no_brk_flag: fails.append("NO_BRK_FLAG")
     if jig['contig_mm'] < 11.0: fails.append(f"SHORT({jig['contig_mm']}mm)")

@@ -1268,11 +1268,13 @@ function evidenceCard(title, rows, none) {
   return `<div class="plain-card"><h3>${title}</h3>${rows.length
     ? `<ul class="ev-list">${rows.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : `<p class="ev-none">${none}</p>`}</div>`;
 }
+// A measure counts as working only if its whole 95% range is above a coin toss.
+function geometryWorks() { return Object.values(WORKBENCH.geometry.measures).some(m => m.auc_ci95[0] > 0.5); }
 function measurementCard(it) {
   const g = it.measured.geometry, f = it.measured.photo, out = [];
   if (g) {
     out.push(`<div class="plain-card"><h3>Fit measured from the photos</h3>
-      <p class="sub">The program always finds some fit. The last column shows how many of ${WORKBENCH.geometry.n_mismatched} mismatched pairs fit at least this well: low is good.</p>
+      <p class="sub">The program always finds some fit. The last column shows how many of ${WORKBENCH.geometry.n_mismatched} mismatched pairs fit at least this well.${geometryWorks() ? '' : ' <strong>In testing, none of these measures told real joins from mismatched pairs, so they are not evidence either way.</strong>'}</p>
       <div class="tbl-wrap"><table class="abl-table"><thead><tr><th>Measure</th><th class="num">This pair</th><th class="num">Others as good</th></tr></thead><tbody>
       ${Object.entries(MEASURE_LABEL).map(([k, [label, fmt]]) => `<tr><td>${label}</td>
         <td class="num">${g[k] == null ? 'not measurable' : fmt(g[k])}</td><td class="num">${g.chance[k] == null ? '–' : pct(g.chance[k])}</td></tr>`).join('')}
@@ -1422,17 +1424,17 @@ function renderBenchmarks() {
   const ens = s1['ensemble (equal average)'], base = s1['baseline LR (8 features)'];
   const model = ind.metrics['photo + text (the model)'];
   const ci = m => `${m.auc.toFixed(2)} (${m.auc_ci95.map(x => x.toFixed(2)).join('–')})`;
-  const order = Object.keys(MEASURE_LABEL).sort((a, b) => g.auc[b] - g.auc[a]);
+  const order = Object.keys(MEASURE_LABEL).sort((a, b) => g.measures[b].auc - g.measures[a].auc);
   document.getElementById('page-bench').innerHTML = `
     <section class="bench-card"><div><h2>How to read these</h2>
       <p>An AUC of 0.50 is a coin toss and 1.00 is perfect. Brackets give the 95% range. A wide range means the test set is small.</p></div></section>
 
     <section class="bench-card"><div><h2>Touching joins: does the edge fit mean anything?</h2>
-      <p>${g.n_joins} known joins were compared with ${g.n_mismatched} pairs made by mixing up the same fragments.</p></div>
+      <p>${g.n_joins} known joins were compared with ${g.n_mismatched} pairs made by mixing up the same fragments. ${geometryWorks() ? '' : '<strong>No measure reliably told them apart, so a good-looking fit is not evidence of a join.</strong> '}The test has limits: only ${g.n_two_piece} of the joins have exactly two pieces, and in larger joins the two fragments may not touch each other.</p></div>
       <div class="tbl-wrap"><table class="abl-table"><thead><tr><th>Passes the program’s limits</th><th class="num">Known joins</th><th class="num">Mismatched pairs</th></tr></thead><tbody>
         ${Object.entries(g.pass_rate).map(([k, v]) => `<tr><td>${esc(k[0].toUpperCase() + k.slice(1))}</td><td class="num">${pct(v.joins)}</td><td class="num">${pct(v.mismatched)}</td></tr>`).join('')}</tbody></table></div>
       <div class="tbl-wrap"><table class="abl-table"><thead><tr><th>Each measure alone</th><th class="num">AUC</th></tr></thead><tbody>
-        ${order.map(k => `<tr><td>${MEASURE_LABEL[k][0]}</td><td class="num">${g.auc[k].toFixed(2)}</td></tr>`).join('')}</tbody></table></div></section>
+        ${order.map(k => `<tr><td>${MEASURE_LABEL[k][0]}</td><td class="num">${ci(g.measures[k])}</td></tr>`).join('')}</tbody></table></div></section>
 
     <section class="bench-card"><div><h2>First search step: text comparison</h2>
       <p>Finds ${b1.n_joins} known joins among ${b1.n_pairs.toLocaleString()} pairs, never training on a fragment it is tested on.</p></div>

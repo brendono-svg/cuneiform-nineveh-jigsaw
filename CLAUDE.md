@@ -6,11 +6,12 @@ A workbench for finding cuneiform fragments in the Nineveh / Kuyunjik collection
 
 1. **Check eBL joins and notes before calling anything new.** Use `ebl_client.join_status`. `unknown` (a failed lookup) is never "unjoined".
 2. **Viewer numbers come from `results/`, never typed in.** If something was not measured, say so.
-3. **Quote a measurement with its comparison.** `engine/measure_pairs.py calibrate` shows how often unrelated fragments score as well.
-4. **The v9 score is a ranking, not a probability.** It has not been tested for recognising scribes.
-5. **Split train and test by tablet on both sides of a pair**, and report same-prefix pairs, so the museum number cannot give the answer away.
-6. **Only `engine/ebl_client.py` contacts eBL or CDLI.** Keep its delays and never run two downloaders at once.
-7. **Credit earlier proposals** in `prior_work`. The build fails for `published` or `proposed` pairs without it, and for any status that contradicts the eBL snapshot.
+3. **The touching-edge fit does not work yet.** It scores at chance on known joins (`results/geometry_calibration.json`). Never use it to promote a pair.
+4. **Quote a measurement with its comparison.** `engine/measure_pairs.py calibrate` shows how often unrelated fragments score as well.
+5. **The v9 score is a ranking, not a probability.** It has not been tested for recognising scribes.
+6. **Split train and test by tablet on both sides of a pair**, and report same-prefix pairs, so the museum number cannot give the answer away.
+7. **Only `engine/ebl_client.py` contacts eBL or CDLI.** Keep its delays and never run two downloaders at once.
+8. **Credit earlier proposals** in `prior_work`. The build fails for `published` or `proposed` pairs without it, and for any status that contradicts the eBL snapshot.
 
 ## 2. Common commands
 
@@ -49,10 +50,11 @@ Lessons from debugging on real tablets:
 
 ## 4. What to do next
 
-1. Re-run the v8.2 and v9 searches with the fixed code, and check every result against eBL.
-2. Collect tablets with known scribes, so same-scribe matching can be tested.
-3. Try a learned image encoder at a fixed 6 px/mm on photos only, against the same-prefix benchmark.
-4. Fetch the rest of the Kuyunjik photos (about 12,000 more, roughly 35 hours at the polite rate).
-5. Classify intact rims and reverse surfaces from photos instead of transliteration flags.
+1. Make edge fitting beat chance on known joins, starting with two-piece joins whose photos show the break. Until then the v8 shortlist means little.
+2. Re-run the v8.2 and v9 searches with the fixed code, and check every result against eBL.
+3. Collect tablets with known scribes, so same-scribe matching can be tested.
+4. Try a learned image encoder at a fixed 6 px/mm on photos only, against the same-prefix benchmark.
+5. Fetch the rest of the Kuyunjik photos (about 12,000 more, roughly 35 hours at the polite rate).
+6. Classify intact rims and reverse surfaces from photos instead of transliteration flags.
 
-Background for 3 to 5: [`docs/INDIRECT_JOINS_OPUS_HANDOFF.md`](docs/INDIRECT_JOINS_OPUS_HANDOFF.md).
+Background for 4 to 6: [`docs/INDIRECT_JOINS_OPUS_HANDOFF.md`](docs/INDIRECT_JOINS_OPUS_HANDOFF.md).

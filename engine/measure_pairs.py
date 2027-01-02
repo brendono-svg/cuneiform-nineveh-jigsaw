@@ -20,7 +20,6 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from jigsaw_paths import DATA_DIR, RESULTS_DIR, SEED_DIR  # noqa: E402
 import cv2  # noqa: E402
 import numpy as np  # noqa: E402
-from sklearn.metrics import roc_auc_score  # noqa: E402
 
 import ebl_client  # noqa: E402
 import run_nineveh_v82_deep_resweep as V8  # noqa: E402
@@ -35,6 +34,10 @@ PAIRS_JSON = os.path.join(SEED_DIR, 'workbench_pairs.json')
 # measure -> +1 if larger should mean a better join
 MEASURES = {'contig_mm': 1, 'rms_gap': -1, 'normal_oppose': 1, 'pitch_ratio': -1, 'seam_row_corr': 1,
             'ab_d': -1, 'L_d': -1, 'grain_r': -1}
+
+
+# The photo of K.16457 already shows both pieces glued together, so there is no open break to fit.
+PHOTO_ALREADY_JOINED = {('K.11957', 'K.16457')}
 
 
 def _init():
@@ -79,9 +82,15 @@ def geometry(pairs, tabs):
     return out
 
 
+def fast_auc(p, n):
+    p, n = np.asarray(p, float)[:, None], np.asarray(n, float)[None, :]
+    return float((p > n).mean() + 0.5 * (p == n).mean())
+
+
 def calibrate(n_null=300):
     db, ebl = load_db(), load_ebl_cache()
     joins = [(r['a'], r['b']) for r in json.load(open(os.path.join(RESULTS_DIR, 'real_separate_photo_joins.json')))]
+    joins = [p for p in joins if p not in PHOTO_ALREADY_JOINED]
     find = V9.clusters(joins)
     tabs = segment(sorted({f for p in joins for f in p}), db, ebl)
     pos = [p for p in joins if p[0] in tabs and p[1] in tabs]
@@ -92,7 +101,10 @@ def calibrate(n_null=300):
     null = [null[k] for k in rng.choice(len(null), min(n_null, len(null)), replace=False)]
     print(f'{len(pos)}/{len(joins)} known joins have usable photos; {len(null)} mismatched pairs')
     gp, gn = geometry(pos, tabs), geometry(null, tabs)
-    out = {'n_joins': len(pos), 'n_mismatched': len(null), 'measures': {}}
+    # Only a join of exactly two pieces is certain to touch. In larger groups two members may be neighbours of a third.
+    two = {p for p in pos if any(len(g) == 2 and p[0] in g and p[1] in g for g in (ebl.get(p[0]) or {}).get('joins', []))}
+    groups = [find(a) for a, _ in pos]
+    out = {'n_two_piece': len(two), 'n_joins': len(pos), 'n_mismatched': len(null), 'measures': {}}
     geo_fail = ('SHORT', 'GAP', 'LOCK')
     for name, test in {
         'geometry limits only (seam, gap, lock)': lambda f: not any(x.startswith(geo_fail) for x in f),
@@ -105,10 +117,25 @@ def calibrate(n_null=300):
     for m, sign in MEASURES.items():
         p = [g[m] for g in gp if g and g[m] is not None]
         n = [g[m] for g in gn if g and g[m] is not None]
-        auc = float(roc_auc_score([1] * len(p) + [0] * len(n), [sign * v for v in p + n])) if p and n else None
+        auc = fast_auc(np.array(p) * sign, np.array(n) * sign) if p and n else None
+        rng = np.random.default_rng(0)
+        by_group = {}
+        for q, g, v in zip(pos, groups, gp):
+            if v and v[m] is not None:
+                by_group.setdefault(g, []).append(sign * v[m])
+        keys = list(by_group)
+        boots = []
+        for _ in range(1000):
+            bp = [v for k in rng.integers(0, len(keys), len(keys)) for v in by_group[keys[k]]]
+            bn = rng.choice(n, len(n)) * sign
+            boots.append(fast_auc(bp, bn))
+        p2 = [v[m] for q, v in zip(pos, gp) if q in two and v and v[m] is not None]
+        auc2 = fast_auc(np.array(p2) * sign, np.array(n) * sign) if len(p2) >= 5 else None
         out['measures'][m] = {'better': 'higher' if sign > 0 else 'lower', 'auc': round(auc, 3) if auc else None,
+                              'auc_ci95': [round(float(v), 3) for v in np.percentile(boots, [2.5, 97.5])],
+                              'auc_two_piece': round(auc2, 3) if auc2 else None, 'n_joins_measured': len(p),
                               'joins': sorted(p), 'mismatched': sorted(n)}
-        print(f'  {m:14s} AUC {auc:.3f}  n={len(p)}/{len(n)}  median {np.median(p):.2f} vs {np.median(n):.2f}')
+        print(f"  {m:14s} AUC {auc:.3f} {out['measures'][m]['auc_ci95']} two-piece {out['measures'][m]['auc_two_piece']}  n={len(p)}/{len(n)}  median {np.median(p):.2f} vs {np.median(n):.2f}")
     json.dump(out, open(CAL_JSON, 'w'), indent=None, separators=(',', ':'))
 
 

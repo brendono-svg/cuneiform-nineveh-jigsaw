@@ -31,17 +31,6 @@ Would bring eight pieces together: K.18918+ (three) and K.8678+ (five). eBL has 
 - Against: Neither group has a line that continues into the other.
 - eBL checked 2027-01-02
 
-### 1883,0118.736 + 1883,0118.810
-
-Babylonian letter fragments. Letter · Babylonian script. `NJ-NB-0087`
-
-No mention in eBL. The case rests on the shape of the break.
-
-- For: Both came in the same 1883 accession and are catalogued as letters.
-- Against: No word or sentence runs from one piece to the other.
-- Against: The break shape is weak evidence on its own (see Benchmarks).
-- eBL checked 2027-01-02
-
 ### K.18736 + K.18679
 
 Bilingual litany, "great hero, honoured lord". Emesal Sumerian with Akkadian · Babylonian script. `NJ-V7-05`
@@ -218,6 +207,17 @@ Already joined in the literature. Both eBL records cite Rochberg as reading K.39
 
 ## Doubtful
 
+### 1883,0118.736 + 1883,0118.810
+
+Babylonian letter fragments. Letter · Babylonian script. `NJ-NB-0087`
+
+No mention in eBL. The case rested only on the shape of the break, and testing showed that the program's break fitting cannot tell real joins from mismatched pairs.
+
+- For: Both came in the same 1883 accession and are catalogued as letters.
+- Against: No word or sentence runs from one piece to the other.
+- Against: Break shape as measured here is not evidence (see Benchmarks).
+- eBL checked 2027-01-02
+
 ### 1879,0708.301 (+) 1879,0708.70
 
 Lament naming temples and cities. Emesal litany · Neo-Assyrian. `IND-V9-01`
@@ -275,8 +275,9 @@ These are two different tablets. Both reach line 87 of the poem Lugal-e, then co
 
 Known join used as a control. Medical text · Neo-Assyrian. `BENCH-01`
 
-eBL already lists these as joined (K.11568 + K.11957 + K.13500 + K.16457). It is here to show what the measurements look like on a real join.
+A real join, but a bad test. The photo of K.16457 already shows the two pieces glued together, with K.11957 as its left half. Earlier versions tuned their limits to this pair.
 
 - For: Confirmed join in eBL.
+- Against: There is no open break in the photo, so the 3D fit places K.11957 against a picture of itself.
 - Earlier work: eBL join list
 - eBL checked 2027-01-02

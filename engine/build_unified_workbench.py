@@ -64,7 +64,8 @@ def build_dataset():
         'stage1': load(RESULTS_DIR, 'v7_stage1_metrics.json'),
         'indirect': {k: v for k, v in load(V9_RESULTS, 'v9_indirect_benchmark_metrics.json').items() if k != 'oof_model_scores'},
         'geometry': {'n_joins': cal['n_joins'], 'n_mismatched': cal['n_mismatched'], 'pass_rate': cal['pass_rate'],
-                     'auc': {k: v['auc'] for k, v in cal['measures'].items()}},
+                     'n_two_piece': cal['n_two_piece'],
+                     'measures': {k: {'auc': v['auc'], 'auc_ci95': v['auc_ci95']} for k, v in cal['measures'].items()}},
     }
 
 

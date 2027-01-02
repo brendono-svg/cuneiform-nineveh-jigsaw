@@ -465,16 +465,16 @@
   {
    "id": "NJ-NB-0087",
    "claim": "+",
-   "status": "open",
+   "status": "doubtful",
    "title": "Babylonian letter fragments",
    "subtitle": "Letter · Babylonian script",
-   "summary": "No mention in eBL. The case rests on the shape of the break.",
+   "summary": "No mention in eBL. The case rested only on the shape of the break, and testing showed that the program's break fitting cannot tell real joins from mismatched pairs.",
    "evidence_for": [
     "Both came in the same 1883 accession and are catalogued as letters."
    ],
    "evidence_against": [
     "No word or sentence runs from one piece to the other.",
-    "The break shape is weak evidence on its own (see Benchmarks)."
+    "Break shape as measured here is not evidence (see Benchmarks)."
    ],
    "prior_work": [],
    "a": "1883,0118.736",
@@ -1023,11 +1023,13 @@
    "status": "control",
    "title": "Known join used as a control",
    "subtitle": "Medical text · Neo-Assyrian",
-   "summary": "eBL already lists these as joined (K.11568 + K.11957 + K.13500 + K.16457). It is here to show what the measurements look like on a real join.",
+   "summary": "A real join, but a bad test. The photo of K.16457 already shows the two pieces glued together, with K.11957 as its left half. Earlier versions tuned their limits to this pair.",
    "evidence_for": [
     "Confirmed join in eBL."
    ],
-   "evidence_against": [],
+   "evidence_against": [
+    "There is no open break in the photo, so the 3D fit places K.11957 against a picture of itself."
+   ],
    "prior_work": [
     "eBL join list"
    ],
@@ -1037,7 +1039,8 @@
    "cdli_b": "P399322",
    "lines_a": [],
    "lines_b": [],
-   "measure_fit": true
+   "measure_fit": false,
+   "model_note": "Not a valid fit: the second photo already includes the first piece."
   }
  ]
 }
