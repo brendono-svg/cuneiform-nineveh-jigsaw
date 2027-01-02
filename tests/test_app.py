@@ -22,7 +22,7 @@ def pair(**k):
 
 @pytest.mark.parametrize('bad', [
     pair(status='joined'), pair(status='noted'), pair(status='unknown'), pair(doubts=[]),
-    pair(group='proposed', status='noted'), pair(group='known', status='unjoined', credit='x')])
+    pair(group='possible', status='joined'), pair(group='possible', status='noted'), pair(group='proposed', status='noted'), pair(group='known', status='unjoined', credit='x')])
 def test_a_pair_cannot_contradict_ebl_or_hide_credit_or_doubts(bad):
     with pytest.raises(ValueError):
         build_app.check(bad)
@@ -30,6 +30,7 @@ def test_a_pair_cannot_contradict_ebl_or_hide_credit_or_doubts(bad):
 
 def test_an_honest_pair_passes():
     build_app.check(pair())
+    build_app.check(pair(group='possible'))
     build_app.check(pair(group='proposed', status='noted', credit='[EJ]'))
 
 
@@ -75,3 +76,20 @@ def test_a_line_the_transliteration_left_out_moves_the_lines_above_it():
     out = app_data.with_missing_line(rows, 'r', 'd', 'left out')
     assert [(r.get('l'), r.get('r')) for r in out] == [(None, 'b'), ('a', ''), ('c', 'd')]
     assert out[1]['note'] == 'left out'
+
+
+def test_scale_bar_squares_correct_a_wrong_header(tmp_path):
+    img = np.zeros((1200, 1200, 3), np.uint8)
+    for x in (300, 900):                                  # 1 cm squares 2 cm apart, 30 px to the millimetre
+        img[700:950, x:x + 290] = 255
+    p = str(tmp_path / 'a.png')
+    Image.fromarray(img).save(p, dpi=(600, 600))
+    assert abs(common.photo_mm_per_px(p) - 20 / 600) < 5e-4
+    assert common.bar_squares_mm_per_px(np.zeros((300, 300, 3), np.uint8)) is None
+
+
+def test_chosen_lines_are_found_and_missing_ones_stop_the_build():
+    atf = "@obverse\n1'. {u₂}a# [b]\n2'. c\n@reverse\n1'. d"
+    assert app_data.plain_lines(atf, ["1'"]) == [["1'", '{u₂}a [b]']]
+    with pytest.raises(SystemExit):
+        app_data.plain_lines(atf, ["9'"])

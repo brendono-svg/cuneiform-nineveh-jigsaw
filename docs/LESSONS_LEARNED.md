@@ -152,3 +152,8 @@ Even after passing ALL 6 visual & geometric gates (`ΔE < 4`, `RMS < 0.65 mm`, `
 - **Check the transliteration against the photo.** eBL skips a line on K.7907. Counting lines on the photo removed the one mismatch with K.2466.
 - **Put the pieces side by side at true scale before anything else.** It took minutes, and told us more than any score.
 - **Show only what is worth someone's time.** The app went from 22 pairs with long evidence tables to 9 with a sentence each.
+- **The scale in the file is usually right, not always.** Of 33 photos whose 5 cm bar could be read exactly, 3 had a stored scale 1.2 to 2.5 times too large (K.5930, K.6459, K.7190). A fragment that measures 1.5 times its catalogue size is the warning sign.
+- **Re-check what an old method rejected or ranked low.** At true scale, two older pairs turned out stronger than their scores: 1879,0708.246 + Rm-II.597 and DT.223 (+) K.6459. The text search had missed both, one because its phrases are rare, the other because no line runs across.
+- **Ask which passage a phrase belongs to.** "Nergal will devour" and "the king ... crown" belong to one omen, which K.11330 preserves whole along with the omens before and after it. That placed Rm-II.597 even though its month name is lost.
+- **For tables, count the steps.** The water-clock table changes by a fixed amount each line, so the number of lost lines can be worked out and the pieces spaced to match.
+- **Unusual spellings are evidence; shared ingredients are not.** K.18918 and K.8678 share many common drugs, but only they write the sun plant as U₂.UTU.

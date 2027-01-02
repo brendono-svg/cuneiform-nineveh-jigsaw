@@ -33,7 +33,7 @@ FROM=train scripts/regenerate_v9.sh              # data|photos|harvest|train|swe
 
 **Out of date:** `results/nineveh_v82_unified_resweep.json`, the v9 benchmark and the other photo-search outputs were made before the photo scale was fixed. Re-run a search before quoting it.
 
-**Photo scale:** use `common.photo_mm_per_px` (the dpi in the file header). The scale-bar reader is more than 10% out on about one photo in five.
+**Photo scale:** use `common.photo_mm_per_px`. It takes the dpi in the file header and corrects it from the white squares on the 5 cm bar. The old scale-bar reader (`detect_bm_bar_and_calibrate`) is more than 10% out on about one photo in five.
 
 ## 3. Domain Context & Known Pitfalls to Watch Out For
 
@@ -57,7 +57,7 @@ Lessons from debugging on real tablets:
 
 ## 4. What to do next
 
-1. Show the three new pairs to a curator or an eBL editor.
+1. Show the four new pairs to a curator or an eBL editor.
 2. Review more leads by hand. Relax the three-line rule to two lines, and use line spacing and ruled lines from the photos to reject quickly.
 3. Measure line spacing automatically at the corrected scale, and test it on known joins before using it as a filter.
 4. Re-run the v9 benchmark at the corrected scale.

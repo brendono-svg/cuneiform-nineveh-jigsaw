@@ -5,6 +5,7 @@
 """
 import json
 import os
+import re
 import sqlite3
 import sys
 
@@ -46,6 +47,19 @@ def trusted(rows):
     return rows
 
 
+def plain_lines(atf, numbers):
+    """The chosen lines of one transliteration, without the editing marks that only machines need."""
+    out = []
+    for line in atf.split('\n'):
+        n, _, words = line.partition('. ')
+        if n in numbers:
+            out.append([n, re.sub(r'\s+', ' ', re.sub(r'\(\$___\$\)|%\w+|[#@]v?', '', words)).strip()])
+            numbers = [x for x in numbers if x != n]         # the reverse starts numbering again: keep the first
+    if numbers:
+        sys.exit(f'no such lines: {numbers}')
+    return out
+
+
 def main():
     pairs = json.load(open(SEED))['pairs']
     ids = sorted({p[k] for p in pairs for k in 'ab'})
@@ -65,7 +79,8 @@ def main():
     for p in pairs:
         a, b = p['a'], p['b']
         right = b if p['left'] == a else a
-        rows = show_leads.read_across(p['left'], right, parallels)
+        apart = p.get('lines')                               # no line runs across, so show each text by itself
+        rows = [] if apart else show_leads.read_across(p['left'], right, parallels, p.get('shift'))
         gap = p.get('missing_line')
         if gap:
             rows = with_missing_line(rows, 'l' if gap['fragment'] == p['left'] else 'r', gap['before'], gap['note'])
@@ -75,7 +90,7 @@ def main():
                 sys.exit(f"{known['tablet']} does not have {known['text']!r}")
             next(r for r in rows if known['words'] in r.get('l', ''))['parallel'] = {'ids': [known['tablet']], 'n': 1, 'gap': ''}
         text.append({
-            'a': a, 'b': b, 'status': ebl_client.join_status(a, b, records[a], records[b]), 'rows': rows,
+            'a': a, 'b': b, 'texts': [[f, plain_lines(atf[f], apart[f])] for f in (p['left'], right)] if apart else [], 'status': ebl_client.join_status(a, b, records[a], records[b]), 'rows': rows,
             'notes': {f: records[f]['notes'].strip() for f in (a, b) if (records[f].get('notes') or '').strip()},
             'checked': min((records[f].get('checked_at') or '')[:10] for f in (a, b))})
         for f, v in zip((a, b), p['place']['views']):

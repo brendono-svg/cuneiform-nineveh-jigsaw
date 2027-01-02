@@ -2,6 +2,7 @@
  {
   "a": "K.2466",
   "b": "K.7907",
+  "texts": [],
   "status": "unjoined",
   "rows": [
    {
@@ -203,6 +204,7 @@
  {
   "a": "K.6215",
   "b": "K.12202",
+  "texts": [],
   "status": "unjoined",
   "rows": [
    {
@@ -345,6 +347,7 @@
  {
   "a": "K.10834",
   "b": "K.6520",
+  "texts": [],
   "status": "unjoined",
   "rows": [
    {
@@ -458,6 +461,7 @@
  {
   "a": "K.4497",
   "b": "K.15968",
+  "texts": [],
   "status": "noted",
   "rows": [
    {
@@ -565,6 +569,7 @@
  {
   "a": "K.14469",
   "b": "K.15555",
+  "texts": [],
   "status": "noted",
   "rows": [
    {
@@ -677,6 +682,7 @@
  {
   "a": "K.6474",
   "b": "K.17130",
+  "texts": [],
   "status": "joined",
   "rows": [
    {
@@ -869,6 +875,7 @@
  {
   "a": "K.11284",
   "b": "K.7137",
+  "texts": [],
   "status": "joined",
   "rows": [
    {
@@ -1041,6 +1048,7 @@
  {
   "a": "K.16940",
   "b": "K.12121",
+  "texts": [],
   "status": "joined",
   "rows": [
    {
@@ -1154,6 +1162,7 @@
  {
   "a": "K.10774",
   "b": "K.10886",
+  "texts": [],
   "status": "joined",
   "rows": [
    {
@@ -1331,6 +1340,298 @@
   "notes": {
    "K.10774": "see sub K.53",
    "K.10886": "see sub K.53"
+  },
+  "checked": "2027-01-02"
+ },
+ {
+  "a": "1879,0708.246",
+  "b": "Rm-II.597",
+  "texts": [],
+  "status": "unjoined",
+  "rows": [
+   {
+    "l": "DIŠ an ud",
+    "l_open": true
+   },
+   {
+    "l": "DIŠ ina iti-KIN U₄-14°",
+    "l_open": true,
+    "l_restored": "KAM₂ U₄-15-KAM₂ U₄-16-KAM₂ U₄-20-KAM₂ AN-GI₆ 30 GAR-ma KAN₅-su-ma KU₄"
+   },
+   {
+    "l": "sa-ma-nu A-ŠA₃ A-GAR₃ GU₇°",
+    "l_open": true,
+    "l_restored": "AN-GI₆ KUR-LUGAL URI-ki LUGAL URI-ki UŠ₂"
+   },
+   {
+    "l": "DIŠ ina iti-KIN U₄-21-KAM₂ AN-GI₆ 30 GAR",
+    "l_open": true,
+    "l_restored": "ma KAN₅-su-ma KU₄ ZI-ut a-bu-bi NIG₂-HA-LAM-MA"
+   },
+   {
+    "l": "DIŠ ina iti-DU₆ U₄-14-KAM₂ U₄-15-KAM₂ U₄",
+    "r": "x-KAM₂ AN-GI₆ 30",
+    "l_open": true,
+    "r_open": true,
+    "l_restored": "16-KAM₂ U₄-20-KAM₂ AN-GI₆ 30 GAR-ma KAN₅-su-ma KU₄",
+    "r_restored": "U₄"
+   },
+   {
+    "l": "d-U-GUR GU₇",
+    "r": "LUGAL° a-gi-i GAL₂-ma°",
+    "l_open": true,
+    "r_open": true,
+    "parallel": {
+     "ids": [
+      "K.11330"
+     ],
+     "n": 1,
+     "gap": ""
+    }
+   },
+   {
+    "l": "iti-DU₆°",
+    "r": "GI₆° 30 GAR-ma KAN₅°",
+    "l_open": true,
+    "r_open": true,
+    "l_restored": "U₄-21-KAM₂ AN-GI₆ 30 GAR-ma KAN₅-su-ma KU₄",
+    "r_restored": "AN"
+   },
+   {
+    "r": "mu°-us-su ina E₂-GAL-šu₂ ED₂°",
+    "r_open": true,
+    "r_restored": "ka"
+   },
+   {
+    "r": "x-KAM₂ U₄-16-KAM U₄-20-KAM₂ AN-GI₆",
+    "r_open": true,
+    "r_restored": "U₄"
+   },
+   {
+    "r": "UGU KUR",
+    "r_open": true
+   },
+   {
+    "r": "x x x x x",
+    "r_open": true
+   }
+  ],
+  "notes": {
+   "1879,0708.246": "Firing holes",
+   "Rm-II.597": "EAE 19"
+  },
+  "checked": "2027-01-02"
+ },
+ {
+  "a": "DT.223",
+  "b": "K.6459",
+  "texts": [
+   [
+    "DT.223",
+    [
+     [
+      "4",
+      "[... 3 KINGUSILA MA EN.NUN U₄] & 2 MA 10 GIN₂ EN.NUN G[I₆]"
+     ],
+     [
+      "5",
+      "[... 4 MA EN.NUN U₄] & 2 MA EN.NUN G[I₆]"
+     ],
+     [
+      "6",
+      "[... ur-ru ana GI₆ i-na-pal U₄-M]E LUGUD₂-ME GI₆-ME GID₂-M[E]"
+     ],
+     [
+      "7",
+      "[... 3 KINGUSILA MA EN.NUN U₄ & 2 MA 10 GI]N₂ EN.NUN [GI₆]"
+     ],
+     [
+      "8",
+      "[... 3 ŠANABI MA EN.NUN U₄ & 2 ŠUŠANA MA] EN.N[UN GI₆]"
+     ],
+     [
+      "9",
+      "[... 3 SA₉ MA EN.NUN U₄ & 2 SA₉ MA] EN.[NUN GI₆]"
+     ]
+    ]
+   ],
+   [
+    "K.6459",
+    [
+     [
+      "1'",
+      "[DIŠ ina {iti}KIN U₄.16.KAM₂ ... U₄-ME LUGUD₂-ME] GI₆-ME GID₂-ME"
+     ],
+     [
+      "2'",
+      "[DIŠ ina {iti}KIN U₄.30.KAM₂ ... 3 MA] 10 GIN₂ EN.NUN GI₆"
+     ],
+     [
+      "3'",
+      "[DIŠ ina {iti}DU₆ U₄.15.KAM₂ ... 3 ŠUŠANA] MA EN.NUN GI₆"
+     ],
+     [
+      "4'",
+      "[DIŠ ina {iti}DU₆ U₄.30.KAM₂ ... 3 SA₉] MA EN.NUN GI₆"
+     ],
+     [
+      "5'",
+      "[DIŠ ina {iti}APIN U₄.15.KAM₂ ... 3 ŠANAB]I MA EN.NUN GI₆"
+     ],
+     [
+      "6'",
+      "[DIŠ ina {iti}APIN U₄.30.KAM₂ ... 3 KINGUSIL]A MA EN.NUN GI₆"
+     ],
+     [
+      "7'",
+      "[DIŠ ina {iti}GAN U₄.15.KAM₂ ... 4] MA? (x) EN.NUN GI₆"
+     ]
+    ]
+   ]
+  ],
+  "status": "noted",
+  "rows": [],
+  "notes": {
+   "DT.223": "cf. K.6459, K.6427, K.12296, K.17069 probably (+) K.6459 (five lines missing in between), cf. al-Rawi & George AfO 38-39 57f.\n\nreverse might have table B of the AfO article, as might be the case with K.6459.",
+   "K.6459": "waterclock table, cf. Al-Rawi & George, AfO 38-39, 57-58 [AH]\n\n(+) DT.223 ? [TM], reverse might be table B [TM]"
+  },
+  "checked": "2027-01-02"
+ },
+ {
+  "a": "K.8678",
+  "b": "K.18918",
+  "texts": [
+   [
+    "K.18918",
+    [
+     [
+      "2'",
+      "[...] ti U₂.UTU [NA₄] ga-be₂-e u₂ [...]"
+     ],
+     [
+      "3'",
+      "[... Š]IM.LI {u₂}ak-tam {u₂}MAŠ.TAB.BA u₂ [...]"
+     ],
+     [
+      "5'",
+      "[...] 15 U₂.MEŠ ŠEŠ.MEŠ 1-niš HI.HI [...]"
+     ],
+     [
+      "6'",
+      "[...] LI.TAR ŠIM.HAL ŠIM.[...]"
+     ],
+     [
+      "7'",
+      "[... HI].HI ina SIG₂.ŠID NIGI[N ...]"
+     ],
+     [
+      "11'",
+      "[... {u₂}]IGI-20 U₂.NAM.[TAR/TAL/TI.LA ...]"
+     ]
+    ]
+   ],
+   [
+    "K.8678",
+    [
+     [
+      "4'",
+      "[... I₃].UDU DUH.LAL₃ ŠIM.GUR₂.GUR₂ ŠIM.LI"
+     ],
+     [
+      "5'",
+      "[...] {na₄}ga-bu-u [MU]N? {u₂}NAGA.SI U₂ NAM.TI.LA"
+     ],
+     [
+      "6'",
+      "[...] a?-gap-pi₂ PAP 10 U₂-[ME]Š al-la-nu DUR₂ GIG"
+     ],
+     [
+      "9'",
+      "[x G]IN₂ hi-li ŠIM.HAL 1 GIN₂ {šim}HAB x [...]"
+     ],
+     [
+      "11'",
+      "[1 GI]N₂ NAGA.SI 4-ut U₂ UTU 4-ut U₅ ARG[AB{mušen}]"
+     ],
+     [
+      "12'",
+      "2 gi-re-e {šim}GIG 4 {giš}EREN.SUMUN [...]"
+     ]
+    ]
+   ]
+  ],
+  "status": "unjoined",
+  "rows": [],
+  "notes": {
+   "K.8678": "%(portrait)%",
+   "K.18918": "Bab. script"
+  },
+  "checked": "2027-01-02"
+ },
+ {
+  "a": "K.5302",
+  "b": "K.7613",
+  "texts": [
+   [
+    "K.5302",
+    [
+     [
+      "7'",
+      "[... pu]-ṭur ni-in-sih₂"
+     ],
+     [
+      "8'",
+      "[... si]l₇ zi-zi"
+     ],
+     [
+      "9'",
+      "[... p]u-ṭur ni-in-sih₂"
+     ],
+     [
+      "10'",
+      "[... si]l₇ zi-zi"
+     ],
+     [
+      "11'",
+      "[...] u₂-ga-ri dup-pir? ina a-hat pu-ṭur [x x x]"
+     ]
+    ]
+   ],
+   [
+    "K.7613",
+    [
+     [
+      "1'",
+      "[... bar]-ra x [...]"
+     ],
+     [
+      "2'",
+      "[... dup]-pir ina a-hat pu-ṭur [...]"
+     ],
+     [
+      "3'",
+      "[...] x bar-ra sil₆? [...]"
+     ],
+     [
+      "4'",
+      "[...-i]a nu? dup-pir ina a-hat pu-[ṭur ...]"
+     ],
+     [
+      "5'",
+      "[...] x bar-ra sil₆? [...]"
+     ],
+     [
+      "6'",
+      "[...] x a? dup-pir ana a-hat pu-[ṭur ...]"
+     ]
+    ]
+   ]
+  ],
+  "status": "unjoined",
+  "rows": [],
+  "notes": {
+   "K.5302": "See also K.5334\n\nHul.ba.zi.zi? [HS]\n\nUH 10? [UG]\n\n(+) K.19003 ? [TM]",
+   "K.7613": "Part of K.5165 [EJ]"
   },
   "checked": "2027-01-02"
  }

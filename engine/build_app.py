@@ -4,7 +4,7 @@ import os
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, 'viewer', 'index.html')
-GROUPS = ('new', 'proposed', 'known')
+GROUPS = ('new', 'proposed', 'possible', 'known')
 
 
 def load(*parts):
@@ -15,10 +15,10 @@ def load(*parts):
 def check(p):
     """Refuse to publish a pair whose group contradicts eBL, or that leaves out an earlier scholar."""
     who = f"{p['a']} + {p['b']}"
-    allowed = {'new': ('unjoined',), 'proposed': ('noted',), 'known': ('joined',)}[p['group']]
+    allowed = {'new': ('unjoined',), 'proposed': ('noted',), 'possible': ('unjoined', 'noted'), 'known': ('joined',)}[p['group']]
     if p['status'] not in allowed:
         raise ValueError(f"{who} is listed as {p['group']} but eBL says {p['status']}")
-    if p['group'] != 'new' and not p['credit']:
+    if (p['group'] in ('proposed', 'known') or p['status'] == 'noted') and not p['credit']:
         raise ValueError(f'{who}: say who proposed it')
     if p['group'] != 'known' and not p['doubts']:
         raise ValueError(f'{who}: say what could prove it wrong')
@@ -31,6 +31,8 @@ def merge(pair, text, pictures):
         if len(rows) != 1:
             raise ValueError(f"{p['a']} + {p['b']}: {len(rows)} lines contain {words!r}")
         rows[0]['english'] = english
+    for words, note in p.get('row_notes', ()):
+        next(r for r in p['rows'] if words in r.get('l', ''))['note'] = note
     p['pictures'] = [pictures[f'{f}/{v}'] for f, v in zip((p['a'], p['b']), p['place']['views'])]
     check(p)
     return p
@@ -39,10 +41,12 @@ def merge(pair, text, pictures):
 def method(pairs):
     metrics, leads = load('results', 'text_joins', 'join_metrics.json'), load('results', 'text_joins', 'leads.json')['leads']
     best = metrics['models']['both (the model)']
+    found = {frozenset((x['a'], x['b'])) for x in leads}
+    searched = [p for p in pairs if frozenset((p['a'], p['b'])) in found]
     count = [x['ebl_status'] for x in leads].count
     return {'fragments': metrics['n_fragments'], 'tested': best['fragments_tested'], 'first': best['fragments_with_partner_first'],
             'top10': best['fragments_with_partner_in_top10'], 'leads': len(leads), 'joined': count('joined'), 'open': count('unjoined'),
-            'new': sum(p['group'] == 'new' for p in pairs)}
+            'new': sum(p['group'] == 'new' for p in searched), 'other': len(pairs) - len(searched)}
 
 
 def build():

@@ -14,9 +14,12 @@ Finds broken tablets from King Ashurbanipal's library at Nineveh that may fit ba
 
 | Group | Pairs |
 |---|---|
-| New: no link in eBL | K.2466 + K.7907, K.6215 + K.12202, K.10834 + K.6520 |
-| Suggested by scholars, and supported here | K.4497 + K.15968, K.14469 + K.15555 |
+| New: no link in eBL | K.2466 + K.7907, K.6215 + K.12202, K.10834 + K.6520, 1879,0708.246 + Rm-II.597 |
+| Suggested by scholars, and supported here | K.4497 + K.15968, K.14469 + K.15555, DT.223 (+) K.6459 |
+| Possible, but not proven | K.18918 (+) K.8678 (eight pieces in all), K.5302 (+) K.7613 |
 | Known joins the search found by itself | K.17130 + K.6474, K.11284 + K.7137, K.16940 + K.12121, K.10774 + K.10886 |
+
+`+` means the pieces should touch, and `(+)` means one tablet without a confirmed edge.
 
 **The new pairs are suggestions.** None has been tried against the tablets in the museum, which is the only real test.
 
@@ -26,6 +29,8 @@ Finds broken tablets from King Ashurbanipal's library at Nineveh that may fit ba
 2. **Filter.** At least three different lines must run on, and the pieces must share a script and a kind of text. 54 pairs passed.
 3. **Check eBL.** It already joined 4 of the 54, which the program had not been told, and mentions 4 more in its notes.
 4. **Review by hand.** The strongest pairs were read line by line. Where the text still looked convincing, the photographs were compared for line spacing, ruled lines and edges. The verdicts are in [docs/TEXT_LEADS.md](docs/TEXT_LEADS.md).
+
+Four pairs did not come from this search but from comparing photographs or from scholars' notes: the eclipse omens, the water-clock table and the two possible pairs. They were reviewed the same way.
 
 ## How well it works
 

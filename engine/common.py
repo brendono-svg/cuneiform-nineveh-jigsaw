@@ -105,13 +105,38 @@ def load_bm_dims(ebl_json=None):
     return {f['_id']: (mm(f.get('width')), mm(f.get('length')), mm(f.get('thickness'))) for f in raw}
 
 
+def bar_squares_mm_per_px(img):
+    """Scale from the two white 1 cm squares that stand 2 cm apart on the museum's 5 cm bar, or None if they are not found."""
+    import cv2
+    h, w = img.shape[:2]
+    lo, hi = img.min(2), img.max(2).astype(int)
+    k = max(3, w // 400) | 1
+    white = cv2.morphologyEx(((lo > 150) & (hi - lo < 40)).astype(np.uint8), cv2.MORPH_OPEN, np.ones((k, k), np.uint8))
+    n, _, st, _ = cv2.connectedComponentsWithStats(white)
+    sq = [tuple(int(v) for v in st[i][:4]) for i in range(1, n)
+          if st[i][2] > w * .02 and .6 < st[i][2] / st[i][3] < 2.2 and st[i][4] > .85 * st[i][2] * st[i][3]]
+    for along, across in ((0, 1), (1, 0)):                       # the bar lies flat, or stands on end
+        for p in sq:
+            for q in sq:
+                step = q[along] - p[along]
+                if (step > 0 and abs(p[across] - q[across]) < .15 * p[2 + across] and 1.75 < step / p[2 + along] < 2.4
+                        and all(abs(p[k] - q[k]) < .12 * p[k] for k in (2, 3))):
+                    return 20 / step
+    return None
+
+
 def photo_mm_per_px(path):
-    """The scale recorded in the photo file. British Museum scans are made at a true 600 or 1500 dpi, which beats reading the
-    scale bar: over 160 photos the bar reader was more than 10% out on 19% (it confuses 2 cm and 5 cm bars)."""
+    """The scale recorded in the photo file, corrected from the scale bar where the two disagree. Most British Museum scans are at a true
+    600 or 1524 dpi, but 3 of the 33 whose 5 cm bar could be read were not (K.5930, K.6459 and K.7190 were 1.2 to 2.5 times too large)."""
+    import cv2
     from PIL import Image
     Image.MAX_IMAGE_PIXELS = None
     dpi = (Image.open(path).info.get('dpi') or (0,))[0]
-    return 25.4 / float(dpi) if 590 <= dpi <= 1600 else None
+    if not 590 <= dpi <= 1600:
+        return None
+    stored, img = 25.4 / float(dpi), cv2.imread(path)
+    bar = bar_squares_mm_per_px(img) if img is not None else None
+    return bar if bar and abs(stored / bar - 1) > .07 else stored
 
 
 def without_bar(mask, bar_mask, share=0.6):

@@ -92,11 +92,11 @@ class Parallels:
         return sorted(found[text]), text
 
 
-def read_across(left, right, parallels=None):
-    """Both pieces with their lines paired at the offset that scores best."""
+def read_across(left, right, parallels=None, shift=None):
+    """Both pieces with their lines paired at the offset that scores best, or at `shift` (right line number minus left) if given."""
     import rank_joins as R
-    full, best = R.S['ends'], None
-    for i, sa in enumerate(full[left]):
+    full, best = R.S['ends'], None if shift is None else (0, 0, 0, shift)
+    for i, sa in enumerate(full[left] if best is None else ()):
         for j, sb in enumerate(full[right]):
             R.S['ends'] = {left: [sa], right: [sb]}
             e = R.align(left, right)

@@ -396,7 +396,7 @@ Of 54 pairs, eBL already joins 4 and mentions 4 in its notes; 46 have no link th
 
 5 different lines run on. 1 other fragment fits nearly as well: Sm.806.
 
-**Review:** Line spacing differs (4 and 7.5 mm).
+**Review:** Line spacing differs (4 and 6.1 mm).
 
 ```
                                   x x x x [… | …] AN°-ŠAR₂-ki

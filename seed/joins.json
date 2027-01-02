@@ -1,5 +1,5 @@
 {
- "note": "The pairs shown in the app. Text lines, eBL status and photos are added by engine/text_joins/app_data.py. 'place' puts piece b relative to piece a on the light table: view numbers (largest view in the photo = 0), millimetres right and down, and degrees.",
+ "note": "The pairs shown in the app. Text lines, eBL status and photos are added by engine/text_joins/app_data.py. claim: 'touching'; 'spaced' (same tablet, lines lost between); 'unknown' (position not known). 'place' puts piece b relative to piece a on the light table: view numbers (largest view in the photo = 0), millimetres right and down, and degrees. 'shift' pairs the lines by hand (right line number minus left). 'lines' shows chosen lines of each text instead, where none runs across.",
  "pairs": [
   {
    "a": "K.2466",
@@ -335,6 +335,222 @@
     "y": -6,
     "turn": 0
    },
+   "english": []
+  },
+  {
+   "a": "1879,0708.246",
+   "b": "Rm-II.597",
+   "left": "1879,0708.246",
+   "group": "new",
+   "claim": "touching",
+   "shift": -4,
+   "title": "Omens from eclipses of the moon",
+   "kind": "Astrology: eclipses month by month (Enūma Anu Enlil)",
+   "summary": "The start and the middle of the same omens for month VII. The broken edges mirror each other.",
+   "why": [
+    "A third tablet, K.11330, preserves the omen for month VII whole: “Nergal will devour, there will be a king with a crown in the land”. The left piece has the first half and the right piece has the second.",
+    "K.11330 also has the omens before and after it in the same order. The one before is on the left piece, and the one after is on the right piece.",
+    "Three lines in a row follow on: an eclipse on days 14 to 20, its meaning, then the next eclipse.",
+    "With the lines level, the slanting lower edge of one piece follows the upper edge of the other, with room for the few missing signs.",
+    "Same clay colour, similar line spacing (about 4 and 3.5 mm), and firing holes on both."
+   ],
+   "doubts": [
+    "The pieces could still come from two copies of the same chapter. Nothing in the text can rule that out.",
+    "In the crown omen, the gap between the pieces is wider than the words need, so the scribe must have spread them out.",
+    "The name of the month is lost on Rm-II.597. The omens place it, not the date."
+   ],
+   "credit": "",
+   "place": {
+    "views": [
+     0,
+     1
+    ],
+    "x": 27,
+    "y": 19,
+    "turn": -2
+   },
+   "row_notes": [
+    [
+     "U-GUR GU₇",
+     "K.11330 preserves these words together in one line"
+    ]
+   ],
+   "english": [
+    [
+     "U₄-14-KAM₂ U₄-15",
+     "If in month VII there is an eclipse on day 14, 15, 16 or 20 …"
+    ],
+    [
+     "d-U-GUR GU₇",
+     "Nergal will devour; there will be a king with a crown …"
+    ]
+   ]
+  },
+  {
+   "a": "DT.223",
+   "b": "K.6459",
+   "left": "DT.223",
+   "group": "proposed",
+   "claim": "spaced",
+   "title": "Water-clock table of day and night",
+   "kind": "Astronomy: how long each day and night lasts",
+   "summary": "One table in two parts. The top piece runs from the longest day toward autumn, and the lower piece carries on into winter.",
+   "why": [
+    "The table steps evenly, a sixth of a mina at a time. The lower piece picks up the same sequence with nothing repeated.",
+    "With the lines spaced as on the tablet, the columns of both pieces line up and the broken edges nest together.",
+    "Lines are a little over 3 mm apart on both pieces.",
+    "Both set the same wide blank strip before the words for “night watch”."
+   ],
+   "doubts": [
+    "No line runs from one piece to the other.",
+    "The eBL editor counts five lines missing between them. We count three from the steps of the table. With five, the pieces would sit about 6 mm further apart.",
+    "The same table existed in several copies."
+   ],
+   "credit": "Proposed by [TM] in eBL: “probably (+) K.6459 (five lines missing in between)”. eBL also cites Al-Rawi and George's study of this table (AfO 38–39).",
+   "place": {
+    "views": [
+     0,
+     0
+    ],
+    "x": 10.4,
+    "y": 25.4,
+    "turn": 0
+   },
+   "between": "Three lines lost by our count, five by eBL's",
+   "lines": {
+    "DT.223": [
+     "4",
+     "5",
+     "6",
+     "7",
+     "8",
+     "9"
+    ],
+    "K.6459": [
+     "1'",
+     "2'",
+     "3'",
+     "4'",
+     "5'",
+     "6'",
+     "7'"
+    ]
+   },
+   "mark": [],
+   "text_hint": "The numbers are weights of water, in minas, for the day watch (U₄) and the night watch (GI₆).",
+   "english": []
+  },
+  {
+   "a": "K.8678",
+   "b": "K.18918",
+   "left": "K.18918",
+   "group": "possible",
+   "claim": "unknown",
+   "title": "The eight-piece medical tablet",
+   "kind": "Medical recipes in Babylonian script",
+   "summary": "Three joined pieces and five joined pieces that may come from one tablet. Nothing rules it out, but no line connects them.",
+   "why": [
+    "Both call the “sun plant” U₂.UTU, without the usual sign for “god”. No other fragment in the database does.",
+    "Alum and the aromatic ŠIM.HAL appear on both. Alum is named on only 12 fragments.",
+    "Line spacing is close, about 4.0 and 3.7 mm, and the clay looks alike.",
+    "Babylonian script is unusual for medical texts in this collection: 28 of 386."
+   ],
+   "doubts": [
+    "No line runs from one group to the other, and no edge has been matched.",
+    "They spell alum differently: ga-be₂-e and ga-bu-u.",
+    "K.8678 is about suppositories. That word does not survive on K.18918.",
+    "Twelve other fragments share more rare words with K.18918 than K.8678 does."
+   ],
+   "credit": "",
+   "place": {
+    "views": [
+     0,
+     0
+    ],
+    "x": -61,
+    "y": 10,
+    "turn": 0
+   },
+   "lines": {
+    "K.18918": [
+     "2'",
+     "3'",
+     "5'",
+     "6'",
+     "7'",
+     "11'"
+    ],
+    "K.8678": [
+     "4'",
+     "5'",
+     "6'",
+     "9'",
+     "11'",
+     "12'"
+    ]
+   },
+   "mark": [
+    "U₂.UTU",
+    "U₂ UTU",
+    "ga-be₂-e",
+    "ga-bu-u",
+    "ŠIM.HAL"
+   ],
+   "text_hint": "Words found on both pieces are highlighted. Only some lines are shown.",
+   "english": []
+  },
+  {
+   "a": "K.5302",
+   "b": "K.7613",
+   "left": "K.5302",
+   "group": "possible",
+   "claim": "unknown",
+   "title": "Driving out a demon",
+   "kind": "Incantation in Sumerian and Akkadian, in Babylonian script",
+   "summary": "K.5302 switches to a new refrain in its last line, and K.7613 has that refrain. eBL's notes point both pieces toward the same third tablet.",
+   "why": [
+    "The refrain is “be gone, go aside, release!” (dup-pir ina a-hat pu-ṭur). K.5302 reaches it in its last line, and K.7613 repeats it.",
+    "No other fragment of 15,536 shares as many rare words with K.5302.",
+    "Lines are about 4 mm apart on both pieces."
+   ],
+   "doubts": [
+    "A refrain proves little, because another copy of the same spell would have it too.",
+    "No line runs from one piece to the other.",
+    "eBL suggests a different partner for K.5302: “(+) K.19003 ? [TM]”."
+   ],
+   "credit": "eBL calls K.7613 “Part of K.5165” [EJ], and says of K.5302 “See also K.5334”. eBL's records have already linked K.5165 and K.5334.",
+   "place": {
+    "views": [
+     1,
+     0
+    ],
+    "x": 56,
+    "y": 10,
+    "turn": 0
+   },
+   "lines": {
+    "K.5302": [
+     "7'",
+     "8'",
+     "9'",
+     "10'",
+     "11'"
+    ],
+    "K.7613": [
+     "1'",
+     "2'",
+     "3'",
+     "4'",
+     "5'",
+     "6'"
+    ]
+   },
+   "mark": [
+    "dup-pir",
+    "a-hat",
+    "pu-ṭur"
+   ],
+   "text_hint": "Words found on both pieces are highlighted.",
    "english": []
   }
  ]
