@@ -28,8 +28,10 @@ import broken_lines as B  # noqa: E402
 
 OUT = os.path.join(RESULTS_DIR, 'text_joins')
 K_LINES, K_TEXT = 30, 20
-LINE_F = ['raw', 'margin', 'distinct', 'strong', 'against', 'best_line', 'split_sign', 'rule_yes', 'rule_no', 'conflict', 'n_aligned']
+LINE_F = ['raw', 'margin', 'distinct', 'strong', 'against', 'best_line', 'split_sign', 'rule_yes', 'rule_no', 'conflict', 'n_aligned', 'distinct_strong', 'echo']
 TEXT_F = ['cos1', 'cos3', 'len_min', 'len_max', 'run', 'common3']
+RANK_F = ['line_rank_best', 'line_rank_worst', 'text_rank_best', 'text_rank_worst']
+FEATS = LINE_F + TEXT_F + RANK_F
 S = {}
 
 
@@ -54,12 +56,12 @@ def ends(f):
         for ln in B.G['segs'][k]:
             s = ln['signs']
             if not s:
-                seg.append((None, None, ln['rule']))
+                seg.append((None, None, ln['rule'], ()))
                 continue
             t = (v.get(s[-2][0], -1) if len(s) > 1 and s[-2][1] != 'x' else -1, v.get(s[-1][0], -1) if s[-1][1] != 'x' else -1,
                  ln['right'], ln['cut_right'], s[-1][1] == 'part')
             h = (v.get(s[0][0], -1) if s[0][1] != 'x' else -1, ln['left'], ln['cut_left'], s[0][1] == 'part')
-            seg.append((t, h, ln['rule']))
+            seg.append((t, h, ln['rule'], tuple(v.get(q[0], -1) for q in s if q[1] != 'x')))
         out.append(seg)
     return out
 
@@ -71,11 +73,11 @@ def align(a, b):
         for sb in S['ends'][b]:
             for d in range(-len(sa) + 2, len(sb) - 1):
                 tot, seen = 0.0, {}
-                strong = against = split = ry = rn = conflict = n = 0
-                for i, (t, _, ra) in enumerate(sa):
+                strong = against = split = ry = rn = conflict = n = echo = 0
+                for i, (t, _, ra, wa) in enumerate(sa):
                     if not 0 <= i + d < len(sb):
                         continue
-                    _, h, rb = sb[i + d]
+                    _, h, rb, wb = sb[i + d]
                     if ra or rb:
                         ry, rn = ry + (ra and rb), rn + (ra != rb)
                     if not t or not h or h[0] < 0:
@@ -86,6 +88,8 @@ def align(a, b):
                     if t[1] < 0:
                         continue
                     n += 1
+                    # the right piece starts with signs the left piece already has: the same text twice, not its continuation
+                    echo += len(wb) > 1 and wb[:2] in set(zip(wa, wa[1:]))
                     if t[4] and h[3] and t[1] == h[0]:
                         x, split = min(B.CLIP[1], math.log(.5 / B.G['P1'][h[0]])), split + 1
                     else:
@@ -95,7 +99,8 @@ def align(a, b):
                     seen[(t[1], h[0])] = max(x, seen.get((t[1], h[0]), -9))
                 score = tot + 1.2 * ry - rn - 2 * conflict
                 if n >= 2 and (best is None or score > best[0]):
-                    best = (score, sum(seen.values()), strong, against, max(seen.values()), split, ry, rn, conflict, n, d)
+                    best = (score, sum(seen.values()), strong, against, max(seen.values()), split, ry, rn, conflict, n,
+                            sum(v > 1.5 for v in seen.values()), echo, d)
     return best
 
 
@@ -125,7 +130,7 @@ def features(pair):
     if opts:
         _, left, e = max(opts, key=lambda o: o[0])
         raw = S['raw'].get((left, b if left == a else a), 0.0)
-        row = [raw, raw - S['floor'][left], *e[1:10]]
+        row = [raw, raw - S['floor'][left], *e[1:12]]
     else:
         left, row = None, [0.0] * len(LINE_F)
     sa, sb = S['signs'][a], S['signs'][b]
@@ -180,12 +185,18 @@ def main():
     texts = [' '.join(S['signs'][f]) for f in ids]
     X1, X3 = (TfidfVectorizer(token_pattern=r'\S+', ngram_range=r, min_df=2, max_df=.2, sublinear_tf=True, lowercase=False, dtype=np.float32)
               .fit_transform(texts) for r in ((1, 2), (3, 3)))
+    line_rank, text_rank = {}, {}
+    for a, c in C['candidates'].items():
+        for k, (b, _) in enumerate(c):
+            line_rank[a, b] = k
     cand = {tuple(sorted((a, b))) for a, c in C['candidates'].items() for b, _ in c[:K_LINES]}
     for lo in range(0, len(ids), 1000):
         D = np.asarray((X1[lo:lo + 1000] @ X1.T).todense())
         D[np.arange(len(D)), np.arange(lo, lo + len(D))] = 0
-        for i, js in enumerate(np.argpartition(-D, K_TEXT, axis=1)[:, :K_TEXT]):
-            cand |= {tuple(sorted((ids[lo + i], ids[j]))) for j in js if D[i, j] > .05}
+        for i, js in enumerate(np.argpartition(-D, 100, axis=1)[:, :100]):
+            js = [j for j in js[np.argsort(-D[i, js])] if D[i, j] > .05]
+            text_rank.update({(ids[lo + i], ids[j]): k for k, j in enumerate(js)})
+            cand |= {tuple(sorted((ids[lo + i], ids[j]))) for j in js[:K_TEXT]}
     # different members of one joined tablet that are not listed as touching are neither right nor wrong
     P = sorted(p for p in cand if p in pairs or group.get(p[0], p[0]) != group.get(p[1], p[1]))
     at = {f: i for i, f in enumerate(ids)}
@@ -196,16 +207,20 @@ def main():
     print(f'{len(P)} candidate pairs', flush=True)
     with ProcessPoolExecutor(4) as ex:
         R = list(ex.map(features, P, chunksize=2000))
-    X, left = np.array([r[0] for r in R], np.float32), [r[1] for r in R]
+    ranks = np.array([[*sorted((math.log1p(line_rank.get((a, b), 200)), math.log1p(line_rank.get((b, a), 200)))),
+                       *sorted((math.log1p(text_rank.get((a, b), 200)), math.log1p(text_rank.get((b, a), 200))))] for a, b in P])
+    X, left = np.hstack([np.array([r[0] for r in R]), ranks]).astype(np.float32), [r[1] for r in R]
     y = np.array([p in pairs for p in P], int)
     test = np.array([p[0] in group or p[1] in group for p in P])
     print(f'{int(test.sum())} involve a known joined tablet, {y.sum()} of them real', flush=True)
     Pt, Xt, yt = [p for p, t in zip(P, test) if t], X[test], y[test]
     g = np.array([group.get(a) or group.get(b) for a, b in Pt])
-    nL = len(LINE_F)
+    at_f = {f: k for k, f in enumerate(FEATS)}
+    sets = {'similar text only': TEXT_F + RANK_F[2:], 'broken lines only': LINE_F + ['len_min', 'len_max'] + RANK_F[:2], 'both, without ranks': LINE_F + TEXT_F, 'both (the model)': FEATS}
     out, oof = {}, {}
-    for name, cols in {'similar text only': range(nL, nL + len(TEXT_F)), 'broken lines only': range(nL), 'both (the model)': range(nL + len(TEXT_F))}.items():
-        cols, s = list(cols), np.zeros(len(yt))
+    for name, cols in sets.items():
+        cols = [at_f[c] for c in cols]
+        s = np.zeros(len(yt))
         for tr, te in GroupKFold(5).split(Xt, groups=g):
             s[te] = predict(fit(Xt[tr][:, cols], yt[tr]), Xt[te][:, cols])
         oof[name], out[name] = s, evaluate(name, Pt, yt, s, pairs, group)
@@ -218,7 +233,7 @@ def main():
     short = []
     for i in o:
         above = s >= final[i]
-        e = dict(zip(LINE_F + TEXT_F, (round(float(v), 2) for v in Xn[i])))
+        e = dict(zip(FEATS, (round(float(v), 2) for v in Xn[i])))
         short.append({'a': Pn[i][0], 'b': Pn[i][1], 'left': Ln[i], 'score': round(float(final[i]), 2),
                       'known_joins_scoring_higher': int(yt[above].sum()), 'wrong_pairs_scoring_higher': int((1 - yt[above]).sum()), 'evidence': e})
     os.makedirs(OUT, exist_ok=True)
