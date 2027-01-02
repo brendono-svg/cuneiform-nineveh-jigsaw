@@ -18,11 +18,12 @@ The same list as text: [docs/DISCOVERIES_CATALOG.md](docs/DISCOVERIES_CATALOG.md
 
 ## What was found
 
-@@FOUND@@
+Of the 22 pairs, 10 are open leads with no link in eBL. Six were already proposed by scholars or linked in eBL notes, one is already published, three are doubtful, one is ruled out, and one is a known join used as a control. Details and credits are in the [catalogue](docs/DISCOVERIES_CATALOG.md).
 
 ## How well it works
 
-@@BENCH@@
+- **First search step (text):** AUC 0.85 (95% range 0.78–0.92) on 57 known joins among 132,099 pairs. 38 of the 57 rank in the top 3,000.
+- **Fit of touching edges, and same-tablet matching:** being re-measured. Earlier figures for these should not be relied on.
 
 ## What has not been done
 
