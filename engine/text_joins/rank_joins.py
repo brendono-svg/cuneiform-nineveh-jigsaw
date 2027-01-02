@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """
-Join search from text alone: candidates from broken_lines.py, neural.py and similar-text neighbours, re-ranked
+Join search from text alone: candidates from broken_lines.py, neural.py, placement.py and similar-text neighbours, re-ranked
 by a small model. No photographs, no edge fitting, no museum numbers.
 
+  python engine/text_joins/rank_joins.py --test    only the test, nothing saved (~2 min)
   python engine/text_joins/rank_joins.py    -> results/text_joins/join_metrics.json, join_shortlist.json
 
 Test: eBL's known touching joins, five folds split by whole tablet. A candidate counts as wrong if eBL does not
@@ -26,6 +27,7 @@ from sklearn.pipeline import make_pipeline  # noqa: E402
 from sklearn.preprocessing import StandardScaler  # noqa: E402
 import broken_lines as B  # noqa: E402
 import checks  # noqa: E402
+from placement import PLACE_F  # noqa: E402
 
 OUT = os.path.join(RESULTS_DIR, 'text_joins')
 K_LINES, K_TEXT = 30, 20
@@ -34,8 +36,8 @@ TEXT_F = ['cos1', 'cos3', 'len_min', 'len_max', 'run', 'common3']
 RANK_F = ['line_rank_best', 'line_rank_worst', 'text_rank_best', 'text_rank_worst']
 THIRD_F = ['third_lines', 'third_weight', 'third_any']      # does one other tablet preserve these lines straight across the break?
 NEURAL_F = ['n_line', 'n_line_back', 'n_same', 'n_margin', 'n_rank_best', 'n_rank_worst', 'n_same_rank_best', 'n_same_rank_worst']
-FEATS = LINE_F + TEXT_F + RANK_F + THIRD_F + NEURAL_F
-K_NEURAL = 30
+FEATS = LINE_F + TEXT_F + RANK_F + THIRD_F + NEURAL_F + PLACE_F + ['p_rank']
+K_NEURAL, K_PLACE = 15, 20
 MAX_GAP = 12
 S = {}
 
@@ -209,6 +211,20 @@ class Neural:
                 *sorted((f(self.top, (a, b)), f(self.top, (b, a)))))
 
 
+def placements():
+    """Evidence from placement.py by pair, each with its best rank among the fragment's own placements."""
+    place = {tuple(k.split('|')): v for k, v in json.load(open(os.path.join(WORK_DIR, 'placement.json'))).items()}
+    per, rank = {}, {}
+    for (a, b), (side, sure, over, gap, _) in place.items():
+        v = sure * (1 + .5 * side) - 8 * over - (.3 * min(gap, 60) if side < 2 else 0)
+        per.setdefault(a, []).append((v, (a, b)))
+        per.setdefault(b, []).append((v, (a, b)))
+    for c in per.values():
+        for k, (_, p) in enumerate(sorted(c, reverse=True)):
+            rank[p] = min(k, rank.get(p, 999))
+    return {p: (*v, math.log1p(rank[p])) for p, v in place.items()}
+
+
 def longest_run(x, y):
     """Longest run of signs preserved on both: copies of one text share long runs, joining pieces do not."""
     best, prev = 0, {}
@@ -307,8 +323,12 @@ def main():
     print(f'{len(cand)} candidate pairs before the neural search', flush=True)
     N = Neural(ids)
     cand |= {tuple(sorted((ids[a], ids[b]))) for a, b in N.candidates()}
+    placed = placements()
+    cand |= {p for p, v in placed.items() if v[-1] < math.log1p(K_PLACE)}
     # different members of one joined tablet that are not listed as touching are neither right nor wrong
     P = sorted(p for p in cand if p in pairs or group.get(p[0], p[0]) != group.get(p[1], p[1]))
+    if '--test' in sys.argv:                  # only the pairs that touch a known joined tablet: quick comparison of models
+        P = [p for p in P if p[0] in group or p[1] in group]
     at = {f: i for i, f in enumerate(ids)}
     ia, ib = np.array([at[a] for a, _ in P]), np.array([at[b] for _, b in P])
     cos = np.stack([np.concatenate([np.asarray(X[ia[k:k + 50000]].multiply(X[ib[k:k + 50000]]).sum(1)).ravel() for k in range(0, len(P), 50000)])
@@ -320,14 +340,16 @@ def main():
     ranks = np.array([[*sorted((math.log1p(line_rank.get((a, b), 200)), math.log1p(line_rank.get((b, a), 200)))),
                        *sorted((math.log1p(text_rank.get((a, b), 200)), math.log1p(text_rank.get((b, a), 200))))] for a, b in P])
     neural = np.array([N.features(i, j) for i, j in zip(ia, ib)])
-    X, left = np.hstack([np.array([r[0] for r in R]), ranks, np.array([r[2] for r in R]), neural]).astype(np.float32), [r[1] for r in R]
+    none = (0, 0, 0, 99, 0, math.log1p(999))
+    X, left = np.hstack([np.array([r[0] for r in R]), ranks, np.array([r[2] for r in R]), neural, np.array([placed.get(p, none) for p in P])]).astype(np.float32), [r[1] for r in R]
     y = np.array([p in pairs for p in P], int)
     test = np.array([p[0] in group or p[1] in group for p in P])
     print(f'{int(test.sum())} involve a known joined tablet, {y.sum()} of them real', flush=True)
     Pt, Xt, yt = [p for p, t in zip(P, test) if t], X[test], y[test]
     g = np.array([group.get(a) or group.get(b) for a, b in Pt])
     at_f = {f: k for k, f in enumerate(FEATS)}
-    sets = {'similar text only': TEXT_F + RANK_F[2:], 'broken lines only': LINE_F + ['len_min', 'len_max'] + RANK_F[:2], 'without the neural scores': LINE_F + TEXT_F + RANK_F + THIRD_F, 'neural scores only': NEURAL_F + ['len_min', 'len_max'],
+    sets = {'similar text only': TEXT_F + RANK_F[2:], 'broken lines only': LINE_F + ['len_min', 'len_max'] + RANK_F[:2], 'lines, text, third tablet': LINE_F + TEXT_F + RANK_F + THIRD_F, 'those + neural': LINE_F + TEXT_F + RANK_F + THIRD_F + NEURAL_F,
+            'those + placement': LINE_F + TEXT_F + RANK_F + THIRD_F + PLACE_F + ['p_rank'],
             'everything (the model)': FEATS}
     out, oof = {}, {}
     for name, cols in sets.items():
@@ -336,6 +358,8 @@ def main():
         for tr, te in GroupKFold(5).split(Xt, groups=g):
             s[te] = predict(fit(Xt[tr][:, cols], yt[tr]), Xt[te][:, cols])
         oof[name], out[name] = s, evaluate(name, Pt, yt, s, pairs, group)
+    if '--test' in sys.argv:
+        return
     s = oof['everything (the model)']
     final = predict(fit(Xt, yt), X[~test])
     Pn = [p for p, t in zip(P, test) if not t]

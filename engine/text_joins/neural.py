@@ -151,17 +151,18 @@ def crop(ln, i, j, le, re, part_l=False, part_r=False):
 
 
 def side_cut(seg, rng):
-    """Split a stretch of lines down a wandering edge -> (left piece, right piece) or None."""
+    """Split a stretch of lines down a wandering edge -> (left piece, right piece) or None.
+    Real joins are mostly a small chip against a big piece that keeps its margin and long lines, so these are too."""
     n = len(seg)
-    h = min(n, rng.choice((3, 4, 5, 6, 7, 8, 10, 12, 16)))
+    h = min(n, rng.choice((4, 6, 8, 12, 16, 24, 24)))
     top = rng.randint(0, n - h)
     seg = seg[top:top + h]
-    frac, step, slope = rng.uniform(.25, .75), rng.uniform(0, 1.2), rng.uniform(-.6, .6)
+    frac, step, slope = rng.uniform(.12, .88), rng.uniform(0, 1.2), rng.uniform(-.6, .6)
     width = float(np.median([len(ln[0]) for ln in seg if ln[0]] or [0]))
     if width < 5:
         return None
-    lost = rng.choice((0, 0, 0, 1, 1, 2, 3))
-    wl, wr = rng.choice((3, 5, 8, 12, 30)), rng.choice((3, 5, 8, 12, 30))
+    lost = rng.choice((0, 0, 0, 0, 1, 1, 2, 3))
+    wl, wr = rng.choice((3, 6, 12, 99, 99)), rng.choice((3, 6, 12, 99, 99))
     c, L, R = frac * width, [], []
     for ln in seg:
         m = len(ln[0])
@@ -169,15 +170,16 @@ def side_cut(seg, rng):
         i = int(round(c))
         j = i + max(0, lost + rng.choice((-1, 0, 0, 0, 1)))
         i, j = min(max(i, 0), m), min(max(j, 0), m)
-        split = lost == 0 and i == j and 0 < i < m and rng.random() < .25                    # the break runs through a sign
+        split = i == j and 0 < i < m and rng.random() < .5                    # the break runs through a sign
         inside = lambda k: 0 < k < m and ln[2][k - 1] == ln[2][k]                             # noqa: E731
         a = max(0, i - wl - rng.randint(0, 2))
         z = min(m, j + wr + rng.randint(0, 2))
         L.append(crop(ln, a, i + split, CUT if inside(a) else OPEN, CUT if split or inside(i) else OPEN, part_r=split))
         R.append(crop(ln, j, z, CUT if split or inside(j) else OPEN, CUT if inside(z) else OPEN, part_l=split))
-    # the two pieces rarely cover the same lines
-    t1, t2 = (rng.randint(0, max(0, h - 3)), 0) if rng.random() < .5 else (0, rng.randint(0, max(0, h - 3)))
-    b1, b2 = (rng.randint(0, max(0, h - 3 - t1)), 0) if rng.random() < .5 else (0, rng.randint(0, max(0, h - 3 - t2)))
+    # one piece, either one, usually covers only some of the other's lines
+    small = [rng.choice((3, 4, 5, 6, 8, 12)) if rng.random() < .7 else h, h]
+    rng.shuffle(small)
+    (t1, b1), (t2, b2) = ((lambda t, k: (t, h - t - k))(rng.randint(0, h - min(h, k)), min(h, k)) for k in small)
     L2, R2 = L[t1:h - b1], R[t2:h - b2]
     good = sum(bool(L[k][0]) and bool(R[k][0]) for k in range(max(t1, t2), h - max(b1, b2)))
     signs = lambda P: sum(t != 'x' for ln in P for t in ln[1])                                # noqa: E731
@@ -209,7 +211,7 @@ class Breaks:
         from sklearn.feature_extraction.text import TfidfVectorizer
         self.rng = random.Random(seed)
         self.segs = [(f, s) for f, d in docs.items() for s in segments(d) if sum(len(ln[0]) >= 5 for ln in s) >= 3]
-        self.w = np.cumsum([min(len(s), 24) ** .7 for _, s in self.segs])
+        self.w = np.cumsum([sum(len(ln[0]) for ln in s) for _, s in self.segs])         # mostly big, well-preserved tablets
         X = TfidfVectorizer(token_pattern=r'\S+', ngram_range=(1, 2), min_df=3, max_df=.1, sublinear_tf=True, lowercase=False, dtype=np.float32
                             ).fit_transform(' '.join(t for ln in s for t in ln[0]) for _, s in self.segs)
         self.near = []
@@ -245,7 +247,7 @@ class Breaks:
         return side, stack
 
 
-def losses(m, data, vocab, n_side=28, n_stack=12):
+def losses(m, data, vocab, n_side=36, n_stack=12):
     side, stack = data.batch(n_side, n_stack)
     P = [s[0] for s in side] + [s[1] for s in side] + [s[0] for s in stack] + [s[1] for s in stack]
     ns, k = 2 * n_side, torch.arange(n_side)
